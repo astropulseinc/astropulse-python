@@ -75,3 +75,7 @@ def test_nothing_unset_is_sent() -> None:
     assert "identity" not in body["spec"]["source"]["model"]
     assert "runtime" not in body["spec"]["source"]["model"]
     assert "accessPolicyRef" not in body["spec"]["externalAccess"]
+
+
+def test_a_model_left_without_a_minimum_asks_for_one_replica() -> None:
+    assert ModelScaling(max_replicas=4).to_dict() == {"minReplicas": 1, "maxReplicas": 4}
