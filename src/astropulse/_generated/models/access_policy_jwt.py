@@ -23,11 +23,11 @@ class AccessPolicyJWT(BaseModel):
     """
     AccessPolicyJWT
     """ # noqa: E501
-    audiences: Optional[List[StrictStr]] = Field(default=None, description="The aud values accepted; a token must carry at least one.")
-    identity: Optional[AccessPolicyIdentity] = None
-    issuer: Optional[StrictStr] = Field(default=None, description="The provider's issuer URL, exactly as its tokens carry it in iss.")
-    jwks_uri: Optional[StrictStr] = Field(default=None, description="The provider's key set URL. Leave it empty to use the one the issuer's discovery document names.", alias="jwksUri")
-    require: Optional[List[AccessPolicyClaim]] = Field(default=None, description="Lists claims a token must carry, each with the values accepted.")
+    audiences: Optional[List[StrictStr]] = Field(default=None, description="audiences is the aud values accepted; a token must carry at least one.")
+    identity: Optional[AccessPolicyIdentity] = Field(default=None, description="identity forwards a token claim to the application; a policy that sets it is refused.")
+    issuer: Optional[StrictStr] = Field(default=None, description="issuer is the provider's issuer URL, exactly as its tokens carry it in iss.")
+    jwks_uri: Optional[StrictStr] = Field(default=None, description="jwksUri is the provider's key set URL. Leave it empty to use the one the issuer's discovery document names.", alias="jwksUri")
+    require: Optional[List[AccessPolicyClaim]] = Field(default=None, description="require lists claims a token must carry, each with the values accepted.")
     __properties: ClassVar[List[str]] = ["audiences", "identity", "issuer", "jwksUri", "require"]
 
     model_config = ConfigDict(

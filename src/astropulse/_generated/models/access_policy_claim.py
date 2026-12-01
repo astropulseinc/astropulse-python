@@ -22,9 +22,9 @@ class AccessPolicyClaim(BaseModel):
     """
     AccessPolicyClaim
     """ # noqa: E501
-    claim: Optional[StrictStr] = None
-    type: Optional[AccessPolicyClaimType] = Field(default=None, description="How the claim is read. It defaults to List for scope and scp and to String otherwise.")
-    values: Optional[List[StrictStr]] = None
+    claim: Optional[StrictStr] = Field(default=None, description="claim is the claim's name; dots name a nested claim.")
+    type: Optional[AccessPolicyClaimType] = Field(default=None, description="type is how the claim is read. It defaults to List for scope and scp and to String otherwise.")
+    values: Optional[List[StrictStr]] = Field(default=None, description="values is the accepted values, 1 to 16 of them.")
     __properties: ClassVar[List[str]] = ["claim", "type", "values"]
 
     model_config = ConfigDict(

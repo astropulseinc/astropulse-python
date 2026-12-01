@@ -11,8 +11,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -21,9 +22,9 @@ class ModelMultimodal(BaseModel):
     """
     ModelMultimodal
     """ # noqa: E501
-    max_audio_clips_per_prompt: Optional[StrictInt] = Field(default=None, description="How many audio clips one request may carry. Named for clips rather than for audio because that is what the runtime counts: one item is one attached clip, whatever its length.", alias="maxAudioClipsPerPrompt")
-    max_images_per_prompt: Optional[StrictInt] = Field(default=None, description="How many images one request may carry. The field most vision models need: document and chart understanding routinely sends several pages in one message, and one image is a common runtime default.", alias="maxImagesPerPrompt")
-    max_videos_per_prompt: Optional[StrictInt] = Field(default=None, description="How many video clips one request may carry. A clip costs far more than an image -- the runtime samples frames from it and each frame is an image -- so this is the limit to keep small.", alias="maxVideosPerPrompt")
+    max_audio_clips_per_prompt: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="How many audio clips one request may carry, whatever each clip's length.", alias="maxAudioClipsPerPrompt")
+    max_images_per_prompt: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="How many images one request may carry. The field most vision models need: document and chart understanding routinely sends several pages in one message, and one image is a common runtime default.", alias="maxImagesPerPrompt")
+    max_videos_per_prompt: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="How many video clips one request may carry. A clip costs far more than an image -- the runtime samples frames from it and each frame is an image -- so this is the limit to keep small.", alias="maxVideosPerPrompt")
     __properties: ClassVar[List[str]] = ["maxAudioClipsPerPrompt", "maxImagesPerPrompt", "maxVideosPerPrompt"]
 
     model_config = ConfigDict(

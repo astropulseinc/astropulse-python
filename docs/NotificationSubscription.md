@@ -5,14 +5,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**channels** | [**List[NotificationChannelType]**](NotificationChannelType.md) | The channels notifications on the topic are delivered through. | [optional] 
-**created_at** | **str** | When the subscription was created. | [optional] 
-**enabled** | **bool** | Whether notifications on the topic are delivered. | [optional] 
-**id** | **str** | The identifier of the subscription. | [optional] 
-**org_id** | **str** | The organization the subscription belongs to. | [optional] 
-**system** | **bool** | True for a subscription AstroPulse keeps for every organization. | [optional] 
-**topic** | [**NotificationTopic**](NotificationTopic.md) | The notification topic; absent for a topic AstroPulse no longer offers. | [optional] 
-**updated_at** | **str** | When the subscription was last changed. | [optional] 
+**channels** | [**List[NotificationChannelType]**](NotificationChannelType.md) | channels is the channels notifications on the topic are delivered through. | [optional] 
+**created_at** | **str** | createdAt is when the subscription was created. | [optional] 
+**enabled** | **bool** | enabled says whether notifications on the topic are delivered. | [optional] 
+**id** | **str** | id is the identifier of the subscription. | [optional] 
+**org_id** | **str** | orgId is the organization the subscription belongs to. | [optional] 
+**system** | **bool** | system is true for a subscription AstroPulse keeps for every organization. | [optional] 
+**topic** | [**NotificationTopic**](NotificationTopic.md) | topic is the notification topic; absent for a topic AstroPulse no longer offers. | [optional] 
+**updated_at** | **str** | updatedAt is when the subscription was last changed. | [optional] 
 
 ## Example
 

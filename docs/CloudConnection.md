@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **account_id** | **str** | The cloud account connected; omitted for callers who are not organization admins. | [optional] 
+**can_create_cluster** | **bool** | True when a new cluster can be created with this connection; when false, &#x60;message&#x60; and &#x60;nextStep&#x60; say what to do first. | [optional] 
 **cluster_name** | **str** | The cluster the connection was made for. | [optional] 
 **connected_at** | **str** | When the connection&#39;s setup first finished; set in the connections listing. | [optional] 
 **connection_id** | **str** | The same ID the connect endpoint returns for this connection; omitted for callers who are not organization admins. | [optional] 

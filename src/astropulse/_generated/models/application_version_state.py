@@ -26,6 +26,7 @@ class ApplicationVersionState(str, Enum):
     Superseded = 'Superseded'
     Replaced = 'Replaced'
     Unavailable = 'Unavailable'
+    Canceled = 'Canceled'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:
@@ -86,6 +87,7 @@ _LABELS: dict[str, str] = dict(zip(
         "Superseded",
         "Replaced",
         "Unavailable",
+        "Canceled",
     ],
 ))
 _DESCRIPTIONS: dict[str, str] = dict(zip(
@@ -97,6 +99,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The version deployed and a newer one has replaced it.",
         "A newer version replaced it before it finished deploying; it cannot be rolled back to.",
         "The version is kept in history, but what it deployed can no longer be verified, so it cannot be rolled back to.",
+        "The version's run was canceled before it finished.",
     ],
 ))
 

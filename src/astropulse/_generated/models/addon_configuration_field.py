@@ -26,27 +26,30 @@ class AddonConfigurationField(BaseModel):
     AddonConfigurationField
     """ # noqa: E501
     advanced: Optional[StrictBool] = Field(default=None, description="Marks a setting most users leave at its default; clients show it in an advanced section.")
-    default: Optional[StrictStr] = Field(default=None, description="The value a new add-on gets when the setting is left out, written as it is in the configuration. In a cluster's catalog it is the value that cluster uses; empty when there is none.")
-    description: Optional[StrictStr] = Field(default=None, description="Says what the setting does, from the field's own contract.")
+    default: Optional[StrictStr] = Field(default=None, description="The value the setting takes when it is left out, written as it is in the configuration; for a cluster's add-on, the value that cluster uses. Empty when there is none.")
+    description: Optional[StrictStr] = Field(default=None, description="Says what the setting does, from the field's own contract, or in one plain sentence where the catalog writes one for a form.")
     enum: Optional[List[StrictStr]] = Field(default=None, description="The complete set of values the setting accepts, empty for a setting that accepts any value of its type. For an array it is what one element accepts. Published so a client offers the choice instead of a free-text box the API then refuses, and so the list cannot drift from the one validation reads.")
     enum_schema: Optional[StrictStr] = Field(default=None, description="Names the schema in this API's document that lists the setting's values with each one's display name and meaning, such as `InstanceType`.", alias="enumSchema")
     format: Optional[AddonConfigurationFormat] = Field(default=None, description="The form a text setting's value takes, empty for text of any form. For an array it is the form of one element.")
+    item_label: Optional[StrictStr] = Field(default=None, description="The name of one entry, such as Cluster queue; set on a list of blocks.", alias="itemLabel")
     label: Optional[StrictStr] = Field(default=None, description="This field's name for display, such as CPU for resources.cpu.")
     leaf: Optional[StrictBool] = Field(default=None, description="True for a field that takes a value and false for the objects that only give structure: render leaves as inputs and the rest as headings.")
     max_items: Optional[StrictInt] = Field(default=None, description="The most entries a list setting accepts, absent when it has no limit.", alias="maxItems")
     maximum: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The largest value a number setting accepts, absent when it has no upper bound.")
     minimum: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The smallest value a number setting accepts, absent when it has no lower bound.")
-    path: Optional[StrictStr] = Field(default=None, description="The setting's dotted path within the add-on's configuration.")
+    none_label: Optional[StrictStr] = Field(default=None, description="noneLabel is the choice of leaving the setting out, as a list of its values names it, such as `None, CPU model`; absent on every setting but a source's GPU request (`resources.accelerator`).", alias="noneLabel")
+    path: Optional[StrictStr] = Field(default=None, description="The setting's dotted path within the configuration it belongs to.")
     placeholder: Optional[StrictStr] = Field(default=None, description="A hint for an empty field: an example value such as 250m, or false, 0, [] or {} for its type, and empty for text with no example.")
     read_only: Optional[StrictBool] = Field(default=None, description="Shown for reference; clients don't offer to change it.", alias="readOnly")
-    required: Optional[StrictBool] = Field(default=None, description="Marks a setting the add-on refuses a configuration without, wherever the setting applies (visibleWhen).")
+    required: Optional[StrictBool] = Field(default=None, description="Marks a setting a configuration is refused without, wherever the setting applies (visibleWhen).")
     section: Optional[StrictStr] = Field(default=None, description="The heading this field belongs under, empty for a top-level one. It is the parent object's label, not its path.")
-    suggested: Optional[StrictStr] = Field(default=None, description="A value AstroPulse knows would work on this cluster, empty when it knows of none. It is never applied for you.")
+    suggested: Optional[StrictStr] = Field(default=None, description="A value AstroPulse knows would work on the cluster asked about, empty when it knows of none. It is never applied for you.")
     suggested_from: Optional[StrictStr] = Field(default=None, description="Says where the suggestion came from, so it reads as a proposal with a reason rather than a value that appeared.", alias="suggestedFrom")
     type: Optional[AddonFieldType] = Field(default=None, description="The kind of value the setting takes.")
-    unavailable: Optional[List[AddonUnavailableValue]] = Field(default=None, description="Values in enum this cluster does not offer, each with why; absent when it offers every one.")
+    unavailable: Optional[List[AddonUnavailableValue]] = Field(default=None, description="Values in enum that are not accepted here, each with why; absent when every one is.")
+    unavailable_note: Optional[StrictStr] = Field(default=None, description="unavailableNote is said of a value already set that matches nothing the cluster offers, such as `Set on this model`; absent on every setting but a source's GPU request (`resources.accelerator`).", alias="unavailableNote")
     visible_when: Optional[AddonFieldCondition] = Field(default=None, description="When the setting applies: while the other setting it names, itself applying, holds one of `values`. A client shows the setting only then; absent when it always applies.", alias="visibleWhen")
-    __properties: ClassVar[List[str]] = ["advanced", "default", "description", "enum", "enumSchema", "format", "label", "leaf", "maxItems", "maximum", "minimum", "path", "placeholder", "readOnly", "required", "section", "suggested", "suggestedFrom", "type", "unavailable", "visibleWhen"]
+    __properties: ClassVar[List[str]] = ["advanced", "default", "description", "enum", "enumSchema", "format", "itemLabel", "label", "leaf", "maxItems", "maximum", "minimum", "noneLabel", "path", "placeholder", "readOnly", "required", "section", "suggested", "suggestedFrom", "type", "unavailable", "unavailableNote", "visibleWhen"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -115,11 +118,13 @@ class AddonConfigurationField(BaseModel):
             "enum": obj.get("enum"),
             "enumSchema": obj.get("enumSchema"),
             "format": obj.get("format"),
+            "itemLabel": obj.get("itemLabel"),
             "label": obj.get("label"),
             "leaf": obj.get("leaf"),
             "maxItems": obj.get("maxItems"),
             "maximum": obj.get("maximum"),
             "minimum": obj.get("minimum"),
+            "noneLabel": obj.get("noneLabel"),
             "path": obj.get("path"),
             "placeholder": obj.get("placeholder"),
             "readOnly": obj.get("readOnly"),
@@ -129,6 +134,7 @@ class AddonConfigurationField(BaseModel):
             "suggestedFrom": obj.get("suggestedFrom"),
             "type": obj.get("type"),
             "unavailable": [AddonUnavailableValue.from_dict(_item) for _item in obj["unavailable"]] if obj.get("unavailable") is not None else None,
+            "unavailableNote": obj.get("unavailableNote"),
             "visibleWhen": AddonFieldCondition.from_dict(obj["visibleWhen"]) if obj.get("visibleWhen") is not None else None
         })
         return _obj

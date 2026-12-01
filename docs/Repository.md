@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**repo** | [**Repo**](Repo.md) | Contains repository details for the source | [optional] 
-**values** | [**Values**](Values.md) | Defines the values for the repository | [optional] 
+**repo** | [**Repo**](Repo.md) | repo is the Git repository and the chart&#39;s path within it. | [optional] 
+**values** | [**Values**](Values.md) | values are the chart values. Omitted deploys the chart&#39;s own defaults. | [optional] 
 
 ## Example
 

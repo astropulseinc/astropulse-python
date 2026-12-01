@@ -1953,8 +1953,8 @@ class ClusterAddOnsApi:
         cluster_name: Annotated[StrictStr, Field(description="Cluster name")],
         addon_type: Annotated[ClusterAddonType, Field(description="Add-on type. Takes only `vulnerability-scanning`.")],
         namespace: Annotated[StrictStr, Field(description="Workload namespace")],
-        kind: Annotated[WorkloadKind, Field(description="Workload owner kind")],
         name: Annotated[StrictStr, Field(description="Workload name")],
+        kind: Annotated[Optional[WorkloadKind], Field(description="The workload's kind, as its summary row gives it; omit it for a row with no kind")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1978,10 +1978,10 @@ class ClusterAddOnsApi:
         :type addon_type: ClusterAddonType
         :param namespace: Workload namespace (required)
         :type namespace: str
-        :param kind: Workload owner kind (required)
-        :type kind: WorkloadKind
         :param name: Workload name (required)
         :type name: str
+        :param kind: The workload's kind, as its summary row gives it; omit it for a row with no kind
+        :type kind: WorkloadKind
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2008,8 +2008,8 @@ class ClusterAddOnsApi:
             cluster_name=cluster_name,
             addon_type=addon_type,
             namespace=namespace,
-            kind=kind,
             name=name,
+            kind=kind,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2043,8 +2043,8 @@ class ClusterAddOnsApi:
         cluster_name: Annotated[StrictStr, Field(description="Cluster name")],
         addon_type: Annotated[ClusterAddonType, Field(description="Add-on type. Takes only `vulnerability-scanning`.")],
         namespace: Annotated[StrictStr, Field(description="Workload namespace")],
-        kind: Annotated[WorkloadKind, Field(description="Workload owner kind")],
         name: Annotated[StrictStr, Field(description="Workload name")],
+        kind: Annotated[Optional[WorkloadKind], Field(description="The workload's kind, as its summary row gives it; omit it for a row with no kind")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2068,10 +2068,10 @@ class ClusterAddOnsApi:
         :type addon_type: ClusterAddonType
         :param namespace: Workload namespace (required)
         :type namespace: str
-        :param kind: Workload owner kind (required)
-        :type kind: WorkloadKind
         :param name: Workload name (required)
         :type name: str
+        :param kind: The workload's kind, as its summary row gives it; omit it for a row with no kind
+        :type kind: WorkloadKind
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2098,8 +2098,8 @@ class ClusterAddOnsApi:
             cluster_name=cluster_name,
             addon_type=addon_type,
             namespace=namespace,
-            kind=kind,
             name=name,
+            kind=kind,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2133,8 +2133,8 @@ class ClusterAddOnsApi:
         cluster_name: Annotated[StrictStr, Field(description="Cluster name")],
         addon_type: Annotated[ClusterAddonType, Field(description="Add-on type. Takes only `vulnerability-scanning`.")],
         namespace: Annotated[StrictStr, Field(description="Workload namespace")],
-        kind: Annotated[WorkloadKind, Field(description="Workload owner kind")],
         name: Annotated[StrictStr, Field(description="Workload name")],
+        kind: Annotated[Optional[WorkloadKind], Field(description="The workload's kind, as its summary row gives it; omit it for a row with no kind")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2158,10 +2158,10 @@ class ClusterAddOnsApi:
         :type addon_type: ClusterAddonType
         :param namespace: Workload namespace (required)
         :type namespace: str
-        :param kind: Workload owner kind (required)
-        :type kind: WorkloadKind
         :param name: Workload name (required)
         :type name: str
+        :param kind: The workload's kind, as its summary row gives it; omit it for a row with no kind
+        :type kind: WorkloadKind
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2188,8 +2188,8 @@ class ClusterAddOnsApi:
             cluster_name=cluster_name,
             addon_type=addon_type,
             namespace=namespace,
-            kind=kind,
             name=name,
+            kind=kind,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2218,8 +2218,8 @@ class ClusterAddOnsApi:
         cluster_name,
         addon_type,
         namespace,
-        kind,
         name,
+        kind,
         _request_auth,
         _content_type,
         _headers,
@@ -2316,7 +2316,7 @@ class ClusterAddOnsApi:
     ) -> ClusterScanFindingsSummaryResponse:
         """Get the latest vulnerability scan findings for a cluster
 
-        Returns the latest per-workload and per-image vulnerability severity counts. Freshness timestamps are included so callers can evaluate the result against the cluster's configured scan frequency. With no results, a 404 says why: its reason is ScannerNotInstalled, NothingToScan, ImagesNotScannable, ScanPending or ScanOverdue, with the title and nextStep that say what to do; its details list any unscannedImages.
+        Returns the latest per-workload and per-image vulnerability severity counts, with freshness timestamps to judge against the cluster's scan frequency. With no results, notice says why (ScannerNotInstalled, NothingToScan, ImagesNotScannable, ScanPending or ScanOverdue) and what to do.
 
         :param cluster_name: Cluster name (required)
         :type cluster_name: str
@@ -2393,7 +2393,7 @@ class ClusterAddOnsApi:
     ) -> ApiResponse[ClusterScanFindingsSummaryResponse]:
         """Get the latest vulnerability scan findings for a cluster
 
-        Returns the latest per-workload and per-image vulnerability severity counts. Freshness timestamps are included so callers can evaluate the result against the cluster's configured scan frequency. With no results, a 404 says why: its reason is ScannerNotInstalled, NothingToScan, ImagesNotScannable, ScanPending or ScanOverdue, with the title and nextStep that say what to do; its details list any unscannedImages.
+        Returns the latest per-workload and per-image vulnerability severity counts, with freshness timestamps to judge against the cluster's scan frequency. With no results, notice says why (ScannerNotInstalled, NothingToScan, ImagesNotScannable, ScanPending or ScanOverdue) and what to do.
 
         :param cluster_name: Cluster name (required)
         :type cluster_name: str
@@ -2470,7 +2470,7 @@ class ClusterAddOnsApi:
     ) -> RESTResponseType:
         """Get the latest vulnerability scan findings for a cluster
 
-        Returns the latest per-workload and per-image vulnerability severity counts. Freshness timestamps are included so callers can evaluate the result against the cluster's configured scan frequency. With no results, a 404 says why: its reason is ScannerNotInstalled, NothingToScan, ImagesNotScannable, ScanPending or ScanOverdue, with the title and nextStep that say what to do; its details list any unscannedImages.
+        Returns the latest per-workload and per-image vulnerability severity counts, with freshness timestamps to judge against the cluster's scan frequency. With no results, notice says why (ScannerNotInstalled, NothingToScan, ImagesNotScannable, ScanPending or ScanOverdue) and what to do.
 
         :param cluster_name: Cluster name (required)
         :type cluster_name: str

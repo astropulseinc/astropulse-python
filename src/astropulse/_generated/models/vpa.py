@@ -21,7 +21,7 @@ class VPA(BaseModel):
     """
     VPA
     """ # noqa: E501
-    enabled: StrictBool = Field(description="The flag to enable or disable the vertical pod autoscaler.")
+    enabled: StrictBool = Field(description="enabled is true to adjust each replica's CPU and memory requests to its use.")
     __properties: ClassVar[List[str]] = ["enabled"]
 
     model_config = ConfigDict(

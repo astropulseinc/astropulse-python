@@ -24,19 +24,19 @@ class Domain(BaseModel):
     """
     Domain
     """ # noqa: E501
-    bindings: Optional[List[DomainBinding]] = Field(default=None, description="The hostnames under the domain bound to applications.")
-    created_at: Optional[datetime] = Field(default=None, description="When the domain was claimed.", alias="createdAt")
-    failure_reason: Optional[StrictStr] = Field(default=None, description="Why verification failed; absent unless it did.", alias="failureReason")
-    id: Optional[StrictStr] = Field(default=None, description="The domain's identifier.")
-    name: Optional[StrictStr] = Field(default=None, description="The domain name, such as example.com.")
-    org_id: Optional[StrictStr] = Field(default=None, description="The organization that claims the domain.", alias="orgId")
-    status: Optional[DomainStatus] = Field(default=None, description="How far the domain's verification has got.")
-    updated_at: Optional[datetime] = Field(default=None, description="When the domain last changed.", alias="updatedAt")
-    verification_expires_at: Optional[datetime] = Field(default=None, description="When the verification challenge expires.", alias="verificationExpiresAt")
-    verification_record_name: Optional[StrictStr] = Field(default=None, description="The DNS name to publish the verification TXT record at.", alias="verificationRecordName")
-    verification_record_value: Optional[StrictStr] = Field(default=None, description="The value the verification TXT record must hold.", alias="verificationRecordValue")
-    verification_token: Optional[StrictStr] = Field(default=None, description="The token inside the verification value.", alias="verificationToken")
-    verified_at: Optional[datetime] = Field(default=None, description="When the domain was verified; absent until it is.", alias="verifiedAt")
+    bindings: Optional[List[DomainBinding]] = Field(default=None, description="bindings is the hostnames under the domain bound to applications.")
+    created_at: Optional[datetime] = Field(default=None, description="createdAt is when the domain was claimed.", alias="createdAt")
+    failure_reason: Optional[StrictStr] = Field(default=None, description="failureReason is why verification failed; absent unless it did.", alias="failureReason")
+    id: Optional[StrictStr] = Field(default=None, description="id is the domain's identifier.")
+    name: Optional[StrictStr] = Field(default=None, description="name is the domain name, such as example.com.")
+    org_id: Optional[StrictStr] = Field(default=None, description="orgId is the organization that claims the domain.", alias="orgId")
+    status: Optional[DomainStatus] = Field(default=None, description="status is how far the domain's verification has got.")
+    updated_at: Optional[datetime] = Field(default=None, description="updatedAt is when the domain last changed.", alias="updatedAt")
+    verification_expires_at: Optional[datetime] = Field(default=None, description="verificationExpiresAt is when the verification challenge expires.", alias="verificationExpiresAt")
+    verification_record_name: Optional[StrictStr] = Field(default=None, description="verificationRecordName is the DNS name to publish the verification TXT record at.", alias="verificationRecordName")
+    verification_record_value: Optional[StrictStr] = Field(default=None, description="verificationRecordValue is the value the verification TXT record must hold.", alias="verificationRecordValue")
+    verification_token: Optional[StrictStr] = Field(default=None, description="verificationToken is the token inside the verification value.", alias="verificationToken")
+    verified_at: Optional[datetime] = Field(default=None, description="verifiedAt is when the domain was verified; absent until it is.", alias="verifiedAt")
     __properties: ClassVar[List[str]] = ["bindings", "createdAt", "failureReason", "id", "name", "orgId", "status", "updatedAt", "verificationExpiresAt", "verificationRecordName", "verificationRecordValue", "verificationToken", "verifiedAt"]
 
     model_config = ConfigDict(

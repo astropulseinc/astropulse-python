@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**claim** | **str** |  | [optional] 
-**header** | **str** |  | [optional] 
+**claim** | **str** | claim is the claim to forward. | [optional] 
+**header** | **str** | header is the request header that carries it. | [optional] 
 
 ## Example
 

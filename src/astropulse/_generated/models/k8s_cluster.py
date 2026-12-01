@@ -20,11 +20,13 @@ from astropulse._generated.models.attempt_status_info import AttemptStatusInfo
 from astropulse._generated.models.cluster_addon_summary import ClusterAddonSummary
 from astropulse._generated.models.cluster_application import ClusterApplication
 from astropulse._generated.models.cluster_cancellation import ClusterCancellation
+from astropulse._generated.models.cluster_capability import ClusterCapability
 from astropulse._generated.models.cluster_cloud_identity import ClusterCloudIdentity
 from astropulse._generated.models.cluster_compute_mode import ClusterComputeMode
 from astropulse._generated.models.cluster_connectivity import ClusterConnectivity
 from astropulse._generated.models.cluster_exposure import ClusterExposure
 from astropulse._generated.models.cluster_group import ClusterGroup
+from astropulse._generated.models.cluster_managed_addons import ClusterManagedAddons
 from astropulse._generated.models.cluster_observed_nodes import ClusterObservedNodes
 from astropulse._generated.models.cluster_operation import ClusterOperation
 from astropulse._generated.models.cluster_status import ClusterStatus
@@ -58,6 +60,7 @@ class K8sCluster(BaseModel):
     application: Optional[List[ClusterApplication]] = Field(default=None, description="Represents the applications deployed on the cluster")
     approval_token: Optional[StrictStr] = Field(default=None, description="A single-use token for approving or rejecting this cluster request. Present only to the organization owner, while the state is ApprovalPending; it is used with the approval API.", alias="approvalToken")
     architecture: Optional[CPUArchitecture] = Field(default=None, description="The CPU architecture the cluster's nodes run.")
+    capabilities: Optional[List[ClusterCapability]] = Field(default=None, description="The operations the cluster accepts in its current state: a registered cluster accepts fewer than one AstroPulse created, and a deleted or unregistered cluster can only be read. An operation already running on the cluster can still hold a new one back.")
     capacity_label: Optional[StrictStr] = Field(default=None, description="How many worker nodes the cluster's node groups run, such as \"4 nodes\" or \"up to 10 nodes\", with \"when ready\" while the cluster is being created. Absent on a registered cluster, one with no node groups, and one that does not exist, such as a failed create or a deleted cluster.", alias="capacityLabel", json_schema_extra={"examples": ["up to 10 nodes"]})
     cloud_identity: Optional[ClusterCloudIdentity] = Field(default=None, description="Who the cluster is in its cloud, so you can grant it access on your side (a registry, a bucket, a key). Read from what the platform created; omitted until read.", alias="cloudIdentity")
     cluster_fqdn: Optional[StrictStr] = Field(default=None, description="The fully qualified domain name of the cluster", alias="clusterFQDN")
@@ -80,6 +83,7 @@ class K8sCluster(BaseModel):
     last_seen: Optional[StrictStr] = Field(default=None, description="The RFC 3339 timestamp when the AstroPulse agent on this cluster last reported in, empty if it never has. It can be recent while Connectivity is Disconnected (see ConnectivityReason).", alias="lastSeen")
     last_updated_timestamp: Optional[datetime] = Field(default=None, description="The timestamp of the last update to the cluster", alias="lastUpdatedTimestamp")
     latest_agent_version: Optional[StrictStr] = Field(default=None, description="The latest available agent version from the container registry. Only populated for registered clusters. Compare with agentVersion to detect outdated agents.", alias="latestAgentVersion")
+    managed_addons: Optional[ClusterManagedAddons] = Field(default=None, description="The cloud-managed add-ons the cluster runs, each with its installed version and how it stands. Present on a single-cluster read; omitted while an operation runs or when it cannot be read.", alias="managedAddons")
     observed_nodes: Optional[ClusterObservedNodes] = Field(default=None, description="The cluster's nodes as its agent last reported them, grouped by pool, beside the node groups declared in workerNodes. Omitted when there is no report to show; observedNodesUnavailable says why.", alias="observedNodes")
     observed_nodes_unavailable: Optional[ObservedNodesUnavailableReason] = Field(default=None, description="Why observedNodes is omitted. Empty when observedNodes is present.", alias="observedNodesUnavailable")
     observed_nodes_unavailable_message: Optional[StrictStr] = Field(default=None, description="One sentence saying why observedNodes is omitted. Set whenever observedNodesUnavailable is.", alias="observedNodesUnavailableMessage")
@@ -101,7 +105,7 @@ class K8sCluster(BaseModel):
     version_support: Optional[ClusterVersionSupport] = Field(default=None, description="Reports whether AstroPulse can still manage this cluster at its current Kubernetes version. Present on a single-cluster read.", alias="versionSupport")
     worker_nodes: Optional[List[NodeGroup]] = Field(default=None, description="Represents the worker node configurations. Each node group includes the availability zones where it is deployed.", alias="workerNodes")
     workload_identity: Optional[WorkloadIdentityStatus] = Field(default=None, description="Whether workloads on this cluster can sign in to its cloud as an identity of their own. UserManaged on a registered cluster; omitted where it isn't known.", alias="workloadIdentity")
-    __properties: ClassVar[List[str]] = ["accountId", "addons", "agentCapabilities", "agentCapabilityStatuses", "agentCertificate", "agentNamespace", "agentVersion", "application", "approvalToken", "architecture", "capacityLabel", "cloudIdentity", "clusterFQDN", "clusterId", "clusterName", "computeMode", "connectivity", "connectivityNotice", "connectivityReason", "controlPlaneNode", "createdTimestamp", "currentOperation", "exists", "exposure", "group", "kubeconfigAccess", "kubernetesVersion", "labels", "lastCancellation", "lastSeen", "lastUpdatedTimestamp", "latestAgentVersion", "observedNodes", "observedNodesUnavailable", "observedNodesUnavailableMessage", "provider", "provisionerType", "region", "registryAccess", "releaseChannel", "resourceGroup", "rollbackStatus", "state", "stateTone", "statusNotice", "statusReason", "totalMonthlyCost", "updateAvailable", "upgrade", "upgradeStatus", "versionSupport", "workerNodes", "workloadIdentity"]
+    __properties: ClassVar[List[str]] = ["accountId", "addons", "agentCapabilities", "agentCapabilityStatuses", "agentCertificate", "agentNamespace", "agentVersion", "application", "approvalToken", "architecture", "capabilities", "capacityLabel", "cloudIdentity", "clusterFQDN", "clusterId", "clusterName", "computeMode", "connectivity", "connectivityNotice", "connectivityReason", "controlPlaneNode", "createdTimestamp", "currentOperation", "exists", "exposure", "group", "kubeconfigAccess", "kubernetesVersion", "labels", "lastCancellation", "lastSeen", "lastUpdatedTimestamp", "latestAgentVersion", "managedAddons", "observedNodes", "observedNodesUnavailable", "observedNodesUnavailableMessage", "provider", "provisionerType", "region", "registryAccess", "releaseChannel", "resourceGroup", "rollbackStatus", "state", "stateTone", "statusNotice", "statusReason", "totalMonthlyCost", "updateAvailable", "upgrade", "upgradeStatus", "versionSupport", "workerNodes", "workloadIdentity"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -187,6 +191,9 @@ class K8sCluster(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of last_cancellation
         if self.last_cancellation:
             _dict['lastCancellation'] = self.last_cancellation.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of managed_addons
+        if self.managed_addons:
+            _dict['managedAddons'] = self.managed_addons.to_dict()
         # override the default output from pydantic by calling `to_dict()` of observed_nodes
         if self.observed_nodes:
             _dict['observedNodes'] = self.observed_nodes.to_dict()
@@ -234,6 +241,7 @@ class K8sCluster(BaseModel):
             "application": [ClusterApplication.from_dict(_item) for _item in obj["application"]] if obj.get("application") is not None else None,
             "approvalToken": obj.get("approvalToken"),
             "architecture": obj.get("architecture"),
+            "capabilities": obj.get("capabilities"),
             "capacityLabel": obj.get("capacityLabel"),
             "cloudIdentity": ClusterCloudIdentity.from_dict(obj["cloudIdentity"]) if obj.get("cloudIdentity") is not None else None,
             "clusterFQDN": obj.get("clusterFQDN"),
@@ -256,6 +264,7 @@ class K8sCluster(BaseModel):
             "lastSeen": obj.get("lastSeen"),
             "lastUpdatedTimestamp": obj.get("lastUpdatedTimestamp"),
             "latestAgentVersion": obj.get("latestAgentVersion"),
+            "managedAddons": ClusterManagedAddons.from_dict(obj["managedAddons"]) if obj.get("managedAddons") is not None else None,
             "observedNodes": ClusterObservedNodes.from_dict(obj["observedNodes"]) if obj.get("observedNodes") is not None else None,
             "observedNodesUnavailable": obj.get("observedNodesUnavailable"),
             "observedNodesUnavailableMessage": obj.get("observedNodesUnavailableMessage"),

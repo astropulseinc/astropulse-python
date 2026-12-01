@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**expires_at** | **str** | The RFC 3339 time the certificate expires. | [optional] 
-**notice** | [**Notice**](Notice.md) | What this means and what to do, when the certificate is expiring or expired. | [optional] 
-**state** | [**AgentCertificateState**](AgentCertificateState.md) | Whether the certificate is still good, about to expire or expired. | [optional] 
+**expires_at** | **str** | expiresAt is the RFC 3339 time the certificate expires. | [optional] 
+**notice** | [**Notice**](Notice.md) | notice is what this means and what to do, when the certificate is expiring or expired. | [optional] 
+**state** | [**AgentCertificateState**](AgentCertificateState.md) | state says whether the certificate is still good, about to expire or expired. | [optional] 
 
 ## Example
 

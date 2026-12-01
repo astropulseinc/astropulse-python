@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**accelerator** | [**ModelAccelerator**](ModelAccelerator.md) | The accelerator one replica needs, in AstroPulse&#39;s normalized vocabulary (the same identity the cluster&#39;s node groups declare with countPerNode). | [optional] 
-**cpu** | **str** | The CPU budget for one replica, as a Kubernetes quantity (\&quot;2\&quot;, \&quot;500m\&quot;). Left unset, a generative model on GPUs gets 3 per GPU and any other model takes KServe&#39;s default. It matters most for CPU inference, where the runtime&#39;s throughput is the core count. | [optional] 
+**accelerator** | [**ModelAccelerator**](ModelAccelerator.md) | The accelerator one replica needs, named the way the cluster&#39;s node groups name theirs. | [optional] 
+**cpu** | **str** | The CPU budget for one replica, as a Kubernetes quantity (\&quot;2\&quot;, \&quot;500m\&quot;). Left unset, a generative model on GPUs gets 3 per GPU and any other model the serving runtime&#39;s default. It matters most for CPU inference, where the runtime&#39;s throughput is the core count. | [optional] 
 **memory** | **str** | The memory limit for one replica, as a Kubernetes quantity (\&quot;4Gi\&quot;). Defaults to 4Gi for a generative model on CPU and 8Gi on a GPU; raise it when a replica runs out of memory. | [optional] 
 
 ## Example

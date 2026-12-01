@@ -5,14 +5,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**addresses** | **List[str]** | The email recipients of an email integration. | [optional] 
-**bot_token_ref** | **str** | The bot token of a Slack app installation. | [optional] 
-**channel** | **str** | The Slack channel notifications are posted to. | [optional] 
-**enabled** | **bool** | Whether the delivery channel is enabled. | [optional] 
-**installed_by** | **List[str]** | The users who installed the Slack app. | [optional] 
-**type** | [**SlackConfigType**](SlackConfigType.md) | How a Slack integration is connected; a Slack app is refused. | [optional] 
-**webhook_url** | **str** | The Slack incoming webhook URL. Leave it out, or send back the masked URL, to keep the saved one. | [optional] 
-**workspace_id** | **str** | The Slack workspace of an app installation. | [optional] 
+**addresses** | **List[str]** | addresses is the email recipients of an email integration. | [optional] 
+**bot_token_ref** | **str** | botTokenRef is the bot token of a Slack app installation. | [optional] 
+**channel** | **str** | channel is the Slack channel notifications are posted to. | [optional] 
+**enabled** | **bool** | enabled says whether the delivery channel is enabled. | [optional] 
+**installed_by** | **List[str]** | installedBy is the users who installed the Slack app. | [optional] 
+**type** | [**SlackConfigType**](SlackConfigType.md) | type is how a Slack integration is connected; a Slack app is refused. | [optional] 
+**webhook_url** | **str** | webhookUrl is the Slack incoming webhook URL. Leave it out, or send back the masked URL, to keep the saved one. | [optional] 
+**workspace_id** | **str** | workspaceId is the Slack workspace of an app installation. | [optional] 
 
 ## Example
 

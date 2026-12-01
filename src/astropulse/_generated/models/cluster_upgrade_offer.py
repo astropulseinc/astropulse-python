@@ -23,6 +23,9 @@ class ClusterUpgradeOffer(BaseModel):
     ClusterUpgradeOffer
     """ # noqa: E501
     available: Optional[StrictBool] = Field(default=None, description="True when the cluster can be upgraded to nextVersion.")
+    extended_support_ends_at: Optional[date] = Field(default=None, description="The date the provider ends extended support of the cluster's version. Omitted when the provider publishes none.", alias="extendedSupportEndsAt")
+    forced_upgrade_at: Optional[date] = Field(default=None, description="The date the cloud provider starts upgrading the cluster itself if it still runs its version. Omitted when the provider does not upgrade clusters itself or publishes no date.", alias="forcedUpgradeAt")
+    forced_upgrade_version: Optional[StrictStr] = Field(default=None, description="The Kubernetes minor version the cloud provider's own upgrade moves the cluster to, such as \"1.37\". Present with forcedUpgradeAt.", alias="forcedUpgradeVersion")
     in_extended_support: Optional[StrictBool] = Field(default=None, description="True when the cluster's version is past standard support and in the provider's extended support.", alias="inExtendedSupport")
     label: Optional[StrictStr] = Field(default=None, description="A few words for a list cell, such as \"1.37 available\".")
     latest_version: Optional[StrictStr] = Field(default=None, description="The newest Kubernetes version AstroPulse supports for this cluster.", alias="latestVersion")
@@ -32,7 +35,7 @@ class ClusterUpgradeOffer(BaseModel):
     steps_to_latest: Optional[StrictInt] = Field(default=None, description="How many upgrades, one minor version each, reach latestVersion.", alias="stepsToLatest")
     support_ending: Optional[StrictBool] = Field(default=None, description="True when standard support of the cluster's version ends within 90 days or has ended.", alias="supportEnding")
     support_message: Optional[StrictStr] = Field(default=None, description="Says when support ends, in one sentence. Present when supportEnding is true.", alias="supportMessage")
-    __properties: ClassVar[List[str]] = ["available", "inExtendedSupport", "label", "latestVersion", "message", "nextVersion", "standardSupportEndsAt", "stepsToLatest", "supportEnding", "supportMessage"]
+    __properties: ClassVar[List[str]] = ["available", "extendedSupportEndsAt", "forcedUpgradeAt", "forcedUpgradeVersion", "inExtendedSupport", "label", "latestVersion", "message", "nextVersion", "standardSupportEndsAt", "stepsToLatest", "supportEnding", "supportMessage"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +89,9 @@ class ClusterUpgradeOffer(BaseModel):
 
         _obj = cls.model_validate({
             "available": obj.get("available"),
+            "extendedSupportEndsAt": obj.get("extendedSupportEndsAt"),
+            "forcedUpgradeAt": obj.get("forcedUpgradeAt"),
+            "forcedUpgradeVersion": obj.get("forcedUpgradeVersion"),
             "inExtendedSupport": obj.get("inExtendedSupport"),
             "label": obj.get("label"),
             "latestVersion": obj.get("latestVersion"),

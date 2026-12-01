@@ -5,11 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**has_next** | **bool** | Indicates if there are more pages available | [optional] 
-**page** | **int** | The current page number (1-based) | [optional] 
-**page_size** | **int** | The number of items per page | [optional] 
-**total_items** | **int** | The total number of items across all pages | [optional] 
-**total_pages** | **int** | The total number of pages | [optional] 
+**has_next** | **bool** | hasNext is true when a page follows this one. | [optional] 
+**page** | **int** | page is this page&#39;s number, counting from 1. | [optional] 
+**page_size** | **int** | pageSize is the most items a page holds. | [optional] 
+**total_items** | **int** | totalItems is the number of items across all pages. | [optional] 
+**total_pages** | **int** | totalPages is the number of pages. | [optional] 
 
 ## Example
 

@@ -15,11 +15,12 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from astropulse._generated.models.model_cache import ModelCache
 from astropulse._generated.models.model_format import ModelFormat
-from astropulse._generated.models.model_queue import ModelQueue
+from astropulse._generated.models.model_from_run import ModelFromRun
 from astropulse._generated.models.model_resources import ModelResources
 from astropulse._generated.models.model_runtime import ModelRuntime
 from astropulse._generated.models.model_scaling import ModelScaling
 from astropulse._generated.models.model_serving import ModelServing
+from astropulse._generated.models.workload_queue import WorkloadQueue
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,14 +30,15 @@ class Model(BaseModel):
     Model
     """ # noqa: E501
     cache: Optional[ModelCache] = Field(default=None, description="Serves the artifact from the node's own disk instead of downloading it on every replica start. The target cluster's model-serving add-on must have its modelCache enabled.")
-    format: Optional[ModelFormat] = Field(default=None, description="The model format the serving runtime is selected from. Defaults to vLLM for hf:// artifacts, which is where the weights come from rather than what runs them; required otherwise. Like uri, it is fixed once the application has served.")
-    queue: Optional[ModelQueue] = Field(default=None, description="Admits the predictor's replicas through a workload queue: a ClusterQueue the target cluster's workload-queueing add-on declares. AstroPulse stamps Kueue's queue-name label on the predictor pods and renders a LocalQueue this application owns in its namespace; Kueue admits the replicas against the queue's quota. Whether a serving workload belongs in a queue is the builder's call.")
+    format: Optional[ModelFormat] = Field(default=None, description="The model format the serving runtime is selected from. Defaults to vLLM for an hf:// artifact and for the model saved by the run `fromRun` names; required otherwise. Like uri, it is fixed once the application has served.")
+    from_run: Optional[ModelFromRun] = Field(default=None, description="fromRun serves the artifact a run of another application saved, such as a Training application's, in place of `uri`. The spec keeps what was written; the version's history records the artifact's URI and the run served. `profileName` and `namespace`, when empty, are that application's.", alias="fromRun")
+    queue: Optional[WorkloadQueue] = Field(default=None, description="Starts the model's replicas only when a workload queue on the target cluster has quota for them. The queue is declared by the cluster's workload-queueing add-on, and is fixed once the application exists.")
     resources: Optional[ModelResources] = Field(default=None, description="Declares the hardware one replica needs.")
     runtime: Optional[ModelRuntime] = Field(default=None, description="Pins the serving runtime instead of letting the format choose. Like uri, it is fixed once the application has served.")
     scaling: Optional[ModelScaling] = Field(default=None, description="Bounds the replica count.")
     serving: Optional[ModelServing] = Field(default=None, description="Configures the inference API the model is served with.")
     uri: Optional[StrictStr] = Field(default=None, description="The model artifact. It can be corrected until the application has served, and is fixed after that.  Point it at bytes that cannot change underneath it. AstroPulse caches what it downloads and shares that copy between applications using the same artifact, so an artifact that moves is served from the copy taken the first time, and rolling back restores the spec rather than the same model. These forms name one exact artifact:  hf://<org>/<repo>:<40-character commit sha> oci://<registry>/<repository>@sha256:<64 hex digits> s3://<bucket>/<object>?versionId=<version id> gs://<bucket>/<object>?generation=<generation>  A Hugging Face branch or tag, an image tag, or a bucket key with no version names whatever was last written there.  pvc://<claim>/<path> is an existing volume, mounted as it is, with whatever guarantee its owner provides. Azure Blob Storage is accepted as https://<account>.blob.core.windows.net/<container>/<path>. Neither is copied by AstroPulse.  The only query parameters accepted are the two above, each on its own scheme. No credentials may appear in the URI: how a private artifact is read is set on the cluster.")
-    __properties: ClassVar[List[str]] = ["cache", "format", "queue", "resources", "runtime", "scaling", "serving", "uri"]
+    __properties: ClassVar[List[str]] = ["cache", "format", "fromRun", "queue", "resources", "runtime", "scaling", "serving", "uri"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,6 +82,9 @@ class Model(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of cache
         if self.cache:
             _dict['cache'] = self.cache.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of from_run
+        if self.from_run:
+            _dict['fromRun'] = self.from_run.to_dict()
         # override the default output from pydantic by calling `to_dict()` of queue
         if self.queue:
             _dict['queue'] = self.queue.to_dict()
@@ -109,7 +114,8 @@ class Model(BaseModel):
         _obj = cls.model_validate({
             "cache": ModelCache.from_dict(obj["cache"]) if obj.get("cache") is not None else None,
             "format": obj.get("format"),
-            "queue": ModelQueue.from_dict(obj["queue"]) if obj.get("queue") is not None else None,
+            "fromRun": ModelFromRun.from_dict(obj["fromRun"]) if obj.get("fromRun") is not None else None,
+            "queue": WorkloadQueue.from_dict(obj["queue"]) if obj.get("queue") is not None else None,
             "resources": ModelResources.from_dict(obj["resources"]) if obj.get("resources") is not None else None,
             "runtime": ModelRuntime.from_dict(obj["runtime"]) if obj.get("runtime") is not None else None,
             "scaling": ModelScaling.from_dict(obj["scaling"]) if obj.get("scaling") is not None else None,

@@ -23,8 +23,8 @@ class ResourceRequirements(BaseModel):
     """
     ResourceRequirements
     """ # noqa: E501
-    cpu: CPUResources = Field(description="Represents the CPU resource requirements, including minimum and maximum limits.")
-    memory: MemResources = Field(description="Represents the memory resource requirements, including minimum and maximum limits. Default unit is Gi.")
+    cpu: CPUResources = Field(description="cpu is the CPU each replica requests and is limited to.")
+    memory: MemResources = Field(description="memory is the memory each replica requests and is limited to, in Gi by default.")
     __properties: ClassVar[List[str]] = ["cpu", "memory"]
 
     model_config = ConfigDict(

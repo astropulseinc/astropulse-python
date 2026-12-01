@@ -14,6 +14,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from astropulse._generated.models.application_rollback_state import ApplicationRollbackState
+from astropulse._generated.models.next_step import NextStep
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -23,15 +24,16 @@ class ApplicationOperation(BaseModel):
     ApplicationOperation
     """ # noqa: E501
     application_name: Optional[StrictStr] = Field(default=None, description="The user-facing application name.", alias="applicationName")
-    current_version: Optional[StrictStr] = Field(default=None, description="The version deployed before the operation.", alias="currentVersion")
+    current_version: Optional[StrictStr] = Field(default=None, description="The version deployed before the operation; for a cancel, the version canceled.", alias="currentVersion")
     message: Optional[StrictStr] = Field(default=None, description="A human-readable status message.")
-    next_actions: Optional[List[StrictStr]] = Field(default=None, description="Concrete follow-up commands for humans/automation.", alias="nextActions")
-    operation_id: Optional[StrictStr] = Field(default=None, description="The idempotency/correlation id for this operation.", alias="operationId")
-    phase: Optional[ApplicationRollbackState] = Field(default=None, description="The current Astro rollback/resume state.")
+    next_actions: Optional[List[StrictStr]] = Field(default=None, description="The label of each next step, in plain words; nextSteps has the steps themselves.", alias="nextActions")
+    next_steps: Optional[List[NextStep]] = Field(default=None, description="What to do next, in order; each step names the operation that takes it.", alias="nextSteps")
+    operation_id: Optional[StrictStr] = Field(default=None, description="The idempotency/correlation id of the operation: a rollback, resume, cancel or rerun.", alias="operationId")
+    phase: Optional[ApplicationRollbackState] = Field(default=None, description="The application's rollback state once a rollback or resume started; absent for an operation that does not change it, such as a cancel.")
     progress_url: Optional[StrictStr] = Field(default=None, description="The polling/streaming endpoint for live progress.", alias="progressUrl")
-    target_version: Optional[StrictStr] = Field(default=None, description="The version being rolled back/resumed to.", alias="targetVersion")
+    target_version: Optional[StrictStr] = Field(default=None, description="The version a rollback or resume moves to, or the run a rerun starts; absent for a cancel.", alias="targetVersion")
     workflow_id: Optional[StrictStr] = Field(default=None, description="AstroPulse's execution id for this operation. It is opaque: quote it in a support request, do not parse or store it.", alias="workflowId")
-    __properties: ClassVar[List[str]] = ["applicationName", "currentVersion", "message", "nextActions", "operationId", "phase", "progressUrl", "targetVersion", "workflowId"]
+    __properties: ClassVar[List[str]] = ["applicationName", "currentVersion", "message", "nextActions", "nextSteps", "operationId", "phase", "progressUrl", "targetVersion", "workflowId"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -72,6 +74,13 @@ class ApplicationOperation(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in next_steps (list)
+        _items = []
+        if self.next_steps:
+            for _item_next_steps in self.next_steps:
+                if _item_next_steps:
+                    _items.append(_item_next_steps.to_dict())
+            _dict['nextSteps'] = _items
         return _dict
 
     @classmethod
@@ -88,6 +97,7 @@ class ApplicationOperation(BaseModel):
             "currentVersion": obj.get("currentVersion"),
             "message": obj.get("message"),
             "nextActions": obj.get("nextActions"),
+            "nextSteps": [NextStep.from_dict(_item) for _item in obj["nextSteps"]] if obj.get("nextSteps") is not None else None,
             "operationId": obj.get("operationId"),
             "phase": obj.get("phase"),
             "progressUrl": obj.get("progressUrl"),

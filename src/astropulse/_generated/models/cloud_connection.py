@@ -27,6 +27,7 @@ class CloudConnection(BaseModel):
     CloudConnection
     """ # noqa: E501
     account_id: Optional[StrictStr] = Field(default=None, description="The cloud account connected; omitted for callers who are not organization admins.", alias="accountId")
+    can_create_cluster: Optional[StrictBool] = Field(default=None, description="True when a new cluster can be created with this connection; when false, `message` and `nextStep` say what to do first.", alias="canCreateCluster")
     cluster_name: Optional[StrictStr] = Field(default=None, description="The cluster the connection was made for.", alias="clusterName")
     connected_at: Optional[StrictStr] = Field(default=None, description="When the connection's setup first finished; set in the connections listing.", alias="connectedAt")
     connection_id: Optional[StrictStr] = Field(default=None, description="The same ID the connect endpoint returns for this connection; omitted for callers who are not organization admins.", alias="connectionId")
@@ -44,7 +45,7 @@ class CloudConnection(BaseModel):
     state: Optional[CloudConnectionState] = Field(default=None, description="How the connection stands now.")
     template_version: Optional[StrictInt] = Field(default=None, description="The setup template version the account runs; omitted when unknown.", alias="templateVersion")
     verified_at: Optional[StrictStr] = Field(default=None, description="When a connection check last reached the account and got an answer.", alias="verifiedAt")
-    __properties: ClassVar[List[str]] = ["accountId", "clusterName", "connectedAt", "connectionId", "createdAt", "developmentCredentials", "message", "nextStep", "provider", "provisioner", "provisionerName", "region", "requiredTemplateVersion", "resourceGroup", "setup", "state", "templateVersion", "verifiedAt"]
+    __properties: ClassVar[List[str]] = ["accountId", "canCreateCluster", "clusterName", "connectedAt", "connectionId", "createdAt", "developmentCredentials", "message", "nextStep", "provider", "provisioner", "provisionerName", "region", "requiredTemplateVersion", "resourceGroup", "setup", "state", "templateVersion", "verifiedAt"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -101,6 +102,7 @@ class CloudConnection(BaseModel):
 
         _obj = cls.model_validate({
             "accountId": obj.get("accountId"),
+            "canCreateCluster": obj.get("canCreateCluster"),
             "clusterName": obj.get("clusterName"),
             "connectedAt": obj.get("connectedAt"),
             "connectionId": obj.get("connectionId"),

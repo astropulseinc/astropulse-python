@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**api_version** | **str** | The API version. Must be \&quot;platform.astropulse.io/v1\&quot; when provided. | [optional] 
-**kind** | **str** | The resource kind. Must be \&quot;K8sClusterRegistration\&quot; when provided. | [optional] 
-**metadata** | [**ObjectMeta**](ObjectMeta.md) | The optional manifest metadata block. When metadata.name is set and spec.clusterName is omitted, metadata.name is used as the cluster name. | [optional] 
-**spec** | [**RegisterClusterRequest**](RegisterClusterRequest.md) | The registration specification. | [optional] 
+**api_version** | **str** | apiVersion is the API version. Must be \&quot;platform.astropulse.io/v1\&quot; when provided. | [optional] 
+**kind** | **str** | kind is the resource kind. Must be \&quot;K8sClusterRegistration\&quot; when provided. | [optional] 
+**metadata** | [**ObjectMeta**](ObjectMeta.md) | metadata is the optional manifest metadata block. When metadata.name is set and spec.clusterName is omitted, metadata.name is used as the cluster name. | [optional] 
+**spec** | [**RegisterClusterRequest**](RegisterClusterRequest.md) | spec is the registration specification. | [optional] 
 
 ## Example
 

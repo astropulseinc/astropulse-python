@@ -11,7 +11,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -21,7 +21,7 @@ class AccessPolicySecretRef(BaseModel):
     """
     AccessPolicySecretRef
     """ # noqa: E501
-    name: Optional[StrictStr] = None
+    name: Optional[StrictStr] = Field(default=None, description="name is the Secret's name, a DNS label.")
     __properties: ClassVar[List[str]] = ["name"]
 
     model_config = ConfigDict(

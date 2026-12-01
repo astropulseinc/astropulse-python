@@ -5,11 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**created_at** | **str** | When the key was created. | [optional] 
-**expires_at** | **str** | When the key stops working; absent for a key that does not expire. | [optional] 
-**id** | **str** | Identifies the key; revoke it by this ID. | [optional] 
-**key** | **str** | The value callers send. Store it now: it cannot be read again. | [optional] 
-**label** | **str** | Names who the key is for. | [optional] 
+**created_at** | **str** | createdAt is when the key was created. | [optional] 
+**expires_at** | **str** | expiresAt is when the key stops working; absent for a key that does not expire. | [optional] 
+**id** | **str** | id identifies the key; revoke it by this ID. | [optional] 
+**key** | **str** | key is the value callers send. Store it now: it cannot be read again. | [optional] 
+**label** | **str** | label names who the key is for. | [optional] 
 
 ## Example
 

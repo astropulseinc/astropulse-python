@@ -24,10 +24,11 @@ class GitHubDetectedInstallation(BaseModel):
     GitHubDetectedInstallation
     """ # noqa: E501
     account_login: Optional[StrictStr] = Field(default=None, alias="accountLogin")
-    account_type: Optional[GitHubAccountType] = Field(default=None, description="Whether the installation is on a personal account or an organization.", alias="accountType")
+    account_slug: Optional[StrictStr] = Field(default=None, description="The slug of the GitHub enterprise the installation is on; present only when `accountType` is `Enterprise`, which has no login.", alias="accountSlug")
+    account_type: Optional[GitHubAccountType] = Field(default=None, description="Whether the installation is on a personal account, an organization or an enterprise.", alias="accountType")
     installation_id: Optional[StrictStr] = Field(default=None, alias="installationId")
     status: Optional[GitHubInstallationStatus] = Field(default=None, description="Whether the installation can be used.")
-    __properties: ClassVar[List[str]] = ["accountLogin", "accountType", "installationId", "status"]
+    __properties: ClassVar[List[str]] = ["accountLogin", "accountSlug", "accountType", "installationId", "status"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -81,6 +82,7 @@ class GitHubDetectedInstallation(BaseModel):
 
         _obj = cls.model_validate({
             "accountLogin": obj.get("accountLogin"),
+            "accountSlug": obj.get("accountSlug"),
             "accountType": obj.get("accountType"),
             "installationId": obj.get("installationId"),
             "status": obj.get("status")

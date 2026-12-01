@@ -12,18 +12,23 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictBool, StrictInt, StrictStr
 from typing import Optional
 from typing_extensions import Annotated
+from astropulse._generated.models.application_cancel_request import ApplicationCancelRequest
 from astropulse._generated.models.application_cost_summary_response import ApplicationCostSummaryResponse
+from astropulse._generated.models.application_deletion_response import ApplicationDeletionResponse
 from astropulse._generated.models.application_history_response import ApplicationHistoryResponse
 from astropulse._generated.models.application_list_response import ApplicationListResponse
 from astropulse._generated.models.application_manifest import ApplicationManifest
 from astropulse._generated.models.application_metrics_series_response import ApplicationMetricsSeriesResponse
+from astropulse._generated.models.application_operation_response import ApplicationOperationResponse
 from astropulse._generated.models.application_request_response import ApplicationRequestResponse
+from astropulse._generated.models.application_rerun_request import ApplicationRerunRequest
 from astropulse._generated.models.application_response import ApplicationResponse
 from astropulse._generated.models.application_resume_plan_response import ApplicationResumePlanResponse
 from astropulse._generated.models.application_resync_request import ApplicationResyncRequest
 from astropulse._generated.models.application_resync_response import ApplicationResyncResponse
 from astropulse._generated.models.application_rollback_plan_response import ApplicationRollbackPlanResponse
 from astropulse._generated.models.application_rollback_request import ApplicationRollbackRequest
+from astropulse._generated.models.application_source_list_response import ApplicationSourceListResponse
 from astropulse._generated.models.cluster_cost_series_response import ClusterCostSeriesResponse
 from astropulse._generated.models.deploy_validation_result_response import DeployValidationResultResponse
 from astropulse._generated.models.endpoint_change_request import EndpointChangeRequest
@@ -47,6 +52,340 @@ class ApplicationsApi:
         if api_client is None:
             api_client = ApiClient.get_default()
         self.api_client = api_client
+
+
+    @validate_call
+    def cancel_application(
+        self,
+        app_name: Annotated[StrictStr, Field(description="Application name")],
+        dry_run: Annotated[Optional[StrictBool], Field(description="Answer what the cancel would stop, without canceling it")] = None,
+        application_cancel_request: Annotated[Optional[ApplicationCancelRequest], Field(description="Cancel options")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApplicationOperationResponse:
+        """Cancel the application's run
+
+        Stops what the application's newest version is running, for a source type that runs something it can stop, such as a training run. The version becomes Canceled and what it ran is removed; volumes the application keeps stay. dryRun=true answers what would be canceled and changes nothing.
+
+        :param app_name: Application name (required)
+        :type app_name: str
+        :param dry_run: Answer what the cancel would stop, without canceling it
+        :type dry_run: bool
+        :param application_cancel_request: Cancel options
+        :type application_cancel_request: ApplicationCancelRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._cancel_application_serialize(
+            app_name=app_name,
+            dry_run=dry_run,
+            application_cancel_request=application_cancel_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ApplicationOperationResponse",
+            '202': "ApplicationOperationResponse",
+            '400': "ErrorResponse",
+            '401': "ErrorResponse",
+            '402': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def cancel_application_with_http_info(
+        self,
+        app_name: Annotated[StrictStr, Field(description="Application name")],
+        dry_run: Annotated[Optional[StrictBool], Field(description="Answer what the cancel would stop, without canceling it")] = None,
+        application_cancel_request: Annotated[Optional[ApplicationCancelRequest], Field(description="Cancel options")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ApplicationOperationResponse]:
+        """Cancel the application's run
+
+        Stops what the application's newest version is running, for a source type that runs something it can stop, such as a training run. The version becomes Canceled and what it ran is removed; volumes the application keeps stay. dryRun=true answers what would be canceled and changes nothing.
+
+        :param app_name: Application name (required)
+        :type app_name: str
+        :param dry_run: Answer what the cancel would stop, without canceling it
+        :type dry_run: bool
+        :param application_cancel_request: Cancel options
+        :type application_cancel_request: ApplicationCancelRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._cancel_application_serialize(
+            app_name=app_name,
+            dry_run=dry_run,
+            application_cancel_request=application_cancel_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ApplicationOperationResponse",
+            '202': "ApplicationOperationResponse",
+            '400': "ErrorResponse",
+            '401': "ErrorResponse",
+            '402': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def cancel_application_without_preload_content(
+        self,
+        app_name: Annotated[StrictStr, Field(description="Application name")],
+        dry_run: Annotated[Optional[StrictBool], Field(description="Answer what the cancel would stop, without canceling it")] = None,
+        application_cancel_request: Annotated[Optional[ApplicationCancelRequest], Field(description="Cancel options")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Cancel the application's run
+
+        Stops what the application's newest version is running, for a source type that runs something it can stop, such as a training run. The version becomes Canceled and what it ran is removed; volumes the application keeps stay. dryRun=true answers what would be canceled and changes nothing.
+
+        :param app_name: Application name (required)
+        :type app_name: str
+        :param dry_run: Answer what the cancel would stop, without canceling it
+        :type dry_run: bool
+        :param application_cancel_request: Cancel options
+        :type application_cancel_request: ApplicationCancelRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._cancel_application_serialize(
+            app_name=app_name,
+            dry_run=dry_run,
+            application_cancel_request=application_cancel_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ApplicationOperationResponse",
+            '202': "ApplicationOperationResponse",
+            '400': "ErrorResponse",
+            '401': "ErrorResponse",
+            '402': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _cancel_application_serialize(
+        self,
+        app_name,
+        dry_run,
+        application_cancel_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if app_name is not None:
+            _path_params['appName'] = app_name
+        # process the query parameters
+        if dry_run is not None:
+            
+            _query_params.append(('dryRun', dry_run))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if application_cancel_request is not None:
+            _body_params = application_cancel_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth', 
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/api/v1/applications/{appName}/cancel',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
 
 
     @validate_call
@@ -397,7 +736,7 @@ class ApplicationsApi:
     ) -> None:
         """Delete an application
 
-        Permanently removes the application and its associated resources. Organization admins and owners can delete applications.
+        Permanently removes the application and its associated resources. Organization admins and owners can delete applications. previewApplicationDeletion lists what the delete would leave on the cluster first.
 
         :param app_name: Application name (required)
         :type app_name: str
@@ -435,6 +774,7 @@ class ApplicationsApi:
             '204': None,
             '403': "ErrorResponse",
             '404': "ErrorResponse",
+            '409': "ErrorResponse",
             '500': "ErrorResponse",
             '503': "ErrorResponse",
         }
@@ -468,7 +808,7 @@ class ApplicationsApi:
     ) -> ApiResponse[None]:
         """Delete an application
 
-        Permanently removes the application and its associated resources. Organization admins and owners can delete applications.
+        Permanently removes the application and its associated resources. Organization admins and owners can delete applications. previewApplicationDeletion lists what the delete would leave on the cluster first.
 
         :param app_name: Application name (required)
         :type app_name: str
@@ -506,6 +846,7 @@ class ApplicationsApi:
             '204': None,
             '403': "ErrorResponse",
             '404': "ErrorResponse",
+            '409': "ErrorResponse",
             '500': "ErrorResponse",
             '503': "ErrorResponse",
         }
@@ -539,7 +880,7 @@ class ApplicationsApi:
     ) -> RESTResponseType:
         """Delete an application
 
-        Permanently removes the application and its associated resources. Organization admins and owners can delete applications.
+        Permanently removes the application and its associated resources. Organization admins and owners can delete applications. previewApplicationDeletion lists what the delete would leave on the cluster first.
 
         :param app_name: Application name (required)
         :type app_name: str
@@ -577,6 +918,7 @@ class ApplicationsApi:
             '204': None,
             '403': "ErrorResponse",
             '404': "ErrorResponse",
+            '409': "ErrorResponse",
             '500': "ErrorResponse",
             '503': "ErrorResponse",
         }
@@ -720,6 +1062,7 @@ class ApplicationsApi:
             '409': "ErrorResponse",
             '429': "ErrorResponse",
             '500': "ErrorResponse",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -800,6 +1143,7 @@ class ApplicationsApi:
             '409': "ErrorResponse",
             '429': "ErrorResponse",
             '500': "ErrorResponse",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -880,6 +1224,7 @@ class ApplicationsApi:
             '409': "ErrorResponse",
             '429': "ErrorResponse",
             '500': "ErrorResponse",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3015,6 +3360,302 @@ class ApplicationsApi:
 
 
     @validate_call
+    def list_application_sources(
+        self,
+        page_size: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Source types per page; above 100 reads as 100, and 0 or none as 50")] = None,
+        page_token: Annotated[Optional[StrictStr], Field(description="The nextPageToken of the previous page")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApplicationSourceListResponse:
+        """List the application source types and their settings
+
+        Returns every source type an application can be deployed from, the working starters it offers, and each setting it accepts: its label, description, type, default and accepted values.
+
+        :param page_size: Source types per page; above 100 reads as 100, and 0 or none as 50
+        :type page_size: int
+        :param page_token: The nextPageToken of the previous page
+        :type page_token: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_application_sources_serialize(
+            page_size=page_size,
+            page_token=page_token,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ApplicationSourceListResponse",
+            '400': "ErrorResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def list_application_sources_with_http_info(
+        self,
+        page_size: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Source types per page; above 100 reads as 100, and 0 or none as 50")] = None,
+        page_token: Annotated[Optional[StrictStr], Field(description="The nextPageToken of the previous page")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ApplicationSourceListResponse]:
+        """List the application source types and their settings
+
+        Returns every source type an application can be deployed from, the working starters it offers, and each setting it accepts: its label, description, type, default and accepted values.
+
+        :param page_size: Source types per page; above 100 reads as 100, and 0 or none as 50
+        :type page_size: int
+        :param page_token: The nextPageToken of the previous page
+        :type page_token: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_application_sources_serialize(
+            page_size=page_size,
+            page_token=page_token,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ApplicationSourceListResponse",
+            '400': "ErrorResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def list_application_sources_without_preload_content(
+        self,
+        page_size: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Source types per page; above 100 reads as 100, and 0 or none as 50")] = None,
+        page_token: Annotated[Optional[StrictStr], Field(description="The nextPageToken of the previous page")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List the application source types and their settings
+
+        Returns every source type an application can be deployed from, the working starters it offers, and each setting it accepts: its label, description, type, default and accepted values.
+
+        :param page_size: Source types per page; above 100 reads as 100, and 0 or none as 50
+        :type page_size: int
+        :param page_token: The nextPageToken of the previous page
+        :type page_token: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_application_sources_serialize(
+            page_size=page_size,
+            page_token=page_token,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ApplicationSourceListResponse",
+            '400': "ErrorResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _list_application_sources_serialize(
+        self,
+        page_size,
+        page_token,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if page_size is not None:
+            
+            _query_params.append(('pageSize', page_size))
+            
+        if page_token is not None:
+            
+            _query_params.append(('pageToken', page_token))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth', 
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/api/v1/application-sources',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def list_applications(
         self,
         cluster: Annotated[Optional[StrictStr], Field(description="Return only the applications recorded on this cluster")] = None,
@@ -3275,6 +3916,280 @@ class ApplicationsApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/api/v1/applications',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def preview_application_deletion(
+        self,
+        app_name: Annotated[StrictStr, Field(description="Application name")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApplicationDeletionResponse:
+        """Preview an application's deletion
+
+        Lists what deleting the application would leave on the cluster, such as a namespace you named, and changes nothing. Organization admins and owners can preview a delete.
+
+        :param app_name: Application name (required)
+        :type app_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._preview_application_deletion_serialize(
+            app_name=app_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ApplicationDeletionResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def preview_application_deletion_with_http_info(
+        self,
+        app_name: Annotated[StrictStr, Field(description="Application name")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ApplicationDeletionResponse]:
+        """Preview an application's deletion
+
+        Lists what deleting the application would leave on the cluster, such as a namespace you named, and changes nothing. Organization admins and owners can preview a delete.
+
+        :param app_name: Application name (required)
+        :type app_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._preview_application_deletion_serialize(
+            app_name=app_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ApplicationDeletionResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def preview_application_deletion_without_preload_content(
+        self,
+        app_name: Annotated[StrictStr, Field(description="Application name")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Preview an application's deletion
+
+        Lists what deleting the application would leave on the cluster, such as a namespace you named, and changes nothing. Organization admins and owners can preview a delete.
+
+        :param app_name: Application name (required)
+        :type app_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._preview_application_deletion_serialize(
+            app_name=app_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ApplicationDeletionResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _preview_application_deletion_serialize(
+        self,
+        app_name,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if app_name is not None:
+            _path_params['appName'] = app_name
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth', 
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/api/v1/applications/{appName}/deletion-preview',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -3604,6 +4519,340 @@ class ApplicationsApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/api/v1/applications/{appName}/endpoint/reopen',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def rerun_application(
+        self,
+        app_name: Annotated[StrictStr, Field(description="Application name")],
+        dry_run: Annotated[Optional[StrictBool], Field(description="Check the run against its cluster without starting it")] = None,
+        application_rerun_request: Annotated[Optional[ApplicationRerunRequest], Field(description="Rerun options")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> DeployValidationResultResponse:
+        """Run the application's spec again
+
+        Starts a new run of the spec the application's newest version was applied with, for a source type whose versions are runs, such as a training run: a new version, even though the spec is unchanged. The platform reads the spec itself, so nothing changes between reading it and running it. dryRun=true checks the run against its cluster, as an apply's dry run does, and starts nothing. A repeat of the same rerun, by its operationId or, without one, of the same version, answers the run it started.
+
+        :param app_name: Application name (required)
+        :type app_name: str
+        :param dry_run: Check the run against its cluster without starting it
+        :type dry_run: bool
+        :param application_rerun_request: Rerun options
+        :type application_rerun_request: ApplicationRerunRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._rerun_application_serialize(
+            app_name=app_name,
+            dry_run=dry_run,
+            application_rerun_request=application_rerun_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DeployValidationResultResponse",
+            '202': "ApplicationOperationResponse",
+            '400': "ErrorResponse",
+            '401': "ErrorResponse",
+            '402': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def rerun_application_with_http_info(
+        self,
+        app_name: Annotated[StrictStr, Field(description="Application name")],
+        dry_run: Annotated[Optional[StrictBool], Field(description="Check the run against its cluster without starting it")] = None,
+        application_rerun_request: Annotated[Optional[ApplicationRerunRequest], Field(description="Rerun options")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[DeployValidationResultResponse]:
+        """Run the application's spec again
+
+        Starts a new run of the spec the application's newest version was applied with, for a source type whose versions are runs, such as a training run: a new version, even though the spec is unchanged. The platform reads the spec itself, so nothing changes between reading it and running it. dryRun=true checks the run against its cluster, as an apply's dry run does, and starts nothing. A repeat of the same rerun, by its operationId or, without one, of the same version, answers the run it started.
+
+        :param app_name: Application name (required)
+        :type app_name: str
+        :param dry_run: Check the run against its cluster without starting it
+        :type dry_run: bool
+        :param application_rerun_request: Rerun options
+        :type application_rerun_request: ApplicationRerunRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._rerun_application_serialize(
+            app_name=app_name,
+            dry_run=dry_run,
+            application_rerun_request=application_rerun_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DeployValidationResultResponse",
+            '202': "ApplicationOperationResponse",
+            '400': "ErrorResponse",
+            '401': "ErrorResponse",
+            '402': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def rerun_application_without_preload_content(
+        self,
+        app_name: Annotated[StrictStr, Field(description="Application name")],
+        dry_run: Annotated[Optional[StrictBool], Field(description="Check the run against its cluster without starting it")] = None,
+        application_rerun_request: Annotated[Optional[ApplicationRerunRequest], Field(description="Rerun options")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Run the application's spec again
+
+        Starts a new run of the spec the application's newest version was applied with, for a source type whose versions are runs, such as a training run: a new version, even though the spec is unchanged. The platform reads the spec itself, so nothing changes between reading it and running it. dryRun=true checks the run against its cluster, as an apply's dry run does, and starts nothing. A repeat of the same rerun, by its operationId or, without one, of the same version, answers the run it started.
+
+        :param app_name: Application name (required)
+        :type app_name: str
+        :param dry_run: Check the run against its cluster without starting it
+        :type dry_run: bool
+        :param application_rerun_request: Rerun options
+        :type application_rerun_request: ApplicationRerunRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._rerun_application_serialize(
+            app_name=app_name,
+            dry_run=dry_run,
+            application_rerun_request=application_rerun_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DeployValidationResultResponse",
+            '202': "ApplicationOperationResponse",
+            '400': "ErrorResponse",
+            '401': "ErrorResponse",
+            '402': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _rerun_application_serialize(
+        self,
+        app_name,
+        dry_run,
+        application_rerun_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if app_name is not None:
+            _path_params['appName'] = app_name
+        # process the query parameters
+        if dry_run is not None:
+            
+            _query_params.append(('dryRun', dry_run))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if application_rerun_request is not None:
+            _body_params = application_rerun_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth', 
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/api/v1/applications/{appName}/rerun',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -5462,7 +6711,7 @@ class ApplicationsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '101': None,
+            '101': "StreamMessage",
             '200': "StreamTicket",
             '401': "ErrorResponse",
             '403': "ErrorResponse",
@@ -5543,7 +6792,7 @@ class ApplicationsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '101': None,
+            '101': "StreamMessage",
             '200': "StreamTicket",
             '401': "ErrorResponse",
             '403': "ErrorResponse",
@@ -5624,7 +6873,7 @@ class ApplicationsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '101': None,
+            '101': "StreamMessage",
             '200': "StreamTicket",
             '401': "ErrorResponse",
             '403': "ErrorResponse",

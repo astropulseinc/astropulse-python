@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**path** | **str** | The path within the repository | [optional] 
-**release_name** | **str** | The name of the Helm release | [optional] 
-**repo_url** | **str** | The URL of the repository | [optional] 
-**target_revision** | **str** | The branch, tag, or commit SHA to use | [optional] 
+**path** | **str** | path is the directory within the repository. | [optional] 
+**release_name** | **str** | releaseName is the Helm release name for a &#x60;Repository&#x60; source. Omitted is the application&#39;s name. It cannot change once set. | [optional] 
+**repo_url** | **str** | repoURL is the Git repository, as an &#x60;https://&#x60; URL ending in &#x60;.git&#x60; or a &#x60;git@&#x60; address. | [optional] 
+**target_revision** | **str** | targetRevision is the branch, tag or commit to deploy. | [optional] 
 
 ## Example
 

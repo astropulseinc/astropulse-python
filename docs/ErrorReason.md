@@ -131,6 +131,10 @@
 
 * `CloudCatalogNotLoaded` (value: `'CloudCatalogNotLoaded'`)
 
+* `CloudConnectionDisconnected` (value: `'CloudConnectionDisconnected'`)
+
+* `CloudConnectionInUse` (value: `'CloudConnectionInUse'`)
+
 * `CloudProviderDataNotFound` (value: `'CloudProviderDataNotFound'`)
 
 * `ClusterAlreadyExists` (value: `'ClusterAlreadyExists'`)
@@ -188,6 +192,8 @@
 * `EventSnapshotIncomplete` (value: `'EventSnapshotIncomplete'`)
 
 * `EventStreamFailed` (value: `'EventStreamFailed'`)
+
+* `FeatureFlagUnknown` (value: `'FeatureFlagUnknown'`)
 
 * `ForceResyncRateLimited` (value: `'ForceResyncRateLimited'`)
 

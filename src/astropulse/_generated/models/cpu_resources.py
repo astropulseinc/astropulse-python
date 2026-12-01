@@ -21,8 +21,8 @@ class CPUResources(BaseModel):
     """
     CPUResources
     """ # noqa: E501
-    maximum: StrictStr = Field(description="The maximum CPU allocation (required, must be >= Minimum): a Kubernetes CPU quantity such as 500m or 2, stored in millicores.")
-    minimum: StrictStr = Field(description="The minimum CPU allocation (required): a Kubernetes CPU quantity such as 500m or 2, stored in millicores.")
+    maximum: StrictStr = Field(description="maximum is the maximum CPU allocation (required, must be >= Minimum): a Kubernetes CPU quantity such as 500m or 2, stored in millicores.")
+    minimum: StrictStr = Field(description="minimum is the minimum CPU allocation (required): a Kubernetes CPU quantity such as 500m or 2, stored in millicores.")
     __properties: ClassVar[List[str]] = ["maximum", "minimum"]
 
     model_config = ConfigDict(

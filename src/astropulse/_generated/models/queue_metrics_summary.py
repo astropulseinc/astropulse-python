@@ -21,17 +21,17 @@ class QueueMetricsSummary(BaseModel):
     """
     QueueMetricsSummary
     """ # noqa: E501
-    admission_count: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="How many replicas were admitted across the range.", alias="admissionCount")
-    admission_wait_mean_seconds: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The mean wait for quota.", alias="admissionWaitMeanSeconds")
-    admission_wait_p50_seconds: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The median wait for quota across the range.", alias="admissionWaitP50Seconds")
-    admission_wait_p95_seconds: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The 95th-percentile wait for quota.", alias="admissionWaitP95Seconds")
-    cluster_queue: Optional[StrictStr] = Field(default=None, description="The queue the replicas are admitted through.", alias="clusterQueue")
-    local_queue: Optional[StrictStr] = Field(default=None, description="The application's own LocalQueue in its namespace.", alias="localQueue")
-    measured_seconds: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="How much of the requested range had stored windows behind it.", alias="measuredSeconds")
-    queue_admitted_workloads: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The ClusterQueue's admitted total across every tenant, averaged over the range.", alias="queueAdmittedWorkloads")
-    queue_pending_workloads: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The ClusterQueue's pending total across every tenant, averaged over the range.", alias="queuePendingWorkloads")
-    replicas_admitted: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The mean number of replicas holding admitted quota across the range.", alias="replicasAdmitted")
-    replicas_waiting: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The mean number of replicas waiting for quota.", alias="replicasWaiting")
+    admission_count: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="admissionCount is how many replicas were admitted across the range.", alias="admissionCount")
+    admission_wait_mean_seconds: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="admissionWaitMeanSeconds is the mean wait for quota.", alias="admissionWaitMeanSeconds")
+    admission_wait_p50_seconds: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="admissionWaitP50Seconds is the median wait for quota across the range.", alias="admissionWaitP50Seconds")
+    admission_wait_p95_seconds: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="admissionWaitP95Seconds is the 95th-percentile wait for quota.", alias="admissionWaitP95Seconds")
+    cluster_queue: Optional[StrictStr] = Field(default=None, description="clusterQueue is the queue the replicas are admitted through.", alias="clusterQueue")
+    local_queue: Optional[StrictStr] = Field(default=None, description="localQueue is the application's own LocalQueue in its namespace.", alias="localQueue")
+    measured_seconds: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="measuredSeconds is how much of the requested range had stored windows behind it.", alias="measuredSeconds")
+    queue_admitted_workloads: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="queueAdmittedWorkloads is the ClusterQueue's admitted total across every tenant, averaged over the range.", alias="queueAdmittedWorkloads")
+    queue_pending_workloads: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="queuePendingWorkloads is the ClusterQueue's pending total across every tenant, averaged over the range.", alias="queuePendingWorkloads")
+    replicas_admitted: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="replicasAdmitted is the mean number of replicas holding admitted quota across the range.", alias="replicasAdmitted")
+    replicas_waiting: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="replicasWaiting is the mean number of replicas waiting for quota.", alias="replicasWaiting")
     __properties: ClassVar[List[str]] = ["admissionCount", "admissionWaitMeanSeconds", "admissionWaitP50Seconds", "admissionWaitP95Seconds", "clusterQueue", "localQueue", "measuredSeconds", "queueAdmittedWorkloads", "queuePendingWorkloads", "replicasAdmitted", "replicasWaiting"]
 
     model_config = ConfigDict(

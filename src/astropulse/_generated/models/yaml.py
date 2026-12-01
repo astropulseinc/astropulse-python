@@ -22,10 +22,10 @@ class YAML(BaseModel):
     """
     YAML
     """ # noqa: E501
-    exclude: Optional[StrictStr] = Field(default=None, description="Specifies the files to exclude")
-    include: Optional[StrictStr] = Field(default=None, description="Specifies the files to include")
-    recursive: Optional[StrictBool] = Field(default=True, description="Specifies whether to search directories recursively If not specified, the default value is true")
-    repo: Optional[Repo] = Field(default=None, description="Contains repository details for the YAML files")
+    exclude: Optional[StrictStr] = Field(default=None, description="exclude is a glob of the files to leave out, such as `test-*.yaml`. Omitted leaves out none.")
+    include: Optional[StrictStr] = Field(default=None, description="include is a glob of the files to deploy, such as `*.yaml`. Omitted deploys every manifest.")
+    recursive: Optional[StrictBool] = Field(default=True, description="recursive is true when the manifests in the directory's subdirectories are deployed too. Omitted is true.")
+    repo: Optional[Repo] = Field(default=None, description="repo is the Git repository and the directory within it that holds the manifests.")
     __properties: ClassVar[List[str]] = ["exclude", "include", "recursive", "repo"]
 
     model_config = ConfigDict(

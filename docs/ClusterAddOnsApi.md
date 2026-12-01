@@ -608,7 +608,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_cluster_addon_finding_detail**
-> VulnerabilityFindingDetailResponse get_cluster_addon_finding_detail(cluster_name, addon_type, namespace, kind, name)
+> VulnerabilityFindingDetailResponse get_cluster_addon_finding_detail(cluster_name, addon_type, namespace, name, kind=kind)
 
 Get live per-CVE detail for one scanned workload
 
@@ -656,12 +656,12 @@ with astropulse._generated.ApiClient(configuration) as api_client:
     cluster_name = 'cluster_name_example' # str | Cluster name
     addon_type = astropulse._generated.ClusterAddonType() # ClusterAddonType | Add-on type. Takes only `vulnerability-scanning`.
     namespace = 'namespace_example' # str | Workload namespace
-    kind = astropulse._generated.WorkloadKind() # WorkloadKind | Workload owner kind
     name = 'name_example' # str | Workload name
+    kind = astropulse._generated.WorkloadKind() # WorkloadKind | The workload's kind, as its summary row gives it; omit it for a row with no kind (optional)
 
     try:
         # Get live per-CVE detail for one scanned workload
-        api_response = api_instance.get_cluster_addon_finding_detail(cluster_name, addon_type, namespace, kind, name)
+        api_response = api_instance.get_cluster_addon_finding_detail(cluster_name, addon_type, namespace, name, kind=kind)
         print("The response of ClusterAddOnsApi->get_cluster_addon_finding_detail:\n")
         pprint(api_response)
     except Exception as e:
@@ -678,8 +678,8 @@ Name | Type | Description  | Notes
  **cluster_name** | **str**| Cluster name | 
  **addon_type** | [**ClusterAddonType**](.md)| Add-on type. Takes only &#x60;vulnerability-scanning&#x60;. | 
  **namespace** | **str**| Workload namespace | 
- **kind** | [**WorkloadKind**](.md)| Workload owner kind | 
  **name** | **str**| Workload name | 
+ **kind** | [**WorkloadKind**](.md)| The workload&#39;s kind, as its summary row gives it; omit it for a row with no kind | [optional] 
 
 ### Return type
 
@@ -714,7 +714,7 @@ Name | Type | Description  | Notes
 
 Get the latest vulnerability scan findings for a cluster
 
-Returns the latest per-workload and per-image vulnerability severity counts. Freshness timestamps are included so callers can evaluate the result against the cluster's configured scan frequency. With no results, a 404 says why: its reason is ScannerNotInstalled, NothingToScan, ImagesNotScannable, ScanPending or ScanOverdue, with the title and nextStep that say what to do; its details list any unscannedImages.
+Returns the latest per-workload and per-image vulnerability severity counts, with freshness timestamps to judge against the cluster's scan frequency. With no results, notice says why (ScannerNotInstalled, NothingToScan, ImagesNotScannable, ScanPending or ScanOverdue) and what to do.
 
 ### Example
 

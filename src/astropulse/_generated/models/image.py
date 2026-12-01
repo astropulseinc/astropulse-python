@@ -11,8 +11,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -21,10 +22,10 @@ class Image(BaseModel):
     """
     Image
     """ # noqa: E501
-    port: Optional[StrictInt] = Field(default=None, description="The container port the application listens on (optional, default 8080). Must be 1024 or above, so the port binds on any node regardless of that node's unprivileged-port threshold.")
-    registry: Optional[StrictStr] = Field(default=None, description="The image registry")
-    repository: Optional[StrictStr] = Field(default=None, description="name is the name of the image")
-    tag: Optional[StrictStr] = Field(default=None, description="The image tag")
+    port: Optional[Annotated[int, Field(le=65535, strict=True, ge=1024)]] = Field(default=8080, description="port is the container port the application listens on, from 1024 to 65535. Omitted is 8080.")
+    registry: Optional[StrictStr] = Field(default=None, description="registry is the registry host the image is pulled from, such as `ghcr.io`. Omitted pulls from Docker Hub.")
+    repository: Optional[StrictStr] = Field(default=None, description="repository is the image's name within its registry, such as `astropulse/latency`.")
+    tag: Optional[StrictStr] = Field(default=None, description="tag is the image tag to deploy, such as `v1.0.0`.")
     __properties: ClassVar[List[str]] = ["port", "registry", "repository", "tag"]
 
     model_config = ConfigDict(
@@ -78,7 +79,7 @@ class Image(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "port": obj.get("port"),
+            "port": obj.get("port") if obj.get("port") is not None else 8080,
             "registry": obj.get("registry"),
             "repository": obj.get("repository"),
             "tag": obj.get("tag")

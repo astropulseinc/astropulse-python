@@ -13,6 +13,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from astropulse._generated.models.notice import Notice
 from astropulse._generated.models.scan_findings_no_result import ScanFindingsNoResult
 from astropulse._generated.models.scan_findings_unscanned_images import ScanFindingsUnscannedImages
 from astropulse._generated.models.workload_scan_finding import WorkloadScanFinding
@@ -24,15 +25,16 @@ class ClusterScanFindingsSummary(BaseModel):
     """
     ClusterScanFindingsSummary
     """ # noqa: E501
-    age_seconds: Optional[StrictInt] = Field(default=None, description="Computed at read time from ReportedAt: how long ago the scan completed.", alias="ageSeconds")
-    cluster_name: Optional[StrictStr] = Field(default=None, alias="clusterName")
-    no_result: Optional[List[ScanFindingsNoResult]] = Field(default=None, description="Lists every application and installed add-on on the cluster that has no scan result, with the reason for each.", alias="noResult")
-    notes: Optional[List[StrictStr]] = Field(default=None, description="Plain sentences about what these results leave out, such as findings left out by platform policy. Absent when there is nothing to say.")
-    received_at: Optional[StrictStr] = Field(default=None, description="When AstroPulse ingested this snapshot.", alias="receivedAt")
-    reported_at: Optional[StrictStr] = Field(default=None, description="When the scan completed.", alias="reportedAt")
-    unscanned_images: Optional[List[ScanFindingsUnscannedImages]] = Field(default=None, description="The images the scanner could not scan, grouped by reason. Absent when every scan left a result.", alias="unscannedImages")
-    workloads: Optional[List[WorkloadScanFinding]] = None
-    __properties: ClassVar[List[str]] = ["ageSeconds", "clusterName", "noResult", "notes", "receivedAt", "reportedAt", "unscannedImages", "workloads"]
+    age_seconds: Optional[StrictInt] = Field(default=None, description="ageSeconds is how long ago the scan completed, in seconds, as of this read; absent when there are no results.", alias="ageSeconds")
+    cluster_name: Optional[StrictStr] = Field(default=None, description="clusterName is the cluster the results are for.", alias="clusterName")
+    no_result: Optional[List[ScanFindingsNoResult]] = Field(default=None, description="noResult lists each application and installed add-on on the cluster with no scan result, with the reason; absent when there are no results.", alias="noResult")
+    notes: Optional[List[StrictStr]] = Field(default=None, description="notes are sentences on what the results leave out, such as findings a platform policy excludes; absent when there is nothing to say.")
+    notice: Optional[Notice] = Field(default=None, description="notice says why the cluster has no results and what to do, with code `ScannerNotInstalled`, `NothingToScan`, `ImagesNotScannable`, `ScanPending` or `ScanOverdue`; absent when there are results.")
+    received_at: Optional[StrictStr] = Field(default=None, description="receivedAt is when AstroPulse received the results; absent when there are no results.", alias="receivedAt")
+    reported_at: Optional[StrictStr] = Field(default=None, description="reportedAt is when the scan completed; absent when there are no results.", alias="reportedAt")
+    unscanned_images: Optional[List[ScanFindingsUnscannedImages]] = Field(default=None, description="unscannedImages are the images that could not be scanned, grouped by reason; absent when every image was scanned.", alias="unscannedImages")
+    workloads: Optional[List[WorkloadScanFinding]] = Field(default=None, description="workloads are the scanned workloads with their severity counts; absent when there are no results.")
+    __properties: ClassVar[List[str]] = ["ageSeconds", "clusterName", "noResult", "notes", "notice", "receivedAt", "reportedAt", "unscannedImages", "workloads"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,6 +82,9 @@ class ClusterScanFindingsSummary(BaseModel):
                 if _item_no_result:
                     _items.append(_item_no_result.to_dict())
             _dict['noResult'] = _items
+        # override the default output from pydantic by calling `to_dict()` of notice
+        if self.notice:
+            _dict['notice'] = self.notice.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in unscanned_images (list)
         _items = []
         if self.unscanned_images:
@@ -110,6 +115,7 @@ class ClusterScanFindingsSummary(BaseModel):
             "clusterName": obj.get("clusterName"),
             "noResult": [ScanFindingsNoResult.from_dict(_item) for _item in obj["noResult"]] if obj.get("noResult") is not None else None,
             "notes": obj.get("notes"),
+            "notice": Notice.from_dict(obj["notice"]) if obj.get("notice") is not None else None,
             "receivedAt": obj.get("receivedAt"),
             "reportedAt": obj.get("reportedAt"),
             "unscannedImages": [ScanFindingsUnscannedImages.from_dict(_item) for _item in obj["unscannedImages"]] if obj.get("unscannedImages") is not None else None,

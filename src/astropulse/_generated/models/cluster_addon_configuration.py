@@ -22,6 +22,7 @@ from astropulse._generated.models.external_dns_addon_configuration import Extern
 from astropulse._generated.models.gateway_addon_configuration import GatewayAddonConfiguration
 from astropulse._generated.models.karpenter_addon_configuration import KarpenterAddonConfiguration
 from astropulse._generated.models.model_serving_addon_configuration import ModelServingAddonConfiguration
+from astropulse._generated.models.model_training_addon_configuration import ModelTrainingAddonConfiguration
 from astropulse._generated.models.nginx_addon_configuration import NginxAddonConfiguration
 from astropulse._generated.models.vulnerability_scanning_addon_configuration import VulnerabilityScanningAddonConfiguration
 from astropulse._generated.models.workload_autoscaling_addon_configuration import WorkloadAutoscalingAddonConfiguration
@@ -42,12 +43,13 @@ class ClusterAddonConfiguration(BaseModel):
     gateway: Optional[GatewayAddonConfiguration] = Field(default=None, description="Configures the gateway add-on.")
     karpenter: Optional[KarpenterAddonConfiguration] = Field(default=None, description="Configures the Node Autoscaling add-on.")
     model_serving: Optional[ModelServingAddonConfiguration] = Field(default=None, description="Configures the model-serving add-on.", alias="modelServing")
+    model_training: Optional[ModelTrainingAddonConfiguration] = Field(default=None, description="Configures the model-training add-on.", alias="modelTraining")
     nginx: Optional[NginxAddonConfiguration] = Field(default=None, description="Configures the nginx-ingress add-on.")
     resources: Optional[AddonResourceRequirements] = Field(default=None, description="CPU and memory for the add-on's main component; change them only if it runs out of memory or the cluster is small. Settings left out keep their current value, and `{}` returns to AstroPulse's sizing.")
     vulnerability_scanning: Optional[VulnerabilityScanningAddonConfiguration] = Field(default=None, description="Configures the vulnerability-scanning add-on.", alias="vulnerabilityScanning")
     workload_autoscaling: Optional[WorkloadAutoscalingAddonConfiguration] = Field(default=None, description="Configures the workload-autoscaling add-on.", alias="workloadAutoscaling")
     workload_queueing: Optional[WorkloadQueueingAddonConfiguration] = Field(default=None, description="Configures the workload-queueing add-on.", alias="workloadQueueing")
-    __properties: ClassVar[List[str]] = ["availability", "certManager", "components", "costVisibility", "externalDns", "gateway", "karpenter", "modelServing", "nginx", "resources", "vulnerabilityScanning", "workloadAutoscaling", "workloadQueueing"]
+    __properties: ClassVar[List[str]] = ["availability", "certManager", "components", "costVisibility", "externalDns", "gateway", "karpenter", "modelServing", "modelTraining", "nginx", "resources", "vulnerabilityScanning", "workloadAutoscaling", "workloadQueueing"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -113,6 +115,9 @@ class ClusterAddonConfiguration(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of model_serving
         if self.model_serving:
             _dict['modelServing'] = self.model_serving.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of model_training
+        if self.model_training:
+            _dict['modelTraining'] = self.model_training.to_dict()
         # override the default output from pydantic by calling `to_dict()` of nginx
         if self.nginx:
             _dict['nginx'] = self.nginx.to_dict()
@@ -153,6 +158,7 @@ class ClusterAddonConfiguration(BaseModel):
             "gateway": GatewayAddonConfiguration.from_dict(obj["gateway"]) if obj.get("gateway") is not None else None,
             "karpenter": KarpenterAddonConfiguration.from_dict(obj["karpenter"]) if obj.get("karpenter") is not None else None,
             "modelServing": ModelServingAddonConfiguration.from_dict(obj["modelServing"]) if obj.get("modelServing") is not None else None,
+            "modelTraining": ModelTrainingAddonConfiguration.from_dict(obj["modelTraining"]) if obj.get("modelTraining") is not None else None,
             "nginx": NginxAddonConfiguration.from_dict(obj["nginx"]) if obj.get("nginx") is not None else None,
             "resources": AddonResourceRequirements.from_dict(obj["resources"]) if obj.get("resources") is not None else None,
             "vulnerabilityScanning": VulnerabilityScanningAddonConfiguration.from_dict(obj["vulnerabilityScanning"]) if obj.get("vulnerabilityScanning") is not None else None,

@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**expires_at** | **str** | When the key stops working; omit it for a key that does not expire. | [optional] 
-**label** | **str** | Names who the key is for, at most 63 characters. | 
+**expires_at** | **str** | expiresAt is when the key stops working; omit it for a key that does not expire. | [optional] 
+**label** | **str** | label names who the key is for, at most 63 characters. | 
 
 ## Example
 

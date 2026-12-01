@@ -16,6 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from astropulse._generated.models.application_container_termination import ApplicationContainerTermination
 from astropulse._generated.models.application_model_status import ApplicationModelStatus
+from astropulse._generated.models.application_run_status import ApplicationRunStatus
 from astropulse._generated.models.application_status import ApplicationStatus
 from astropulse._generated.models.application_version_entry import ApplicationVersionEntry
 from astropulse._generated.models.endpoint_dns_observation import EndpointDNSObservation
@@ -52,14 +53,16 @@ class Application(BaseModel):
     pending_version: Optional[ApplicationVersionEntry] = Field(default=None, description="The version applied that has not finished deploying, as its history entry; absent when none is waiting.", alias="pendingVersion")
     phase: Optional[ApplicationStatus] = Field(default=None, description="The operation view: is deployment work in flight right now? Provisioning or InProgress here alongside a Running status means \"serving, and syncing\".")
     ready_replicas: Optional[StrictInt] = Field(default=None, description="How many replicas of the application's Deployments are ready. Present only on a single-application read, and absent when they could not be read or the application has no Deployment.", alias="readyReplicas")
+    run: Optional[ApplicationRunStatus] = Field(default=None, description="The run of the newest version, for an application whose source type runs to an end, such as a training run; absent for every other source type.")
     serving_note: Optional[StrictStr] = Field(default=None, description="One sentence naming the version that serves and why, when it is not the version last requested: a deploy in flight, or an update that was refused or failed. Empty otherwise, and present only on a single-application read.", alias="servingNote")
     slug: Optional[StrictStr] = Field(default=None, description="The unique identifier of the application.")
     source_type: Optional[SourceType] = Field(default=None, description="The kind of source the application is deployed from.", alias="sourceType")
     status: Optional[ApplicationStatus] = Field(default=None, description="The lifecycle status of the application: is it serving? A resync or a rolling update of an application that is already serving leaves this on Running, because the application keeps serving its current revision throughout.")
     status_notice: Optional[Notice] = Field(default=None, description="Says what a failed, waiting or held-back status means and the one step that resolves it; absent when there is nothing to do.", alias="statusNotice")
     status_reason: Optional[StrictStr] = Field(default=None, description="Names the resource holding the application back and what it reported, when status alone does not explain it -- \"the image cannot be pulled\", not \"Provisioning\". On a Running application it names instead the custom resources AstroPulse could not health-assess, when there are any: those were confirmed applied, not confirmed serving. Empty when the application is healthy and every resource was judged, or when nothing unhealthy carried a message. Safe to display verbatim.", alias="statusReason")
+    status_stale_since_time: Optional[datetime] = Field(default=None, description="Since when the status is the last one observed rather than a current reading: when the application's cluster was first reported unobservable, never before the application's last completed deployment. Present only while the cluster cannot be observed and the time is known.", alias="statusStaleSinceTime")
     target_namespace: Optional[StrictStr] = Field(default=None, description="The target namespace where the application is deployed.", alias="targetNamespace")
-    __properties: ClassVar[List[str]] = ["appName", "appProfileName", "appliedVersion", "clusterName", "createdTimestamp", "currentVersion", "desiredReplicas", "displayStatus", "effectiveSpec", "endpoint", "endpointDns", "exposure", "id", "lastTermination", "lastUpdatedTimestamp", "model", "namespace", "notices", "orgId", "pendingVersion", "phase", "readyReplicas", "servingNote", "slug", "sourceType", "status", "statusNotice", "statusReason", "targetNamespace"]
+    __properties: ClassVar[List[str]] = ["appName", "appProfileName", "appliedVersion", "clusterName", "createdTimestamp", "currentVersion", "desiredReplicas", "displayStatus", "effectiveSpec", "endpoint", "endpointDns", "exposure", "id", "lastTermination", "lastUpdatedTimestamp", "model", "namespace", "notices", "orgId", "pendingVersion", "phase", "readyReplicas", "run", "servingNote", "slug", "sourceType", "status", "statusNotice", "statusReason", "statusStaleSinceTime", "targetNamespace"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -122,6 +125,9 @@ class Application(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of pending_version
         if self.pending_version:
             _dict['pendingVersion'] = self.pending_version.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of run
+        if self.run:
+            _dict['run'] = self.run.to_dict()
         # override the default output from pydantic by calling `to_dict()` of status_notice
         if self.status_notice:
             _dict['statusNotice'] = self.status_notice.to_dict()
@@ -159,12 +165,14 @@ class Application(BaseModel):
             "pendingVersion": ApplicationVersionEntry.from_dict(obj["pendingVersion"]) if obj.get("pendingVersion") is not None else None,
             "phase": obj.get("phase"),
             "readyReplicas": obj.get("readyReplicas"),
+            "run": ApplicationRunStatus.from_dict(obj["run"]) if obj.get("run") is not None else None,
             "servingNote": obj.get("servingNote"),
             "slug": obj.get("slug"),
             "sourceType": obj.get("sourceType"),
             "status": obj.get("status"),
             "statusNotice": Notice.from_dict(obj["statusNotice"]) if obj.get("statusNotice") is not None else None,
             "statusReason": obj.get("statusReason"),
+            "statusStaleSinceTime": obj.get("statusStaleSinceTime"),
             "targetNamespace": obj.get("targetNamespace")
         })
         return _obj

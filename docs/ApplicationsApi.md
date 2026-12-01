@@ -4,6 +4,7 @@ All URIs are relative to *https://api.astropulse.io*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**cancel_application**](ApplicationsApi.md#cancel_application) | **POST** /api/v1/applications/{appName}/cancel | Cancel the application&#39;s run
 [**close_application_endpoint**](ApplicationsApi.md#close_application_endpoint) | **POST** /api/v1/applications/{appName}/endpoint/close | Close an application&#39;s managed endpoint
 [**delete_application**](ApplicationsApi.md#delete_application) | **DELETE** /api/v1/applications/{appName} | Delete an application
 [**deploy_application**](ApplicationsApi.md#deploy_application) | **POST** /api/v1/applications/deploy | Deploy an application
@@ -14,8 +15,11 @@ Method | HTTP request | Description
 [**get_application_metrics_series**](ApplicationsApi.md#get_application_metrics_series) | **GET** /api/v1/applications/{appName}/metrics/series | Get one application&#39;s live resource-usage series
 [**get_application_spec**](ApplicationsApi.md#get_application_spec) | **GET** /api/v1/applications/{appName}/spec | Get application request specification
 [**list_application_history**](ApplicationsApi.md#list_application_history) | **GET** /api/v1/applications/{appName}/history | Get application deploy history
+[**list_application_sources**](ApplicationsApi.md#list_application_sources) | **GET** /api/v1/application-sources | List the application source types and their settings
 [**list_applications**](ApplicationsApi.md#list_applications) | **GET** /api/v1/applications | List all applications
+[**preview_application_deletion**](ApplicationsApi.md#preview_application_deletion) | **GET** /api/v1/applications/{appName}/deletion-preview | Preview an application&#39;s deletion
 [**reopen_application_endpoint**](ApplicationsApi.md#reopen_application_endpoint) | **POST** /api/v1/applications/{appName}/endpoint/reopen | Reopen an application&#39;s managed endpoint
+[**rerun_application**](ApplicationsApi.md#rerun_application) | **POST** /api/v1/applications/{appName}/rerun | Run the application&#39;s spec again
 [**resume_application**](ApplicationsApi.md#resume_application) | **POST** /api/v1/applications/{appName}/resume | Resume a git-pinned application
 [**resync_application**](ApplicationsApi.md#resync_application) | **POST** /api/v1/applications/{appName}/resync | Resync an application
 [**rollback_application**](ApplicationsApi.md#rollback_application) | **POST** /api/v1/applications/{appName}/rollback | Roll an application back to a previous version
@@ -23,6 +27,105 @@ Method | HTTP request | Description
 [**stream_application_logs**](ApplicationsApi.md#stream_application_logs) | **GET** /api/v1/applications/{appName}/logs/ws | Stream application logs via WebSocket
 [**stream_application_status**](ApplicationsApi.md#stream_application_status) | **GET** /api/v1/applications/{appName}/status/ws | Stream application status
 
+
+# **cancel_application**
+> ApplicationOperationResponse cancel_application(app_name, dry_run=dry_run, application_cancel_request=application_cancel_request)
+
+Cancel the application's run
+
+Stops what the application's newest version is running, for a source type that runs something it can stop, such as a training run. The version becomes Canceled and what it ran is removed; volumes the application keeps stay. dryRun=true answers what would be canceled and changes nothing.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import astropulse._generated
+from astropulse._generated.models.application_cancel_request import ApplicationCancelRequest
+from astropulse._generated.models.application_operation_response import ApplicationOperationResponse
+from astropulse._generated.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.astropulse.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = astropulse._generated.Configuration(
+    host = "https://api.astropulse.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = astropulse._generated.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with astropulse._generated.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = astropulse._generated.ApplicationsApi(api_client)
+    app_name = 'app_name_example' # str | Application name
+    dry_run = False # bool | Answer what the cancel would stop, without canceling it (optional) (default to False)
+    application_cancel_request = astropulse._generated.ApplicationCancelRequest() # ApplicationCancelRequest | Cancel options (optional)
+
+    try:
+        # Cancel the application's run
+        api_response = api_instance.cancel_application(app_name, dry_run=dry_run, application_cancel_request=application_cancel_request)
+        print("The response of ApplicationsApi->cancel_application:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApplicationsApi->cancel_application: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **app_name** | **str**| Application name | 
+ **dry_run** | **bool**| Answer what the cancel would stop, without canceling it | [optional] [default to False]
+ **application_cancel_request** | [**ApplicationCancelRequest**](ApplicationCancelRequest.md)| Cancel options | [optional] 
+
+### Return type
+
+[**ApplicationOperationResponse**](ApplicationOperationResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Dry run: what the cancel would stop; or the version is already canceled by this same operation, which is answered again and nothing changes |  -  |
+**202** | Cancel accepted; what the version ran is being removed |  -  |
+**400** | Invalid application name or request body |  -  |
+**401** | Missing or invalid API key |  -  |
+**402** | Feature not available in current plan |  -  |
+**403** | Insufficient permissions |  -  |
+**404** | Application not found |  -  |
+**409** | Nothing is running that can be canceled (the newest run finished another way, or there is none), or another change to the application is in progress |  -  |
+**500** | Internal server error |  -  |
+**503** | Service temporarily unavailable; retry after the Retry-After interval |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **close_application_endpoint**
 > EndpointStatusResponse close_application_endpoint(app_name, endpoint_change_request, x_astro_organization_id=x_astro_organization_id)
@@ -127,7 +230,7 @@ Name | Type | Description  | Notes
 
 Delete an application
 
-Permanently removes the application and its associated resources. Organization admins and owners can delete applications.
+Permanently removes the application and its associated resources. Organization admins and owners can delete applications. previewApplicationDeletion lists what the delete would leave on the cluster first.
 
 ### Example
 
@@ -203,6 +306,7 @@ void (empty response body)
 **204** | Application successfully deleted |  -  |
 **403** | forbidden to delete application. Only the owner of the organization can delete the application |  -  |
 **404** | application not found |  -  |
+**409** | Another application serves from the application&#39;s workspace, which is deleted with it, or another change to the application is in progress |  -  |
 **500** | unable to delete application |  -  |
 **503** | Service temporarily unavailable; retry after the Retry-After interval |  -  |
 
@@ -299,9 +403,10 @@ Name | Type | Description  | Notes
 **402** | Feature not available in current plan or application limit reached |  -  |
 **403** | Not authorized to deploy applications or insufficient permissions |  -  |
 **404** | Application profile not found or organization not found |  -  |
-**409** | Resource already exists |  -  |
+**409** | Resource already exists, another change to the application, to an application it serves from or to an add-on it needs is in progress |  -  |
 **429** | Rate limit exceeded |  -  |
 **500** | Internal server error |  -  |
+**503** | Service temporarily unavailable; retry after the Retry-After interval |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -952,6 +1057,98 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **list_application_sources**
+> ApplicationSourceListResponse list_application_sources(page_size=page_size, page_token=page_token)
+
+List the application source types and their settings
+
+Returns every source type an application can be deployed from, the working starters it offers, and each setting it accepts: its label, description, type, default and accepted values.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import astropulse._generated
+from astropulse._generated.models.application_source_list_response import ApplicationSourceListResponse
+from astropulse._generated.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.astropulse.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = astropulse._generated.Configuration(
+    host = "https://api.astropulse.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = astropulse._generated.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with astropulse._generated.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = astropulse._generated.ApplicationsApi(api_client)
+    page_size = 50 # int | Source types per page; above 100 reads as 100, and 0 or none as 50 (optional) (default to 50)
+    page_token = 'page_token_example' # str | The nextPageToken of the previous page (optional)
+
+    try:
+        # List the application source types and their settings
+        api_response = api_instance.list_application_sources(page_size=page_size, page_token=page_token)
+        print("The response of ApplicationsApi->list_application_sources:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApplicationsApi->list_application_sources: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page_size** | **int**| Source types per page; above 100 reads as 100, and 0 or none as 50 | [optional] [default to 50]
+ **page_token** | **str**| The nextPageToken of the previous page | [optional] 
+
+### Return type
+
+[**ApplicationSourceListResponse**](ApplicationSourceListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | A page of source types and their settings, by type |  -  |
+**400** | Invalid page size or page token |  -  |
+**401** | Missing or invalid credentials |  -  |
+**403** | Not a member of the organization |  -  |
+**429** | Rate limit exceeded |  -  |
+**500** | Internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **list_applications**
 > ApplicationListResponse list_applications(cluster=cluster)
 
@@ -1037,6 +1234,95 @@ Name | Type | Description  | Notes
 **401** | Missing or invalid authorization token |  -  |
 **403** | Insufficient permissions |  -  |
 **500** | Internal server error |  -  |
+**503** | Service temporarily unavailable; retry after the Retry-After interval |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **preview_application_deletion**
+> ApplicationDeletionResponse preview_application_deletion(app_name)
+
+Preview an application's deletion
+
+Lists what deleting the application would leave on the cluster, such as a namespace you named, and changes nothing. Organization admins and owners can preview a delete.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import astropulse._generated
+from astropulse._generated.models.application_deletion_response import ApplicationDeletionResponse
+from astropulse._generated.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.astropulse.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = astropulse._generated.Configuration(
+    host = "https://api.astropulse.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = astropulse._generated.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with astropulse._generated.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = astropulse._generated.ApplicationsApi(api_client)
+    app_name = 'app_name_example' # str | Application name
+
+    try:
+        # Preview an application's deletion
+        api_response = api_instance.preview_application_deletion(app_name)
+        print("The response of ApplicationsApi->preview_application_deletion:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApplicationsApi->preview_application_deletion: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **app_name** | **str**| Application name | 
+
+### Return type
+
+[**ApplicationDeletionResponse**](ApplicationDeletionResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Nothing was deleted; data.dryRun lists what the delete would leave on the cluster |  -  |
+**403** | forbidden to preview the delete. Only an organization admin or owner can delete the application |  -  |
+**404** | application not found |  -  |
+**500** | unable to read the application |  -  |
 **503** | Service temporarily unavailable; retry after the Retry-After interval |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -1136,6 +1422,105 @@ Name | Type | Description  | Notes
 **429** | Too Many Requests |  -  |
 **500** | Internal Server Error |  -  |
 **503** | Service Unavailable |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **rerun_application**
+> DeployValidationResultResponse rerun_application(app_name, dry_run=dry_run, application_rerun_request=application_rerun_request)
+
+Run the application's spec again
+
+Starts a new run of the spec the application's newest version was applied with, for a source type whose versions are runs, such as a training run: a new version, even though the spec is unchanged. The platform reads the spec itself, so nothing changes between reading it and running it. dryRun=true checks the run against its cluster, as an apply's dry run does, and starts nothing. A repeat of the same rerun, by its operationId or, without one, of the same version, answers the run it started.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import astropulse._generated
+from astropulse._generated.models.application_rerun_request import ApplicationRerunRequest
+from astropulse._generated.models.deploy_validation_result_response import DeployValidationResultResponse
+from astropulse._generated.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.astropulse.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = astropulse._generated.Configuration(
+    host = "https://api.astropulse.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = astropulse._generated.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with astropulse._generated.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = astropulse._generated.ApplicationsApi(api_client)
+    app_name = 'app_name_example' # str | Application name
+    dry_run = False # bool | Check the run against its cluster without starting it (optional) (default to False)
+    application_rerun_request = astropulse._generated.ApplicationRerunRequest() # ApplicationRerunRequest | Rerun options (optional)
+
+    try:
+        # Run the application's spec again
+        api_response = api_instance.rerun_application(app_name, dry_run=dry_run, application_rerun_request=application_rerun_request)
+        print("The response of ApplicationsApi->rerun_application:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApplicationsApi->rerun_application: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **app_name** | **str**| Application name | 
+ **dry_run** | **bool**| Check the run against its cluster without starting it | [optional] [default to False]
+ **application_rerun_request** | [**ApplicationRerunRequest**](ApplicationRerunRequest.md)| Rerun options | [optional] 
+
+### Return type
+
+[**DeployValidationResultResponse**](DeployValidationResultResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Dry run: the run would start as checked |  -  |
+**202** | Rerun accepted; the new run&#39;s version is being deployed. A repeat of the same rerun answers the run it started, and nothing changes |  -  |
+**400** | Invalid application name or request body |  -  |
+**401** | Missing or invalid API key |  -  |
+**402** | Feature not available in current plan |  -  |
+**403** | Insufficient permissions |  -  |
+**404** | Application not found |  -  |
+**409** | The newest run has not finished, the application&#39;s source does not run to an end, its newest version kept no spec, or another change to the application is in progress |  -  |
+**500** | Internal server error |  -  |
+**503** | Service temporarily unavailable; retry after the Retry-After interval |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1421,7 +1806,7 @@ Name | Type | Description  | Notes
 **402** | Feature not available in current plan |  -  |
 **403** | Not authorized to roll back this application |  -  |
 **404** | Application or organization not found |  -  |
-**409** | Operation in progress, application pinned, or target can no longer be rolled back to |  -  |
+**409** | Another change to the application, to an application it serves from or to an add-on it needs is in progress, application pinned, target can no longer be rolled back to, or an application whose source is never rolled back |  -  |
 **500** | Internal server error |  -  |
 **503** | Deployment engine temporarily unavailable |  -  |
 
@@ -1516,7 +1901,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**101** | Switching Protocols - WebSocket connection established |  -  |
+**101** | Switching Protocols - WebSocket connection established; every message on it is a StreamMessage |  -  |
 **200** | Ticket request: a single-use ticket for this stream, valid for at most 30 seconds |  -  |
 **400** | Invalid application ID, query parameters, or WebSocket upgrade failed |  -  |
 **401** | Missing or invalid API key |  -  |
@@ -1634,7 +2019,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**101** | Switching Protocols - WebSocket connection established |  -  |
+**101** | Switching Protocols - WebSocket connection established; every message on it is a StreamMessage |  -  |
 **200** | Ticket request: a single-use ticket for this stream, valid for at most 30 seconds |  -  |
 **400** | Invalid application ID, query parameters, or WebSocket upgrade failed |  -  |
 **401** | Missing or invalid API key |  -  |
@@ -1731,7 +2116,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**101** | Switching protocols — WebSocket connection established |  -  |
+**101** | Switching Protocols - WebSocket connection established; every message on it is a StreamMessage |  -  |
 **200** | Ticket request: a single-use ticket for this stream, valid for at most 30 seconds |  -  |
 **401** | Missing or invalid authorization token |  -  |
 **403** | The caller may not open this stream, or the browser origin is not allowed |  -  |

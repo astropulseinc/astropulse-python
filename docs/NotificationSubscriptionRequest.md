@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**channels** | [**List[NotificationChannelType]**](NotificationChannelType.md) | The channels to deliver notifications on the topic through; at least one. | [optional] 
-**enabled** | **bool** | Whether notifications on the topic are delivered. | [optional] 
-**topic** | [**NotificationTopic**](NotificationTopic.md) | The notification topic. | [optional] 
+**channels** | [**List[NotificationChannelType]**](NotificationChannelType.md) | channels is the channels to deliver notifications on the topic through; at least one. | [optional] 
+**enabled** | **bool** | enabled says whether notifications on the topic are delivered. | [optional] 
+**topic** | [**NotificationTopic**](NotificationTopic.md) | topic is the notification topic. | [optional] 
 
 ## Example
 

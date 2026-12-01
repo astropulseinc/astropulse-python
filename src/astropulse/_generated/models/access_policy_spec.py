@@ -23,9 +23,9 @@ class AccessPolicySpec(BaseModel):
     """
     AccessPolicySpec
     """ # noqa: E501
-    allowed_origins: Optional[List[StrictStr]] = Field(default=None, description="Websites whose pages may call endpoints that use this policy from a browser, each as an origin such as https://app.example.com. Empty means no browser access from other sites.", alias="allowedOrigins")
-    api_keys: Optional[AccessPolicyAPIKeys] = Field(default=None, alias="apiKeys")
-    jwt: Optional[AccessPolicyJWT] = None
+    allowed_origins: Optional[List[StrictStr]] = Field(default=None, description="allowedOrigins lists the websites whose pages may call endpoints that use this policy from a browser, each as an origin such as https://app.example.com. Empty means no browser access from other sites.", alias="allowedOrigins")
+    api_keys: Optional[AccessPolicyAPIKeys] = Field(default=None, description="apiKeys accepts callers that present an API key. Set this or jwt.", alias="apiKeys")
+    jwt: Optional[AccessPolicyJWT] = Field(default=None, description="jwt accepts tokens from your identity provider. Set this or apiKeys.")
     __properties: ClassVar[List[str]] = ["allowedOrigins", "apiKeys", "jwt"]
 
     model_config = ConfigDict(

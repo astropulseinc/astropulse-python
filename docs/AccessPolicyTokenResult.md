@@ -5,12 +5,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**accepted** | **bool** |  | [optional] 
-**message** | **str** | Explains the reason in words. | [optional] 
-**notice** | [**Notice**](Notice.md) | Says what happened and the one thing to do, for a refusal that has a next step. | [optional] 
-**reason** | [**AccessPolicyTokenRejection**](AccessPolicyTokenRejection.md) | Why the token was refused; empty when it was accepted. | [optional] 
-**response_body** | **str** | The plain-text body of that answer, word for word. | [optional] 
-**response_status** | **int** | The HTTP status an endpoint using the policy answers a request carrying this token with: 401 or 403. Omitted when the token is accepted, or when the identity provider&#39;s key set could not be read. | [optional] 
+**accepted** | **bool** | accepted is true when an endpoint under the policy would accept the token. | [optional] 
+**message** | **str** | message explains the reason in words. | [optional] 
+**notice** | [**Notice**](Notice.md) | notice says what happened and the one thing to do, for a refusal that has a next step. | [optional] 
+**reason** | [**AccessPolicyTokenRejection**](AccessPolicyTokenRejection.md) | reason is why the token was refused; empty when it was accepted. | [optional] 
+**response_body** | **str** | responseBody is the plain-text body of that answer, word for word. | [optional] 
+**response_status** | **int** | responseStatus is the HTTP status an endpoint using the policy answers a request carrying this token with: 401 or 403. Omitted when the token is accepted, or when the identity provider&#39;s key set could not be read. | [optional] 
 
 ## Example
 

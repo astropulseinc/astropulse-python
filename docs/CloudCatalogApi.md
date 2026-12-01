@@ -4,6 +4,7 @@ All URIs are relative to *https://api.astropulse.io*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**estimate_cluster_infrastructure**](CloudCatalogApi.md#estimate_cluster_infrastructure) | **POST** /api/v1/providers/{providerId}/regions/{regionId}/infrastructure | Estimate what a new cluster gets around it, at your own rates
 [**get_cluster_infrastructure_estimate**](CloudCatalogApi.md#get_cluster_infrastructure_estimate) | **GET** /api/v1/providers/{providerId}/regions/{regionId}/infrastructure | Get what a new cluster gets around it, at list price
 [**get_machine_type**](CloudCatalogApi.md#get_machine_type) | **GET** /api/v1/providers/{providerId}/regions/{regionId}/machinetypes/{machinetypeId} | Get machine type details
 [**list_machine_types**](CloudCatalogApi.md#list_machine_types) | **GET** /api/v1/providers/{providerId}/regions/{regionId}/machinetypes | List available machine types
@@ -11,8 +12,105 @@ Method | HTTP request | Description
 [**list_provider_regions**](CloudCatalogApi.md#list_provider_regions) | **GET** /api/v1/providers/{providerId}/regions | List available regions for a provider
 [**list_providers**](CloudCatalogApi.md#list_providers) | **GET** /api/v1/providers | List supported providers
 [**list_region_accelerators**](CloudCatalogApi.md#list_region_accelerators) | **GET** /api/v1/providers/{providerId}/regions/{regionId}/accelerators | List distinct accelerators available in a region
+[**list_region_default_zones**](CloudCatalogApi.md#list_region_default_zones) | **GET** /api/v1/providers/{providerId}/regions/{regionId}/defaultzones | List a region&#39;s default node group zones
 [**list_region_zones**](CloudCatalogApi.md#list_region_zones) | **GET** /api/v1/providers/{providerId}/regions/{regionId}/zones | List available zones for a region
 
+
+# **estimate_cluster_infrastructure**
+> ClusterInfrastructureEstimateResponse estimate_cluster_infrastructure(provider_id, region_id, cluster_infrastructure_estimate_request)
+
+Estimate what a new cluster gets around it, at your own rates
+
+The charges outside a new cluster's nodes, as getClusterInfrastructureEstimate returns them, with the control plane priced at your price sheet's clusterManagementHour. Every other charge keeps its published price. Changes nothing.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import astropulse._generated
+from astropulse._generated.models.cluster_infrastructure_estimate_request import ClusterInfrastructureEstimateRequest
+from astropulse._generated.models.cluster_infrastructure_estimate_response import ClusterInfrastructureEstimateResponse
+from astropulse._generated.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.astropulse.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = astropulse._generated.Configuration(
+    host = "https://api.astropulse.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = astropulse._generated.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with astropulse._generated.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = astropulse._generated.CloudCatalogApi(api_client)
+    provider_id = 'provider_id_example' # str | Provider ID (e.g., aws, gcp, azure)
+    region_id = 'region_id_example' # str | Region ID
+    cluster_infrastructure_estimate_request = astropulse._generated.ClusterInfrastructureEstimateRequest() # ClusterInfrastructureEstimateRequest | The cluster and your price sheet
+
+    try:
+        # Estimate what a new cluster gets around it, at your own rates
+        api_response = api_instance.estimate_cluster_infrastructure(provider_id, region_id, cluster_infrastructure_estimate_request)
+        print("The response of CloudCatalogApi->estimate_cluster_infrastructure:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling CloudCatalogApi->estimate_cluster_infrastructure: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **provider_id** | **str**| Provider ID (e.g., aws, gcp, azure) | 
+ **region_id** | **str**| Region ID | 
+ **cluster_infrastructure_estimate_request** | [**ClusterInfrastructureEstimateRequest**](ClusterInfrastructureEstimateRequest.md)| The cluster and your price sheet | 
+
+### Return type
+
+[**ClusterInfrastructureEstimateResponse**](ClusterInfrastructureEstimateResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The charges and their prices |  -  |
+**400** | Invalid provider, region, provisioner, choice or price sheet |  -  |
+**401** | Missing or invalid API key |  -  |
+**403** | User does not have permission to view prices |  -  |
+**404** | Provider or region not found |  -  |
+**429** | Rate limit exceeded |  -  |
+**500** | Internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_cluster_infrastructure_estimate**
 > ClusterInfrastructureEstimateResponse get_cluster_infrastructure_estimate(provider_id, region_id, provisioner, compute_mode=compute_mode, private_cluster=private_cluster, existing_network=existing_network)
@@ -695,6 +793,99 @@ Name | Type | Description  | Notes
 **400** | Invalid provider ID or region |  -  |
 **401** | Missing or invalid API key |  -  |
 **403** | User does not have permission to view machine types |  -  |
+**404** | Provider or region not found |  -  |
+**429** | Rate limit exceeded |  -  |
+**500** | Internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **list_region_default_zones**
+> StringListResponse list_region_default_zones(provider_id, region_id)
+
+List a region's default node group zones
+
+The zones a new cluster's node group is placed in when it names no availabilityZones. Empty on Azure, which chooses where a node group without zones runs.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import astropulse._generated
+from astropulse._generated.models.string_list_response import StringListResponse
+from astropulse._generated.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.astropulse.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = astropulse._generated.Configuration(
+    host = "https://api.astropulse.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = astropulse._generated.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with astropulse._generated.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = astropulse._generated.CloudCatalogApi(api_client)
+    provider_id = 'provider_id_example' # str | Provider ID (e.g., aws, gcp, azure)
+    region_id = 'region_id_example' # str | Region ID
+
+    try:
+        # List a region's default node group zones
+        api_response = api_instance.list_region_default_zones(provider_id, region_id)
+        print("The response of CloudCatalogApi->list_region_default_zones:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling CloudCatalogApi->list_region_default_zones: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **provider_id** | **str**| Provider ID (e.g., aws, gcp, azure) | 
+ **region_id** | **str**| Region ID | 
+
+### Return type
+
+[**StringListResponse**](StringListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The zones a node group gets by default |  -  |
+**400** | Invalid provider ID or region |  -  |
+**401** | Missing or invalid API key |  -  |
+**403** | User does not have permission to view zones |  -  |
 **404** | Provider or region not found |  -  |
 **429** | Rate limit exceeded |  -  |
 **500** | Internal server error |  -  |

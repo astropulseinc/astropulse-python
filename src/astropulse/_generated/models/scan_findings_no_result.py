@@ -24,11 +24,11 @@ class ScanFindingsNoResult(BaseModel):
     """
     ScanFindingsNoResult
     """ # noqa: E501
-    label: Optional[StrictStr] = Field(default=None, description="A few words for a table cell or a badge.")
-    message: Optional[StrictStr] = Field(default=None, description="One or two sentences saying why there is no result and what to change.")
-    notice: Optional[Notice] = Field(default=None, description="Set when a result is overdue (`ScanOverdue`), with the step that gets it scanned.")
-    owner: Optional[ScanFindingOwner] = Field(default=None, description="The application or add-on.")
-    reason: Optional[ScanFindingsNoResultReason] = Field(default=None, description="Why there is no result.")
+    label: Optional[StrictStr] = Field(default=None, description="label is a short name for the reason.")
+    message: Optional[StrictStr] = Field(default=None, description="message is one or two sentences on why there is no result and what to change.")
+    notice: Optional[Notice] = Field(default=None, description="notice is the step that gets the result, with code `ScanOverdue`; present only when the result is overdue.")
+    owner: Optional[ScanFindingOwner] = Field(default=None, description="owner is the application or add-on with no result.")
+    reason: Optional[ScanFindingsNoResultReason] = Field(default=None, description="reason is why there is no result.")
     __properties: ClassVar[List[str]] = ["label", "message", "notice", "owner", "reason"]
 
     model_config = ConfigDict(

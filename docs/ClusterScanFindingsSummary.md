@@ -5,14 +5,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**age_seconds** | **int** | Computed at read time from ReportedAt: how long ago the scan completed. | [optional] 
-**cluster_name** | **str** |  | [optional] 
-**no_result** | [**List[ScanFindingsNoResult]**](ScanFindingsNoResult.md) | Lists every application and installed add-on on the cluster that has no scan result, with the reason for each. | [optional] 
-**notes** | **List[str]** | Plain sentences about what these results leave out, such as findings left out by platform policy. Absent when there is nothing to say. | [optional] 
-**received_at** | **str** | When AstroPulse ingested this snapshot. | [optional] 
-**reported_at** | **str** | When the scan completed. | [optional] 
-**unscanned_images** | [**List[ScanFindingsUnscannedImages]**](ScanFindingsUnscannedImages.md) | The images the scanner could not scan, grouped by reason. Absent when every scan left a result. | [optional] 
-**workloads** | [**List[WorkloadScanFinding]**](WorkloadScanFinding.md) |  | [optional] 
+**age_seconds** | **int** | ageSeconds is how long ago the scan completed, in seconds, as of this read; absent when there are no results. | [optional] 
+**cluster_name** | **str** | clusterName is the cluster the results are for. | [optional] 
+**no_result** | [**List[ScanFindingsNoResult]**](ScanFindingsNoResult.md) | noResult lists each application and installed add-on on the cluster with no scan result, with the reason; absent when there are no results. | [optional] 
+**notes** | **List[str]** | notes are sentences on what the results leave out, such as findings a platform policy excludes; absent when there is nothing to say. | [optional] 
+**notice** | [**Notice**](Notice.md) | notice says why the cluster has no results and what to do, with code &#x60;ScannerNotInstalled&#x60;, &#x60;NothingToScan&#x60;, &#x60;ImagesNotScannable&#x60;, &#x60;ScanPending&#x60; or &#x60;ScanOverdue&#x60;; absent when there are results. | [optional] 
+**received_at** | **str** | receivedAt is when AstroPulse received the results; absent when there are no results. | [optional] 
+**reported_at** | **str** | reportedAt is when the scan completed; absent when there are no results. | [optional] 
+**unscanned_images** | [**List[ScanFindingsUnscannedImages]**](ScanFindingsUnscannedImages.md) | unscannedImages are the images that could not be scanned, grouped by reason; absent when every image was scanned. | [optional] 
+**workloads** | [**List[WorkloadScanFinding]**](WorkloadScanFinding.md) | workloads are the scanned workloads with their severity counts; absent when there are no results. | [optional] 
 
 ## Example
 

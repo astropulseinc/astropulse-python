@@ -22,7 +22,7 @@ class ResourceRequirement(BaseModel):
     """
     ResourceRequirement
     """ # noqa: E501
-    memory: MemResources = Field(description="The memory the application may use, as a minimum and a maximum. Default unit is Gi.")
+    memory: MemResources = Field(description="memory is the memory the application may use, as a minimum and a maximum. Default unit is Gi.")
     __properties: ClassVar[List[str]] = ["memory"]
 
     model_config = ConfigDict(

@@ -18,6 +18,7 @@ from astropulse._generated.models.eks_update_spec import EKSUpdateSpec
 from astropulse._generated.models.gke_update_spec import GKEUpdateSpec
 from astropulse._generated.models.self_hosted_update_spec import SelfHostedUpdateSpec
 from astropulse._generated.models.update_config import UpdateConfig
+from astropulse._generated.models.update_managed_addons import UpdateManagedAddons
 from astropulse._generated.models.update_node_group import UpdateNodeGroup
 from typing import Optional, Set
 from typing_extensions import Self
@@ -31,12 +32,13 @@ class UpdateClusterSpec(BaseModel):
     eks: Optional[EKSUpdateSpec] = Field(default=None, description="Provider-specific update configurations (optional, at most one should be set matching your cluster's provisioner) EKS is the specification for eks-specific updates (optional, for eks clusters only)")
     gke: Optional[GKEUpdateSpec] = Field(default=None, description="The specification for gke-specific updates (optional, for gke clusters only)")
     kubernetes_version: Optional[StrictStr] = Field(default=None, description="The target Kubernetes version (optional). For upgrade: must be at most 1 minor version above current. For rollback: set allowDowngrade=true in updateConfig.", alias="kubernetesVersion")
+    managed_addons: Optional[UpdateManagedAddons] = Field(default=None, description="Moves the named cloud-managed add-ons to the default version for the cluster's current Kubernetes version, with no Kubernetes upgrade (optional). Not allowed with `kubernetesVersion`, which already updates every add-on.", alias="managedAddons")
     node_groups: Optional[List[UpdateNodeGroup]] = Field(default=None, description="Specifies node groups to update (optional). Each entry patches an existing node group by name. Omitted fields are merged from the stored cluster definition — no need to repeat unchanged values.", alias="nodeGroups")
     remove_node_groups: Optional[List[StrictStr]] = Field(default=None, description="Names the node groups to remove from the cluster (optional). Each group's nodes are drained, then the group is deleted.", alias="removeNodeGroups")
     self_hosted: Optional[SelfHostedUpdateSpec] = Field(default=None, description="The specification for selfHosted cluster updates (optional, for selfHosted clusters only)", alias="selfHosted")
     tags: Optional[Dict[str, StrictStr]] = Field(default=None, description="Replace the cluster's cloud tags (labels on GKE) with this set, following its provider's create rule; omitted keeps them and an empty map removes them. Tags AstroPulse and the cloud write are kept, and self-hosted clusters take none.")
     update_config: Optional[UpdateConfig] = Field(default=None, description="Provides safety and rollback controls for the update operation (optional).", alias="updateConfig")
-    __properties: ClassVar[List[str]] = ["aks", "eks", "gke", "kubernetesVersion", "nodeGroups", "removeNodeGroups", "selfHosted", "tags", "updateConfig"]
+    __properties: ClassVar[List[str]] = ["aks", "eks", "gke", "kubernetesVersion", "managedAddons", "nodeGroups", "removeNodeGroups", "selfHosted", "tags", "updateConfig"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +88,9 @@ class UpdateClusterSpec(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of gke
         if self.gke:
             _dict['gke'] = self.gke.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of managed_addons
+        if self.managed_addons:
+            _dict['managedAddons'] = self.managed_addons.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in node_groups (list)
         _items = []
         if self.node_groups:
@@ -115,6 +120,7 @@ class UpdateClusterSpec(BaseModel):
             "eks": EKSUpdateSpec.from_dict(obj["eks"]) if obj.get("eks") is not None else None,
             "gke": GKEUpdateSpec.from_dict(obj["gke"]) if obj.get("gke") is not None else None,
             "kubernetesVersion": obj.get("kubernetesVersion"),
+            "managedAddons": UpdateManagedAddons.from_dict(obj["managedAddons"]) if obj.get("managedAddons") is not None else None,
             "nodeGroups": [UpdateNodeGroup.from_dict(_item) for _item in obj["nodeGroups"]] if obj.get("nodeGroups") is not None else None,
             "removeNodeGroups": obj.get("removeNodeGroups"),
             "selfHosted": SelfHostedUpdateSpec.from_dict(obj["selfHosted"]) if obj.get("selfHosted") is not None else None,

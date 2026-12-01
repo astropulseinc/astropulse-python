@@ -22,8 +22,8 @@ class EndpointOrigin(BaseModel):
     """
     EndpointOrigin
     """ # noqa: E501
-    origin: Optional[StrictStr] = Field(default=None, description="The site, such as https://app.example.com.")
-    source: Optional[EndpointOriginSource] = Field(default=None, description="Why the site may call the endpoint.")
+    origin: Optional[StrictStr] = Field(default=None, description="origin is the site, such as https://app.example.com.")
+    source: Optional[EndpointOriginSource] = Field(default=None, description="source is why the site may call the endpoint.")
     __properties: ClassVar[List[str]] = ["origin", "source"]
 
     model_config = ConfigDict(

@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**container_count** | **int** | How many containers in this workload run this image. Blast radius, never a multiplier on Counts. | [optional] 
-**counts** | [**ScanFindingsSeverityCounts**](ScanFindingsSeverityCounts.md) | The distinct findings in this image, deduplicated by vulnerability, package, and installed version. | [optional] 
-**fixable** | **int** | How many of Counts have a published fixed version — the difference between \&quot;bump the tag\&quot; and \&quot;accept or replace\&quot;. | [optional] 
-**image** | **str** | The repository and tag or digest to update when remediating a finding. | [optional] 
+**container_count** | **int** | containerCount is how many containers in the workload run the image; the image&#39;s &#x60;counts&#x60; are not multiplied by it. | [optional] 
+**counts** | [**ScanFindingsSeverityCounts**](ScanFindingsSeverityCounts.md) | counts are the vulnerabilities in the image by severity, each vulnerability, package and installed version counted once. | [optional] 
+**fixable** | **int** | fixable is how many of the vulnerabilities in &#x60;counts&#x60; have a fixed version available. | [optional] 
+**image** | **str** | image is the image reference, with its tag or digest. | [optional] 
 
 ## Example
 

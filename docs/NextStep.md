@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**var_field** | **str** | The field of the operation&#39;s request spec that the step changes, as a dotted path such as source.training.resources.memory, the way a refusal names a field. Omitted when the step changes no single field. | [optional] 
 **label** | **str** | Says the step in a few words, at most 40 characters. | [optional] 
 **operation** | [**NoticeOperation**](NoticeOperation.md) | The operationId of the API operation that takes the step; absent when the step is not an API call. | [optional] 
 **params** | **Dict[str, str]** | The operation&#39;s path and query parameters, by name. | [optional] 

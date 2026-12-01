@@ -23,9 +23,9 @@ class NotificationSubscriptionRequest(BaseModel):
     """
     NotificationSubscriptionRequest
     """ # noqa: E501
-    channels: Optional[List[NotificationChannelType]] = Field(default=None, description="The channels to deliver notifications on the topic through; at least one.")
-    enabled: Optional[StrictBool] = Field(default=None, description="Whether notifications on the topic are delivered.")
-    topic: Optional[NotificationTopic] = Field(default=None, description="The notification topic.")
+    channels: Optional[List[NotificationChannelType]] = Field(default=None, description="channels is the channels to deliver notifications on the topic through; at least one.")
+    enabled: Optional[StrictBool] = Field(default=None, description="enabled says whether notifications on the topic are delivered.")
+    topic: Optional[NotificationTopic] = Field(default=None, description="topic is the notification topic.")
     __properties: ClassVar[List[str]] = ["channels", "enabled", "topic"]
 
     model_config = ConfigDict(

@@ -5,12 +5,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**display_name** | **str** | The capability&#39;s name as people read it (e.g. \&quot;cost reporting\&quot;). | [optional] 
-**idle** | **bool** | True when the capability is ready and has nothing on the cluster to check yet; the message says what is missing. | [optional] 
-**message** | **str** | One complete sentence saying what the state means for this capability on this cluster. | [optional] 
-**name** | **str** | The capability&#39;s identifier (e.g. \&quot;health-v1\&quot;). | [optional] 
-**state** | [**AgentCapabilityState**](AgentCapabilityState.md) | The capability&#39;s state. A capability that is running and has no data to report yet is reported as Starting, with &#x60;waiting&#x60; set. | [optional] 
-**waiting** | **bool** | True when the capability is running and is waiting for its first data. Nothing is wrong with it; the message says what it waits for. | [optional] 
+**display_name** | **str** | displayName is the capability&#39;s name as people read it (e.g. \&quot;cost reporting\&quot;). | [optional] 
+**idle** | **bool** | idle is true when the capability is ready and has nothing on the cluster to check yet; the message says what is missing. | [optional] 
+**message** | **str** | message is one complete sentence saying what the state means for this capability on this cluster. | [optional] 
+**name** | **str** | name is the capability&#39;s identifier (e.g. \&quot;health-v1\&quot;). | [optional] 
+**state** | [**AgentCapabilityState**](AgentCapabilityState.md) | state is the capability&#39;s state. A capability that is running and has no data to report yet is reported as Starting, with &#x60;waiting&#x60; set. | [optional] 
+**waiting** | **bool** | waiting is true when the capability is running and is waiting for its first data. Nothing is wrong with it; the message says what it waits for. | [optional] 
 
 ## Example
 

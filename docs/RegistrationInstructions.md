@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**message** | **str** | A human-readable instruction for the user. | [optional] 
-**script_content** | **str** | The setup script content. | [optional] 
-**url** | **str** | The setup URL for completing registration. | [optional] 
+**message** | **str** | message is a human-readable instruction for the user. | [optional] 
+**script_content** | **str** | scriptContent is the setup script content. | [optional] 
+**url** | **str** | url is the setup URL for completing registration. | [optional] 
 
 ## Example
 

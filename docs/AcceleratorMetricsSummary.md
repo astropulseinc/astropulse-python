@@ -5,22 +5,22 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**devices** | **float** | The range-wide figures, each weighted by window length and each resting only on the windows that carried it. | [optional] 
-**hardware_slowdown_fraction** | **float** | The mean fraction (0..1) of the range the hardware slowed a device, for a power brake or a fault. | [optional] 
-**measured_seconds** | **float** | How much of the requested range had stored windows behind it. | [optional] 
-**memory_total_bytes** | **float** |  | [optional] 
-**memory_used_bytes** | **float** |  | [optional] 
-**power_cap_fraction** | **float** | The mean fraction (0..1) of the range a device was slowed to stay under its power limit. | [optional] 
-**power_watts** | **float** |  | [optional] 
-**sm_occupancy** | **float** |  | [optional] 
-**source** | **str** | The exporter they were read from, as on AcceleratorMetrics. | [optional] 
-**temperature_celsius** | **float** |  | [optional] 
-**thermal_fraction** | **float** | The mean fraction (0..1) of the range a device was slowed because it ran too hot. | [optional] 
-**throttle_cause** | **str** | Says in a few words what slowed the devices: \&quot;Power limit\&quot;, which is normal under sustained full load, \&quot;Too hot\&quot; or \&quot;Hardware slowdown\&quot;. Empty when nothing did or the cause is unknown. | [optional] 
-**throttled_fraction** | **float** |  | [optional] 
-**utilization** | **float** |  | [optional] 
-**vendor** | [**AcceleratorVendor**](AcceleratorVendor.md) | The maker of the accelerators these numbers came from; absent when the catalog does not define it. | [optional] 
-**xid_errors** | **float** | The TOTAL across the range, not a mean: a fault is an event that happened, not a level that held. | [optional] 
+**devices** | **float** | devices is the mean number of devices the application held over the range. | [optional] 
+**hardware_slowdown_fraction** | **float** | hardwareSlowdownFraction is the mean fraction (0..1) of the range the hardware slowed a device, for a power brake or a fault. | [optional] 
+**measured_seconds** | **float** | measuredSeconds is how much of the requested range had stored windows behind it. | [optional] 
+**memory_total_bytes** | **float** | memoryTotalBytes is the devices&#39; total memory, summed across them. | [optional] 
+**memory_used_bytes** | **float** | memoryUsedBytes is the mean device memory held, summed across the devices. | [optional] 
+**power_cap_fraction** | **float** | powerCapFraction is the mean fraction (0..1) of the range a device was slowed to stay under its power limit. | [optional] 
+**power_watts** | **float** | powerWatts is the mean board power draw, summed across the devices. | [optional] 
+**sm_occupancy** | **float** | smOccupancy is the mean fraction (0..1) of resident warp slots in use over the range. | [optional] 
+**source** | **str** | source is the exporter they were read from, as on AcceleratorMetrics. | [optional] 
+**temperature_celsius** | **float** | temperatureCelsius is the mean device temperature, averaged across them. | [optional] 
+**thermal_fraction** | **float** | thermalFraction is the mean fraction (0..1) of the range a device was slowed because it ran too hot. | [optional] 
+**throttle_cause** | **str** | throttleCause says in a few words what slowed the devices: \&quot;Power limit\&quot;, which is normal under sustained full load, \&quot;Too hot\&quot; or \&quot;Hardware slowdown\&quot;. Empty when nothing did or the cause is unknown. | [optional] 
+**throttled_fraction** | **float** | throttledFraction is the mean fraction (0..1) of the range a device ran slower for any reason. | [optional] 
+**utilization** | **float** | utilization is the mean fraction (0..1) of the range the devices were executing any kernel. | [optional] 
+**vendor** | [**AcceleratorVendor**](AcceleratorVendor.md) | vendor is the maker of the accelerators these numbers came from; absent when the catalog does not define it. | [optional] 
+**xid_errors** | **float** | xidErrors is how many XID faults the devices reported across the range, in total. | [optional] 
 
 ## Example
 

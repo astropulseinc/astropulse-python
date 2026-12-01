@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **gateway** | [**GatewayAddonConfiguration**](GatewayAddonConfiguration.md) | Configures the gateway add-on. | [optional] 
 **karpenter** | [**KarpenterAddonConfiguration**](KarpenterAddonConfiguration.md) | Configures the Node Autoscaling add-on. | [optional] 
 **model_serving** | [**ModelServingAddonConfiguration**](ModelServingAddonConfiguration.md) | Configures the model-serving add-on. | [optional] 
+**model_training** | [**ModelTrainingAddonConfiguration**](ModelTrainingAddonConfiguration.md) | Configures the model-training add-on. | [optional] 
 **nginx** | [**NginxAddonConfiguration**](NginxAddonConfiguration.md) | Configures the nginx-ingress add-on. | [optional] 
 **resources** | [**AddonResourceRequirements**](AddonResourceRequirements.md) | CPU and memory for the add-on&#39;s main component; change them only if it runs out of memory or the cluster is small. Settings left out keep their current value, and &#x60;{}&#x60; returns to AstroPulse&#39;s sizing. | [optional] 
 **vulnerability_scanning** | [**VulnerabilityScanningAddonConfiguration**](VulnerabilityScanningAddonConfiguration.md) | Configures the vulnerability-scanning add-on. | [optional] 

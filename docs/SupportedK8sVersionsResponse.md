@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **error** | [**Failure**](Failure.md) | Contains any error message if the request failed | [optional] 
 **limited_by** | [**VersionFloorSource**](VersionFloorSource.md) | What sets the oldest supported version. | [optional] 
 **minimum_version** | **str** | The oldest Kubernetes minor series in supportedVersions, for example \&quot;1.34\&quot;. It summarises the list and does not replace it: a newer version is supported only if it appears in supportedVersions. | [optional] 
+**support_windows** | [**List[K8sVersionSupportWindow]**](K8sVersionSupportWindow.md) | The support dates the provider publishes for each Kubernetes minor version (EKS only); absent when it publishes none. | [optional] 
 **supported_versions** | **List[str]** | A list of supported K8s versions in semver format | [optional] 
 **upgrade_paths** | [**List[K8sUpgradePath]**](K8sUpgradePath.md) | Contains available upgrade paths from current version | [optional] 
 

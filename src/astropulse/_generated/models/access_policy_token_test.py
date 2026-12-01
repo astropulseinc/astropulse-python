@@ -21,7 +21,7 @@ class AccessPolicyTokenTest(BaseModel):
     """
     AccessPolicyTokenTest
     """ # noqa: E501
-    token: StrictStr = Field(description="The JWT, with or without the Bearer prefix.")
+    token: StrictStr = Field(description="token is the JWT, with or without the Bearer prefix.")
     __properties: ClassVar[List[str]] = ["token"]
 
     model_config = ConfigDict(

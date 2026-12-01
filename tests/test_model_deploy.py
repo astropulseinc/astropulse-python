@@ -55,7 +55,11 @@ def test_the_body_is_the_manifest_the_platform_documents() -> None:
                 "type": "Model",
                 "model": {
                     "uri": "hf://Qwen/Qwen3-8B",
-                    "resources": {"accelerator": {"gpu": {"model": "l4", "countPerReplica": 1}}},
+                    "resources": {
+                        "accelerator": {
+                            "gpu": {"model": "l4", "countPerReplica": 1, "vendor": "nvidia"},
+                        },
+                    },
                     "scaling": {"minReplicas": 1, "maxReplicas": 4},
                 },
             },

@@ -24,17 +24,17 @@ class MetricsSeriesPoint(BaseModel):
     """
     MetricsSeriesPoint
     """ # noqa: E501
-    accelerator: Optional[AcceleratorMetrics] = Field(default=None, description="What the accelerators the application's pods hold did over the window, present only for an application actually holding a device while the accelerator-metrics add-on is installed.")
-    average_cpu_cores_used: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The CPU the application used across the window.", alias="averageCpuCoresUsed")
-    complete: Optional[StrictBool] = Field(default=None, description="False when the collector could not obtain a measurement for every workload instance it expected this window. Render as partial, never averaged in as if whole.")
-    inference: Optional[InferenceMetrics] = Field(default=None, description="What the serving runtime measured, present only for an application that serves a model.")
-    memory_working_set_bytes: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The memory it held.", alias="memoryWorkingSetBytes")
-    network_receive_bytes_per_second: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The network receive and transmit rates are absent (not zero) whenever the active source cannot observe network — never present when Source is \"metrics-api\". A zero here would render as \"this application sent no traffic,\" which looks exactly like an outage on a usage graph.", alias="networkReceiveBytesPerSecond")
-    network_transmit_bytes_per_second: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="networkTransmitBytesPerSecond")
-    queue: Optional[QueueMetrics] = Field(default=None, description="What the cluster's workload queue did with the application's replicas, present only for an application whose pods name a queue while the workload-queueing add-on is installed.")
-    source: Optional[StrictStr] = Field(default=None, description="Names which Kubernetes-native tier produced this point: kubelet-summary, metrics-api, or prometheus. Only kubelet-summary ever carries network.")
-    window_end: Optional[StrictStr] = Field(default=None, description="When it closed.", alias="windowEnd")
-    window_start: Optional[StrictStr] = Field(default=None, description="When this sample's window opened.", alias="windowStart")
+    accelerator: Optional[AcceleratorMetrics] = Field(default=None, description="accelerator is what the accelerators the application's pods hold did over the window, present only for an application actually holding a device while the accelerator-metrics add-on is installed.")
+    average_cpu_cores_used: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="averageCpuCoresUsed is the CPU the application used across the window.", alias="averageCpuCoresUsed")
+    complete: Optional[StrictBool] = Field(default=None, description="complete is false when the window is missing a measurement for some of the application's instances.")
+    inference: Optional[InferenceMetrics] = Field(default=None, description="inference is what the serving runtime measured, present only for an application that serves a model.")
+    memory_working_set_bytes: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="memoryWorkingSetBytes is the memory it held.", alias="memoryWorkingSetBytes")
+    network_receive_bytes_per_second: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="networkReceiveBytesPerSecond is the bytes received per second; present only when source is kubelet-summary, absent rather than zero otherwise.", alias="networkReceiveBytesPerSecond")
+    network_transmit_bytes_per_second: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="networkTransmitBytesPerSecond is the bytes sent per second; present only when source is kubelet-summary, absent rather than zero otherwise.", alias="networkTransmitBytesPerSecond")
+    queue: Optional[QueueMetrics] = Field(default=None, description="queue is what the cluster's workload queue did with the application's replicas, present only for an application whose pods name a queue while the workload-queueing add-on is installed.")
+    source: Optional[StrictStr] = Field(default=None, description="source is where the point was read from: kubelet-summary, metrics-api or prometheus. Only kubelet-summary measures network.")
+    window_end: Optional[StrictStr] = Field(default=None, description="windowEnd is when it closed.", alias="windowEnd")
+    window_start: Optional[StrictStr] = Field(default=None, description="windowStart is when this sample's window opened.", alias="windowStart")
     __properties: ClassVar[List[str]] = ["accelerator", "averageCpuCoresUsed", "complete", "inference", "memoryWorkingSetBytes", "networkReceiveBytesPerSecond", "networkTransmitBytesPerSecond", "queue", "source", "windowEnd", "windowStart"]
 
     model_config = ConfigDict(

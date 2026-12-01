@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**claim** | **str** |  | [optional] 
-**type** | [**AccessPolicyClaimType**](AccessPolicyClaimType.md) | How the claim is read. It defaults to List for scope and scp and to String otherwise. | [optional] 
-**values** | **List[str]** |  | [optional] 
+**claim** | **str** | claim is the claim&#39;s name; dots name a nested claim. | [optional] 
+**type** | [**AccessPolicyClaimType**](AccessPolicyClaimType.md) | type is how the claim is read. It defaults to List for scope and scp and to String otherwise. | [optional] 
+**values** | **List[str]** | values is the accepted values, 1 to 16 of them. | [optional] 
 
 ## Example
 

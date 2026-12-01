@@ -21,7 +21,7 @@ class AddonFieldCondition(BaseModel):
     """
     AddonFieldCondition
     """ # noqa: E501
-    path: Optional[StrictStr] = Field(default=None, description="The other setting's dotted path within the add-on's configuration.")
+    path: Optional[StrictStr] = Field(default=None, description="The other setting's dotted path within the same configuration.")
     values: Optional[List[StrictStr]] = Field(default=None, description="What it holds, written as in the configuration: `true` for a switch that is on, and an empty string for a setting left out with no `default`. A setting left out holds its `default`.")
     __properties: ClassVar[List[str]] = ["path", "values"]
 

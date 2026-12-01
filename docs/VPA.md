@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**enabled** | **bool** | The flag to enable or disable the vertical pod autoscaler. | 
+**enabled** | **bool** | enabled is true to adjust each replica&#39;s CPU and memory requests to its use. | 
 
 ## Example
 

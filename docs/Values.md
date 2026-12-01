@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**files** | **List[str]** | The files containing the values, used when type is &#x60;Files&#x60;; for a &#x60;Repository&#x60; source they are relative to the repository path. | [optional] 
-**object** | **object** | The values as key-value pairs, used when type is &#x60;Object&#x60;. | [optional] 
-**type** | [**HelmValueType**](HelmValueType.md) | Where the values are written. | [optional] 
+**files** | **List[str]** | files are the values files, used when &#x60;type&#x60; is &#x60;Files&#x60;; for a &#x60;Repository&#x60; source they are relative to &#x60;path&#x60;. | [optional] 
+**object** | **object** | object is the values written inline, used when &#x60;type&#x60; is &#x60;Object&#x60;. They are kept in the version history as written, so pass a secret by reference to a Kubernetes Secret the chart reads. | [optional] 
+**type** | [**HelmValueType**](HelmValueType.md) | type is where the values are written: &#x60;Files&#x60; or &#x60;Object&#x60;. | [optional] 
 
 ## Example
 

@@ -14,6 +14,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from astropulse._generated.models.application_resource_requirements import ApplicationResourceRequirements
 from astropulse._generated.models.application_source import ApplicationSource
 from astropulse._generated.models.external_access import ExternalAccess
 from astropulse._generated.models.sync_type import SyncType
@@ -28,10 +29,11 @@ class ApplicationRequest(BaseModel):
     external_access: Optional[ExternalAccess] = Field(default=None, description="How the application is reached from outside the cluster (optional). For image and model applications, omit it for an internal-only app, or set domain to a verified domain (served at <app>.<domain>) or hostname to an exact hostname under one.", alias="externalAccess")
     name: Annotated[str, Field(min_length=1, strict=True, max_length=50)] = Field(description="The application name (required, 1-50 characters, valid DNS name). Must be unique within the organization. Format: lowercase alphanumeric and hyphens.")
     namespace: Optional[Annotated[str, Field(strict=True, max_length=63)]] = Field(default=None, description="The Kubernetes namespace for deployment (optional, max 63 characters). Must be a valid Kubernetes namespace name. If omitted, a namespace named after the application instance is generated and belongs to that one application. A namespace you name here is yours: AstroPulse creates it if it does not exist, deploys into it beside whatever else lives there, and never deletes it or labels it with one application's identity -- several applications may share it. Immutable once set.")
-    profile_name: Annotated[str, Field(min_length=1, strict=True, max_length=50)] = Field(description="The application profile name (required, 1-50 characters, valid DNS name). Immutable once set — cannot be changed after application creation.", alias="profileName")
-    source: ApplicationSource = Field(description="Defines where the application artifact is fetched from (required, immutable once set). Must include a valid source type (Image, Helm, Repository, YAML or Model). The source.type presence invariant is enforced by the struct-level validateApplicationRequest in pkg/validator.")
+    profile_name: Optional[Annotated[str, Field(strict=True, max_length=50)]] = Field(default=None, description="The application profile name (1-50 characters, valid DNS name), required unless source.model.fromRun names a run, whose application's profile it then takes. Immutable once set — cannot be changed after application creation.", alias="profileName")
+    resources: Optional[ApplicationResourceRequirements] = Field(default=None, description="The CPU and memory of each replica of an image application, within its profile's minimum and maximum. Left out, each replica gets the profile's.")
+    source: ApplicationSource = Field(description="Defines where the application artifact is fetched from (required, immutable once set). source.type is required: Image, Helm, Repository, YAML, Model or Training, with its settings under the member it names, such as source.model.")
     sync_type: Optional[SyncType] = Field(default=None, description="How the application is kept in sync with its spec. Use Manual only for testing on a live cluster.", alias="syncType")
-    __properties: ClassVar[List[str]] = ["externalAccess", "name", "namespace", "profileName", "source", "syncType"]
+    __properties: ClassVar[List[str]] = ["externalAccess", "name", "namespace", "profileName", "resources", "source", "syncType"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -75,6 +77,9 @@ class ApplicationRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of external_access
         if self.external_access:
             _dict['externalAccess'] = self.external_access.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of resources
+        if self.resources:
+            _dict['resources'] = self.resources.to_dict()
         # override the default output from pydantic by calling `to_dict()` of source
         if self.source:
             _dict['source'] = self.source.to_dict()
@@ -94,6 +99,7 @@ class ApplicationRequest(BaseModel):
             "name": obj.get("name"),
             "namespace": obj.get("namespace"),
             "profileName": obj.get("profileName"),
+            "resources": ApplicationResourceRequirements.from_dict(obj["resources"]) if obj.get("resources") is not None else None,
             "source": ApplicationSource.from_dict(obj["source"]) if obj.get("source") is not None else None,
             "syncType": obj.get("syncType")
         })

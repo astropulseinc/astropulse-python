@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **scaling** | [**ModelScalingRule**](ModelScalingRule.md) | How a model&#39;s replicas would scale; absent for other source types. | [optional] 
 **target_namespace** | **str** | The namespace on the cluster the application would run in. | [optional] 
 **title** | **str** | The verdict as a headline to show. | [optional] 
+**training** | [**TrainingRunPlan**](TrainingRunPlan.md) | training is what a training run would get: the hardware, time and workspace the request sets, with what its recipe or the platform fills in for what it leaves out; absent for other source types. | [optional] 
 **unfinished_checks** | **List[str]** | Names the checks that did not finish, so they neither passed nor failed. | [optional] 
 **verdict** | [**DryRunVerdict**](DryRunVerdict.md) | How the dry run ended: Passed, Failed, or Unfinished when some checks did not finish and none failed. | [optional] 
 

@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**provider** | [**CloudProviderName**](CloudProviderName.md) | The cloud provider. | 
-**region** | **str** | The cloud provider region (required, minimum 1 character). Provider-specific format: AWS (e.g. \&quot;us-east-1\&quot;), GCP (e.g. \&quot;us-central1\&quot;), Azure (e.g. \&quot;eastus\&quot;). | 
+**provider** | [**CloudProviderName**](CloudProviderName.md) | provider is the cloud provider. | 
+**region** | **str** | region is the cloud provider region (required, minimum 1 character). Provider-specific format: AWS (e.g. \&quot;us-east-1\&quot;), GCP (e.g. \&quot;us-central1\&quot;), Azure (e.g. \&quot;eastus\&quot;). | 
 
 ## Example
 

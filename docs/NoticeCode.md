@@ -11,6 +11,10 @@
 
 * `EndpointTLSMode` (value: `'EndpointTLSMode'`)
 
+* `AddonRequirement` (value: `'AddonRequirement'`)
+
+* `AddonRequirementUnverified` (value: `'AddonRequirementUnverified'`)
+
 * `ScalingFixed` (value: `'ScalingFixed'`)
 
 * `ScalingCPUOnGPU` (value: `'ScalingCPUOnGPU'`)
@@ -29,6 +33,32 @@
 
 * `ModelCacheBelowArtifact` (value: `'ModelCacheBelowArtifact'`)
 
+* `TrainingRecipeResources` (value: `'TrainingRecipeResources'`)
+
+* `TrainingModelAboveRecipeSizes` (value: `'TrainingModelAboveRecipeSizes'`)
+
+* `TrainingWorkspaceBelowNeed` (value: `'TrainingWorkspaceBelowNeed'`)
+
+* `ImageArchitecturesUnverified` (value: `'ImageArchitecturesUnverified'`)
+
+* `ImageArchitecturesNotOnNodes` (value: `'ImageArchitecturesNotOnNodes'`)
+
+* `IntegrationNotConnected` (value: `'IntegrationNotConnected'`)
+
+* `CredentialUnreadable` (value: `'CredentialUnreadable'`)
+
+* `RepositoryReadWithoutCredential` (value: `'RepositoryReadWithoutCredential'`)
+
+* `TrainingRecipeNotReported` (value: `'TrainingRecipeNotReported'`)
+
+* `TrainingRecipeAgentOutdated` (value: `'TrainingRecipeAgentOutdated'`)
+
+* `TrainingNoRecipes` (value: `'TrainingNoRecipes'`)
+
+* `TrainingNotReady` (value: `'TrainingNotReady'`)
+
+* `TrainingRecommendedConflict` (value: `'TrainingRecommendedConflict'`)
+
 * `ClusterOperationRunning` (value: `'ClusterOperationRunning'`)
 
 * `GPUQuotaInsufficient` (value: `'GPUQuotaInsufficient'`)
@@ -40,6 +70,8 @@
 * `GPUQuotaNodeGroupLimited` (value: `'GPUQuotaNodeGroupLimited'`)
 
 * `GPUCapacityUnverified` (value: `'GPUCapacityUnverified'`)
+
+* `ImageUnverified` (value: `'ImageUnverified'`)
 
 * `ClusterOperationInProgress` (value: `'ClusterOperationInProgress'`)
 
@@ -245,6 +277,8 @@
 
 * `AddonVersionChange` (value: `'AddonVersionChange'`)
 
+* `AddonVersionChosen` (value: `'AddonVersionChosen'`)
+
 * `AddonConfigurationAdvice` (value: `'AddonConfigurationAdvice'`)
 
 * `AddonModelsRedeploy` (value: `'AddonModelsRedeploy'`)
@@ -260,6 +294,8 @@
 * `AddonFollowUp` (value: `'AddonFollowUp'`)
 
 * `AddonDependencies` (value: `'AddonDependencies'`)
+
+* `AddonSettingChange` (value: `'AddonSettingChange'`)
 
 * `ScannerRestart` (value: `'ScannerRestart'`)
 
@@ -345,11 +381,17 @@
 
 * `ApplicationLiveStateUnread` (value: `'ApplicationLiveStateUnread'`)
 
+* `ApplicationStatusLastObserved` (value: `'ApplicationStatusLastObserved'`)
+
 * `ApplicationCannotScale` (value: `'ApplicationCannotScale'`)
 
 * `ApplicationRollbackWindowUnconfirmed` (value: `'ApplicationRollbackWindowUnconfirmed'`)
 
 * `ApplicationDeleteFailed` (value: `'ApplicationDeleteFailed'`)
+
+* `ApplicationRunFailed` (value: `'ApplicationRunFailed'`)
+
+* `ApplicationRunNotStarting` (value: `'ApplicationRunNotStarting'`)
 
 * `ClientOutdated` (value: `'ClientOutdated'`)
 

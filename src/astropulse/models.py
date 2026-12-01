@@ -99,15 +99,25 @@ from ._generated.models.agent_certificate_bundle_response import AgentCertificat
 from ._generated.models.agent_certificate_signing_request import AgentCertificateSigningRequest as AgentCertificateSigningRequest
 from ._generated.models.agent_certificate_state import AgentCertificateState as AgentCertificateState
 from ._generated.models.agent_certificate_status import AgentCertificateStatus as AgentCertificateStatus
+from ._generated.models.alert_delivery import AlertDelivery as AlertDelivery
+from ._generated.models.alert_rule import AlertRule as AlertRule
+from ._generated.models.alert_rule_list_response import AlertRuleListResponse as AlertRuleListResponse
+from ._generated.models.alert_rule_request import AlertRuleRequest as AlertRuleRequest
+from ._generated.models.alert_rule_response import AlertRuleResponse as AlertRuleResponse
 from ._generated.models.app_resource import AppResource as AppResource
 from ._generated.models.application import Application as Application
+from ._generated.models.application_cancel_request import ApplicationCancelRequest as ApplicationCancelRequest
 from ._generated.models.application_container_termination import ApplicationContainerTermination as ApplicationContainerTermination
 from ._generated.models.application_cost_summary import ApplicationCostSummary as ApplicationCostSummary
 from ._generated.models.application_cost_summary_response import ApplicationCostSummaryResponse as ApplicationCostSummaryResponse
+from ._generated.models.application_delete_dry_run import ApplicationDeleteDryRun as ApplicationDeleteDryRun
+from ._generated.models.application_deletion import ApplicationDeletion as ApplicationDeletion
+from ._generated.models.application_deletion_response import ApplicationDeletionResponse as ApplicationDeletionResponse
 from ._generated.models.application_deployment import ApplicationDeployment as ApplicationDeployment
 from ._generated.models.application_deployment_response import ApplicationDeploymentResponse as ApplicationDeploymentResponse
 from ._generated.models.application_history import ApplicationHistory as ApplicationHistory
 from ._generated.models.application_history_response import ApplicationHistoryResponse as ApplicationHistoryResponse
+from ._generated.models.application_kept_resource import ApplicationKeptResource as ApplicationKeptResource
 from ._generated.models.application_list_response import ApplicationListResponse as ApplicationListResponse
 from ._generated.models.application_manifest import ApplicationManifest as ApplicationManifest
 from ._generated.models.application_metrics_allocation_item import ApplicationMetricsAllocationItem as ApplicationMetricsAllocationItem
@@ -124,6 +134,9 @@ from ._generated.models.application_profile_request import ApplicationProfileReq
 from ._generated.models.application_profile_response import ApplicationProfileResponse as ApplicationProfileResponse
 from ._generated.models.application_request import ApplicationRequest as ApplicationRequest
 from ._generated.models.application_request_response import ApplicationRequestResponse as ApplicationRequestResponse
+from ._generated.models.application_rerun_request import ApplicationRerunRequest as ApplicationRerunRequest
+from ._generated.models.application_resource_list import ApplicationResourceList as ApplicationResourceList
+from ._generated.models.application_resource_requirements import ApplicationResourceRequirements as ApplicationResourceRequirements
 from ._generated.models.application_response import ApplicationResponse as ApplicationResponse
 from ._generated.models.application_resume_plan import ApplicationResumePlan as ApplicationResumePlan
 from ._generated.models.application_resume_plan_response import ApplicationResumePlanResponse as ApplicationResumePlanResponse
@@ -135,9 +148,16 @@ from ._generated.models.application_rollback_plan import ApplicationRollbackPlan
 from ._generated.models.application_rollback_plan_response import ApplicationRollbackPlanResponse as ApplicationRollbackPlanResponse
 from ._generated.models.application_rollback_request import ApplicationRollbackRequest as ApplicationRollbackRequest
 from ._generated.models.application_rollback_state import ApplicationRollbackState as ApplicationRollbackState
+from ._generated.models.application_run_status import ApplicationRunStatus as ApplicationRunStatus
 from ._generated.models.application_source import ApplicationSource as ApplicationSource
+from ._generated.models.application_source_catalog_entry import ApplicationSourceCatalogEntry as ApplicationSourceCatalogEntry
+from ._generated.models.application_source_list import ApplicationSourceList as ApplicationSourceList
+from ._generated.models.application_source_list_response import ApplicationSourceListResponse as ApplicationSourceListResponse
+from ._generated.models.application_source_starter import ApplicationSourceStarter as ApplicationSourceStarter
+from ._generated.models.application_source_variable import ApplicationSourceVariable as ApplicationSourceVariable
 from ._generated.models.application_status import ApplicationStatus as ApplicationStatus
 from ._generated.models.application_version_entry import ApplicationVersionEntry as ApplicationVersionEntry
+from ._generated.models.application_version_run import ApplicationVersionRun as ApplicationVersionRun
 from ._generated.models.application_version_state import ApplicationVersionState as ApplicationVersionState
 from ._generated.models.apply_dry_run_action import ApplyDryRunAction as ApplyDryRunAction
 from ._generated.models.apply_dry_run_result import ApplyDryRunResult as ApplyDryRunResult
@@ -147,6 +167,9 @@ from ._generated.models.attempt_status import AttemptStatus as AttemptStatus
 from ._generated.models.attempt_status_info import AttemptStatusInfo as AttemptStatusInfo
 from ._generated.models.audit_action import AuditAction as AuditAction
 from ._generated.models.audit_actor_type import AuditActorType as AuditActorType
+from ._generated.models.audit_chain_finding import AuditChainFinding as AuditChainFinding
+from ._generated.models.audit_chain_finding_kind import AuditChainFindingKind as AuditChainFindingKind
+from ._generated.models.audit_day_integrity import AuditDayIntegrity as AuditDayIntegrity
 from ._generated.models.audit_detail_item import AuditDetailItem as AuditDetailItem
 from ._generated.models.audit_event import AuditEvent as AuditEvent
 from ._generated.models.audit_event_list import AuditEventList as AuditEventList
@@ -154,7 +177,10 @@ from ._generated.models.audit_event_list_response import AuditEventListResponse 
 from ._generated.models.audit_event_response import AuditEventResponse as AuditEventResponse
 from ._generated.models.audit_event_type import AuditEventType as AuditEventType
 from ._generated.models.audit_export_format import AuditExportFormat as AuditExportFormat
+from ._generated.models.audit_integrity import AuditIntegrity as AuditIntegrity
+from ._generated.models.audit_integrity_response import AuditIntegrityResponse as AuditIntegrityResponse
 from ._generated.models.audit_network import AuditNetwork as AuditNetwork
+from ._generated.models.audit_service_account import AuditServiceAccount as AuditServiceAccount
 from ._generated.models.audit_source import AuditSource as AuditSource
 from ._generated.models.audit_stats import AuditStats as AuditStats
 from ._generated.models.audit_stats_response import AuditStatsResponse as AuditStatsResponse
@@ -193,6 +219,7 @@ from ._generated.models.cloud_account_status import CloudAccountStatus as CloudA
 from ._generated.models.cloud_connect_attempt_error import CloudConnectAttemptError as CloudConnectAttemptError
 from ._generated.models.cloud_connect_failure_reason import CloudConnectFailureReason as CloudConnectFailureReason
 from ._generated.models.cloud_connection import CloudConnection as CloudConnection
+from ._generated.models.cloud_connection_disconnect_request import CloudConnectionDisconnectRequest as CloudConnectionDisconnectRequest
 from ._generated.models.cloud_connection_list_response import CloudConnectionListResponse as CloudConnectionListResponse
 from ._generated.models.cloud_connection_response import CloudConnectionResponse as CloudConnectionResponse
 from ._generated.models.cloud_connection_state import CloudConnectionState as CloudConnectionState
@@ -215,6 +242,7 @@ from ._generated.models.cluster_addon_cost_series import ClusterAddonCostSeries 
 from ._generated.models.cluster_addon_cost_series_response import ClusterAddonCostSeriesResponse as ClusterAddonCostSeriesResponse
 from ._generated.models.cluster_addon_cost_summary import ClusterAddonCostSummary as ClusterAddonCostSummary
 from ._generated.models.cluster_addon_cost_summary_response import ClusterAddonCostSummaryResponse as ClusterAddonCostSummaryResponse
+from ._generated.models.cluster_addon_deployed_version import ClusterAddonDeployedVersion as ClusterAddonDeployedVersion
 from ._generated.models.cluster_addon_deployment_options import ClusterAddonDeploymentOptions as ClusterAddonDeploymentOptions
 from ._generated.models.cluster_addon_exposure import ClusterAddonExposure as ClusterAddonExposure
 from ._generated.models.cluster_addon_health import ClusterAddonHealth as ClusterAddonHealth
@@ -228,6 +256,7 @@ from ._generated.models.cluster_addon_metrics_series import ClusterAddonMetricsS
 from ._generated.models.cluster_addon_metrics_series_response import ClusterAddonMetricsSeriesResponse as ClusterAddonMetricsSeriesResponse
 from ._generated.models.cluster_addon_model_cache_node_group import ClusterAddonModelCacheNodeGroup as ClusterAddonModelCacheNodeGroup
 from ._generated.models.cluster_addon_model_cache_readiness import ClusterAddonModelCacheReadiness as ClusterAddonModelCacheReadiness
+from ._generated.models.cluster_addon_model_training_readiness import ClusterAddonModelTrainingReadiness as ClusterAddonModelTrainingReadiness
 from ._generated.models.cluster_addon_node_address import ClusterAddonNodeAddress as ClusterAddonNodeAddress
 from ._generated.models.cluster_addon_operation import ClusterAddonOperation as ClusterAddonOperation
 from ._generated.models.cluster_addon_operation_metadata import ClusterAddonOperationMetadata as ClusterAddonOperationMetadata
@@ -237,6 +266,7 @@ from ._generated.models.cluster_addon_resilience import ClusterAddonResilience a
 from ._generated.models.cluster_addon_response import ClusterAddonResponse as ClusterAddonResponse
 from ._generated.models.cluster_addon_resync_response import ClusterAddonResyncResponse as ClusterAddonResyncResponse
 from ._generated.models.cluster_addon_resync_response_envelope import ClusterAddonResyncResponseEnvelope as ClusterAddonResyncResponseEnvelope
+from ._generated.models.cluster_addon_rollback_change import ClusterAddonRollbackChange as ClusterAddonRollbackChange
 from ._generated.models.cluster_addon_status import ClusterAddonStatus as ClusterAddonStatus
 from ._generated.models.cluster_addon_summary import ClusterAddonSummary as ClusterAddonSummary
 from ._generated.models.cluster_addon_support import ClusterAddonSupport as ClusterAddonSupport
@@ -259,6 +289,7 @@ from ._generated.models.cluster_approval_outcome import ClusterApprovalOutcome a
 from ._generated.models.cluster_approval_response import ClusterApprovalResponse as ClusterApprovalResponse
 from ._generated.models.cluster_cancellation import ClusterCancellation as ClusterCancellation
 from ._generated.models.cluster_cancellation_status import ClusterCancellationStatus as ClusterCancellationStatus
+from ._generated.models.cluster_capability import ClusterCapability as ClusterCapability
 from ._generated.models.cluster_cloud_identity import ClusterCloudIdentity as ClusterCloudIdentity
 from ._generated.models.cluster_compute_mode import ClusterComputeMode as ClusterComputeMode
 from ._generated.models.cluster_connectivity import ClusterConnectivity as ClusterConnectivity
@@ -290,11 +321,14 @@ from ._generated.models.cluster_group import ClusterGroup as ClusterGroup
 from ._generated.models.cluster_health_check import ClusterHealthCheck as ClusterHealthCheck
 from ._generated.models.cluster_infrastructure_charge import ClusterInfrastructureCharge as ClusterInfrastructureCharge
 from ._generated.models.cluster_infrastructure_estimate import ClusterInfrastructureEstimate as ClusterInfrastructureEstimate
+from ._generated.models.cluster_infrastructure_estimate_request import ClusterInfrastructureEstimateRequest as ClusterInfrastructureEstimateRequest
 from ._generated.models.cluster_infrastructure_estimate_response import ClusterInfrastructureEstimateResponse as ClusterInfrastructureEstimateResponse
 from ._generated.models.cluster_infrastructure_item import ClusterInfrastructureItem as ClusterInfrastructureItem
 from ._generated.models.cluster_infrastructure_unpriced import ClusterInfrastructureUnpriced as ClusterInfrastructureUnpriced
 from ._generated.models.cluster_issuer_kind import ClusterIssuerKind as ClusterIssuerKind
 from ._generated.models.cluster_load_balancer_exposure import ClusterLoadBalancerExposure as ClusterLoadBalancerExposure
+from ._generated.models.cluster_managed_addon import ClusterManagedAddon as ClusterManagedAddon
+from ._generated.models.cluster_managed_addons import ClusterManagedAddons as ClusterManagedAddons
 from ._generated.models.cluster_metrics_allocation import ClusterMetricsAllocation as ClusterMetricsAllocation
 from ._generated.models.cluster_metrics_allocation_response import ClusterMetricsAllocationResponse as ClusterMetricsAllocationResponse
 from ._generated.models.cluster_metrics_sort_field import ClusterMetricsSortField as ClusterMetricsSortField
@@ -332,10 +366,12 @@ from ._generated.models.cluster_upgrade_offer import ClusterUpgradeOffer as Clus
 from ._generated.models.cluster_version_support import ClusterVersionSupport as ClusterVersionSupport
 from ._generated.models.cluster_version_support_state import ClusterVersionSupportState as ClusterVersionSupportState
 from ._generated.models.compute_type import ComputeType as ComputeType
+from ._generated.models.condition_status import ConditionStatus as ConditionStatus
 from ._generated.models.constraints import Constraints as Constraints
 from ._generated.models.container import Container as Container
 from ._generated.models.control_plane_node import ControlPlaneNode as ControlPlaneNode
 from ._generated.models.control_plane_node_group import ControlPlaneNodeGroup as ControlPlaneNodeGroup
+from ._generated.models.cost_alert_thresholds import CostAlertThresholds as CostAlertThresholds
 from ._generated.models.cost_allocation_group_by import CostAllocationGroupBy as CostAllocationGroupBy
 from ._generated.models.cost_allocation_item import CostAllocationItem as CostAllocationItem
 from ._generated.models.cost_allocation_sort_by import CostAllocationSortBy as CostAllocationSortBy
@@ -426,6 +462,8 @@ from ._generated.models.gateway_auto_scaling_config import GatewayAutoScalingCon
 from ._generated.models.gateway_programmed_state import GatewayProgrammedState as GatewayProgrammedState
 from ._generated.models.gateway_scaling_metric import GatewayScalingMetric as GatewayScalingMetric
 from ._generated.models.git_hub_account_type import GitHubAccountType as GitHubAccountType
+from ._generated.models.git_hub_app import GitHubApp as GitHubApp
+from ._generated.models.git_hub_app_response import GitHubAppResponse as GitHubAppResponse
 from ._generated.models.git_hub_branch import GitHubBranch as GitHubBranch
 from ._generated.models.git_hub_branch_commit import GitHubBranchCommit as GitHubBranchCommit
 from ._generated.models.git_hub_branch_list_response import GitHubBranchListResponse as GitHubBranchListResponse
@@ -465,13 +503,13 @@ from ._generated.models.helm_value_type import HelmValueType as HelmValueType
 from ._generated.models.hugging_face_integration import HuggingFaceIntegration as HuggingFaceIntegration
 from ._generated.models.hugging_face_integration_request import HuggingFaceIntegrationRequest as HuggingFaceIntegrationRequest
 from ._generated.models.hugging_face_integration_response import HuggingFaceIntegrationResponse as HuggingFaceIntegrationResponse
-from ._generated.models.hugging_face_integration_state import HuggingFaceIntegrationState as HuggingFaceIntegrationState
 from ._generated.models.image import Image as Image
 from ._generated.models.image_scan_finding import ImageScanFinding as ImageScanFinding
 from ._generated.models.inference_metrics import InferenceMetrics as InferenceMetrics
 from ._generated.models.inference_metrics_summary import InferenceMetricsSummary as InferenceMetricsSummary
 from ._generated.models.inference_runtime import InferenceRuntime as InferenceRuntime
 from ._generated.models.instance_type import InstanceType as InstanceType
+from ._generated.models.integration_state import IntegrationState as IntegrationState
 from ._generated.models.k8s_cluster import K8sCluster as K8sCluster
 from ._generated.models.k8s_cluster_addon_manifest import K8sClusterAddonManifest as K8sClusterAddonManifest
 from ._generated.models.k8s_cluster_addon_manifest_response import K8sClusterAddonManifestResponse as K8sClusterAddonManifestResponse
@@ -486,6 +524,7 @@ from ._generated.models.k8s_cluster_spec import K8sClusterSpec as K8sClusterSpec
 from ._generated.models.k8s_cluster_update import K8sClusterUpdate as K8sClusterUpdate
 from ._generated.models.k8s_upgrade_path import K8sUpgradePath as K8sUpgradePath
 from ._generated.models.k8s_version_analysis import K8sVersionAnalysis as K8sVersionAnalysis
+from ._generated.models.k8s_version_support_window import K8sVersionSupportWindow as K8sVersionSupportWindow
 from ._generated.models.karpenter_addon_configuration import KarpenterAddonConfiguration as KarpenterAddonConfiguration
 from ._generated.models.karpenter_capacity_reservations import KarpenterCapacityReservations as KarpenterCapacityReservations
 from ._generated.models.karpenter_consolidation_policy import KarpenterConsolidationPolicy as KarpenterConsolidationPolicy
@@ -500,10 +539,16 @@ from ._generated.models.kubeconfig_request import KubeconfigRequest as Kubeconfi
 from ._generated.models.kubeconfig_response import KubeconfigResponse as KubeconfigResponse
 from ._generated.models.kubeconfig_state import KubeconfigState as KubeconfigState
 from ._generated.models.log_level import LogLevel as LogLevel
+from ._generated.models.m_lflow_integration import MLflowIntegration as MLflowIntegration
+from ._generated.models.m_lflow_integration_request import MLflowIntegrationRequest as MLflowIntegrationRequest
+from ._generated.models.m_lflow_integration_response import MLflowIntegrationResponse as MLflowIntegrationResponse
 from ._generated.models.machine_type import MachineType as MachineType
 from ._generated.models.machine_type_list_response import MachineTypeListResponse as MachineTypeListResponse
 from ._generated.models.machine_type_response import MachineTypeResponse as MachineTypeResponse
 from ._generated.models.maintenance_window import MaintenanceWindow as MaintenanceWindow
+from ._generated.models.managed_addon_conflict_resolution import ManagedAddonConflictResolution as ManagedAddonConflictResolution
+from ._generated.models.managed_addon_version_status import ManagedAddonVersionStatus as ManagedAddonVersionStatus
+from ._generated.models.managed_addons_state import ManagedAddonsState as ManagedAddonsState
 from ._generated.models.mem_resources import MemResources as MemResources
 from ._generated.models.member import Member as Member
 from ._generated.models.metrics_dimensions import MetricsDimensions as MetricsDimensions
@@ -513,14 +558,13 @@ from ._generated.models.model_api_format import ModelAPIFormat as ModelAPIFormat
 from ._generated.models.model_accelerator import ModelAccelerator as ModelAccelerator
 from ._generated.models.model_cache import ModelCache as ModelCache
 from ._generated.models.model_cache_backing import ModelCacheBacking as ModelCacheBacking
-from ._generated.models.model_capacity_type import ModelCapacityType as ModelCapacityType
 from ._generated.models.model_format import ModelFormat as ModelFormat
+from ._generated.models.model_from_run import ModelFromRun as ModelFromRun
 from ._generated.models.model_gpu import ModelGPU as ModelGPU
 from ._generated.models.model_multimodal import ModelMultimodal as ModelMultimodal
 from ._generated.models.model_placement import ModelPlacement as ModelPlacement
 from ._generated.models.model_placement_instance import ModelPlacementInstance as ModelPlacementInstance
 from ._generated.models.model_placement_quota import ModelPlacementQuota as ModelPlacementQuota
-from ._generated.models.model_queue import ModelQueue as ModelQueue
 from ._generated.models.model_resources import ModelResources as ModelResources
 from ._generated.models.model_runtime import ModelRuntime as ModelRuntime
 from ._generated.models.model_runtime_choice import ModelRuntimeChoice as ModelRuntimeChoice
@@ -533,6 +577,13 @@ from ._generated.models.model_serving import ModelServing as ModelServing
 from ._generated.models.model_serving_addon_configuration import ModelServingAddonConfiguration as ModelServingAddonConfiguration
 from ._generated.models.model_serving_cache_configuration import ModelServingCacheConfiguration as ModelServingCacheConfiguration
 from ._generated.models.model_task import ModelTask as ModelTask
+from ._generated.models.model_training_addon_configuration import ModelTrainingAddonConfiguration as ModelTrainingAddonConfiguration
+from ._generated.models.model_training_addon_execution import ModelTrainingAddonExecution as ModelTrainingAddonExecution
+from ._generated.models.model_training_addon_inputs import ModelTrainingAddonInputs as ModelTrainingAddonInputs
+from ._generated.models.model_training_addon_output import ModelTrainingAddonOutput as ModelTrainingAddonOutput
+from ._generated.models.model_training_addon_output_bucket import ModelTrainingAddonOutputBucket as ModelTrainingAddonOutputBucket
+from ._generated.models.model_training_addon_output_type import ModelTrainingAddonOutputType as ModelTrainingAddonOutputType
+from ._generated.models.model_training_addon_workspace import ModelTrainingAddonWorkspace as ModelTrainingAddonWorkspace
 from ._generated.models.network_traffic import NetworkTraffic as NetworkTraffic
 from ._generated.models.next_step import NextStep as NextStep
 from ._generated.models.nginx_addon_configuration import NginxAddonConfiguration as NginxAddonConfiguration
@@ -542,6 +593,7 @@ from ._generated.models.node_group_change_type import NodeGroupChangeType as Nod
 from ._generated.models.node_group_removal import NodeGroupRemoval as NodeGroupRemoval
 from ._generated.models.node_group_state import NodeGroupState as NodeGroupState
 from ._generated.models.node_group_update_strategy import NodeGroupUpdateStrategy as NodeGroupUpdateStrategy
+from ._generated.models.node_group_zones import NodeGroupZones as NodeGroupZones
 from ._generated.models.node_role import NodeRole as NodeRole
 from ._generated.models.node_role_kind import NodeRoleKind as NodeRoleKind
 from ._generated.models.notice import Notice as Notice
@@ -600,6 +652,8 @@ from ._generated.models.plan_limit_usage import PlanLimitUsage as PlanLimitUsage
 from ._generated.models.plan_resource import PlanResource as PlanResource
 from ._generated.models.plan_usage import PlanUsage as PlanUsage
 from ._generated.models.plan_usage_response import PlanUsageResponse as PlanUsageResponse
+from ._generated.models.platform_version import PlatformVersion as PlatformVersion
+from ._generated.models.platform_version_response import PlatformVersionResponse as PlatformVersionResponse
 from ._generated.models.preflight_category import PreflightCategory as PreflightCategory
 from ._generated.models.preflight_check import PreflightCheck as PreflightCheck
 from ._generated.models.preflight_reason_code import PreflightReasonCode as PreflightReasonCode
@@ -642,8 +696,17 @@ from ._generated.models.role import Role as Role
 from ._generated.models.role_list_response import RoleListResponse as RoleListResponse
 from ._generated.models.rollback_cluster_addon_request import RollbackClusterAddonRequest as RollbackClusterAddonRequest
 from ._generated.models.rolling_update_strategy import RollingUpdateStrategy as RollingUpdateStrategy
+from ._generated.models.run_artifact import RunArtifact as RunArtifact
+from ._generated.models.run_artifact_type import RunArtifactType as RunArtifactType
+from ._generated.models.run_condition import RunCondition as RunCondition
+from ._generated.models.run_condition_reason import RunConditionReason as RunConditionReason
+from ._generated.models.run_condition_type import RunConditionType as RunConditionType
+from ._generated.models.run_metric import RunMetric as RunMetric
+from ._generated.models.run_progress import RunProgress as RunProgress
+from ._generated.models.run_restart import RunRestart as RunRestart
 from ._generated.models.scan_finding_owner import ScanFindingOwner as ScanFindingOwner
 from ._generated.models.scan_finding_owner_type import ScanFindingOwnerType as ScanFindingOwnerType
+from ._generated.models.scan_findings_image_not_scanned import ScanFindingsImageNotScanned as ScanFindingsImageNotScanned
 from ._generated.models.scan_findings_no_result import ScanFindingsNoResult as ScanFindingsNoResult
 from ._generated.models.scan_findings_no_result_reason import ScanFindingsNoResultReason as ScanFindingsNoResultReason
 from ._generated.models.scan_findings_severity_counts import ScanFindingsSeverityCounts as ScanFindingsSeverityCounts
@@ -686,6 +749,9 @@ from ._generated.models.state_tone import StateTone as StateTone
 from ._generated.models.storage_binding_state import StorageBindingState as StorageBindingState
 from ._generated.models.storage_kind import StorageKind as StorageKind
 from ._generated.models.storage_observer import StorageObserver as StorageObserver
+from ._generated.models.stream_error import StreamError as StreamError
+from ._generated.models.stream_message import StreamMessage as StreamMessage
+from ._generated.models.stream_message_type import StreamMessageType as StreamMessageType
 from ._generated.models.stream_ticket import StreamTicket as StreamTicket
 from ._generated.models.string_list_response import StringListResponse as StringListResponse
 from ._generated.models.string_response import StringResponse as StringResponse
@@ -704,14 +770,47 @@ from ._generated.models.tier_config_response import TierConfigResponse as TierCo
 from ._generated.models.tier_type import TierType as TierType
 from ._generated.models.timeline_event import TimelineEvent as TimelineEvent
 from ._generated.models.timeline_event_kind import TimelineEventKind as TimelineEventKind
+from ._generated.models.training import Training as Training
+from ._generated.models.training_accelerator import TrainingAccelerator as TrainingAccelerator
+from ._generated.models.training_checkpointing import TrainingCheckpointing as TrainingCheckpointing
+from ._generated.models.training_code import TrainingCode as TrainingCode
+from ._generated.models.training_container import TrainingContainer as TrainingContainer
+from ._generated.models.training_env_var import TrainingEnvVar as TrainingEnvVar
+from ._generated.models.training_file import TrainingFile as TrainingFile
+from ._generated.models.training_gpu import TrainingGPU as TrainingGPU
+from ._generated.models.training_input import TrainingInput as TrainingInput
+from ._generated.models.training_m_lflow import TrainingMLflow as TrainingMLflow
+from ._generated.models.training_recipe import TrainingRecipe as TrainingRecipe
+from ._generated.models.training_recipe_base_model import TrainingRecipeBaseModel as TrainingRecipeBaseModel
+from ._generated.models.training_recipe_dataset import TrainingRecipeDataset as TrainingRecipeDataset
+from ._generated.models.training_recipe_dataset_format import TrainingRecipeDatasetFormat as TrainingRecipeDatasetFormat
+from ._generated.models.training_recipe_defaults import TrainingRecipeDefaults as TrainingRecipeDefaults
+from ._generated.models.training_recipe_error import TrainingRecipeError as TrainingRecipeError
+from ._generated.models.training_recipe_list import TrainingRecipeList as TrainingRecipeList
+from ._generated.models.training_recipe_list_response import TrainingRecipeListResponse as TrainingRecipeListResponse
+from ._generated.models.training_recipe_method import TrainingRecipeMethod as TrainingRecipeMethod
+from ._generated.models.training_recipe_size_band import TrainingRecipeSizeBand as TrainingRecipeSizeBand
+from ._generated.models.training_recipe_weight_format import TrainingRecipeWeightFormat as TrainingRecipeWeightFormat
+from ._generated.models.training_recipe_weights import TrainingRecipeWeights as TrainingRecipeWeights
+from ._generated.models.training_resources import TrainingResources as TrainingResources
+from ._generated.models.training_resume_from import TrainingResumeFrom as TrainingResumeFrom
+from ._generated.models.training_run_plan import TrainingRunPlan as TrainingRunPlan
+from ._generated.models.training_run_recipe import TrainingRunRecipe as TrainingRunRecipe
+from ._generated.models.training_tracker_type import TrainingTrackerType as TrainingTrackerType
+from ._generated.models.training_tracking import TrainingTracking as TrainingTracking
+from ._generated.models.training_type import TrainingType as TrainingType
+from ._generated.models.training_wand_b import TrainingWandB as TrainingWandB
+from ._generated.models.training_workspace import TrainingWorkspace as TrainingWorkspace
 from ._generated.models.transfer_organization_ownership_request import TransferOrganizationOwnershipRequest as TransferOrganizationOwnershipRequest
 from ._generated.models.unsubscribe_from_notifications_request import UnsubscribeFromNotificationsRequest as UnsubscribeFromNotificationsRequest
 from ._generated.models.update_cluster_addon_request import UpdateClusterAddonRequest as UpdateClusterAddonRequest
 from ._generated.models.update_cluster_spec import UpdateClusterSpec as UpdateClusterSpec
 from ._generated.models.update_config import UpdateConfig as UpdateConfig
+from ._generated.models.update_managed_addons import UpdateManagedAddons as UpdateManagedAddons
 from ._generated.models.update_node_group import UpdateNodeGroup as UpdateNodeGroup
 from ._generated.models.upgrade_kind import UpgradeKind as UpgradeKind
 from ._generated.models.upgrade_plan import UpgradePlan as UpgradePlan
+from ._generated.models.upgrade_plan_managed_addon import UpgradePlanManagedAddon as UpgradePlanManagedAddon
 from ._generated.models.upgrade_plan_node_pool import UpgradePlanNodePool as UpgradePlanNodePool
 from ._generated.models.upgrade_plan_node_pool_state import UpgradePlanNodePoolState as UpgradePlanNodePoolState
 from ._generated.models.upgrade_plan_phase import UpgradePlanPhase as UpgradePlanPhase
@@ -738,6 +837,7 @@ from ._generated.models.vault_revocation_response import VaultRevocationResponse
 from ._generated.models.vault_validation import VaultValidation as VaultValidation
 from ._generated.models.vault_validation_result import VaultValidationResult as VaultValidationResult
 from ._generated.models.version_floor_source import VersionFloorSource as VersionFloorSource
+from ._generated.models.vulnerability_alert_thresholds import VulnerabilityAlertThresholds as VulnerabilityAlertThresholds
 from ._generated.models.vulnerability_finding import VulnerabilityFinding as VulnerabilityFinding
 from ._generated.models.vulnerability_finding_detail import VulnerabilityFindingDetail as VulnerabilityFindingDetail
 from ._generated.models.vulnerability_finding_detail_response import VulnerabilityFindingDetailResponse as VulnerabilityFindingDetailResponse
@@ -745,13 +845,18 @@ from ._generated.models.vulnerability_scanning_addon_configuration import Vulner
 from ._generated.models.vulnerability_scanning_scan_resources import VulnerabilityScanningScanResources as VulnerabilityScanningScanResources
 from ._generated.models.vulnerability_scanning_scan_scope import VulnerabilityScanningScanScope as VulnerabilityScanningScanScope
 from ._generated.models.vulnerability_severity import VulnerabilitySeverity as VulnerabilitySeverity
+from ._generated.models.wand_b_integration import WandBIntegration as WandBIntegration
+from ._generated.models.wand_b_integration_request import WandBIntegrationRequest as WandBIntegrationRequest
+from ._generated.models.wand_b_integration_response import WandBIntegrationResponse as WandBIntegrationResponse
 from ._generated.models.workload_autoscaling_addon_configuration import WorkloadAutoscalingAddonConfiguration as WorkloadAutoscalingAddonConfiguration
+from ._generated.models.workload_capacity_type import WorkloadCapacityType as WorkloadCapacityType
 from ._generated.models.workload_cluster_queue import WorkloadClusterQueue as WorkloadClusterQueue
 from ._generated.models.workload_identity_cloud import WorkloadIdentityCloud as WorkloadIdentityCloud
 from ._generated.models.workload_identity_status import WorkloadIdentityStatus as WorkloadIdentityStatus
 from ._generated.models.workload_impact_analysis import WorkloadImpactAnalysis as WorkloadImpactAnalysis
 from ._generated.models.workload_kind import WorkloadKind as WorkloadKind
 from ._generated.models.workload_local_queue import WorkloadLocalQueue as WorkloadLocalQueue
+from ._generated.models.workload_queue import WorkloadQueue as WorkloadQueue
 from ._generated.models.workload_queue_preemption import WorkloadQueuePreemption as WorkloadQueuePreemption
 from ._generated.models.workload_queue_quota import WorkloadQueueQuota as WorkloadQueueQuota
 from ._generated.models.workload_queueing_addon_configuration import WorkloadQueueingAddonConfiguration as WorkloadQueueingAddonConfiguration
@@ -850,15 +955,25 @@ __all__ = [
     "AgentCertificateSigningRequest",
     "AgentCertificateState",
     "AgentCertificateStatus",
+    "AlertDelivery",
+    "AlertRule",
+    "AlertRuleListResponse",
+    "AlertRuleRequest",
+    "AlertRuleResponse",
     "AppResource",
     "Application",
+    "ApplicationCancelRequest",
     "ApplicationContainerTermination",
     "ApplicationCostSummary",
     "ApplicationCostSummaryResponse",
+    "ApplicationDeleteDryRun",
+    "ApplicationDeletion",
+    "ApplicationDeletionResponse",
     "ApplicationDeployment",
     "ApplicationDeploymentResponse",
     "ApplicationHistory",
     "ApplicationHistoryResponse",
+    "ApplicationKeptResource",
     "ApplicationListResponse",
     "ApplicationManifest",
     "ApplicationMetricsAllocationItem",
@@ -875,6 +990,9 @@ __all__ = [
     "ApplicationProfileResponse",
     "ApplicationRequest",
     "ApplicationRequestResponse",
+    "ApplicationRerunRequest",
+    "ApplicationResourceList",
+    "ApplicationResourceRequirements",
     "ApplicationResponse",
     "ApplicationResumePlan",
     "ApplicationResumePlanResponse",
@@ -886,9 +1004,16 @@ __all__ = [
     "ApplicationRollbackPlanResponse",
     "ApplicationRollbackRequest",
     "ApplicationRollbackState",
+    "ApplicationRunStatus",
     "ApplicationSource",
+    "ApplicationSourceCatalogEntry",
+    "ApplicationSourceList",
+    "ApplicationSourceListResponse",
+    "ApplicationSourceStarter",
+    "ApplicationSourceVariable",
     "ApplicationStatus",
     "ApplicationVersionEntry",
+    "ApplicationVersionRun",
     "ApplicationVersionState",
     "ApplyDryRunAction",
     "ApplyDryRunResult",
@@ -898,6 +1023,9 @@ __all__ = [
     "AttemptStatusInfo",
     "AuditAction",
     "AuditActorType",
+    "AuditChainFinding",
+    "AuditChainFindingKind",
+    "AuditDayIntegrity",
     "AuditDetailItem",
     "AuditEvent",
     "AuditEventList",
@@ -905,7 +1033,10 @@ __all__ = [
     "AuditEventResponse",
     "AuditEventType",
     "AuditExportFormat",
+    "AuditIntegrity",
+    "AuditIntegrityResponse",
     "AuditNetwork",
+    "AuditServiceAccount",
     "AuditSource",
     "AuditStats",
     "AuditStatsResponse",
@@ -944,6 +1075,7 @@ __all__ = [
     "CloudConnectAttemptError",
     "CloudConnectFailureReason",
     "CloudConnection",
+    "CloudConnectionDisconnectRequest",
     "CloudConnectionListResponse",
     "CloudConnectionResponse",
     "CloudConnectionState",
@@ -966,6 +1098,7 @@ __all__ = [
     "ClusterAddonCostSeriesResponse",
     "ClusterAddonCostSummary",
     "ClusterAddonCostSummaryResponse",
+    "ClusterAddonDeployedVersion",
     "ClusterAddonDeploymentOptions",
     "ClusterAddonExposure",
     "ClusterAddonHealth",
@@ -979,6 +1112,7 @@ __all__ = [
     "ClusterAddonMetricsSeriesResponse",
     "ClusterAddonModelCacheNodeGroup",
     "ClusterAddonModelCacheReadiness",
+    "ClusterAddonModelTrainingReadiness",
     "ClusterAddonNodeAddress",
     "ClusterAddonOperation",
     "ClusterAddonOperationMetadata",
@@ -988,6 +1122,7 @@ __all__ = [
     "ClusterAddonResponse",
     "ClusterAddonResyncResponse",
     "ClusterAddonResyncResponseEnvelope",
+    "ClusterAddonRollbackChange",
     "ClusterAddonStatus",
     "ClusterAddonSummary",
     "ClusterAddonSupport",
@@ -1010,6 +1145,7 @@ __all__ = [
     "ClusterApprovalResponse",
     "ClusterCancellation",
     "ClusterCancellationStatus",
+    "ClusterCapability",
     "ClusterCloudIdentity",
     "ClusterComputeMode",
     "ClusterConnectivity",
@@ -1041,11 +1177,14 @@ __all__ = [
     "ClusterHealthCheck",
     "ClusterInfrastructureCharge",
     "ClusterInfrastructureEstimate",
+    "ClusterInfrastructureEstimateRequest",
     "ClusterInfrastructureEstimateResponse",
     "ClusterInfrastructureItem",
     "ClusterInfrastructureUnpriced",
     "ClusterIssuerKind",
     "ClusterLoadBalancerExposure",
+    "ClusterManagedAddon",
+    "ClusterManagedAddons",
     "ClusterMetricsAllocation",
     "ClusterMetricsAllocationResponse",
     "ClusterMetricsSortField",
@@ -1083,10 +1222,12 @@ __all__ = [
     "ClusterVersionSupport",
     "ClusterVersionSupportState",
     "ComputeType",
+    "ConditionStatus",
     "Constraints",
     "Container",
     "ControlPlaneNode",
     "ControlPlaneNodeGroup",
+    "CostAlertThresholds",
     "CostAllocationGroupBy",
     "CostAllocationItem",
     "CostAllocationSortBy",
@@ -1177,6 +1318,8 @@ __all__ = [
     "GatewayProgrammedState",
     "GatewayScalingMetric",
     "GitHubAccountType",
+    "GitHubApp",
+    "GitHubAppResponse",
     "GitHubBranch",
     "GitHubBranchCommit",
     "GitHubBranchListResponse",
@@ -1216,13 +1359,13 @@ __all__ = [
     "HuggingFaceIntegration",
     "HuggingFaceIntegrationRequest",
     "HuggingFaceIntegrationResponse",
-    "HuggingFaceIntegrationState",
     "Image",
     "ImageScanFinding",
     "InferenceMetrics",
     "InferenceMetricsSummary",
     "InferenceRuntime",
     "InstanceType",
+    "IntegrationState",
     "K8sCluster",
     "K8sClusterAddonManifest",
     "K8sClusterAddonManifestResponse",
@@ -1237,6 +1380,7 @@ __all__ = [
     "K8sClusterUpdate",
     "K8sUpgradePath",
     "K8sVersionAnalysis",
+    "K8sVersionSupportWindow",
     "KarpenterAddonConfiguration",
     "KarpenterCapacityReservations",
     "KarpenterConsolidationPolicy",
@@ -1251,10 +1395,16 @@ __all__ = [
     "KubeconfigResponse",
     "KubeconfigState",
     "LogLevel",
+    "MLflowIntegration",
+    "MLflowIntegrationRequest",
+    "MLflowIntegrationResponse",
     "MachineType",
     "MachineTypeListResponse",
     "MachineTypeResponse",
     "MaintenanceWindow",
+    "ManagedAddonConflictResolution",
+    "ManagedAddonVersionStatus",
+    "ManagedAddonsState",
     "MemResources",
     "Member",
     "MetricsDimensions",
@@ -1264,14 +1414,13 @@ __all__ = [
     "ModelAccelerator",
     "ModelCache",
     "ModelCacheBacking",
-    "ModelCapacityType",
     "ModelFormat",
+    "ModelFromRun",
     "ModelGPU",
     "ModelMultimodal",
     "ModelPlacement",
     "ModelPlacementInstance",
     "ModelPlacementQuota",
-    "ModelQueue",
     "ModelResources",
     "ModelRuntime",
     "ModelRuntimeChoice",
@@ -1284,6 +1433,13 @@ __all__ = [
     "ModelServingAddonConfiguration",
     "ModelServingCacheConfiguration",
     "ModelTask",
+    "ModelTrainingAddonConfiguration",
+    "ModelTrainingAddonExecution",
+    "ModelTrainingAddonInputs",
+    "ModelTrainingAddonOutput",
+    "ModelTrainingAddonOutputBucket",
+    "ModelTrainingAddonOutputType",
+    "ModelTrainingAddonWorkspace",
     "NetworkTraffic",
     "NextStep",
     "NginxAddonConfiguration",
@@ -1293,6 +1449,7 @@ __all__ = [
     "NodeGroupRemoval",
     "NodeGroupState",
     "NodeGroupUpdateStrategy",
+    "NodeGroupZones",
     "NodeRole",
     "NodeRoleKind",
     "Notice",
@@ -1351,6 +1508,8 @@ __all__ = [
     "PlanResource",
     "PlanUsage",
     "PlanUsageResponse",
+    "PlatformVersion",
+    "PlatformVersionResponse",
     "PreflightCategory",
     "PreflightCheck",
     "PreflightReasonCode",
@@ -1393,8 +1552,17 @@ __all__ = [
     "RoleListResponse",
     "RollbackClusterAddonRequest",
     "RollingUpdateStrategy",
+    "RunArtifact",
+    "RunArtifactType",
+    "RunCondition",
+    "RunConditionReason",
+    "RunConditionType",
+    "RunMetric",
+    "RunProgress",
+    "RunRestart",
     "ScanFindingOwner",
     "ScanFindingOwnerType",
+    "ScanFindingsImageNotScanned",
     "ScanFindingsNoResult",
     "ScanFindingsNoResultReason",
     "ScanFindingsSeverityCounts",
@@ -1437,6 +1605,9 @@ __all__ = [
     "StorageBindingState",
     "StorageKind",
     "StorageObserver",
+    "StreamError",
+    "StreamMessage",
+    "StreamMessageType",
     "StreamTicket",
     "StringListResponse",
     "StringResponse",
@@ -1455,14 +1626,47 @@ __all__ = [
     "TierType",
     "TimelineEvent",
     "TimelineEventKind",
+    "Training",
+    "TrainingAccelerator",
+    "TrainingCheckpointing",
+    "TrainingCode",
+    "TrainingContainer",
+    "TrainingEnvVar",
+    "TrainingFile",
+    "TrainingGPU",
+    "TrainingInput",
+    "TrainingMLflow",
+    "TrainingRecipe",
+    "TrainingRecipeBaseModel",
+    "TrainingRecipeDataset",
+    "TrainingRecipeDatasetFormat",
+    "TrainingRecipeDefaults",
+    "TrainingRecipeError",
+    "TrainingRecipeList",
+    "TrainingRecipeListResponse",
+    "TrainingRecipeMethod",
+    "TrainingRecipeSizeBand",
+    "TrainingRecipeWeightFormat",
+    "TrainingRecipeWeights",
+    "TrainingResources",
+    "TrainingResumeFrom",
+    "TrainingRunPlan",
+    "TrainingRunRecipe",
+    "TrainingTrackerType",
+    "TrainingTracking",
+    "TrainingType",
+    "TrainingWandB",
+    "TrainingWorkspace",
     "TransferOrganizationOwnershipRequest",
     "UnsubscribeFromNotificationsRequest",
     "UpdateClusterAddonRequest",
     "UpdateClusterSpec",
     "UpdateConfig",
+    "UpdateManagedAddons",
     "UpdateNodeGroup",
     "UpgradeKind",
     "UpgradePlan",
+    "UpgradePlanManagedAddon",
     "UpgradePlanNodePool",
     "UpgradePlanNodePoolState",
     "UpgradePlanPhase",
@@ -1489,6 +1693,7 @@ __all__ = [
     "VaultValidation",
     "VaultValidationResult",
     "VersionFloorSource",
+    "VulnerabilityAlertThresholds",
     "VulnerabilityFinding",
     "VulnerabilityFindingDetail",
     "VulnerabilityFindingDetailResponse",
@@ -1496,13 +1701,18 @@ __all__ = [
     "VulnerabilityScanningScanResources",
     "VulnerabilityScanningScanScope",
     "VulnerabilitySeverity",
+    "WandBIntegration",
+    "WandBIntegrationRequest",
+    "WandBIntegrationResponse",
     "WorkloadAutoscalingAddonConfiguration",
+    "WorkloadCapacityType",
     "WorkloadClusterQueue",
     "WorkloadIdentityCloud",
     "WorkloadIdentityStatus",
     "WorkloadImpactAnalysis",
     "WorkloadKind",
     "WorkloadLocalQueue",
+    "WorkloadQueue",
     "WorkloadQueuePreemption",
     "WorkloadQueueQuota",
     "WorkloadQueueingAddonConfiguration",

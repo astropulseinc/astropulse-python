@@ -22,7 +22,7 @@ class AgentCertificateSigningRequest(BaseModel):
     """
     AgentCertificateSigningRequest
     """ # noqa: E501
-    certificate_signing_request: Annotated[str, Field(strict=True, max_length=16384)] = Field(description="The PEM-encoded request for a P-256 ECDSA key; the names it asks for are ignored.", alias="certificateSigningRequest")
+    certificate_signing_request: Annotated[str, Field(strict=True, max_length=16384)] = Field(description="certificateSigningRequest is the PEM-encoded request for a P-256 ECDSA key; the names it asks for are ignored.", alias="certificateSigningRequest")
     __properties: ClassVar[List[str]] = ["certificateSigningRequest"]
 
     model_config = ConfigDict(

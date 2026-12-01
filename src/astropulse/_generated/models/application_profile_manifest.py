@@ -23,10 +23,10 @@ class ApplicationProfileManifest(BaseModel):
     """
     ApplicationProfileManifest
     """ # noqa: E501
-    api_version: Optional[StrictStr] = Field(default=None, description="The API version. Must be \"platform.astropulse.io/v1\" when provided.", alias="apiVersion")
-    kind: Optional[StrictStr] = Field(default=None, description="The resource kind. Must be \"ApplicationProfile\" when provided.")
-    metadata: Optional[ObjectMeta] = Field(default=None, description="The optional manifest metadata block. When metadata.name is set and spec.profileName is omitted, metadata.name is used as the profile name.")
-    spec: Optional[ApplicationProfileRequest] = Field(default=None, description="Contains the application profile parameters.")
+    api_version: Optional[StrictStr] = Field(default=None, description="apiVersion is the API version. Must be \"platform.astropulse.io/v1\" when provided.", alias="apiVersion")
+    kind: Optional[StrictStr] = Field(default=None, description="kind is the resource kind. Must be \"ApplicationProfile\" when provided.")
+    metadata: Optional[ObjectMeta] = Field(default=None, description="metadata is the optional manifest metadata block. When metadata.name is set and spec.profileName is omitted, metadata.name is used as the profile name.")
+    spec: Optional[ApplicationProfileRequest] = Field(default=None, description="spec contains the application profile parameters.")
     __properties: ClassVar[List[str]] = ["apiVersion", "kind", "metadata", "spec"]
 
     model_config = ConfigDict(

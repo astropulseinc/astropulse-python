@@ -11,11 +11,12 @@ Name | Type | Description | Notes
 **current** | **bool** | Indicates this version is the currently deployed desired state. | [optional] 
 **rollback_eligible** | **bool** | Indicates whether this version can be rolled back to today. | [optional] 
 **rollback_pinned** | **bool** | Indicates the current version is held by a rollback pin (git moving-ref case). | [optional] 
+**run** | [**ApplicationVersionRun**](ApplicationVersionRun.md) | run is the version&#39;s run, for a source type whose versions are runs; absent for every other source type. | [optional] 
 **source_identity** | [**SourceIdentity**](SourceIdentity.md) | The immutable artifact identity for this version. | [optional] 
 **source_summary** | **str** | A short human-readable summary of the source. | [optional] 
 **source_type** | [**SourceType**](SourceType.md) | The source type for this version. | [optional] 
 **state** | [**ApplicationVersionState**](ApplicationVersionState.md) | The version lifecycle state. | [optional] 
-**unavailable_reason** | **str** | Explains why a non-eligible version cannot be rolled back to; set whenever rollbackEligible is false. | [optional] 
+**unavailable_reason** | **str** | Explains why a non-eligible version cannot be rolled back to; set whenever rollbackEligible is false. It is about rollback only: why a run cannot be served is &#x60;run.serveUnavailableReason&#x60;. | [optional] 
 **version** | **str** | The Astro version label, e.g. \&quot;v7\&quot;. | [optional] 
 
 ## Example

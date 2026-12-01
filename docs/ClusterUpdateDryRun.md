@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**changes** | [**List[DeploymentDiffItem]**](DeploymentDiffItem.md) | Each value the update sets that differs from the cluster&#39;s own, with its value before and after. | [optional] 
 **cluster_id** | **str** | The unique cluster identifier | [optional] 
 **errors** | **List[str]** | Contains validation error messages that block the update. | [optional] 
 **message** | **str** | Provides human-readable details about the result | [optional] 

@@ -29,7 +29,7 @@ class ObservedNodePool(BaseModel):
     label: Optional[StrictStr] = Field(default=None, description="Names the pool for a person: what its nodes are for and how they come and go, for example \"GPU pool (autoscaled)\" or \"Node group platform\".")
     name: Optional[StrictStr] = Field(default=None, description="The pool's name on the cluster: the node group's, or the autoscaling node pool's.")
     node_group: Optional[StrictStr] = Field(default=None, description="The name of the node group in workerNodes this pool is, when it is one of them.", alias="nodeGroup")
-    sets: Optional[List[ObservedNodeSet]] = Field(default=None, description="Group the pool's nodes by machine type, capacity type and zone.")
+    sets: Optional[List[ObservedNodeSet]] = Field(default=None, description="Group the pool's nodes by machine type, capacity type, zone and architecture.")
     truncated: Optional[StrictBool] = Field(default=None, description="True when the pool has more sets than are listed.")
     __properties: ClassVar[List[str]] = ["change", "kind", "label", "name", "nodeGroup", "sets", "truncated"]
 

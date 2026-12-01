@@ -77,7 +77,7 @@ class ScanScopeMode(str, Enum):
 _LABELS: dict[str, str] = dict(zip(
     [member._value_ for member in ScanScopeMode],
     [
-        "Every namespace",
+        "Your workloads",
         "Only these namespaces",
         "All but these namespaces",
     ],

@@ -22,9 +22,9 @@ class AccessPolicyAPIKeys(BaseModel):
     """
     AccessPolicyAPIKeys
     """ # noqa: E501
-    header: Optional[StrictStr] = Field(default=None, description="Where callers send the key: Authorization (the default) or x-api-key.")
-    managed: Optional[StrictBool] = Field(default=None, description="Keeps the policy's keys in AstroPulse, where you create, list and revoke them.")
-    secret_ref: Optional[AccessPolicySecretRef] = Field(default=None, alias="secretRef")
+    header: Optional[StrictStr] = Field(default=None, description="header is where callers send the key: Authorization (the default) or x-api-key.")
+    managed: Optional[StrictBool] = Field(default=None, description="managed keeps the policy's keys in AstroPulse, where you create, list and revoke them.")
+    secret_ref: Optional[AccessPolicySecretRef] = Field(default=None, description="secretRef is a Secret you keep in the application's namespace with the accepted keys. Set this or managed.", alias="secretRef")
     __properties: ClassVar[List[str]] = ["header", "managed", "secretRef"]
 
     model_config = ConfigDict(

@@ -25,6 +25,7 @@ class SourceType(str, Enum):
     YAML = 'YAML'
     Repository = 'Repository'
     Model = 'Model'
+    Training = 'Training'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:
@@ -84,6 +85,7 @@ _LABELS: dict[str, str] = dict(zip(
         "YAML manifests",
         "Repository",
         "Model",
+        "Training",
     ],
 ))
 _DESCRIPTIONS: dict[str, str] = dict(zip(
@@ -94,6 +96,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "Applies the Kubernetes manifests in a Git repository directory; changes pushed to the branch sync on their own.",
         "Deploys manifests or a chart from a Git repository; changes pushed to the branch sync on their own.",
         "Serves a model from a model hub or storage bucket as an inference endpoint; it changes when you apply a new model or settings.",
+        "Trains or fine-tunes a model on the cluster; applying a changed spec starts a new run.",
     ],
 ))
 

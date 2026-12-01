@@ -25,12 +25,14 @@ class ProviderProvisioners(BaseModel):
     """ # noqa: E501
     account_id_example: Optional[StrictStr] = Field(default=None, description="An example of an account's identifier on this cloud, in its exact format.", alias="accountIdExample")
     account_id_label: Optional[StrictStr] = Field(default=None, description="The name of the field that identifies an account on this cloud, such as AWS account ID.", alias="accountIdLabel")
+    account_id_pattern: Optional[StrictStr] = Field(default=None, description="The regular expression an account's identifier on this cloud must match, written in the syntax RE2 and ECMAScript share, so any common engine reads it the same way.", alias="accountIdPattern")
     account_label: Optional[StrictStr] = Field(default=None, description="What this cloud calls an account: Account, Project or Subscription.", alias="accountLabel")
     command_shell: Optional[StrictStr] = Field(default=None, description="Where this cloud's setup commands run, sent on each command as shell.", alias="commandShell")
+    default_region: Optional[StrictStr] = Field(default=None, description="The region a request for this cloud uses when it names none, such as us-east-1.", alias="defaultRegion")
     display_name: Optional[StrictStr] = Field(default=None, description="The cloud's name for people.", alias="displayName")
     provider: Optional[Provider] = Field(default=None, description="The cloud.")
     provisioners: Optional[List[ProvisionerInfo]] = Field(default=None, description="Offered in the order a client should list them.")
-    __properties: ClassVar[List[str]] = ["accountIdExample", "accountIdLabel", "accountLabel", "commandShell", "displayName", "provider", "provisioners"]
+    __properties: ClassVar[List[str]] = ["accountIdExample", "accountIdLabel", "accountIdPattern", "accountLabel", "commandShell", "defaultRegion", "displayName", "provider", "provisioners"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -92,8 +94,10 @@ class ProviderProvisioners(BaseModel):
         _obj = cls.model_validate({
             "accountIdExample": obj.get("accountIdExample"),
             "accountIdLabel": obj.get("accountIdLabel"),
+            "accountIdPattern": obj.get("accountIdPattern"),
             "accountLabel": obj.get("accountLabel"),
             "commandShell": obj.get("commandShell"),
+            "defaultRegion": obj.get("defaultRegion"),
             "displayName": obj.get("displayName"),
             "provider": obj.get("provider"),
             "provisioners": [ProvisionerInfo.from_dict(_item) for _item in obj["provisioners"]] if obj.get("provisioners") is not None else None

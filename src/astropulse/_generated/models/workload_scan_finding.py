@@ -15,6 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from astropulse._generated.models.image_scan_finding import ImageScanFinding
 from astropulse._generated.models.scan_finding_owner import ScanFindingOwner
+from astropulse._generated.models.scan_findings_image_not_scanned import ScanFindingsImageNotScanned
 from astropulse._generated.models.scan_findings_severity_counts import ScanFindingsSeverityCounts
 from astropulse._generated.models.workload_kind import WorkloadKind
 from typing import Optional, Set
@@ -25,14 +26,15 @@ class WorkloadScanFinding(BaseModel):
     """
     WorkloadScanFinding
     """ # noqa: E501
-    container_count: Optional[StrictInt] = Field(default=None, description="How many scanned containers this workload has — at least len(Images), and more when containers share an image.", alias="containerCount")
-    counts: Optional[ScanFindingsSeverityCounts] = Field(default=None, description="Totals over the DISTINCT images in Images, and so equal the sum of their counts exactly. Not a per-container sum: an image running in three containers contributes its findings once.")
-    images: Optional[List[ImageScanFinding]] = Field(default=None, description="The per-image breakdown Counts is built from. It is omitted when an image breakdown is unavailable.")
-    kind: Optional[WorkloadKind] = Field(default=None, description="The kind of Kubernetes object that runs the workload; absent for one the API does not define.")
-    name: Optional[StrictStr] = None
-    namespace: Optional[StrictStr] = None
-    owner: Optional[ScanFindingOwner] = Field(default=None, description="Identifies the application or add-on associated with this workload. It is absent when no public association is known.")
-    __properties: ClassVar[List[str]] = ["containerCount", "counts", "images", "kind", "name", "namespace", "owner"]
+    container_count: Optional[StrictInt] = Field(default=None, description="containerCount is how many scanned containers the workload has; more than the number of `images` when containers share an image.", alias="containerCount")
+    counts: Optional[ScanFindingsSeverityCounts] = Field(default=None, description="counts are the vulnerabilities in the workload by severity: the sum of `images[].counts`, each image counted once however many containers run it.")
+    images: Optional[List[ImageScanFinding]] = Field(default=None, description="images are the vulnerabilities in each of the workload's images; absent when no per-image result is available.")
+    kind: Optional[WorkloadKind] = Field(default=None, description="kind is the kind of Kubernetes object that runs the workload; absent for one the API does not define.")
+    name: Optional[StrictStr] = Field(default=None, description="name is the name of the workload.")
+    namespace: Optional[StrictStr] = Field(default=None, description="namespace is the namespace the workload runs in.")
+    not_scanned: Optional[List[ScanFindingsImageNotScanned]] = Field(default=None, description="notScanned are the workload's images with no scan result, and why; `counts` leave them out, so their vulnerabilities are unknown, not zero. Absent when every image has a result.", alias="notScanned")
+    owner: Optional[ScanFindingOwner] = Field(default=None, description="owner is the application or add-on the workload belongs to; absent when it belongs to neither.")
+    __properties: ClassVar[List[str]] = ["containerCount", "counts", "images", "kind", "name", "namespace", "notScanned", "owner"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,6 +85,13 @@ class WorkloadScanFinding(BaseModel):
                 if _item_images:
                     _items.append(_item_images.to_dict())
             _dict['images'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in not_scanned (list)
+        _items = []
+        if self.not_scanned:
+            for _item_not_scanned in self.not_scanned:
+                if _item_not_scanned:
+                    _items.append(_item_not_scanned.to_dict())
+            _dict['notScanned'] = _items
         # override the default output from pydantic by calling `to_dict()` of owner
         if self.owner:
             _dict['owner'] = self.owner.to_dict()
@@ -104,6 +113,7 @@ class WorkloadScanFinding(BaseModel):
             "kind": obj.get("kind"),
             "name": obj.get("name"),
             "namespace": obj.get("namespace"),
+            "notScanned": [ScanFindingsImageNotScanned.from_dict(_item) for _item in obj["notScanned"]] if obj.get("notScanned") is not None else None,
             "owner": ScanFindingOwner.from_dict(obj["owner"]) if obj.get("owner") is not None else None
         })
         return _obj

@@ -24,6 +24,7 @@ class ClusterInfrastructureUnpriced(str, Enum):
     NoPriceSource = 'NoPriceSource'
     SharedWithServices = 'SharedWithServices'
     NotCounted = 'NotCounted'
+    NoSheetRate = 'NoSheetRate'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:
@@ -82,6 +83,7 @@ _LABELS: dict[str, str] = dict(zip(
         "No published price",
         "Priced with services",
         "Not counted",
+        "No rate in your price sheet",
     ],
 ))
 _DESCRIPTIONS: dict[str, str] = dict(zip(
@@ -91,6 +93,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "AstroPulse holds no published price for it in this region.",
         "Its charge is shared with the cluster's LoadBalancer Services and counted with them.",
         "How many the cluster gets depends on its network, so no total is given.",
+        "Your price sheet has no rate for it, so it is not priced.",
     ],
 ))
 

@@ -21,11 +21,11 @@ class AccessPolicyKeyCreated(BaseModel):
     """
     AccessPolicyKeyCreated
     """ # noqa: E501
-    created_at: Optional[StrictStr] = Field(default=None, description="When the key was created.", alias="createdAt")
-    expires_at: Optional[StrictStr] = Field(default=None, description="When the key stops working; absent for a key that does not expire.", alias="expiresAt")
-    id: Optional[StrictStr] = Field(default=None, description="Identifies the key; revoke it by this ID.")
-    key: Optional[StrictStr] = Field(default=None, description="The value callers send. Store it now: it cannot be read again.")
-    label: Optional[StrictStr] = Field(default=None, description="Names who the key is for.")
+    created_at: Optional[StrictStr] = Field(default=None, description="createdAt is when the key was created.", alias="createdAt")
+    expires_at: Optional[StrictStr] = Field(default=None, description="expiresAt is when the key stops working; absent for a key that does not expire.", alias="expiresAt")
+    id: Optional[StrictStr] = Field(default=None, description="id identifies the key; revoke it by this ID.")
+    key: Optional[StrictStr] = Field(default=None, description="key is the value callers send. Store it now: it cannot be read again.")
+    label: Optional[StrictStr] = Field(default=None, description="label names who the key is for.")
     __properties: ClassVar[List[str]] = ["createdAt", "expiresAt", "id", "key", "label"]
 
     model_config = ConfigDict(

@@ -11,8 +11,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from astropulse._generated.models.model_api_format import ModelAPIFormat
 from astropulse._generated.models.model_multimodal import ModelMultimodal
 from typing import Optional, Set
@@ -25,8 +26,8 @@ class ModelServing(BaseModel):
     """ # noqa: E501
     api_format: Optional[ModelAPIFormat] = Field(default=None, description="The API the endpoint speaks. Omitted, a generative runtime serves its OpenAI-compatible API and any other runtime its own prediction API.", alias="apiFormat")
     kv_cache_size: Optional[StrictStr] = Field(default=None, description="The memory the generative runtime reserves for its KV cache, as a Kubernetes quantity (\"2Gi\"): out of resources.memory on CPU, device memory per GPU on a GPU. Defaults to a quarter of resources.memory on CPU and to what the runtime works out from the device on a GPU; an embedding model ignores it.", alias="kvCacheSize")
-    max_concurrent_requests: Optional[StrictInt] = Field(default=None, description="The most requests one replica serves at once; further requests wait, where scaling.metric.requestsWaiting counts them. Defaults to two per CPU core on CPU and to the runtime's own limit on a GPU.", alias="maxConcurrentRequests")
-    max_context_tokens: Optional[StrictInt] = Field(default=None, description="Caps the context window the runtime allocates for.", alias="maxContextTokens")
+    max_concurrent_requests: Optional[Annotated[int, Field(le=1024, strict=True, ge=1)]] = Field(default=None, description="The most requests one replica serves at once; further requests wait, where scaling.metric.requestsWaiting counts them. Defaults to two per CPU core on CPU and to the runtime's own limit on a GPU.", alias="maxConcurrentRequests")
+    max_context_tokens: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="Caps the context window the runtime allocates for.", alias="maxContextTokens")
     multimodal: Optional[ModelMultimodal] = Field(default=None, description="Caps how many media items one request may carry, for a vision, video or audio model. Such a model is one model, not a pipeline: the generative runtime loads the encoder in the same process and accepts image, video and audio parts on the same chat-completions endpoint the text-only model answers on.  These are per-request limits the runtime allocates for, not quotas applied after the fact. The engine reserves memory against them when it starts, so raising a limit costs memory on every replica whether or not a caller ever sends that many items, and a request carrying more than the limit is refused rather than queued. Leaving a modality unset keeps the runtime's own limit for it.  Generative runtimes only, and refused behind a serving runtime AstroPulse did not install: the limit resolves into that runtime's own flag, and AstroPulse renders flags only for the runtimes it installs.")
     __properties: ClassVar[List[str]] = ["apiFormat", "kvCacheSize", "maxConcurrentRequests", "maxContextTokens", "multimodal"]
 

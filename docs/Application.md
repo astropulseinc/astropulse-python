@@ -27,12 +27,14 @@ Name | Type | Description | Notes
 **pending_version** | [**ApplicationVersionEntry**](ApplicationVersionEntry.md) | The version applied that has not finished deploying, as its history entry; absent when none is waiting. | [optional] 
 **phase** | [**ApplicationStatus**](ApplicationStatus.md) | The operation view: is deployment work in flight right now? Provisioning or InProgress here alongside a Running status means \&quot;serving, and syncing\&quot;. | [optional] 
 **ready_replicas** | **int** | How many replicas of the application&#39;s Deployments are ready. Present only on a single-application read, and absent when they could not be read or the application has no Deployment. | [optional] 
+**run** | [**ApplicationRunStatus**](ApplicationRunStatus.md) | The run of the newest version, for an application whose source type runs to an end, such as a training run; absent for every other source type. | [optional] 
 **serving_note** | **str** | One sentence naming the version that serves and why, when it is not the version last requested: a deploy in flight, or an update that was refused or failed. Empty otherwise, and present only on a single-application read. | [optional] 
 **slug** | **str** | The unique identifier of the application. | [optional] 
 **source_type** | [**SourceType**](SourceType.md) | The kind of source the application is deployed from. | [optional] 
 **status** | [**ApplicationStatus**](ApplicationStatus.md) | The lifecycle status of the application: is it serving? A resync or a rolling update of an application that is already serving leaves this on Running, because the application keeps serving its current revision throughout. | [optional] 
 **status_notice** | [**Notice**](Notice.md) | Says what a failed, waiting or held-back status means and the one step that resolves it; absent when there is nothing to do. | [optional] 
 **status_reason** | **str** | Names the resource holding the application back and what it reported, when status alone does not explain it -- \&quot;the image cannot be pulled\&quot;, not \&quot;Provisioning\&quot;. On a Running application it names instead the custom resources AstroPulse could not health-assess, when there are any: those were confirmed applied, not confirmed serving. Empty when the application is healthy and every resource was judged, or when nothing unhealthy carried a message. Safe to display verbatim. | [optional] 
+**status_stale_since_time** | **datetime** | Since when the status is the last one observed rather than a current reading: when the application&#39;s cluster was first reported unobservable, never before the application&#39;s last completed deployment. Present only while the cluster cannot be observed and the time is known. | [optional] 
 **target_namespace** | **str** | The target namespace where the application is deployed. | [optional] 
 
 ## Example

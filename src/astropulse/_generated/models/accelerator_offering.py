@@ -33,12 +33,13 @@ class AcceleratorOffering(BaseModel):
     memory_mi_b: Optional[StrictInt] = Field(default=None, description="Memory per accelerator device in MiB; absent when neither the provider nor the curated table reports it.", alias="memoryMiB")
     min_on_demand_price_per_hour: Optional[StrictStr] = Field(default=None, description="Lowest hourly on-demand price among the machine types carrying it; absent when none is priced.", alias="minOnDemandPricePerHour")
     min_spot_price_per_hour: Optional[StrictStr] = Field(default=None, description="Lowest hourly spot price among the machine types carrying it; absent when none is priced.", alias="minSpotPricePerHour")
+    min_spot_price_zone: Optional[StrictStr] = Field(default=None, description="The zone offering minSpotPricePerHour, the first by name when several offer it; absent when minSpotPricePerHour is. Spot prices differ by zone, so a machine type's price elsewhere can be higher.", alias="minSpotPriceZone")
     model: Optional[StrictStr] = Field(default=None, description="The normalised device name a node group's accelerator request names: \"l4\", \"a100\", \"mi300x\".")
     refresh_failed_at: Optional[StrictStr] = Field(default=None, description="When the most recent refresh of this provider's catalog failed, RFC 3339; absent when the most recent refresh succeeded. The data shown is from scrapedAt.", alias="refreshFailedAt")
     scraped_at: Optional[StrictStr] = Field(default=None, description="When this offering's catalog data was last refreshed from the provider, RFC 3339. Provider pricing and availability may have changed since.", alias="scrapedAt")
-    stale: Optional[StrictBool] = Field(default=None, description="True when the data was last refreshed more than 48 hours ago, or never. Show its prices as out of date, not current.")
+    stale: Optional[StrictBool] = Field(default=None, description="True when the data was last refreshed more than twice the catalog's refresh interval ago, or never. Show its prices as out of date, not current.")
     vendor: Optional[AcceleratorVendor] = Field(default=None, description="The device's maker; absent when the provider names none the catalog defines.")
-    __properties: ClassVar[List[str]] = ["ageSeconds", "countsPerNode", "description", "displayName", "kind", "machineTypeCount", "machineTypes", "memoryMiB", "minOnDemandPricePerHour", "minSpotPricePerHour", "model", "refreshFailedAt", "scrapedAt", "stale", "vendor"]
+    __properties: ClassVar[List[str]] = ["ageSeconds", "countsPerNode", "description", "displayName", "kind", "machineTypeCount", "machineTypes", "memoryMiB", "minOnDemandPricePerHour", "minSpotPricePerHour", "minSpotPriceZone", "model", "refreshFailedAt", "scrapedAt", "stale", "vendor"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -101,6 +102,7 @@ class AcceleratorOffering(BaseModel):
             "memoryMiB": obj.get("memoryMiB"),
             "minOnDemandPricePerHour": obj.get("minOnDemandPricePerHour"),
             "minSpotPricePerHour": obj.get("minSpotPricePerHour"),
+            "minSpotPriceZone": obj.get("minSpotPriceZone"),
             "model": obj.get("model"),
             "refreshFailedAt": obj.get("refreshFailedAt"),
             "scrapedAt": obj.get("scrapedAt"),

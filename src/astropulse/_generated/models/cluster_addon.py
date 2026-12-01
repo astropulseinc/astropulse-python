@@ -21,6 +21,7 @@ from astropulse._generated.models.cluster_addon_exposure import ClusterAddonExpo
 from astropulse._generated.models.cluster_addon_health import ClusterAddonHealth
 from astropulse._generated.models.cluster_addon_ingress_tls import ClusterAddonIngressTLS
 from astropulse._generated.models.cluster_addon_model_cache_readiness import ClusterAddonModelCacheReadiness
+from astropulse._generated.models.cluster_addon_model_training_readiness import ClusterAddonModelTrainingReadiness
 from astropulse._generated.models.cluster_addon_queue_namespaces import ClusterAddonQueueNamespaces
 from astropulse._generated.models.cluster_addon_resilience import ClusterAddonResilience
 from astropulse._generated.models.cluster_addon_status import ClusterAddonStatus
@@ -51,6 +52,7 @@ class ClusterAddon(BaseModel):
     ingress_tls: Optional[ClusterAddonIngressTLS] = Field(default=None, description="Reported for the nginx-ingress add-on only: the TLS modes it offers applications.", alias="ingressTls")
     last_updated_at: Optional[StrictStr] = Field(default=None, description="When it was last changed, RFC 3339.", alias="lastUpdatedAt")
     model_cache: Optional[ClusterAddonModelCacheReadiness] = Field(default=None, description="Reported for the model-serving add-on only: what its weight cache holds on this cluster, and how the cluster's models read private artifacts. See ClusterAddonModelCacheReadiness.", alias="modelCache")
+    model_training: Optional[ClusterAddonModelTrainingReadiness] = Field(default=None, description="Reported for the model-training add-on only: whether training applications can run on this cluster, and the training recipes it offers.", alias="modelTraining")
     name: Optional[StrictStr] = Field(default=None, description="The name of the Application serving this add-on on the cluster.")
     phase: Optional[ApplicationStatus] = Field(default=None, description="What the add-on's workload is doing now, in the same words as an application's phase. Absent before the add-on has a workload.")
     pricing: Optional[ClusterAddonCostPricing] = Field(default=None, description="Reported for the cost-visibility add-on only: the price-sheet rates its configuration sets that this cluster does not apply yet. Absent when every rate applies.")
@@ -64,7 +66,7 @@ class ClusterAddon(BaseModel):
     tls: Optional[ClusterAddonTLSReadiness] = Field(default=None, description="Reported for the cert-manager add-on only: what its configuration can mint on this cluster. See ClusterAddonTLSReadiness.")
     type: Optional[ClusterAddonType] = Field(default=None, description="The add-on's public name, and what every add-on command takes.")
     upstream_version: Optional[StrictStr] = Field(default=None, description="The third-party release the installed version runs, such as \"cert-manager v1.21.2\" or \"KServe v0.20.0\". Empty when there is none.", alias="upstreamVersion")
-    __properties: ClassVar[List[str]] = ["accelerator", "availableUpgrades", "configurable", "configuration", "currentVersion", "deployedAt", "displayName", "displayStatus", "endpointAuthentication", "exposure", "findingsPolicy", "health", "ingressTls", "lastUpdatedAt", "modelCache", "name", "phase", "pricing", "queueNamespaces", "resilience", "status", "statusNotice", "statusReason", "support", "syncing", "tls", "type", "upstreamVersion"]
+    __properties: ClassVar[List[str]] = ["accelerator", "availableUpgrades", "configurable", "configuration", "currentVersion", "deployedAt", "displayName", "displayStatus", "endpointAuthentication", "exposure", "findingsPolicy", "health", "ingressTls", "lastUpdatedAt", "modelCache", "modelTraining", "name", "phase", "pricing", "queueNamespaces", "resilience", "status", "statusNotice", "statusReason", "support", "syncing", "tls", "type", "upstreamVersion"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -123,6 +125,9 @@ class ClusterAddon(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of model_cache
         if self.model_cache:
             _dict['modelCache'] = self.model_cache.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of model_training
+        if self.model_training:
+            _dict['modelTraining'] = self.model_training.to_dict()
         # override the default output from pydantic by calling `to_dict()` of pricing
         if self.pricing:
             _dict['pricing'] = self.pricing.to_dict()
@@ -168,6 +173,7 @@ class ClusterAddon(BaseModel):
             "ingressTls": ClusterAddonIngressTLS.from_dict(obj["ingressTls"]) if obj.get("ingressTls") is not None else None,
             "lastUpdatedAt": obj.get("lastUpdatedAt"),
             "modelCache": ClusterAddonModelCacheReadiness.from_dict(obj["modelCache"]) if obj.get("modelCache") is not None else None,
+            "modelTraining": ClusterAddonModelTrainingReadiness.from_dict(obj["modelTraining"]) if obj.get("modelTraining") is not None else None,
             "name": obj.get("name"),
             "phase": obj.get("phase"),
             "pricing": ClusterAddonCostPricing.from_dict(obj["pricing"]) if obj.get("pricing") is not None else None,
