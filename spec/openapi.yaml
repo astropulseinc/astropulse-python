@@ -4815,7 +4815,7 @@ components:
         accountNumber:
           description: The GCP project number; omitted for other clouds and for callers
             who are not organization admins.
-          example: '785715412961'
+          example: '123456789012'
           type: string
         canDisconnect:
           description: True when the account has a connection, no cluster uses it

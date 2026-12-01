@@ -26,7 +26,7 @@ class CloudAccount(BaseModel):
     CloudAccount
     """ # noqa: E501
     account_id: Optional[StrictStr] = Field(default=None, description="The AWS account ID, GCP project ID or Azure subscription ID; omitted for callers who are not organization admins.", alias="accountId", json_schema_extra={"examples": ["123456789012"]})
-    account_number: Optional[StrictStr] = Field(default=None, description="The GCP project number; omitted for other clouds and for callers who are not organization admins.", alias="accountNumber", json_schema_extra={"examples": ["785715412961"]})
+    account_number: Optional[StrictStr] = Field(default=None, description="The GCP project number; omitted for other clouds and for callers who are not organization admins.", alias="accountNumber", json_schema_extra={"examples": ["123456789012"]})
     can_disconnect: Optional[StrictBool] = Field(default=None, description="True when the account has a connection, no cluster uses it and no setup is running.", alias="canDisconnect")
     clusters: Optional[List[CloudAccountCluster]] = Field(default=None, description="The organization's clusters in the account.")
     connected_at: Optional[StrictStr] = Field(default=None, description="When a connection to the account first finished its setup.", alias="connectedAt")
