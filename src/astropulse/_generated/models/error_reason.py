@@ -84,6 +84,8 @@ class ErrorReason(str, Enum):
     CategoryNotSupported = 'CategoryNotSupported'
     ChecksUnfinished = 'ChecksUnfinished'
     CloudCatalogNotLoaded = 'CloudCatalogNotLoaded'
+    CloudConnectionDisconnected = 'CloudConnectionDisconnected'
+    CloudConnectionInUse = 'CloudConnectionInUse'
     CloudProviderDataNotFound = 'CloudProviderDataNotFound'
     ClusterAlreadyExists = 'ClusterAlreadyExists'
     ClusterClientUnavailable = 'ClusterClientUnavailable'
@@ -113,6 +115,7 @@ class ErrorReason(str, Enum):
     EventRefreshMissed = 'EventRefreshMissed'
     EventSnapshotIncomplete = 'EventSnapshotIncomplete'
     EventStreamFailed = 'EventStreamFailed'
+    FeatureFlagUnknown = 'FeatureFlagUnknown'
     ForceResyncRateLimited = 'ForceResyncRateLimited'
     GitHubAuthorizationExpired = 'GitHubAuthorizationExpired'
     GitHubInstallationAlreadyExists = 'GitHubInstallationAlreadyExists'
@@ -368,6 +371,8 @@ _LABELS: dict[str, str] = dict(zip(
         "Category not supported",
         "Checks didn't finish",
         "Cloud catalog loading",
+        "Connection disconnected",
+        "Connection in use",
         "Cloud data not found",
         "Cluster already exists",
         "Cluster connection unavailable",
@@ -397,6 +402,7 @@ _LABELS: dict[str, str] = dict(zip(
         "Refresh missed",
         "Events incomplete",
         "Events unavailable",
+        "Unknown feature flag",
         "Resync limited",
         "GitHub sign-in expired",
         "GitHub installation exists",
@@ -603,6 +609,8 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The machine category is not supported.",
         "Some of the checks a cluster create runs first didn't finish; nothing was changed, so try again.",
         "The cloud's regions and prices are not loaded yet; try again shortly.",
+        "The cluster's connection to the cloud account was disconnected; connect it again first.",
+        "A cluster uses the cloud connection, or its setup is running; the message names them.",
         "AstroPulse holds no data for the cloud provider.",
         "A cluster with that name already exists.",
         "AstroPulse could not connect to the cluster for this stream.",
@@ -632,6 +640,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The latest events could not be read; the ones shown may be out of date.",
         "Not every event could be read; retry.",
         "The application's events could not be streamed.",
+        "The key names no feature flag this release knows.",
         "Forced resyncs are limited; try again later.",
         "GitHub no longer accepts your GitHub authorization; sign in to GitHub again.",
         "The GitHub App is already installed.",

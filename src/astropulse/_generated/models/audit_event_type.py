@@ -106,7 +106,7 @@ _LABELS: dict[str, str] = dict(zip(
         "Notification",
         "Credential",
         "Domain",
-        "Platform",
+        "Platform setting",
         "Request",
         "Add-on",
         "Access policy",

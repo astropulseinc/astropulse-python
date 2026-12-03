@@ -11,9 +11,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from astropulse._generated.models.model_capacity_type import ModelCapacityType
+from typing_extensions import Annotated
+from astropulse._generated.models.workload_capacity_type import WorkloadCapacityType
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -22,10 +23,10 @@ class ModelGPU(BaseModel):
     """
     ModelGPU
     """ # noqa: E501
-    capacity_type: Optional[ModelCapacityType] = Field(default=None, description="How a replica's GPU node is bought.", alias="capacityType")
-    count_per_replica: Optional[StrictInt] = Field(default=None, description="How many devices one replica needs.", alias="countPerReplica")
+    capacity_type: Optional[WorkloadCapacityType] = Field(default=None, description="How a replica's GPU node is bought.", alias="capacityType")
+    count_per_replica: Optional[Annotated[int, Field(le=64, strict=True, ge=1)]] = Field(default=None, description="How many devices one replica needs.", alias="countPerReplica")
     model: Optional[StrictStr] = Field(default=None, description="The normalized GPU model (l4, a10g, a100, h100, ...), as the machine catalog names it.")
-    vendor: Optional[StrictStr] = Field(default=None, description="Narrows the GPU vendor (nvidia, amd). Optional when model already identifies the hardware.")
+    vendor: Optional[StrictStr] = Field(default='nvidia', description="The GPU vendor: nvidia or amd.")
     __properties: ClassVar[List[str]] = ["capacityType", "countPerReplica", "model", "vendor"]
 
     model_config = ConfigDict(
@@ -82,7 +83,7 @@ class ModelGPU(BaseModel):
             "capacityType": obj.get("capacityType"),
             "countPerReplica": obj.get("countPerReplica"),
             "model": obj.get("model"),
-            "vendor": obj.get("vendor")
+            "vendor": obj.get("vendor") if obj.get("vendor") is not None else 'nvidia'
         })
         return _obj
 

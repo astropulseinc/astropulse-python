@@ -21,7 +21,8 @@ class VaultLeaseKind(str, Enum):
     allowed enum values
     """
     Huggingface = 'huggingface'
-    Registry = 'registry'
+    Wandb = 'wandb'
+    Mlflow = 'mlflow'
     ModelProvider = 'model-provider'
     Slack = 'slack'
     AccessPolicyKeys = 'access-policy-keys'
@@ -85,7 +86,8 @@ _LABELS: dict[str, str] = dict(zip(
     [member._value_ for member in VaultLeaseKind],
     [
         "Hugging Face token",
-        "Registry credentials",
+        "Weights & Biases API key",
+        "MLflow tracking server",
         "Model provider API key",
         "Slack connection",
         "Access policy API keys",
@@ -100,7 +102,8 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
     [member._value_ for member in VaultLeaseKind],
     [
         "Downloads gated models from Hugging Face on every cluster.",
-        "Pull images from a private container registry on every cluster.",
+        "Runs report to Weights & Biases.",
+        "Runs report to an MLflow tracking server.",
         "Calls a hosted model provider.",
         "Delivers notifications to Slack.",
         "The keys that call the model endpoints an access policy protects.",

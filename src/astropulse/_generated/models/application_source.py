@@ -18,6 +18,7 @@ from astropulse._generated.models.image import Image
 from astropulse._generated.models.model import Model
 from astropulse._generated.models.repository import Repository
 from astropulse._generated.models.source_type import SourceType
+from astropulse._generated.models.training import Training
 from astropulse._generated.models.yaml import YAML
 from typing import Optional, Set
 from typing_extensions import Self
@@ -31,9 +32,10 @@ class ApplicationSource(BaseModel):
     image: Optional[Image] = Field(default=None, description="Configuration, used when type is Image")
     model: Optional[Model] = Field(default=None, description="Configuration, used when type is Model")
     repository: Optional[Repository] = Field(default=None, description="Configuration, used when type is Repository")
-    type: Optional[SourceType] = Field(default=None, description="Specifies the type of source (Image, Helm, YAML, Repository, Model)")
+    training: Optional[Training] = Field(default=None, description="training is the run's configuration, used when type is Training.")
+    type: Optional[SourceType] = Field(default=None, description="Specifies the type of source (Image, Helm, YAML, Repository, Model, Training)")
     yaml: Optional[YAML] = Field(default=None, description="Configuration, used when type is YAML")
-    __properties: ClassVar[List[str]] = ["helm", "image", "model", "repository", "type", "yaml"]
+    __properties: ClassVar[List[str]] = ["helm", "image", "model", "repository", "training", "type", "yaml"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +88,9 @@ class ApplicationSource(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of repository
         if self.repository:
             _dict['repository'] = self.repository.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of training
+        if self.training:
+            _dict['training'] = self.training.to_dict()
         # override the default output from pydantic by calling `to_dict()` of yaml
         if self.yaml:
             _dict['yaml'] = self.yaml.to_dict()
@@ -105,6 +110,7 @@ class ApplicationSource(BaseModel):
             "image": Image.from_dict(obj["image"]) if obj.get("image") is not None else None,
             "model": Model.from_dict(obj["model"]) if obj.get("model") is not None else None,
             "repository": Repository.from_dict(obj["repository"]) if obj.get("repository") is not None else None,
+            "training": Training.from_dict(obj["training"]) if obj.get("training") is not None else None,
             "type": obj.get("type"),
             "yaml": YAML.from_dict(obj["yaml"]) if obj.get("yaml") is not None else None
         })

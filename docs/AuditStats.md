@@ -5,12 +5,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**events_by_action** | **Dict[str, int]** | Counts events per action, keyed by the action, such as Create. | [optional] 
-**events_by_type** | **Dict[str, int]** | Counts events per event type, keyed by the event type, such as Cluster. | [optional] 
-**org_id** | **str** | The organization these statistics are for | [optional] 
-**period** | **str** | The period counted up to now (7d, 30d or 90d); empty when the request gave its own start or end date | [optional] 
-**top_users** | [**List[UserEventCount]**](UserEventCount.md) | Lists the users with the most audit events | [optional] 
-**total_events** | **int** | The total number of audit events in the specified period | [optional] 
+**events_by_action** | **Dict[str, int]** | eventsByAction is the number of events per action, keyed by the action, such as &#x60;Create&#x60;. | [optional] 
+**events_by_type** | **Dict[str, int]** | eventsByType is the number of events per event type, keyed by the event type, such as &#x60;Cluster&#x60;. | [optional] 
+**org_id** | **str** | orgId is the ID of the organization these statistics are for. | [optional] 
+**period** | **str** | period is the period counted up to now, &#x60;7d&#x60;, &#x60;30d&#x60; or &#x60;90d&#x60;; empty when the request gave its own start or end date. | [optional] 
+**top_users** | [**List[UserEventCount]**](UserEventCount.md) | topUsers are the ten actors, people or service accounts, with the most events, most first. | [optional] 
+**total_events** | **int** | totalEvents is the number of audit events in the period. | [optional] 
 
 ## Example
 

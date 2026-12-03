@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**capacity_type** | [**ModelCapacityType**](ModelCapacityType.md) | How a replica&#39;s GPU node is bought. | [optional] 
+**capacity_type** | [**WorkloadCapacityType**](WorkloadCapacityType.md) | How a replica&#39;s GPU node is bought. | [optional] 
 **count_per_replica** | **int** | How many devices one replica needs. | [optional] 
 **model** | **str** | The normalized GPU model (l4, a10g, a100, h100, ...), as the machine catalog names it. | [optional] 
-**vendor** | **str** | Narrows the GPU vendor (nvidia, amd). Optional when model already identifies the hardware. | [optional] 
+**vendor** | **str** | The GPU vendor: nvidia or amd. | [optional] [default to 'nvidia']
 
 ## Example
 

@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**memory** | [**MemResources**](MemResources.md) | The memory the application may use, as a minimum and a maximum. Default unit is Gi. | 
+**memory** | [**MemResources**](MemResources.md) | memory is the memory the application may use, as a minimum and a maximum. Default unit is Gi. | 
 
 ## Example
 

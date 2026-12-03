@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**repo** | [**HelmRepo**](HelmRepo.md) | Contains repository details for the Helm chart | [optional] 
-**values** | [**Values**](Values.md) | Defines the values for the Helm chart | [optional] 
+**repo** | [**HelmRepo**](HelmRepo.md) | repo is the chart repository and the chart to deploy from it. | [optional] 
+**values** | [**Values**](Values.md) | values are the chart values. Omitted deploys the chart&#39;s own defaults. | [optional] 
 
 ## Example
 

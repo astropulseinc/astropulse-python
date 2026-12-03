@@ -25,7 +25,7 @@ class SourceIdentity(BaseModel):
     chart_digest: Optional[StrictStr] = Field(default=None, description="The resolved Helm chart digest for helm sources, when available.", alias="chartDigest")
     chart_provenance: Optional[StrictStr] = Field(default=None, description="The Helm chart provenance reference for helm sources, when available.", alias="chartProvenance")
     configured_ref: Optional[StrictStr] = Field(default=None, description="The user-configured branch/tag for git sources (e.g. \"main\"), or the artifact URI for model sources.", alias="configuredRef")
-    display: Optional[StrictStr] = Field(default=None, description="The one user-facing identity string: an image reference, a chart's name@version, or a repository source's repository//path@revision.")
+    display: Optional[StrictStr] = Field(default=None, description="The one user-facing identity string: an image reference, a chart's name@version, a repository source's repository//path@revision, or a training run's `recipe <name>`, its image, or else its code's repository//path@revision; empty for a model, whose `configuredRef` is its URI.")
     effective_revision: Optional[StrictStr] = Field(default=None, description="The immutable revision actually deployed (the pinned SHA after rollback).", alias="effectiveRevision")
     git_commit_sha: Optional[StrictStr] = Field(default=None, description="The source commit this version came from.", alias="gitCommitSha")
     image_digest: Optional[StrictStr] = Field(default=None, description="The resolved image digest (repository@sha256:...) for image sources.", alias="imageDigest")

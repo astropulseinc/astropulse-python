@@ -22,9 +22,9 @@ class ScanFindingOwner(BaseModel):
     """
     ScanFindingOwner
     """ # noqa: E501
-    display_name: Optional[StrictStr] = Field(default=None, alias="displayName")
-    name: Optional[StrictStr] = None
-    type: Optional[ScanFindingOwnerType] = None
+    display_name: Optional[StrictStr] = Field(default=None, description="displayName is the name to show for the owner.", alias="displayName")
+    name: Optional[StrictStr] = Field(default=None, description="name is the application's name, or the add-on's type such as `vulnerability-scanning`.")
+    type: Optional[ScanFindingOwnerType] = Field(default=None, description="type says whether the owner is an application or an add-on.")
     __properties: ClassVar[List[str]] = ["displayName", "name", "type"]
 
     model_config = ConfigDict(

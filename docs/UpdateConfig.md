@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **allow_downgrade** | **bool** | Permits rollback to an older Kubernetes version. Required when target version is older than current version. Default: false (downgrades rejected for safety). | [optional] 
+**allow_unsupported_addons** | **bool** | Upgrades Kubernetes even when an installed add-on&#39;s release does not support the target version. Without it, such an upgrade is refused and names the add-on release to apply first. Default: false. | [optional] 
 **dry_run** | **bool** | Validates the update without executing it. Returns the execution plan with preflight results, selected strategy, estimated duration, and any blocking issues. Default: false. | [optional] 
 **generate_report** | **bool** | Produces a comprehensive readiness report including the execution plan, strategy selection rationale, risk assessment, and provider-specific recommendations. Default: false. | [optional] 
 **max_surge** | **str** | How many extra nodes may be added above the desired count during the update, as a count (\&quot;1\&quot;) or a percentage (\&quot;25%\&quot;). When omitted, each node group keeps its own setting. | [optional] 

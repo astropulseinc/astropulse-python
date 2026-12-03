@@ -16,6 +16,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from astropulse._generated.models.cluster_exposure_certificates import ClusterExposureCertificates
 from astropulse._generated.models.cluster_exposure_owner import ClusterExposureOwner
 from astropulse._generated.models.cluster_issuer_kind import ClusterIssuerKind
+from astropulse._generated.models.condition_status import ConditionStatus
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,7 +30,7 @@ class ClusterExposureIssuer(BaseModel):
     message: Optional[StrictStr] = Field(default=None, description="The Ready condition's message, or why the issuer was not observed.")
     name: Optional[StrictStr] = Field(default=None, description="The ClusterIssuer's name; empty when the cluster has none.")
     observed: Optional[StrictBool] = Field(default=None, description="Reports whether the cluster's agent reported this ClusterIssuer.")
-    ready: Optional[StrictStr] = Field(default=None, description="The observed Ready condition: True, False or Unknown. Empty when not observed.")
+    ready: Optional[ConditionStatus] = Field(default=None, description="The ClusterIssuer's Ready condition as the cluster's agent observed it; absent when not observed.")
     refusal: Optional[StrictStr] = Field(default=None, description="Empty when an application can be exposed with this issuer now; otherwise the reason a deploy is refused, as the deploy reports it.")
     source: Optional[ClusterExposureOwner] = Field(default=None, description="Platform for the cert-manager add-on's own issuer, Cluster for one named by the cluster's exposure settings, None otherwise.")
     __properties: ClassVar[List[str]] = ["certificates", "kind", "message", "name", "observed", "ready", "refusal", "source"]

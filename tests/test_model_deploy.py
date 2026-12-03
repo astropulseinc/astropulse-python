@@ -55,7 +55,11 @@ def test_the_body_is_the_manifest_the_platform_documents() -> None:
                 "type": "Model",
                 "model": {
                     "uri": "hf://Qwen/Qwen3-8B",
-                    "resources": {"accelerator": {"gpu": {"model": "l4", "countPerReplica": 1}}},
+                    "resources": {
+                        "accelerator": {
+                            "gpu": {"model": "l4", "countPerReplica": 1, "vendor": "nvidia"},
+                        },
+                    },
                     "scaling": {"minReplicas": 1, "maxReplicas": 4},
                 },
             },
@@ -71,3 +75,7 @@ def test_nothing_unset_is_sent() -> None:
     assert "identity" not in body["spec"]["source"]["model"]
     assert "runtime" not in body["spec"]["source"]["model"]
     assert "accessPolicyRef" not in body["spec"]["externalAccess"]
+
+
+def test_a_model_left_without_a_minimum_asks_for_one_replica() -> None:
+    assert ModelScaling(max_replicas=4).to_dict() == {"minReplicas": 1, "maxReplicas": 4}

@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**certificate_signing_request** | **str** | The PEM-encoded request for a P-256 ECDSA key; the names it asks for are ignored. | 
+**certificate_signing_request** | **str** | certificateSigningRequest is the PEM-encoded request for a P-256 ECDSA key; the names it asks for are ignored. | 
 
 ## Example
 

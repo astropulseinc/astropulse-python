@@ -25,16 +25,16 @@ class ClusterMetricsAllocation(BaseModel):
     """
     ClusterMetricsAllocation
     """ # noqa: E501
-    allocations: Optional[List[ApplicationMetricsAllocationItem]] = Field(default=None, description="Page-limited by the request's limit/offset. Unlike ClusterCostAllocation's opaque, window-pinning NextPageToken, paging here is plain offset+limit: a metrics read is a live re-query of a small ephemeral store, not an accounting read over an immutable billing window, so there is nothing to pin and reissuing the read for the next page is always current.")
-    cluster_id: Optional[StrictStr] = Field(default=None, description="Identifies the cluster.", alias="clusterId")
-    cluster_name: Optional[StrictStr] = Field(default=None, description="Its name.", alias="clusterName")
-    empty_message: Optional[StrictStr] = Field(default=None, description="Says why no application is listed and what to do next. Set only when none reported usage in the window, or none matched the search.", alias="emptyMessage")
-    has_more: Optional[StrictBool] = Field(default=None, description="Reports whether another page follows.", alias="hasMore")
-    returned_items: Optional[StrictInt] = Field(default=None, description="How many of them this page carries.", alias="returnedItems")
-    sort_by: Optional[ClusterMetricsSortField] = Field(default=None, description="The dimension the page is ordered on.", alias="sortBy")
-    sort_order: Optional[SortOrder] = Field(default=None, description="The direction the page is ordered in.", alias="sortOrder")
-    total_items: Optional[StrictInt] = Field(default=None, description="How many applications reported in the window.", alias="totalItems")
-    window: Optional[CostWindow] = Field(default=None, description="The time range these readings cover.")
+    allocations: Optional[List[ApplicationMetricsAllocationItem]] = Field(default=None, description="allocations is the applications on this page, paged by the request's limit and offset.")
+    cluster_id: Optional[StrictStr] = Field(default=None, description="clusterId identifies the cluster.", alias="clusterId")
+    cluster_name: Optional[StrictStr] = Field(default=None, description="clusterName is its name.", alias="clusterName")
+    empty_message: Optional[StrictStr] = Field(default=None, description="emptyMessage says why no application is listed and what to do next. Set only when none reported usage in the window, or none matched the search.", alias="emptyMessage")
+    has_more: Optional[StrictBool] = Field(default=None, description="hasMore reports whether another page follows.", alias="hasMore")
+    returned_items: Optional[StrictInt] = Field(default=None, description="returnedItems is how many of them this page carries.", alias="returnedItems")
+    sort_by: Optional[ClusterMetricsSortField] = Field(default=None, description="sortBy is the dimension the page is ordered on.", alias="sortBy")
+    sort_order: Optional[SortOrder] = Field(default=None, description="sortOrder is the direction the page is ordered in.", alias="sortOrder")
+    total_items: Optional[StrictInt] = Field(default=None, description="totalItems is how many applications reported in the window.", alias="totalItems")
+    window: Optional[CostWindow] = Field(default=None, description="window is the time range these readings cover.")
     __properties: ClassVar[List[str]] = ["allocations", "clusterId", "clusterName", "emptyMessage", "hasMore", "returnedItems", "sortBy", "sortOrder", "totalItems", "window"]
 
     model_config = ConfigDict(

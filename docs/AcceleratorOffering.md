@@ -15,10 +15,11 @@ Name | Type | Description | Notes
 **memory_mi_b** | **int** | Memory per accelerator device in MiB; absent when neither the provider nor the curated table reports it. | [optional] 
 **min_on_demand_price_per_hour** | **str** | Lowest hourly on-demand price among the machine types carrying it; absent when none is priced. | [optional] 
 **min_spot_price_per_hour** | **str** | Lowest hourly spot price among the machine types carrying it; absent when none is priced. | [optional] 
+**min_spot_price_zone** | **str** | The zone offering minSpotPricePerHour, the first by name when several offer it; absent when minSpotPricePerHour is. Spot prices differ by zone, so a machine type&#39;s price elsewhere can be higher. | [optional] 
 **model** | **str** | The normalised device name a node group&#39;s accelerator request names: \&quot;l4\&quot;, \&quot;a100\&quot;, \&quot;mi300x\&quot;. | [optional] 
 **refresh_failed_at** | **str** | When the most recent refresh of this provider&#39;s catalog failed, RFC 3339; absent when the most recent refresh succeeded. The data shown is from scrapedAt. | [optional] 
 **scraped_at** | **str** | When this offering&#39;s catalog data was last refreshed from the provider, RFC 3339. Provider pricing and availability may have changed since. | [optional] 
-**stale** | **bool** | True when the data was last refreshed more than 48 hours ago, or never. Show its prices as out of date, not current. | [optional] 
+**stale** | **bool** | True when the data was last refreshed more than twice the catalog&#39;s refresh interval ago, or never. Show its prices as out of date, not current. | [optional] 
 **vendor** | [**AcceleratorVendor**](AcceleratorVendor.md) | The device&#39;s maker; absent when the provider names none the catalog defines. | [optional] 
 
 ## Example

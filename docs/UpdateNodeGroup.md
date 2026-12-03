@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **accelerator** | [**AcceleratorAttachment**](AcceleratorAttachment.md) | Optional for update patches, with patch semantics distinct from a plain optional field. Omit it to leave the stored accelerator unchanged. Send an empty message ({}) to clear it — a material change that recreates the node group, which must then carry machineTypes. Send a populated union member to replace it, which also recreates the group. | [optional] 
-**availability_zones** | **List[str]** | Optional for update patches. When omitted, the server preserves the existing value. | [optional] 
+**availability_zones** | **List[str]** | The zones a new node group runs in; on eks and gke each is one of the cluster&#39;s zones, and an existing node group&#39;s zones cannot change. Omitted, an existing node group keeps its zones and a new one runs in all of the zones the cluster was created in; on aks, Azure places a node group that names none itself. | [optional] 
 **disk_size_gb** | **int** | The desired root disk for the group&#39;s nodes, in whole gigabytes. Omitted, the group keeps the size it has; changing it replaces the group&#39;s nodes, and is refused on gke. | [optional] 
 **instance_type** | [**InstanceType**](InstanceType.md) | Optional for update patches. When omitted, the server preserves the existing value. | [optional] 
 **labels** | **Dict[str, str]** | The group&#39;s Kubernetes node labels (optional); omitted, the group keeps its labels. Keys are Kubernetes label keys, not under kubernetes.io or k8s.io (at most 63 characters in all on eks); values are 1-63 letters, digits, &#39;-&#39;, &#39;_&#39; and &#39;.&#39;, starting and ending with a letter or digit. | [optional] 

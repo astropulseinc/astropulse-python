@@ -21,9 +21,9 @@ class UserEventCount(BaseModel):
     """
     UserEventCount
     """ # noqa: E501
-    event_count: Optional[StrictInt] = Field(default=None, description="The number of events for this user", alias="eventCount")
-    name: Optional[StrictStr] = Field(default=None, description="The display name of the user")
-    user_id: Optional[StrictStr] = Field(default=None, description="The unique identifier of the user", alias="userId")
+    event_count: Optional[StrictInt] = Field(default=None, description="eventCount is the number of events the actor performed in the period.", alias="eventCount")
+    name: Optional[StrictStr] = Field(default=None, description="name is the actor's display name; the actor's ID when no name was recorded.")
+    user_id: Optional[StrictStr] = Field(default=None, description="userId identifies the actor: a person's ID, or `service_account:` and the service account's ID.", alias="userId")
     __properties: ClassVar[List[str]] = ["eventCount", "name", "userId"]
 
     model_config = ConfigDict(

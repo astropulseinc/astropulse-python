@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**events** | [**List[AuditEvent]**](AuditEvent.md) | The list of audit events for the current page | [optional] 
-**next_page_token** | **str** | Continues the listing when passed back as pageToken; empty on the last page. | [optional] 
-**pagination** | [**PaginationResponse**](PaginationResponse.md) | Contains pagination metadata | [optional] 
+**events** | [**List[AuditEvent]**](AuditEvent.md) | events are the audit events on this page, newest first. | [optional] 
+**next_page_token** | **str** | nextPageToken continues the listing when passed back as &#x60;pageToken&#x60;; omitted on the last page. | [optional] 
+**pagination** | [**PaginationResponse**](PaginationResponse.md) | pagination is where this page sits in the whole listing. | [optional] 
 
 ## Example
 

@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**maximum** | **str** | The maximum CPU allocation (required, must be &gt;&#x3D; Minimum): a Kubernetes CPU quantity such as 500m or 2, stored in millicores. | 
-**minimum** | **str** | The minimum CPU allocation (required): a Kubernetes CPU quantity such as 500m or 2, stored in millicores. | 
+**maximum** | **str** | maximum is the maximum CPU allocation (required, must be &gt;&#x3D; Minimum): a Kubernetes CPU quantity such as 500m or 2, stored in millicores. | 
+**minimum** | **str** | minimum is the minimum CPU allocation (required): a Kubernetes CPU quantity such as 500m or 2, stored in millicores. | 
 
 ## Example
 

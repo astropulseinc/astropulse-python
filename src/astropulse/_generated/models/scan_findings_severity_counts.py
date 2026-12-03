@@ -21,12 +21,12 @@ class ScanFindingsSeverityCounts(BaseModel):
     """
     ScanFindingsSeverityCounts
     """ # noqa: E501
-    critical: Optional[StrictInt] = None
-    high: Optional[StrictInt] = None
-    low: Optional[StrictInt] = None
-    medium: Optional[StrictInt] = None
-    var_none: Optional[StrictInt] = Field(default=None, description="The scanner's informational bucket (no assigned severity).", alias="none")
-    unknown: Optional[StrictInt] = None
+    critical: Optional[StrictInt] = Field(default=None, description="critical is how many vulnerabilities are rated critical.")
+    high: Optional[StrictInt] = Field(default=None, description="high is how many vulnerabilities are rated high.")
+    low: Optional[StrictInt] = Field(default=None, description="low is how many vulnerabilities are rated low.")
+    medium: Optional[StrictInt] = Field(default=None, description="medium is how many vulnerabilities are rated medium.")
+    var_none: Optional[StrictInt] = Field(default=None, description="none is how many findings are informational only, with no severity assigned.", alias="none")
+    unknown: Optional[StrictInt] = Field(default=None, description="unknown is how many vulnerabilities have no severity rating.")
     __properties: ClassVar[List[str]] = ["critical", "high", "low", "medium", "none", "unknown"]
 
     model_config = ConfigDict(

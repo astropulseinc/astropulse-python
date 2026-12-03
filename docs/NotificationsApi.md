@@ -6,13 +6,16 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**delete_notification_integration**](NotificationsApi.md#delete_notification_integration) | **DELETE** /api/v1/notifications/integrations/{channel} | Delete notification integration
 [**delete_notification_subscription**](NotificationsApi.md#delete_notification_subscription) | **DELETE** /api/v1/notifications/subscriptions/{topic} | Delete notification subscription
+[**get_alert_rule**](NotificationsApi.md#get_alert_rule) | **GET** /api/v1/notifications/alert-rules/{topic} | Get an alert rule
 [**get_notification_integration**](NotificationsApi.md#get_notification_integration) | **GET** /api/v1/notifications/integrations/{channel} | Get specific notification integration
 [**get_notification_subscription**](NotificationsApi.md#get_notification_subscription) | **GET** /api/v1/notifications/subscriptions/{topic} | Get specific notification subscription
+[**list_alert_rules**](NotificationsApi.md#list_alert_rules) | **GET** /api/v1/notifications/alert-rules | List alert rules
 [**list_notification_channel_availability**](NotificationsApi.md#list_notification_channel_availability) | **GET** /api/v1/notifications/channels/availability | Get which notification channels this organization&#39;s plan includes
 [**list_notification_channels**](NotificationsApi.md#list_notification_channels) | **GET** /api/v1/notifications/channels | Get available channels
 [**list_notification_integrations**](NotificationsApi.md#list_notification_integrations) | **GET** /api/v1/notifications/integrations | List notification integrations
 [**list_notification_subscriptions**](NotificationsApi.md#list_notification_subscriptions) | **GET** /api/v1/notifications/subscriptions | List notification subscriptions
 [**list_notification_topics**](NotificationsApi.md#list_notification_topics) | **GET** /api/v1/notifications/topics | Get available notification topics
+[**replace_alert_rule**](NotificationsApi.md#replace_alert_rule) | **PUT** /api/v1/notifications/alert-rules/{topic} | Replace an alert rule
 [**test_notification_integration**](NotificationsApi.md#test_notification_integration) | **POST** /api/v1/notifications/integrations/{channel}/test | Send a test notification
 [**unsubscribe_notifications**](NotificationsApi.md#unsubscribe_notifications) | **POST** /api/v1/notifications/unsubscribe | Unsubscribe from notifications
 [**upsert_notification_integration**](NotificationsApi.md#upsert_notification_integration) | **POST** /api/v1/notifications/integrations | Configure notification integration
@@ -106,7 +109,7 @@ Name | Type | Description  | Notes
 **200** | Integration deleted successfully |  -  |
 **400** | Invalid parameters |  -  |
 **401** | Missing or invalid authentication |  -  |
-**403** | User does not have permission to configure notifications |  -  |
+**403** | Caller uses a service account key, or is not an organization admin |  -  |
 **404** | Integration not found |  -  |
 **429** | Rate limit exceeded |  -  |
 **500** | Internal server error |  -  |
@@ -202,6 +205,101 @@ Name | Type | Description  | Notes
 **401** | Missing or invalid authentication |  -  |
 **403** | User does not have permission to configure notifications |  -  |
 **404** | Subscription not found |  -  |
+**429** | Rate limit exceeded |  -  |
+**500** | Internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_alert_rule**
+> AlertRuleResponse get_alert_rule(topic, x_astro_organization_id=x_astro_organization_id)
+
+Get an alert rule
+
+Returns when the organization is alerted on one alert topic, with the values in effect: its own where it set them, the platform's otherwise.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import astropulse._generated
+from astropulse._generated.models.alert_rule_response import AlertRuleResponse
+from astropulse._generated.models.notification_topic import NotificationTopic
+from astropulse._generated.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.astropulse.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = astropulse._generated.Configuration(
+    host = "https://api.astropulse.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = astropulse._generated.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with astropulse._generated.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = astropulse._generated.NotificationsApi(api_client)
+    topic = astropulse._generated.NotificationTopic() # NotificationTopic | The alert topic: security-alerts or cost-alerts
+    x_astro_organization_id = 'x_astro_organization_id_example' # str | Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own. (optional)
+
+    try:
+        # Get an alert rule
+        api_response = api_instance.get_alert_rule(topic, x_astro_organization_id=x_astro_organization_id)
+        print("The response of NotificationsApi->get_alert_rule:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling NotificationsApi->get_alert_rule: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **topic** | [**NotificationTopic**](.md)| The alert topic: security-alerts or cost-alerts | 
+ **x_astro_organization_id** | **str**| Organization to act in with a bearer token; defaults to the user&#39;s current organization. Ignored with an API key, which carries its own. | [optional] 
+
+### Return type
+
+[**AlertRuleResponse**](AlertRuleResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The topic&#39;s alert rule |  -  |
+**400** | The topic takes no alert rule |  -  |
+**401** | Missing or invalid authentication |  -  |
+**402** | The organization&#39;s plan does not include notifications |  -  |
+**403** | User does not have permission to view notifications |  -  |
+**404** | Organization not found |  -  |
 **429** | Rate limit exceeded |  -  |
 **500** | Internal server error |  -  |
 
@@ -390,6 +488,98 @@ Name | Type | Description  | Notes
 **401** | Missing or invalid authentication |  -  |
 **403** | User does not have permission to view notifications |  -  |
 **404** | Subscription not found |  -  |
+**429** | Rate limit exceeded |  -  |
+**500** | Internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **list_alert_rules**
+> AlertRuleListResponse list_alert_rules(x_astro_organization_id=x_astro_organization_id)
+
+List alert rules
+
+Returns when the organization is alerted on each alert topic, with the values in effect: its own where it set them, the platform's otherwise.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import astropulse._generated
+from astropulse._generated.models.alert_rule_list_response import AlertRuleListResponse
+from astropulse._generated.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.astropulse.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = astropulse._generated.Configuration(
+    host = "https://api.astropulse.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = astropulse._generated.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with astropulse._generated.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = astropulse._generated.NotificationsApi(api_client)
+    x_astro_organization_id = 'x_astro_organization_id_example' # str | Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own. (optional)
+
+    try:
+        # List alert rules
+        api_response = api_instance.list_alert_rules(x_astro_organization_id=x_astro_organization_id)
+        print("The response of NotificationsApi->list_alert_rules:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling NotificationsApi->list_alert_rules: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **x_astro_organization_id** | **str**| Organization to act in with a bearer token; defaults to the user&#39;s current organization. Ignored with an API key, which carries its own. | [optional] 
+
+### Return type
+
+[**AlertRuleListResponse**](AlertRuleListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The alert rule of every alert topic |  -  |
+**400** | Invalid organization ID |  -  |
+**401** | Missing or invalid authentication |  -  |
+**402** | The organization&#39;s plan does not include notifications |  -  |
+**403** | User does not have permission to view notifications |  -  |
+**404** | Organization not found |  -  |
 **429** | Rate limit exceeded |  -  |
 **500** | Internal server error |  -  |
 
@@ -828,6 +1018,104 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **replace_alert_rule**
+> AlertRuleResponse replace_alert_rule(topic, alert_rule_request, x_astro_organization_id=x_astro_organization_id)
+
+Replace an alert rule
+
+Replaces when the organization is alerted on one alert topic. Thresholds and a cooldown left out follow the platform's values; any value sent is kept as the organization's own.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import astropulse._generated
+from astropulse._generated.models.alert_rule_request import AlertRuleRequest
+from astropulse._generated.models.alert_rule_response import AlertRuleResponse
+from astropulse._generated.models.notification_topic import NotificationTopic
+from astropulse._generated.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.astropulse.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = astropulse._generated.Configuration(
+    host = "https://api.astropulse.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = astropulse._generated.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with astropulse._generated.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = astropulse._generated.NotificationsApi(api_client)
+    topic = astropulse._generated.NotificationTopic() # NotificationTopic | The alert topic: security-alerts or cost-alerts
+    alert_rule_request = astropulse._generated.AlertRuleRequest() # AlertRuleRequest | The alert rule
+    x_astro_organization_id = 'x_astro_organization_id_example' # str | Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own. (optional)
+
+    try:
+        # Replace an alert rule
+        api_response = api_instance.replace_alert_rule(topic, alert_rule_request, x_astro_organization_id=x_astro_organization_id)
+        print("The response of NotificationsApi->replace_alert_rule:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling NotificationsApi->replace_alert_rule: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **topic** | [**NotificationTopic**](.md)| The alert topic: security-alerts or cost-alerts | 
+ **alert_rule_request** | [**AlertRuleRequest**](AlertRuleRequest.md)| The alert rule | 
+ **x_astro_organization_id** | **str**| Organization to act in with a bearer token; defaults to the user&#39;s current organization. Ignored with an API key, which carries its own. | [optional] 
+
+### Return type
+
+[**AlertRuleResponse**](AlertRuleResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The topic&#39;s alert rule, with the values now in effect |  -  |
+**400** | Invalid alert rule, or the topic takes no alert rule |  -  |
+**401** | Missing or invalid authentication |  -  |
+**402** | The organization&#39;s plan does not include notifications |  -  |
+**403** | User does not have permission to configure notifications |  -  |
+**404** | Organization not found |  -  |
+**429** | Rate limit exceeded |  -  |
+**500** | Internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **test_notification_integration**
 > BooleanResponse test_notification_integration(channel, x_astro_organization_id=x_astro_organization_id)
 
@@ -915,7 +1203,7 @@ Name | Type | Description  | Notes
 **200** | Test message sent |  -  |
 **400** | Invalid parameters, or the message could not be delivered |  -  |
 **401** | Missing or invalid authentication |  -  |
-**403** | User does not have permission to configure notifications |  -  |
+**403** | Caller uses a service account key, or is not an organization admin |  -  |
 **404** | Integration not found |  -  |
 **429** | Rate limit exceeded |  -  |
 **500** | Internal server error |  -  |
@@ -1103,7 +1391,7 @@ Name | Type | Description  | Notes
 **200** | Integration configured successfully |  -  |
 **400** | Invalid integration data |  -  |
 **401** | Missing or invalid authentication |  -  |
-**403** | User does not have permission to configure notifications |  -  |
+**403** | Caller uses a service account key, or is not an organization admin |  -  |
 **429** | Rate limit exceeded |  -  |
 **500** | Internal server error |  -  |
 

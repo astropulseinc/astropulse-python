@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 Get complete pricing data
 
-Returns all active pricing plans and categories. No authentication required.
+Returns all active pricing plans and categories.
 
 ### Example
 
@@ -87,6 +87,7 @@ This endpoint does not need any parameter.
 |-------------|-------------|------------------|
 **200** | Pricing data including plans and categories |  -  |
 **400** | Invalid request parameters |  -  |
+**401** | Missing or invalid API key |  -  |
 **429** | Rate limit exceeded |  -  |
 **500** | Internal server error |  -  |
 

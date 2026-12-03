@@ -5,9 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**cloud_read_cache_disabled** | **bool** | True when cloud account reads are never served from a saved result. | [optional] 
-**deploy_preview_access** | **bool** | True when the organization can use deploy previews. | [optional] 
-**nova_chat_enabled** | **bool** | True when Nova chat is open to every member of the organization. | [optional] 
+**deploy_preview_access** | **bool** | deployPreviewAccess is true when the organization can use the Prompt to Production preview. False by default. | [optional] 
+**nova_chat_enabled** | **bool** | novaChatEnabled is true when every member of the organization can use Nova chat. False by default. | [optional] 
 
 ## Example
 

@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**get_audit_event**](AuditApi.md#get_audit_event) | **GET** /api/v1/audit/events/{eventId} | Get audit event details
 [**get_audit_stats**](AuditApi.md#get_audit_stats) | **GET** /api/v1/audit/stats | Get audit statistics for an organization
 [**list_audit_events**](AuditApi.md#list_audit_events) | **GET** /api/v1/audit/events | List audit events for an organization
+[**verify_audit_integrity**](AuditApi.md#verify_audit_integrity) | **GET** /api/v1/audit/integrity | Check an organization&#39;s audit events for changes and removals
 
 
 # **export_audit_events**
@@ -58,7 +59,7 @@ with astropulse._generated.ApiClient(configuration) as api_client:
     format = astropulse._generated.AuditExportFormat() # AuditExportFormat | The file format; CSV when omitted (optional)
     event_type = astropulse._generated.AuditEventType() # AuditEventType | Only events of this type (optional)
     action = astropulse._generated.AuditAction() # AuditAction | Only events with this action (optional)
-    user_id = 'user_id_example' # str | Filter by user ID (optional)
+    user_id = 'user_id_example' # str | Filter by user ID; for a service account, service_account:<id> (optional)
     resource_id = 'resource_id_example' # str | Only events on this resource ID (exact match) (optional)
     dry_run = True # bool | true lists only dry runs, requests that checked a change and made none (optional)
     include_dry_runs = True # bool | true lists dry runs alongside real changes; without it or dryRun, only real changes are listed (optional)
@@ -86,7 +87,7 @@ Name | Type | Description  | Notes
  **format** | [**AuditExportFormat**](.md)| The file format; CSV when omitted | [optional] 
  **event_type** | [**AuditEventType**](.md)| Only events of this type | [optional] 
  **action** | [**AuditAction**](.md)| Only events with this action | [optional] 
- **user_id** | **str**| Filter by user ID | [optional] 
+ **user_id** | **str**| Filter by user ID; for a service account, service_account:&lt;id&gt; | [optional] 
  **resource_id** | **str**| Only events on this resource ID (exact match) | [optional] 
  **dry_run** | **bool**| true lists only dry runs, requests that checked a change and made none | [optional] 
  **include_dry_runs** | **bool**| true lists dry runs alongside real changes; without it or dryRun, only real changes are listed | [optional] 
@@ -379,7 +380,7 @@ with astropulse._generated.ApiClient(configuration) as api_client:
     page_size = 56 # int | Items per page (default: 50, max: 100). Prefer limit. (optional)
     event_type = astropulse._generated.AuditEventType() # AuditEventType | Only events of this type (optional)
     action = astropulse._generated.AuditAction() # AuditAction | Only events with this action (optional)
-    user_id = 'user_id_example' # str | Filter by user ID (optional)
+    user_id = 'user_id_example' # str | Filter by user ID; for a service account, service_account:<id> (optional)
     resource_id = 'resource_id_example' # str | Only events on this resource ID (exact match) (optional)
     dry_run = True # bool | true lists only dry runs, requests that checked a change and made none (optional)
     include_dry_runs = True # bool | true lists dry runs alongside real changes; without it or dryRun, only real changes are listed (optional)
@@ -410,7 +411,7 @@ Name | Type | Description  | Notes
  **page_size** | **int**| Items per page (default: 50, max: 100). Prefer limit. | [optional] 
  **event_type** | [**AuditEventType**](.md)| Only events of this type | [optional] 
  **action** | [**AuditAction**](.md)| Only events with this action | [optional] 
- **user_id** | **str**| Filter by user ID | [optional] 
+ **user_id** | **str**| Filter by user ID; for a service account, service_account:&lt;id&gt; | [optional] 
  **resource_id** | **str**| Only events on this resource ID (exact match) | [optional] 
  **dry_run** | **bool**| true lists only dry runs, requests that checked a change and made none | [optional] 
  **include_dry_runs** | **bool**| true lists dry runs alongside real changes; without it or dryRun, only real changes are listed | [optional] 
@@ -438,6 +439,99 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Audit events retrieved successfully |  -  |
 **400** | Invalid query parameters |  -  |
+**401** | Missing or invalid API key |  -  |
+**403** | Not enterprise organization or insufficient permissions |  -  |
+**429** | Rate limit exceeded |  -  |
+**500** | Internal server error |  -  |
+**503** | Audit storage temporarily unavailable; retry after the Retry-After interval |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **verify_audit_integrity**
+> AuditIntegrityResponse verify_audit_integrity(start_date=start_date, end_date=end_date)
+
+Check an organization's audit events for changes and removals
+
+Checks that each stored audit event still links to the one stored before it on the same day, and reports each day's event count, the hash of its last event, and the events found changed. Covers at most 31 days, counted from the start of the first day; by default the 7 days before the end. Requires enterprise plan and admin role.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import astropulse._generated
+from astropulse._generated.models.audit_integrity_response import AuditIntegrityResponse
+from astropulse._generated.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.astropulse.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = astropulse._generated.Configuration(
+    host = "https://api.astropulse.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = astropulse._generated.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with astropulse._generated.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = astropulse._generated.AuditApi(api_client)
+    start_date = 'start_date_example' # str | The first day to check, as a date or an RFC 3339 time; by default 7 days before endDate (optional)
+    end_date = 'end_date_example' # str | The last day to check, as a date or an RFC 3339 time; by default now (optional)
+
+    try:
+        # Check an organization's audit events for changes and removals
+        api_response = api_instance.verify_audit_integrity(start_date=start_date, end_date=end_date)
+        print("The response of AuditApi->verify_audit_integrity:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AuditApi->verify_audit_integrity: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **start_date** | **str**| The first day to check, as a date or an RFC 3339 time; by default 7 days before endDate | [optional] 
+ **end_date** | **str**| The last day to check, as a date or an RFC 3339 time; by default now | [optional] 
+
+### Return type
+
+[**AuditIntegrityResponse**](AuditIntegrityResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The days checked |  -  |
+**400** | Invalid dates, or a range longer than 31 days |  -  |
 **401** | Missing or invalid API key |  -  |
 **403** | Not enterprise organization or insufficient permissions |  -  |
 **429** | Rate limit exceeded |  -  |

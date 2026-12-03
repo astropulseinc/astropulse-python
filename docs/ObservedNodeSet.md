@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**architecture** | [**CPUArchitecture**](CPUArchitecture.md) | architecture is the nodes&#39; CPU architecture. Omitted when the nodes do not say, or run one AstroPulse does not run. | [optional] 
 **capacity_type** | [**InstanceType**](InstanceType.md) | How the nodes are bought. Omitted when the provider does not state it. | [optional] 
 **cordoned** | **int** | How many of them take no new workloads while nothing says they are being removed. Omitted when none. | [optional] 
 **count** | **int** | How many nodes are in the set. | [optional] 

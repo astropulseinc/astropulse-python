@@ -21,10 +21,10 @@ class HelmRepo(BaseModel):
     """
     HelmRepo
     """ # noqa: E501
-    chart_name: Optional[StrictStr] = Field(default=None, description="The name of the Helm chart", alias="chartName")
-    chart_version: Optional[StrictStr] = Field(default=None, description="The version of the Helm chart", alias="chartVersion")
-    release_name: Optional[StrictStr] = Field(default=None, description="The name of the Helm release immutable once set", alias="releaseName")
-    repo_url: Optional[StrictStr] = Field(default=None, description="The URL of the Helm chart repository", alias="repoURL")
+    chart_name: Optional[StrictStr] = Field(default=None, description="chartName is the chart's name in the repository. It cannot change once set.", alias="chartName")
+    chart_version: Optional[StrictStr] = Field(default=None, description="chartVersion is the chart version to deploy.", alias="chartVersion")
+    release_name: Optional[StrictStr] = Field(default=None, description="releaseName is the Helm release name. Omitted is the application's name. It cannot change once set.", alias="releaseName")
+    repo_url: Optional[StrictStr] = Field(default=None, description="repoURL is the chart repository: an `https://`, `oci://` or Git address, or an in-cluster `http://` service address.", alias="repoURL")
     __properties: ClassVar[List[str]] = ["chartName", "chartVersion", "releaseName", "repoURL"]
 
     model_config = ConfigDict(

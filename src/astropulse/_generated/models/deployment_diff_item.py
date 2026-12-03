@@ -24,7 +24,7 @@ class DeploymentDiffItem(BaseModel):
     after: Optional[Any] = Field(default=None, description="The sanitized new value (omitted/redacted for secrets).")
     before: Optional[Any] = Field(default=None, description="The sanitized prior value (omitted/redacted for secrets).")
     description: Optional[StrictStr] = Field(default=None, description="An optional human explanation of the change.")
-    path: Optional[StrictStr] = Field(default=None, description="The changed field's path in the application request, as this API's document names it, such as `source.helm.repo.chartVersion`. Below `values.object` it continues with the chart's own value keys.")
+    path: Optional[StrictStr] = Field(default=None, description="The changed field's path in the request, as this API's document names it, such as `source.helm.repo.chartVersion`. Below `values.object` it continues with the chart's own value keys; a node group is named in brackets, as in `nodeGroups[gpu].maxNode`.")
     redacted: Optional[StrictBool] = Field(default=None, description="Indicates the value was hidden: before and after are left out. The text ***REDACTED*** stands for a hidden value and is never accepted as a value when applying.")
     secret: Optional[StrictBool] = Field(default=None, description="Indicates the field is classified as secret-bearing.")
     __properties: ClassVar[List[str]] = ["after", "before", "description", "path", "redacted", "secret"]

@@ -11,7 +11,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -21,8 +21,8 @@ class AccessPolicyIdentity(BaseModel):
     """
     AccessPolicyIdentity
     """ # noqa: E501
-    claim: Optional[StrictStr] = None
-    header: Optional[StrictStr] = None
+    claim: Optional[StrictStr] = Field(default=None, description="claim is the claim to forward.")
+    header: Optional[StrictStr] = Field(default=None, description="header is the request header that carries it.")
     __properties: ClassVar[List[str]] = ["claim", "header"]
 
     model_config = ConfigDict(

@@ -24,6 +24,8 @@ class NoticeCode(str, Enum):
     ScalingUnconfirmed = 'ScalingUnconfirmed'
     NoIngressController = 'NoIngressController'
     EndpointTLSMode = 'EndpointTLSMode'
+    AddonRequirement = 'AddonRequirement'
+    AddonRequirementUnverified = 'AddonRequirementUnverified'
     ScalingFixed = 'ScalingFixed'
     ScalingCPUOnGPU = 'ScalingCPUOnGPU'
     ScalingQueueKept = 'ScalingQueueKept'
@@ -33,12 +35,28 @@ class NoticeCode(str, Enum):
     ModelMultimodalLimitHigh = 'ModelMultimodalLimitHigh'
     ModelContextAboveModel = 'ModelContextAboveModel'
     ModelCacheBelowArtifact = 'ModelCacheBelowArtifact'
+    TrainingRecipeResources = 'TrainingRecipeResources'
+    TrainingModelAboveRecipeSizes = 'TrainingModelAboveRecipeSizes'
+    TrainingWorkspaceBelowNeed = 'TrainingWorkspaceBelowNeed'
+    ImageArchitecturesUnverified = 'ImageArchitecturesUnverified'
+    ImageArchitecturesNotOnNodes = 'ImageArchitecturesNotOnNodes'
+    IntegrationNotConnected = 'IntegrationNotConnected'
+    CredentialUnreadable = 'CredentialUnreadable'
+    RepositoryReadWithoutCredential = 'RepositoryReadWithoutCredential'
+    TrainingRecipeNotReported = 'TrainingRecipeNotReported'
+    TrainingRecipeAgentOutdated = 'TrainingRecipeAgentOutdated'
+    TrainingNoRecipes = 'TrainingNoRecipes'
+    TrainingNotReady = 'TrainingNotReady'
+    TrainingRecommendedConflict = 'TrainingRecommendedConflict'
+    ModelFolderUnchecked = 'ModelFolderUnchecked'
+    AdapterBaseUnconfirmed = 'AdapterBaseUnconfirmed'
     ClusterOperationRunning = 'ClusterOperationRunning'
     GPUQuotaInsufficient = 'GPUQuotaInsufficient'
     GPUQuotaShort = 'GPUQuotaShort'
     GPUQuotaUnverified = 'GPUQuotaUnverified'
     GPUQuotaNodeGroupLimited = 'GPUQuotaNodeGroupLimited'
     GPUCapacityUnverified = 'GPUCapacityUnverified'
+    ImageUnverified = 'ImageUnverified'
     ClusterOperationInProgress = 'ClusterOperationInProgress'
     ClusterNotReady = 'ClusterNotReady'
     KubeconfigExpired = 'KubeconfigExpired'
@@ -141,6 +159,7 @@ class NoticeCode(str, Enum):
     ClusterGPUPoolDropsSpot = 'ClusterGPUPoolDropsSpot'
     AddonSettingsUnsupported = 'AddonSettingsUnsupported'
     AddonVersionChange = 'AddonVersionChange'
+    AddonVersionChosen = 'AddonVersionChosen'
     AddonConfigurationAdvice = 'AddonConfigurationAdvice'
     AddonModelsRedeploy = 'AddonModelsRedeploy'
     AddonModelReplicasRestart = 'AddonModelReplicasRestart'
@@ -149,6 +168,7 @@ class NoticeCode(str, Enum):
     AddonModelMetricsChange = 'AddonModelMetricsChange'
     AddonFollowUp = 'AddonFollowUp'
     AddonDependencies = 'AddonDependencies'
+    AddonSettingChange = 'AddonSettingChange'
     ScannerRestart = 'ScannerRestart'
     KarpenterDisruptionChange = 'KarpenterDisruptionChange'
     KarpenterIdleCost = 'KarpenterIdleCost'
@@ -191,9 +211,12 @@ class NoticeCode(str, Enum):
     ApplicationNotServing = 'ApplicationNotServing'
     ApplicationUpdateNotRollingOut = 'ApplicationUpdateNotRollingOut'
     ApplicationLiveStateUnread = 'ApplicationLiveStateUnread'
+    ApplicationStatusLastObserved = 'ApplicationStatusLastObserved'
     ApplicationCannotScale = 'ApplicationCannotScale'
     ApplicationRollbackWindowUnconfirmed = 'ApplicationRollbackWindowUnconfirmed'
     ApplicationDeleteFailed = 'ApplicationDeleteFailed'
+    ApplicationRunFailed = 'ApplicationRunFailed'
+    ApplicationRunNotStarting = 'ApplicationRunNotStarting'
     ClientOutdated = 'ClientOutdated'
     NotificationChannelNotInPlan = 'NotificationChannelNotInPlan'
     FeatureNotInPlan = 'FeatureNotInPlan'
@@ -256,6 +279,8 @@ _LABELS: dict[str, str] = dict(zip(
         "Scaling signal may not be collected",
         "Nothing may serve this hostname",
         "Where your app will be served",
+        "What this application needs",
+        "Needed add-on not checked",
         "Model runs at a fixed replica count",
         "CPU scaling doesn't follow GPU load",
         "Model keeps scaling on waiting requests",
@@ -265,12 +290,28 @@ _LABELS: dict[str, str] = dict(zip(
         "Media limit reserves a lot of memory",
         "Context is longer than the model's",
         "Cache size is smaller than the model",
+        "Resources from the recipe",
+        "Model is larger than the recipe's sizes",
+        "Workspace may be too small",
+        "Node architectures not known",
+        "No node runs the image's architecture",
+        "Integration not connected",
+        "Credential unreadable",
+        "Repository read without a credential",
+        "Recipes not reported yet",
+        "Agent too old to report recipes",
+        "No training recipe offered",
+        "Training can't run yet",
+        "Several recipes marked recommended",
+        "Folder not checked before deploy",
+        "Adapter's base model not confirmed",
         "Waiting for a cluster operation",
         "GPU quota too low",
         "GPU quota may be too low",
         "GPU quota not checked",
         "Node group cannot add GPU nodes",
         "GPU capacity not checked",
+        "Image not checked",
         "An operation is running on the cluster",
         "The cluster isn't ready",
         "Kubeconfig expired",
@@ -373,6 +414,7 @@ _LABELS: dict[str, str] = dict(zip(
         "The GPU pool stops buying Spot",
         "Some settings are not supported",
         "The add-on version changes",
+        "The add-on release is chosen",
         "Check this add-on configuration",
         "Model applications redeploy",
         "Model replicas restart",
@@ -381,6 +423,7 @@ _LABELS: dict[str, str] = dict(zip(
         "Model metrics collection changes",
         "A follow-up step needs attention",
         "What this add-on needs",
+        "What this change does",
         "The vulnerability scanner restarts once",
         "Node removal settings change",
         "Idle nodes stay billed",
@@ -423,9 +466,12 @@ _LABELS: dict[str, str] = dict(zip(
         "The application isn't serving",
         "The update isn't rolling out",
         "Showing the last recorded status",
+        "Showing the last observed status",
         "The application can't scale",
         "Rollback eligibility not confirmed",
         "Deleting the application failed",
+        "The run failed",
+        "The run can't start",
         "This CLI is too old",
         "Not included in your plan",
         "Not available on your plan",
@@ -439,6 +485,8 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The cluster's metrics may not collect the signal the model scales on.",
         "The application is exposed through Ingress on a cluster with no Ingress add-on, so nothing may serve its hostname.",
         "Where an application exposed through Ingress will be served, and which certificate it presents.",
+        "Where the add-on the application's source type needs is on the cluster.",
+        "The cluster's agent did not report whether the add-on the application's source type needs is there, so the apply goes ahead unchecked.",
         "The model runs at a fixed replica count because the cluster cannot scale it on waiting requests.",
         "A GPU model scales on CPU, which does not follow the load on its GPU.",
         "A running model narrowed to one replica count keeps scaling on waiting requests.",
@@ -448,12 +496,28 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "A media limit is high enough that a replica's memory may not hold what the runtime reserves for it.",
         "The context length asked for is longer than the one the model's own files declare, so the model won't start.",
         "The model cache size is smaller than the model's files, so the cache holds more than its size counts.",
+        "The hardware the run takes from its recipe, for the size of its base model.",
+        "The base model's files are larger than every size the recipe gives resources for, so the run's resources may not hold it.",
+        "The workspace the application asks for is smaller than what its run downloads and writes, so the run may fail for lack of room before it trains.",
+        "The application's image runs only on some node architectures, and AstroPulse does not know which the cluster can provide, so that was not checked.",
+        "The application's image runs only on some node architectures, and none of the cluster's nodes runs one of them now, so it waits until such a node joins.",
+        "The application names one of the organization's integrations, and the organization has not connected it.",
+        "A credential AstroPulse keeps can't be read; revoke it, then create or connect it again.",
+        "The application's Git repository is read without a credential, so it must be public.",
+        "The cluster's agent has not reported the training recipes the cluster offers yet.",
+        "The cluster's agent is too old to report the training recipes the cluster offers, so none can be used until it is updated.",
+        "The cluster's model-training add-on runs, but the cluster offers no training recipe.",
+        "The cluster's model-training add-on is installed, but its configuration lacks what a training run needs.",
+        "Several of the cluster's training recipes each claim to be the one to start with, so the cluster names none.",
+        "What a model's or an adapter's folder holds could not be checked before deploy, so a folder the runtime cannot load shows only when the model starts.",
+        "An adapter's recorded base model differs from the model it is served on, or could not be compared with it, so a mismatch shows only when the model starts or in its answers.",
         "An operation runs on the cluster, and the application deploys once it finishes.",
         "The cloud account's quota cannot launch the node a GPU replica needs.",
         "The cloud account's quota looks too low for a GPU node, but the request goes ahead, for example on capacity reservations.",
         "The cloud account's GPU quota could not be checked; the request goes ahead.",
         "A GPU node group runs, but the quota cannot launch another of its nodes.",
         "Whether the cluster has the GPU the model asks for could not be checked; the request goes ahead.",
+        "Whether the registry has the application's image could not be checked with the image pull secrets its pods use; the request goes ahead.",
         "Another operation on the cluster must finish first.",
         "The cluster is not in a state that accepts this request.",
         "The kubeconfig's lifetime has ended, so it gets no more access tokens.",
@@ -556,6 +620,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The GPU pool stops buying Spot, so its Spot GPU nodes are replaced by On-Demand ones.",
         "Some of the applied settings are not supported on this cluster.",
         "The apply changes the version the add-on runs.",
+        "No version was given, so the install uses the newest release compatible with the cluster.",
         "Advice on the applied configuration.",
         "The apply redeploys the cluster's model applications.",
         "The apply restarts the replicas of the cluster's models.",
@@ -564,6 +629,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The apply changes which model metrics are collected.",
         "A step that follows the apply needs attention.",
         "What the add-on needs on the cluster to work.",
+        "What applying the changed settings does to the running add-on.",
         "The apply restarts the vulnerability scanner once.",
         "The apply changes when Node Autoscaling removes or replaces nodes.",
         "Idle nodes are kept, and billed, for longer before Node Autoscaling removes them.",
@@ -606,9 +672,12 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The application is held back while it deploys, or one of its resources is not healthy.",
         "A container of the new version cannot start or keeps exiting, so the update cannot roll out; the previous version still serves.",
         "The application's live state could not be read in time, so its last recorded status is shown.",
+        "AstroPulse cannot observe the application's cluster right now, so the status shown is the last one it observed.",
         "The application serves, but its autoscaler cannot read the cluster's metrics.",
         "Which versions can still be rolled back to could not be read, so each version shows its recorded eligibility.",
         "The application's delete stopped before it finished, so parts of it may still run.",
+        "The application's newest run ended without finishing, such as when its code exited with an error or it ran out of time.",
+        "The application's newest run is held back while it starts, such as when one of its containers cannot start.",
         "The request was sent by a CLI too old to be understood; installing the latest one resolves it.",
         "The organization's plan does not include the notification channel.",
         "The organization's plan does not include this feature.",

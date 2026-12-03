@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **chart_digest** | **str** | The resolved Helm chart digest for helm sources, when available. | [optional] 
 **chart_provenance** | **str** | The Helm chart provenance reference for helm sources, when available. | [optional] 
 **configured_ref** | **str** | The user-configured branch/tag for git sources (e.g. \&quot;main\&quot;), or the artifact URI for model sources. | [optional] 
-**display** | **str** | The one user-facing identity string: an image reference, a chart&#39;s name@version, or a repository source&#39;s repository//path@revision. | [optional] 
+**display** | **str** | The one user-facing identity string: an image reference, a chart&#39;s name@version, a repository source&#39;s repository//path@revision, or a training run&#39;s &#x60;recipe &lt;name&gt;&#x60;, its image, or else its code&#39;s repository//path@revision; empty for a model, whose &#x60;configuredRef&#x60; is its URI. | [optional] 
 **effective_revision** | **str** | The immutable revision actually deployed (the pinned SHA after rollback). | [optional] 
 **git_commit_sha** | **str** | The source commit this version came from. | [optional] 
 **image_digest** | **str** | The resolved image digest (repository@sha256:...) for image sources. | [optional] 

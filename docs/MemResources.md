@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**maximum** | **str** | The maximum memory allocation (required, must be &gt;&#x3D; Minimum). Format: Kubernetes memory quantity with suffix (e.g. \&quot;512Mi\&quot;, \&quot;1Gi\&quot;, \&quot;2G\&quot;). | 
-**minimum** | **str** | The minimum memory allocation (required). Format: Kubernetes memory quantity with suffix (e.g. \&quot;512Mi\&quot;, \&quot;1Gi\&quot;, \&quot;2G\&quot;). | 
+**maximum** | **str** | maximum is the maximum memory allocation (required, must be &gt;&#x3D; Minimum). Format: Kubernetes memory quantity with suffix (e.g. \&quot;512Mi\&quot;, \&quot;1Gi\&quot;, \&quot;2G\&quot;). | 
+**minimum** | **str** | minimum is the minimum memory allocation (required). Format: Kubernetes memory quantity with suffix (e.g. \&quot;512Mi\&quot;, \&quot;1Gi\&quot;, \&quot;2G\&quot;). | 
 
 ## Example
 

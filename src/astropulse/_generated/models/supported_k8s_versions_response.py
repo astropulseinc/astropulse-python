@@ -17,6 +17,7 @@ from astropulse._generated.models.ami_families_for_version import AMIFamiliesFor
 from astropulse._generated.models.channel_versions import ChannelVersions
 from astropulse._generated.models.failure import Failure
 from astropulse._generated.models.k8s_upgrade_path import K8sUpgradePath
+from astropulse._generated.models.k8s_version_support_window import K8sVersionSupportWindow
 from astropulse._generated.models.notice import Notice
 from astropulse._generated.models.version_floor_source import VersionFloorSource
 from typing import Optional, Set
@@ -35,9 +36,10 @@ class SupportedK8sVersionsResponse(BaseModel):
     error: Optional[Failure] = Field(default=None, description="Contains any error message if the request failed")
     limited_by: Optional[VersionFloorSource] = Field(default=None, description="What sets the oldest supported version.", alias="limitedBy")
     minimum_version: Optional[StrictStr] = Field(default=None, description="The oldest Kubernetes minor series in supportedVersions, for example \"1.34\". It summarises the list and does not replace it: a newer version is supported only if it appears in supportedVersions.", alias="minimumVersion")
+    support_windows: Optional[List[K8sVersionSupportWindow]] = Field(default=None, description="The support dates the provider publishes for each Kubernetes minor version (EKS only); absent when it publishes none.", alias="supportWindows")
     supported_versions: Optional[List[StrictStr]] = Field(default=None, description="A list of supported K8s versions in semver format", alias="supportedVersions")
     upgrade_paths: Optional[List[K8sUpgradePath]] = Field(default=None, description="Contains available upgrade paths from current version", alias="upgradePaths")
-    __properties: ClassVar[List[str]] = ["amiFamilies", "amiFamiliesNotice", "channelVersions", "defaultVersion", "defaultVersionReason", "error", "limitedBy", "minimumVersion", "supportedVersions", "upgradePaths"]
+    __properties: ClassVar[List[str]] = ["amiFamilies", "amiFamiliesNotice", "channelVersions", "defaultVersion", "defaultVersionReason", "error", "limitedBy", "minimumVersion", "supportWindows", "supportedVersions", "upgradePaths"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -98,6 +100,13 @@ class SupportedK8sVersionsResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of error
         if self.error:
             _dict['error'] = self.error.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in support_windows (list)
+        _items = []
+        if self.support_windows:
+            for _item_support_windows in self.support_windows:
+                if _item_support_windows:
+                    _items.append(_item_support_windows.to_dict())
+            _dict['supportWindows'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in upgrade_paths (list)
         _items = []
         if self.upgrade_paths:
@@ -130,6 +139,7 @@ class SupportedK8sVersionsResponse(BaseModel):
             "error": Failure.from_dict(obj["error"]) if obj.get("error") is not None else None,
             "limitedBy": obj.get("limitedBy"),
             "minimumVersion": obj.get("minimumVersion"),
+            "supportWindows": [K8sVersionSupportWindow.from_dict(_item) for _item in obj["supportWindows"]] if obj.get("supportWindows") is not None else None,
             "supportedVersions": obj.get("supportedVersions"),
             "upgradePaths": [K8sUpgradePath.from_dict(_item) for _item in obj["upgradePaths"]] if obj.get("upgradePaths") is not None else None
         })

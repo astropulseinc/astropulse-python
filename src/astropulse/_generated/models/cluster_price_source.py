@@ -23,6 +23,7 @@ class ClusterPriceSource(str, Enum):
     AWSPriceList = 'AWSPriceList'
     AzureRetailPrices = 'AzureRetailPrices'
     GCPBillingCatalog = 'GCPBillingCatalog'
+    PriceSheet = 'PriceSheet'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:
@@ -80,6 +81,7 @@ _LABELS: dict[str, str] = dict(zip(
         "AWS Price List",
         "Azure retail prices",
         "Cloud Billing catalog",
+        "Your price sheet",
     ],
 ))
 _DESCRIPTIONS: dict[str, str] = dict(zip(
@@ -88,6 +90,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The prices AWS publishes through its Price List API.",
         "The prices Microsoft publishes through the Azure Retail Prices API.",
         "The prices Google publishes through the Cloud Billing Catalog API.",
+        "The rates you sent with the estimate.",
     ],
 ))
 

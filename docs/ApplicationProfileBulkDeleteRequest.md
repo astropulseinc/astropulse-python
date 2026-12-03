@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**profile_names** | **List[str]** |  | 
+**profile_names** | **List[str]** | ProfileName is the names of the profiles to delete. | 
 
 ## Example
 

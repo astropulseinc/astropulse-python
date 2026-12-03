@@ -27,16 +27,16 @@ class ClusterRegistrationStatus(BaseModel):
     """
     ClusterRegistrationStatus
     """ # noqa: E501
-    connection_notice: Optional[Notice] = Field(default=None, description="ConnectionReason as a notice; absent when connectionReason is empty.", alias="connectionNotice")
-    connection_reason: Optional[StrictStr] = Field(default=None, description="Says why connectionStatus is not Connected when the agent is still reporting, or that the agent has not connected yet; empty otherwise.", alias="connectionReason")
-    connection_status: Optional[ClusterConnectivity] = Field(default=None, description="The agent's live connection state; omitted until the agent first connects.", alias="connectionStatus")
-    error: Optional[Failure] = Field(default=None, description="Contains failure details when registration fails.")
-    instructions: Optional[RegistrationInstructions] = Field(default=None, description="Contains setup instructions when status is ApprovalPending.")
-    last_health_check: Optional[StrictStr] = Field(default=None, description="The timestamp of the last successful heartbeat from the agent (RFC 3339). Empty when agent has never connected.", alias="lastHealthCheck")
-    message: Optional[StrictStr] = Field(default=None, description="Provides human-readable status details.")
-    operation_id: Optional[StrictStr] = Field(default=None, description="The unique identifier for tracking this registration operation.", alias="operationId")
-    status: Optional[ClusterStatus] = Field(default=None, description="The registration's status, such as Registering, ApprovalPending, Registered or RegisterFailed.")
-    status_tone: Optional[StateTone] = Field(default=None, description="How status reads at a glance.", alias="statusTone")
+    connection_notice: Optional[Notice] = Field(default=None, description="connectionNotice is connectionReason as a notice; absent when connectionReason is empty.", alias="connectionNotice")
+    connection_reason: Optional[StrictStr] = Field(default=None, description="connectionReason says why connectionStatus is not Connected when the agent is still reporting, or that the agent has not connected yet; empty otherwise.", alias="connectionReason")
+    connection_status: Optional[ClusterConnectivity] = Field(default=None, description="connectionStatus is the agent's live connection state; omitted until the agent first connects.", alias="connectionStatus")
+    error: Optional[Failure] = Field(default=None, description="error contains failure details when registration fails.")
+    instructions: Optional[RegistrationInstructions] = Field(default=None, description="instructions contains setup instructions when status is ApprovalPending.")
+    last_health_check: Optional[StrictStr] = Field(default=None, description="lastHealthCheck is the timestamp of the last successful heartbeat from the agent (RFC 3339). Empty when agent has never connected.", alias="lastHealthCheck")
+    message: Optional[StrictStr] = Field(default=None, description="message provides human-readable status details.")
+    operation_id: Optional[StrictStr] = Field(default=None, description="operationId is the unique identifier for tracking this registration operation.", alias="operationId")
+    status: Optional[ClusterStatus] = Field(default=None, description="status is the registration's status, such as Registering, ApprovalPending, Registered or RegisterFailed.")
+    status_tone: Optional[StateTone] = Field(default=None, description="statusTone is how status reads at a glance.", alias="statusTone")
     __properties: ClassVar[List[str]] = ["connectionNotice", "connectionReason", "connectionStatus", "error", "instructions", "lastHealthCheck", "message", "operationId", "status", "statusTone"]
 
     model_config = ConfigDict(

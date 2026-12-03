@@ -23,8 +23,8 @@ class Repository(BaseModel):
     """
     Repository
     """ # noqa: E501
-    repo: Optional[Repo] = Field(default=None, description="Contains repository details for the source")
-    values: Optional[Values] = Field(default=None, description="Defines the values for the repository")
+    repo: Optional[Repo] = Field(default=None, description="repo is the Git repository and the chart's path within it.")
+    values: Optional[Values] = Field(default=None, description="values are the chart values. Omitted deploys the chart's own defaults.")
     __properties: ClassVar[List[str]] = ["repo", "values"]
 
     model_config = ConfigDict(

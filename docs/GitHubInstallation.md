@@ -7,7 +7,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **account_id** | **str** | The ID of the GitHub account the installation is on. | [optional] 
 **account_login** | **str** | The login of the GitHub account the installation is on. | [optional] 
-**account_type** | [**GitHubAccountType**](GitHubAccountType.md) | Whether the installation is on a personal account or an organization. | [optional] 
+**account_slug** | **str** | The slug of the GitHub enterprise the installation is on; present only when &#x60;accountType&#x60; is &#x60;Enterprise&#x60;, which has no login. | [optional] 
+**account_type** | [**GitHubAccountType**](GitHubAccountType.md) | Whether the installation is on a personal account, an organization or an enterprise. | [optional] 
 **created_at** | **str** | When the installation was first linked. | [optional] 
 **created_by_user_id** | **str** | The user who linked the installation. | [optional] 
 **id** | **str** | The installation&#39;s ID on GitHub. | [optional] 

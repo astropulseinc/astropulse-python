@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**rollback** | [**ClusterAddonRollbackChange**](ClusterAddonRollbackChange.md) | For a rollback dry run, the version the add-on runs now and the one the rollback returns it to; absent otherwise. | [optional] 
 **warning** | **str** | Something that succeeded but is worth reading. | [optional] 
 
 ## Example

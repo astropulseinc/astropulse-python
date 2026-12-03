@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**exclude** | **str** | Specifies the files to exclude | [optional] 
-**include** | **str** | Specifies the files to include | [optional] 
-**recursive** | **bool** | Specifies whether to search directories recursively If not specified, the default value is true | [optional] [default to True]
-**repo** | [**Repo**](Repo.md) | Contains repository details for the YAML files | [optional] 
+**exclude** | **str** | exclude is a glob of the files to leave out, such as &#x60;test-*.yaml&#x60;. Omitted leaves out none. | [optional] 
+**include** | **str** | include is a glob of the files to deploy, such as &#x60;*.yaml&#x60;. Omitted deploys every manifest. | [optional] 
+**recursive** | **bool** | recursive is true when the manifests in the directory&#39;s subdirectories are deployed too. Omitted is true. | [optional] [default to True]
+**repo** | [**Repo**](Repo.md) | repo is the Git repository and the directory within it that holds the manifests. | [optional] 
 
 ## Example
 

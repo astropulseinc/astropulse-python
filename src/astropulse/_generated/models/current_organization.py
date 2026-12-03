@@ -21,9 +21,9 @@ class CurrentOrganization(BaseModel):
     """
     CurrentOrganization
     """ # noqa: E501
-    org_id: Optional[StrictStr] = Field(default=None, alias="orgId")
-    org_name: Optional[StrictStr] = Field(default=None, alias="orgName")
-    org_namespace: Optional[StrictStr] = Field(default=None, alias="orgNamespace")
+    org_id: Optional[StrictStr] = Field(default=None, description="orgId identifies the organization.", alias="orgId")
+    org_name: Optional[StrictStr] = Field(default=None, description="orgName is the organization's name.", alias="orgName")
+    org_namespace: Optional[StrictStr] = Field(default=None, description="orgNamespace is the Kubernetes namespace the organization's applications run in.", alias="orgNamespace")
     __properties: ClassVar[List[str]] = ["orgId", "orgName", "orgNamespace"]
 
     model_config = ConfigDict(

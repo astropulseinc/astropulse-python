@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **capacity_type** | [**InstanceType**](InstanceType.md) | The purchase option: OnDemand or Spot. | [optional] 
 **code** | **str** | The quota&#39;s code, for example L-3819A6DF. | [optional] 
 **in_use** | **float** | How much of the quota is already in use; absent when unverified. | [optional] 
+**label** | **str** | The purchase option&#39;s quota in a few words, such as \&quot;Spot: 8 of 32 vCPUs free\&quot; or \&quot;On-Demand: quota not read (Access denied)\&quot;. | [optional] 
 **limit** | **float** | The quota&#39;s current value; absent when unverified. | [optional] 
 **name** | **str** | The quota&#39;s name, for example All G and VT Spot Instance Requests. | [optional] 
 **needed** | **float** | How much of the quota one node needs; absent when unverified. | [optional] 

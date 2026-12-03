@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**chart_name** | **str** | The name of the Helm chart | [optional] 
-**chart_version** | **str** | The version of the Helm chart | [optional] 
-**release_name** | **str** | The name of the Helm release immutable once set | [optional] 
-**repo_url** | **str** | The URL of the Helm chart repository | [optional] 
+**chart_name** | **str** | chartName is the chart&#39;s name in the repository. It cannot change once set. | [optional] 
+**chart_version** | **str** | chartVersion is the chart version to deploy. | [optional] 
+**release_name** | **str** | releaseName is the Helm release name. Omitted is the application&#39;s name. It cannot change once set. | [optional] 
+**repo_url** | **str** | repoURL is the chart repository: an &#x60;https://&#x60;, &#x60;oci://&#x60; or Git address, or an in-cluster &#x60;http://&#x60; service address. | [optional] 
 
 ## Example
 

@@ -21,11 +21,11 @@ class PaginationResponse(BaseModel):
     """
     PaginationResponse
     """ # noqa: E501
-    has_next: Optional[StrictBool] = Field(default=None, description="Indicates if there are more pages available", alias="hasNext")
-    page: Optional[StrictInt] = Field(default=None, description="The current page number (1-based)")
-    page_size: Optional[StrictInt] = Field(default=None, description="The number of items per page", alias="pageSize")
-    total_items: Optional[StrictInt] = Field(default=None, description="The total number of items across all pages", alias="totalItems")
-    total_pages: Optional[StrictInt] = Field(default=None, description="The total number of pages", alias="totalPages")
+    has_next: Optional[StrictBool] = Field(default=None, description="hasNext is true when a page follows this one.", alias="hasNext")
+    page: Optional[StrictInt] = Field(default=None, description="page is this page's number, counting from 1.")
+    page_size: Optional[StrictInt] = Field(default=None, description="pageSize is the most items a page holds.", alias="pageSize")
+    total_items: Optional[StrictInt] = Field(default=None, description="totalItems is the number of items across all pages.", alias="totalItems")
+    total_pages: Optional[StrictInt] = Field(default=None, description="totalPages is the number of pages.", alias="totalPages")
     __properties: ClassVar[List[str]] = ["hasNext", "page", "pageSize", "totalItems", "totalPages"]
 
     model_config = ConfigDict(

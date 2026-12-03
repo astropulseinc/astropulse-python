@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**max_size** | **int** | The maximum number of container replicas (required, minimum: 1, must be &gt;&#x3D; MinSize) | 
-**min_size** | **int** | The minimum number of container replicas (required, minimum: 1) | 
+**max_size** | **int** | maxSize is the most replicas, at least minSize. | 
+**min_size** | **int** | minSize is the fewest replicas, at least 1. | 
 
 ## Example
 

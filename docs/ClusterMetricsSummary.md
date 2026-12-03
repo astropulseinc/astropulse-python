@@ -5,16 +5,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**application_count** | **int** | Every platform-managed application deployed to the cluster, regardless of whether it reported in this window. | [optional] 
-**cluster_id** | **str** | Identifies the cluster. | [optional] 
-**cluster_name** | **str** | Its name. | [optional] 
-**complete** | **bool** | False if any one reporting application had a sample with partial coverage — the collector could not reach every workload instance it expected. True when there were zero incomplete samples, including when there were zero samples at all. | [optional] 
-**empty_message** | **str** | Says why no application reported usage in the window and what to do next. Set only when none did. | [optional] 
-**last_received_at** | **str** | The most recent sample window-end across every reporting application, absent when nothing reported. | [optional] 
-**reporting_application_count** | **int** | The subset of ApplicationCount that had at least one stored sample in the window. The gap between the two counts is exactly how many applications reported nothing — never inferred from a zero reading. | [optional] 
-**sample_count** | **int** | The total stored samples every reporting application contributed in the window. | [optional] 
-**totals** | [**MetricsDimensions**](MetricsDimensions.md) | What every reporting application added up to. | [optional] 
-**window** | [**CostWindow**](CostWindow.md) | The time range this summary covers. | [optional] 
+**application_count** | **int** | applicationCount is every platform-managed application deployed to the cluster, regardless of whether it reported in this window. | [optional] 
+**cluster_id** | **str** | clusterId identifies the cluster. | [optional] 
+**cluster_name** | **str** | clusterName is its name. | [optional] 
+**complete** | **bool** | complete is false when any sample in the window missed some of the application&#39;s instances; true when none did, including when there were no samples. | [optional] 
+**empty_message** | **str** | emptyMessage says why no application reported usage in the window and what to do next. Set only when none did. | [optional] 
+**last_received_at** | **str** | lastReceivedAt is the most recent sample window-end across every reporting application, absent when nothing reported. | [optional] 
+**reporting_application_count** | **int** | reportingApplicationCount is how many of those applications had at least one sample in the window. | [optional] 
+**sample_count** | **int** | sampleCount is the total stored samples every reporting application contributed in the window. | [optional] 
+**totals** | [**MetricsDimensions**](MetricsDimensions.md) | totals is what every reporting application added up to. | [optional] 
+**window** | [**CostWindow**](CostWindow.md) | window is the time range this summary covers. | [optional] 
 
 ## Example
 

@@ -21,10 +21,9 @@ class OrgFeatureFlags(BaseModel):
     """
     OrgFeatureFlags
     """ # noqa: E501
-    cloud_read_cache_disabled: Optional[StrictBool] = Field(default=None, description="Turns off keeping cloud-account read results for the org, so every read goes to the account. Off by default.", alias="cloudReadCacheDisabled")
-    deploy_preview_access: Optional[StrictBool] = Field(default=None, alias="deployPreviewAccess")
-    nova_chat_enabled: Optional[StrictBool] = Field(default=None, description="The global rollout gate for Nova chat. When false (default), users must have a per-user grant (nova_users.nova_chat_access on the Nova orchestrator side) to use the chat. When true, chat is open to all org members. Flip globally to GA the feature.", alias="novaChatEnabled")
-    __properties: ClassVar[List[str]] = ["cloudReadCacheDisabled", "deployPreviewAccess", "novaChatEnabled"]
+    deploy_preview_access: Optional[StrictBool] = Field(default=None, description="deployPreviewAccess is true when the organization can use the Prompt to Production preview. False by default.", alias="deployPreviewAccess")
+    nova_chat_enabled: Optional[StrictBool] = Field(default=None, description="novaChatEnabled is true when every member of the organization can use Nova chat. False by default.", alias="novaChatEnabled")
+    __properties: ClassVar[List[str]] = ["deployPreviewAccess", "novaChatEnabled"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -77,7 +76,6 @@ class OrgFeatureFlags(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "cloudReadCacheDisabled": obj.get("cloudReadCacheDisabled"),
             "deployPreviewAccess": obj.get("deployPreviewAccess"),
             "novaChatEnabled": obj.get("novaChatEnabled")
         })

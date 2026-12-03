@@ -22,11 +22,11 @@ class HPA(BaseModel):
     """
     HPA
     """ # noqa: E501
-    cpu_utilization_percentage: Annotated[int, Field(le=100, strict=True, ge=20)] = Field(description="The target CPU utilization percentage for scaling (required, range: 20-100)", alias="cpuUtilizationPercentage")
-    enabled: StrictBool = Field(description="Enables or disables the horizontal pod autoscaler (required)")
-    max_replicas: Annotated[int, Field(strict=True, ge=1)] = Field(description="The maximum number of pod replicas (required, minimum: 1, must be >= MinReplicas)", alias="maxReplicas")
-    memory_utilization_percentage: Annotated[int, Field(le=100, strict=True, ge=20)] = Field(description="The target memory utilization percentage for scaling (required, range: 20-100)", alias="memoryUtilizationPercentage")
-    min_replicas: Annotated[int, Field(strict=True, ge=1)] = Field(description="The minimum number of pod replicas (required, minimum: 1)", alias="minReplicas")
+    cpu_utilization_percentage: Annotated[int, Field(le=100, strict=True, ge=20)] = Field(description="cpuUtilizationPercentage is the CPU use, as a percentage from 20 to 100, that the replica count is scaled to hold.", alias="cpuUtilizationPercentage")
+    enabled: StrictBool = Field(description="enabled is true to scale the replica count with load.")
+    max_replicas: Annotated[int, Field(strict=True, ge=1)] = Field(description="maxReplicas is the most replicas, at least minReplicas.", alias="maxReplicas")
+    memory_utilization_percentage: Annotated[int, Field(le=100, strict=True, ge=20)] = Field(description="memoryUtilizationPercentage is the memory use, as a percentage from 20 to 100, that the replica count is scaled to hold.", alias="memoryUtilizationPercentage")
+    min_replicas: Annotated[int, Field(strict=True, ge=1)] = Field(description="minReplicas is the fewest replicas, at least 1.", alias="minReplicas")
     __properties: ClassVar[List[str]] = ["cpuUtilizationPercentage", "enabled", "maxReplicas", "memoryUtilizationPercentage", "minReplicas"]
 
     model_config = ConfigDict(

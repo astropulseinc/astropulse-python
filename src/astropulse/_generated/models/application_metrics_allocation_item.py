@@ -22,10 +22,10 @@ class ApplicationMetricsAllocationItem(BaseModel):
     """
     ApplicationMetricsAllocationItem
     """ # noqa: E501
-    complete: Optional[StrictBool] = Field(default=None, description="False when any contributing sample reported partial coverage.")
-    dimensions: Optional[MetricsDimensions] = Field(default=None, description="What was measured.")
-    name: Optional[StrictStr] = Field(default=None, description="The application this reading belongs to.")
-    sample_count: Optional[StrictInt] = Field(default=None, description="How many stored samples this window-averaged reading is built from. Complete is false if any one of them reported partial coverage — render as partial, never averaged in as if whole.", alias="sampleCount")
+    complete: Optional[StrictBool] = Field(default=None, description="complete is false when any contributing sample reported partial coverage.")
+    dimensions: Optional[MetricsDimensions] = Field(default=None, description="dimensions is what was measured.")
+    name: Optional[StrictStr] = Field(default=None, description="name is the application's generated name (generatedAppName), the same name cost allocations use.")
+    sample_count: Optional[StrictInt] = Field(default=None, description="sampleCount is how many stored samples the reading is built from.", alias="sampleCount")
     __properties: ClassVar[List[str]] = ["complete", "dimensions", "name", "sampleCount"]
 
     model_config = ConfigDict(

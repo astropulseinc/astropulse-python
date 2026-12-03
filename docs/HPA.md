@@ -5,11 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**cpu_utilization_percentage** | **int** | The target CPU utilization percentage for scaling (required, range: 20-100) | 
-**enabled** | **bool** | Enables or disables the horizontal pod autoscaler (required) | 
-**max_replicas** | **int** | The maximum number of pod replicas (required, minimum: 1, must be &gt;&#x3D; MinReplicas) | 
-**memory_utilization_percentage** | **int** | The target memory utilization percentage for scaling (required, range: 20-100) | 
-**min_replicas** | **int** | The minimum number of pod replicas (required, minimum: 1) | 
+**cpu_utilization_percentage** | **int** | cpuUtilizationPercentage is the CPU use, as a percentage from 20 to 100, that the replica count is scaled to hold. | 
+**enabled** | **bool** | enabled is true to scale the replica count with load. | 
+**max_replicas** | **int** | maxReplicas is the most replicas, at least minReplicas. | 
+**memory_utilization_percentage** | **int** | memoryUtilizationPercentage is the memory use, as a percentage from 20 to 100, that the replica count is scaled to hold. | 
+**min_replicas** | **int** | minReplicas is the fewest replicas, at least 1. | 
 
 ## Example
 

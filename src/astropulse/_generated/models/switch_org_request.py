@@ -21,7 +21,7 @@ class SwitchOrgRequest(BaseModel):
     """
     SwitchOrgRequest
     """ # noqa: E501
-    org_id: StrictStr = Field(alias="orgId")
+    org_id: StrictStr = Field(description="orgId is the organization to make active.", alias="orgId")
     __properties: ClassVar[List[str]] = ["orgId"]
 
     model_config = ConfigDict(

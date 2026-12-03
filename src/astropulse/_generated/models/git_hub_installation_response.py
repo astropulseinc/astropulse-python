@@ -11,7 +11,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from astropulse._generated.models.git_hub_installation import GitHubInstallation
 from typing import Optional, Set
@@ -23,9 +23,9 @@ class GitHubInstallationResponse(BaseModel):
     GitHubInstallationResponse
     """ # noqa: E501
     data: Optional[GitHubInstallation] = None
-    id: Optional[StrictStr] = None
-    message: Optional[StrictStr] = None
-    status: Optional[StrictStr] = None
+    id: Optional[StrictStr] = Field(default=None, description="Reserved; always omitted.")
+    message: Optional[StrictStr] = Field(default=None, description="A short note on the result, for a person to read, when the route has one. Do not match on it.")
+    status: Optional[StrictStr] = Field(default=None, description="The request's outcome: success or error.")
     __properties: ClassVar[List[str]] = ["data", "id", "message", "status"]
 
     model_config = ConfigDict(

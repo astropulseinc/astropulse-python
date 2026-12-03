@@ -27,16 +27,16 @@ class TierConfig(BaseModel):
     """
     TierConfig
     """ # noqa: E501
-    container: Optional[Container] = None
-    horizontal_auto_scaling: Optional[HPA] = Field(default=None, alias="horizontalAutoScaling")
-    id: Optional[StrictStr] = None
-    multi_zone_deployment: Optional[StrictBool] = Field(default=None, alias="multiZoneDeployment")
-    name: Optional[StrictStr] = None
-    org_id: Optional[StrictStr] = Field(default=None, alias="orgId")
-    placement_preference: Optional[AffinityType] = Field(default=None, alias="placementPreference")
-    priority_level: Optional[PriorityClassType] = Field(default=None, alias="priorityLevel")
-    resources: Optional[ResourceRequirements] = None
-    vertical_auto_scaling: Optional[VPA] = Field(default=None, alias="verticalAutoScaling")
+    container: Optional[Container] = Field(default=None, description="container is the fewest and most replicas the tier runs.")
+    horizontal_auto_scaling: Optional[HPA] = Field(default=None, description="HPA is how the replica count scales with load.", alias="horizontalAutoScaling")
+    id: Optional[StrictStr] = Field(default=None, description="id identifies the tier.")
+    multi_zone_deployment: Optional[StrictBool] = Field(default=None, description="multiZoneDeployment is true when replicas are spread across the cluster's zones.", alias="multiZoneDeployment")
+    name: Optional[StrictStr] = Field(default=None, description="name is the tier's name.")
+    org_id: Optional[StrictStr] = Field(default=None, description="orgId is the organization the tier belongs to.", alias="orgId")
+    placement_preference: Optional[AffinityType] = Field(default=None, description="placementPreference is how strictly replicas are kept on separate nodes.", alias="placementPreference")
+    priority_level: Optional[PriorityClassType] = Field(default=None, description="priorityLevel is the priority class the application's pods run with.", alias="priorityLevel")
+    resources: Optional[ResourceRequirements] = Field(default=None, description="resources is the CPU and memory each replica requests and is limited to.")
+    vertical_auto_scaling: Optional[VPA] = Field(default=None, description="VPA is how each replica's CPU and memory requests are adjusted to its use.", alias="verticalAutoScaling")
     __properties: ClassVar[List[str]] = ["container", "horizontalAutoScaling", "id", "multiZoneDeployment", "name", "orgId", "placementPreference", "priorityLevel", "resources", "verticalAutoScaling"]
 
     model_config = ConfigDict(

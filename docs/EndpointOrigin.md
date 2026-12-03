@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**origin** | **str** | The site, such as https://app.example.com. | [optional] 
-**source** | [**EndpointOriginSource**](EndpointOriginSource.md) | Why the site may call the endpoint. | [optional] 
+**origin** | **str** | origin is the site, such as https://app.example.com. | [optional] 
+**source** | [**EndpointOriginSource**](EndpointOriginSource.md) | source is why the site may call the endpoint. | [optional] 
 
 ## Example
 

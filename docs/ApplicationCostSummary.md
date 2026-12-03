@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **costs** | [**List[CostTotal]**](CostTotal.md) |  | [optional] 
 **coverage_percent** | **float** |  | [optional] 
 **dimensions** | [**CostDimensions**](CostDimensions.md) |  | [optional] 
+**empty_message** | **str** | Says why the window has no cost and what to do next. Set only when reporting is false. | [optional] 
 **expected_windows** | **int** |  | [optional] 
 **gap_windows** | **int** |  | [optional] 
 **measured_windows** | **int** |  | [optional] 

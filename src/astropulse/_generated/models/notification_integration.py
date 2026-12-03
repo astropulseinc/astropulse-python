@@ -23,13 +23,13 @@ class NotificationIntegration(BaseModel):
     """
     NotificationIntegration
     """ # noqa: E501
-    channel: Optional[NotificationChannelType] = Field(default=None, description="The channel notifications are delivered through.")
-    config: Optional[NotificationIntegrationConfig] = None
-    created_at: Optional[StrictStr] = Field(default=None, description="When the integration was first configured", alias="createdAt")
-    enabled: Optional[StrictBool] = Field(default=None, description="Reports whether notifications are delivered through this channel")
-    id: Optional[StrictStr] = Field(default=None, description="The identifier of the integration")
-    org_id: Optional[StrictStr] = Field(default=None, description="The organization the integration belongs to", alias="orgId")
-    updated_at: Optional[StrictStr] = Field(default=None, description="When the integration was last changed", alias="updatedAt")
+    channel: Optional[NotificationChannelType] = Field(default=None, description="channel is the channel notifications are delivered through.")
+    config: Optional[NotificationIntegrationConfig] = Field(default=None, description="config is the channel's delivery settings; absent until the channel is configured.")
+    created_at: Optional[StrictStr] = Field(default=None, description="createdAt is when the integration was first configured.", alias="createdAt")
+    enabled: Optional[StrictBool] = Field(default=None, description="enabled reports whether notifications are delivered through this channel.")
+    id: Optional[StrictStr] = Field(default=None, description="id is the identifier of the integration.")
+    org_id: Optional[StrictStr] = Field(default=None, description="orgId is the organization the integration belongs to.", alias="orgId")
+    updated_at: Optional[StrictStr] = Field(default=None, description="updatedAt is when the integration was last changed.", alias="updatedAt")
     __properties: ClassVar[List[str]] = ["channel", "config", "createdAt", "enabled", "id", "orgId", "updatedAt"]
 
     model_config = ConfigDict(

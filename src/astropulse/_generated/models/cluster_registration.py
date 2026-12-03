@@ -23,10 +23,10 @@ class ClusterRegistration(BaseModel):
     """
     ClusterRegistration
     """ # noqa: E501
-    error: Optional[Failure] = Field(default=None, description="Contains failure details when registration fails.")
-    message: Optional[StrictStr] = Field(default=None, description="Provides additional details.")
-    operation_id: Optional[StrictStr] = Field(default=None, description="The unique identifier for tracking this registration operation.", alias="operationId")
-    status: Optional[ClusterStatus] = Field(default=None, description="The cluster's status: Registering, Registered or RegisterFailed.")
+    error: Optional[Failure] = Field(default=None, description="error contains failure details when registration fails.")
+    message: Optional[StrictStr] = Field(default=None, description="message provides additional details.")
+    operation_id: Optional[StrictStr] = Field(default=None, description="operationId is the unique identifier for tracking this registration operation.", alias="operationId")
+    status: Optional[ClusterStatus] = Field(default=None, description="status is the cluster's status: Registering, Registered or RegisterFailed.")
     __properties: ClassVar[List[str]] = ["error", "message", "operationId", "status"]
 
     model_config = ConfigDict(

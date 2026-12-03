@@ -23,14 +23,14 @@ class NotificationSubscription(BaseModel):
     """
     NotificationSubscription
     """ # noqa: E501
-    channels: Optional[List[NotificationChannelType]] = Field(default=None, description="The channels notifications on the topic are delivered through.")
-    created_at: Optional[StrictStr] = Field(default=None, description="When the subscription was created.", alias="createdAt")
-    enabled: Optional[StrictBool] = Field(default=None, description="Whether notifications on the topic are delivered.")
-    id: Optional[StrictStr] = Field(default=None, description="The identifier of the subscription.")
-    org_id: Optional[StrictStr] = Field(default=None, description="The organization the subscription belongs to.", alias="orgId")
-    system: Optional[StrictBool] = Field(default=None, description="True for a subscription AstroPulse keeps for every organization.")
-    topic: Optional[NotificationTopic] = Field(default=None, description="The notification topic; absent for a topic AstroPulse no longer offers.")
-    updated_at: Optional[StrictStr] = Field(default=None, description="When the subscription was last changed.", alias="updatedAt")
+    channels: Optional[List[NotificationChannelType]] = Field(default=None, description="channels is the channels notifications on the topic are delivered through.")
+    created_at: Optional[StrictStr] = Field(default=None, description="createdAt is when the subscription was created.", alias="createdAt")
+    enabled: Optional[StrictBool] = Field(default=None, description="enabled says whether notifications on the topic are delivered.")
+    id: Optional[StrictStr] = Field(default=None, description="id is the identifier of the subscription.")
+    org_id: Optional[StrictStr] = Field(default=None, description="orgId is the organization the subscription belongs to.", alias="orgId")
+    system: Optional[StrictBool] = Field(default=None, description="system is true for a subscription AstroPulse keeps for every organization.")
+    topic: Optional[NotificationTopic] = Field(default=None, description="topic is the notification topic; absent for a topic AstroPulse no longer offers.")
+    updated_at: Optional[StrictStr] = Field(default=None, description="updatedAt is when the subscription was last changed.", alias="updatedAt")
     __properties: ClassVar[List[str]] = ["channels", "createdAt", "enabled", "id", "orgId", "system", "topic", "updatedAt"]
 
     model_config = ConfigDict(

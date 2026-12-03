@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **cluster_name** | **str** | The name of the cluster being upgraded | [optional] 
 **current_version** | **str** | The current Kubernetes version | [optional] 
+**managed_addons** | [**List[UpgradePlanManagedAddon]**](UpgradePlanManagedAddon.md) | The cloud-managed add-ons the update moves, each from and to its version. Present when the update names &#x60;managedAddons&#x60;. | [optional] 
 **phases** | [**List[UpgradePlanPhase]**](UpgradePlanPhase.md) | Lists the upgrade phases in execution order | [optional] 
 **preflight_checks** | [**List[PreflightCheck]**](PreflightCheck.md) | Contains automated validation checks run before the upgrade | [optional] 
 **provider** | [**Provider**](Provider.md) | The cloud the cluster runs in. | [optional] 

@@ -25,11 +25,11 @@ class ApplicationProfileRequest(BaseModel):
     """
     Application profile creation request.
     """ # noqa: E501
-    availability_tier: Optional[TierType] = Field(default=None, description="The availability tier applications on this profile run at.", alias="availabilityTier")
-    cloud_provider: Optional[CloudProvider] = Field(default=None, description="Specifies the cloud provider and region for deployment (optional). If omitted, cluster selection is determined by ClusterName or platform defaults.", alias="cloudProvider")
-    cluster_name: Optional[StrictStr] = Field(default=None, description="The target cluster name (optional). Takes precedence over CloudProvider when both are set.", alias="clusterName")
-    profile_name: Annotated[str, Field(min_length=1, strict=True, max_length=50)] = Field(description="The profile name (required, 1-50 characters, valid DNS name). Format: lowercase alphanumeric and hyphens, must start with a letter. Example: \"example-profile\"", alias="profileName")
-    resources: Optional[ResourceRequirement] = Field(default=None, description="Specifies resource requirements for the application. example: {\"memory\":{\"minimum\":\"1Gi\",\"maximum\":\"2Gi\"}}")
+    availability_tier: Optional[TierType] = Field(default=None, description="availabilityTier is the availability tier applications on this profile run at.", alias="availabilityTier")
+    cloud_provider: Optional[CloudProvider] = Field(default=None, description="cloudProvider specifies the cloud provider and region for deployment (optional). If omitted, cluster selection is determined by ClusterName or platform defaults.", alias="cloudProvider")
+    cluster_name: Optional[StrictStr] = Field(default=None, description="clusterName is the target cluster name (optional). Takes precedence over CloudProvider when both are set.", alias="clusterName")
+    profile_name: Annotated[str, Field(min_length=1, strict=True, max_length=50)] = Field(description="profileName is the profile name (required, 1-50 characters, valid DNS name). Format: lowercase alphanumeric and hyphens, must start with a letter. Example: \"example-profile\".", alias="profileName")
+    resources: Optional[ResourceRequirement] = Field(default=None, description="resources specifies resource requirements for the application. example: {\"memory\":{\"minimum\":\"1Gi\",\"maximum\":\"2Gi\"}}.")
     __properties: ClassVar[List[str]] = ["availabilityTier", "cloudProvider", "clusterName", "profileName", "resources"]
 
     model_config = ConfigDict(

@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**error** | [**Failure**](Failure.md) | Contains failure details when registration fails. | [optional] 
-**message** | **str** | Provides additional details. | [optional] 
-**operation_id** | **str** | The unique identifier for tracking this registration operation. | [optional] 
-**status** | [**ClusterStatus**](ClusterStatus.md) | The cluster&#39;s status: Registering, Registered or RegisterFailed. | [optional] 
+**error** | [**Failure**](Failure.md) | error contains failure details when registration fails. | [optional] 
+**message** | **str** | message provides additional details. | [optional] 
+**operation_id** | **str** | operationId is the unique identifier for tracking this registration operation. | [optional] 
+**status** | [**ClusterStatus**](ClusterStatus.md) | status is the cluster&#39;s status: Registering, Registered or RegisterFailed. | [optional] 
 
 ## Example
 

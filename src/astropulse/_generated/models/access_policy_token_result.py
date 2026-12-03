@@ -23,12 +23,12 @@ class AccessPolicyTokenResult(BaseModel):
     """
     AccessPolicyTokenResult
     """ # noqa: E501
-    accepted: Optional[StrictBool] = None
-    message: Optional[StrictStr] = Field(default=None, description="Explains the reason in words.")
-    notice: Optional[Notice] = Field(default=None, description="Says what happened and the one thing to do, for a refusal that has a next step.")
-    reason: Optional[AccessPolicyTokenRejection] = Field(default=None, description="Why the token was refused; empty when it was accepted.")
-    response_body: Optional[StrictStr] = Field(default=None, description="The plain-text body of that answer, word for word.", alias="responseBody")
-    response_status: Optional[StrictInt] = Field(default=None, description="The HTTP status an endpoint using the policy answers a request carrying this token with: 401 or 403. Omitted when the token is accepted, or when the identity provider's key set could not be read.", alias="responseStatus")
+    accepted: Optional[StrictBool] = Field(default=None, description="accepted is true when an endpoint under the policy would accept the token.")
+    message: Optional[StrictStr] = Field(default=None, description="message explains the reason in words.")
+    notice: Optional[Notice] = Field(default=None, description="notice says what happened and the one thing to do, for a refusal that has a next step.")
+    reason: Optional[AccessPolicyTokenRejection] = Field(default=None, description="reason is why the token was refused; empty when it was accepted.")
+    response_body: Optional[StrictStr] = Field(default=None, description="responseBody is the plain-text body of that answer, word for word.", alias="responseBody")
+    response_status: Optional[StrictInt] = Field(default=None, description="responseStatus is the HTTP status an endpoint using the policy answers a request carrying this token with: 401 or 403. Omitted when the token is accepted, or when the identity provider's key set could not be read.", alias="responseStatus")
     __properties: ClassVar[List[str]] = ["accepted", "message", "notice", "reason", "responseBody", "responseStatus"]
 
     model_config = ConfigDict(
