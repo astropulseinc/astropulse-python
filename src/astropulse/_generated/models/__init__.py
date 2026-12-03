@@ -553,6 +553,7 @@ from astropulse._generated.models.metrics_series_point import MetricsSeriesPoint
 from astropulse._generated.models.model import Model
 from astropulse._generated.models.model_api_format import ModelAPIFormat
 from astropulse._generated.models.model_accelerator import ModelAccelerator
+from astropulse._generated.models.model_adapter import ModelAdapter
 from astropulse._generated.models.model_cache import ModelCache
 from astropulse._generated.models.model_cache_backing import ModelCacheBacking
 from astropulse._generated.models.model_format import ModelFormat

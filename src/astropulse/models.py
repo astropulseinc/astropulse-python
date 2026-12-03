@@ -556,6 +556,7 @@ from ._generated.models.metrics_series_point import MetricsSeriesPoint as Metric
 from ._generated.models.model import Model as Model
 from ._generated.models.model_api_format import ModelAPIFormat as ModelAPIFormat
 from ._generated.models.model_accelerator import ModelAccelerator as ModelAccelerator
+from ._generated.models.model_adapter import ModelAdapter as ModelAdapter
 from ._generated.models.model_cache import ModelCache as ModelCache
 from ._generated.models.model_cache_backing import ModelCacheBacking as ModelCacheBacking
 from ._generated.models.model_format import ModelFormat as ModelFormat
@@ -1412,6 +1413,7 @@ __all__ = [
     "Model",
     "ModelAPIFormat",
     "ModelAccelerator",
+    "ModelAdapter",
     "ModelCache",
     "ModelCacheBacking",
     "ModelFormat",

@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**adapters** | [**List[ModelAdapter]**](ModelAdapter.md) | adapters are LoRA adapters served beside the model in &#x60;uri&#x60;, each under its own &#x60;name&#x60;, at most 8; the model in &#x60;uri&#x60; keeps the application&#39;s name. Only the vLLM format serves adapters. | [optional] 
 **cache** | [**ModelCache**](ModelCache.md) | Serves the artifact from the node&#39;s own disk instead of downloading it on every replica start. The target cluster&#39;s model-serving add-on must have its modelCache enabled. | [optional] 
 **format** | [**ModelFormat**](ModelFormat.md) | The model format the serving runtime is selected from. Defaults to vLLM for an hf:// artifact and for the model saved by the run &#x60;fromRun&#x60; names; required otherwise. Like uri, it is fixed once the application has served. | [optional] 
 **from_run** | [**ModelFromRun**](ModelFromRun.md) | fromRun serves the artifact a run of another application saved, such as a Training application&#39;s, in place of &#x60;uri&#x60;. The spec keeps what was written; the version&#39;s history records the artifact&#39;s URI and the run served. &#x60;profileName&#x60; and &#x60;namespace&#x60;, when empty, are that application&#39;s. | [optional] 

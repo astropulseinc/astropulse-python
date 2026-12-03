@@ -48,6 +48,8 @@ class NoticeCode(str, Enum):
     TrainingNoRecipes = 'TrainingNoRecipes'
     TrainingNotReady = 'TrainingNotReady'
     TrainingRecommendedConflict = 'TrainingRecommendedConflict'
+    ModelFolderUnchecked = 'ModelFolderUnchecked'
+    AdapterBaseUnconfirmed = 'AdapterBaseUnconfirmed'
     ClusterOperationRunning = 'ClusterOperationRunning'
     GPUQuotaInsufficient = 'GPUQuotaInsufficient'
     GPUQuotaShort = 'GPUQuotaShort'
@@ -301,6 +303,8 @@ _LABELS: dict[str, str] = dict(zip(
         "No training recipe offered",
         "Training can't run yet",
         "Several recipes marked recommended",
+        "Folder not checked before deploy",
+        "Adapter's base model not confirmed",
         "Waiting for a cluster operation",
         "GPU quota too low",
         "GPU quota may be too low",
@@ -505,6 +509,8 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The cluster's model-training add-on runs, but the cluster offers no training recipe.",
         "The cluster's model-training add-on is installed, but its configuration lacks what a training run needs.",
         "Several of the cluster's training recipes each claim to be the one to start with, so the cluster names none.",
+        "What a model's or an adapter's folder holds could not be checked before deploy, so a folder the runtime cannot load shows only when the model starts.",
+        "An adapter's recorded base model differs from the model it is served on, or could not be compared with it, so a mismatch shows only when the model starts or in its answers.",
         "An operation runs on the cluster, and the application deploys once it finishes.",
         "The cloud account's quota cannot launch the node a GPU replica needs.",
         "The cloud account's quota looks too low for a GPU node, but the request goes ahead, for example on capacity reservations.",

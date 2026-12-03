@@ -1799,14 +1799,14 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Rollback plan (dry-run or ineligible) |  -  |
-**202** | Rollback started |  -  |
+**200** | Rollback plan (dry run), including one that cannot be applied, with its reason |  -  |
+**202** | Rollback started; a rollback asked for again is answered with the operation that already made it |  -  |
 **400** | No rollback target, or the spec contains a value that may be a secret |  -  |
 **401** | Missing or invalid API key |  -  |
 **402** | Feature not available in current plan |  -  |
 **403** | Not authorized to roll back this application |  -  |
 **404** | Application or organization not found |  -  |
-**409** | Another change to the application, to an application it serves from or to an add-on it needs is in progress, application pinned, target can no longer be rolled back to, or an application whose source is never rolled back |  -  |
+**409** | The rollback cannot be applied (the plan&#39;s reason: already at the target, a target that can no longer be rolled back to, a source that is never rolled back), the application is pinned, or another change to the application, to an application it serves from or to an add-on it needs is in progress |  -  |
 **500** | Internal server error |  -  |
 **503** | Deployment engine temporarily unavailable |  -  |
 

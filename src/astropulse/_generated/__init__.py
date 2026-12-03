@@ -585,6 +585,7 @@ __all__ = [
     "Model",
     "ModelAPIFormat",
     "ModelAccelerator",
+    "ModelAdapter",
     "ModelCache",
     "ModelCacheBacking",
     "ModelFormat",
@@ -1473,6 +1474,7 @@ from astropulse._generated.models.metrics_series_point import MetricsSeriesPoint
 from astropulse._generated.models.model import Model as Model
 from astropulse._generated.models.model_api_format import ModelAPIFormat as ModelAPIFormat
 from astropulse._generated.models.model_accelerator import ModelAccelerator as ModelAccelerator
+from astropulse._generated.models.model_adapter import ModelAdapter as ModelAdapter
 from astropulse._generated.models.model_cache import ModelCache as ModelCache
 from astropulse._generated.models.model_cache_backing import ModelCacheBacking as ModelCacheBacking
 from astropulse._generated.models.model_format import ModelFormat as ModelFormat

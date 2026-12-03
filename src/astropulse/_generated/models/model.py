@@ -13,6 +13,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from astropulse._generated.models.model_adapter import ModelAdapter
 from astropulse._generated.models.model_cache import ModelCache
 from astropulse._generated.models.model_format import ModelFormat
 from astropulse._generated.models.model_from_run import ModelFromRun
@@ -29,6 +30,7 @@ class Model(BaseModel):
     """
     Model
     """ # noqa: E501
+    adapters: Optional[List[ModelAdapter]] = Field(default=None, description="adapters are LoRA adapters served beside the model in `uri`, each under its own `name`, at most 8; the model in `uri` keeps the application's name. Only the vLLM format serves adapters.")
     cache: Optional[ModelCache] = Field(default=None, description="Serves the artifact from the node's own disk instead of downloading it on every replica start. The target cluster's model-serving add-on must have its modelCache enabled.")
     format: Optional[ModelFormat] = Field(default=None, description="The model format the serving runtime is selected from. Defaults to vLLM for an hf:// artifact and for the model saved by the run `fromRun` names; required otherwise. Like uri, it is fixed once the application has served.")
     from_run: Optional[ModelFromRun] = Field(default=None, description="fromRun serves the artifact a run of another application saved, such as a Training application's, in place of `uri`. The spec keeps what was written; the version's history records the artifact's URI and the run served. `profileName` and `namespace`, when empty, are that application's.", alias="fromRun")
@@ -38,7 +40,7 @@ class Model(BaseModel):
     scaling: Optional[ModelScaling] = Field(default=None, description="Bounds the replica count.")
     serving: Optional[ModelServing] = Field(default=None, description="Configures the inference API the model is served with.")
     uri: Optional[StrictStr] = Field(default=None, description="The model artifact. It can be corrected until the application has served, and is fixed after that.  Point it at bytes that cannot change underneath it. AstroPulse caches what it downloads and shares that copy between applications using the same artifact, so an artifact that moves is served from the copy taken the first time, and rolling back restores the spec rather than the same model. These forms name one exact artifact:  hf://<org>/<repo>:<40-character commit sha> oci://<registry>/<repository>@sha256:<64 hex digits> s3://<bucket>/<object>?versionId=<version id> gs://<bucket>/<object>?generation=<generation>  A Hugging Face branch or tag, an image tag, or a bucket key with no version names whatever was last written there.  pvc://<claim>/<path> is an existing volume, mounted as it is, with whatever guarantee its owner provides. Azure Blob Storage is accepted as https://<account>.blob.core.windows.net/<container>/<path>. Neither is copied by AstroPulse.  The only query parameters accepted are the two above, each on its own scheme. No credentials may appear in the URI: how a private artifact is read is set on the cluster.")
-    __properties: ClassVar[List[str]] = ["cache", "format", "fromRun", "queue", "resources", "runtime", "scaling", "serving", "uri"]
+    __properties: ClassVar[List[str]] = ["adapters", "cache", "format", "fromRun", "queue", "resources", "runtime", "scaling", "serving", "uri"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -79,6 +81,13 @@ class Model(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in adapters (list)
+        _items = []
+        if self.adapters:
+            for _item_adapters in self.adapters:
+                if _item_adapters:
+                    _items.append(_item_adapters.to_dict())
+            _dict['adapters'] = _items
         # override the default output from pydantic by calling `to_dict()` of cache
         if self.cache:
             _dict['cache'] = self.cache.to_dict()
@@ -112,6 +121,7 @@ class Model(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "adapters": [ModelAdapter.from_dict(_item) for _item in obj["adapters"]] if obj.get("adapters") is not None else None,
             "cache": ModelCache.from_dict(obj["cache"]) if obj.get("cache") is not None else None,
             "format": obj.get("format"),
             "fromRun": ModelFromRun.from_dict(obj["fromRun"]) if obj.get("fromRun") is not None else None,

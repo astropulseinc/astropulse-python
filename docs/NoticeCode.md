@@ -59,6 +59,10 @@
 
 * `TrainingRecommendedConflict` (value: `'TrainingRecommendedConflict'`)
 
+* `ModelFolderUnchecked` (value: `'ModelFolderUnchecked'`)
+
+* `AdapterBaseUnconfirmed` (value: `'AdapterBaseUnconfirmed'`)
+
 * `ClusterOperationRunning` (value: `'ClusterOperationRunning'`)
 
 * `GPUQuotaInsufficient` (value: `'GPUQuotaInsufficient'`)

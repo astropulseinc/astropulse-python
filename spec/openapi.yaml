@@ -5678,7 +5678,7 @@ components:
         accountNumber:
           description: The GCP project number; omitted for other clouds and for callers
             who are not organization admins.
-          example: '785715412961'
+          example: '123456789012'
           type: string
         canDisconnect:
           description: True when the account has a connection, no cluster uses it
@@ -16786,6 +16786,16 @@ components:
       type: object
     Model:
       properties:
+        adapters:
+          description: 'adapters are LoRA adapters served beside the model in `uri`,
+            each under
+
+            its own `name`, at most 8; the model in `uri` keeps the application''s
+
+            name. Only the vLLM format serves adapters.'
+          items:
+            $ref: '#/components/schemas/ModelAdapter'
+          type: array
         cache:
           allOf:
           - $ref: '#/components/schemas/ModelCache'
@@ -16916,6 +16926,23 @@ components:
           allOf:
           - $ref: '#/components/schemas/ModelGPU'
           description: Requests GPUs.
+      type: object
+    ModelAdapter:
+      properties:
+        name:
+          description: 'name is the model name a request sends to reach the adapter:
+            lowercase
+
+            letters, digits and hyphens.'
+          type: string
+        uri:
+          description: 'uri is the adapter''s folder as its trainer saved it, with
+            its adapter
+
+            config and weights: hf://<org>/<repo>, s3://, gs://, pvc://, or an Azure
+
+            Blob URL.'
+          type: string
       type: object
     ModelCache:
       properties:
@@ -17346,6 +17373,18 @@ components:
 
             model ignores it.'
           type: string
+        maxAdapterRank:
+          description: 'maxAdapterRank is the highest LoRA rank the adapters are served
+            with.
+
+            Omitted, it is 16, the runtime''s own default. Set it when an adapter''s
+
+            rank is above 16, or when the dry run cannot read an adapter''s rank
+
+            (pvc://), to one of 1, 8, 16, 32, 64, 128, 256, 320 or 512 at least the
+
+            highest rank.'
+          type: integer
         maxConcurrentRequests:
           description: 'The most requests one replica serves at once;
 
@@ -18121,6 +18160,8 @@ components:
       - TrainingNoRecipes
       - TrainingNotReady
       - TrainingRecommendedConflict
+      - ModelFolderUnchecked
+      - AdapterBaseUnconfirmed
       - ClusterOperationRunning
       - GPUQuotaInsufficient
       - GPUQuotaShort
@@ -18345,6 +18386,11 @@ components:
         what a training run needs.
       - Several of the cluster's training recipes each claim to be the one to start
         with, so the cluster names none.
+      - What a model's or an adapter's folder holds could not be checked before deploy,
+        so a folder the runtime cannot load shows only when the model starts.
+      - An adapter's recorded base model differs from the model it is served on, or
+        could not be compared with it, so a mismatch shows only when the model starts
+        or in its answers.
       - An operation runs on the cluster, and the application deploys once it finishes.
       - The cloud account's quota cannot launch the node a GPU replica needs.
       - The cloud account's quota looks too low for a GPU node, but the request goes
@@ -18612,6 +18658,8 @@ components:
       - No training recipe offered
       - Training can't run yet
       - Several recipes marked recommended
+      - Folder not checked before deploy
+      - Adapter's base model not confirmed
       - Waiting for a cluster operation
       - GPU quota too low
       - GPU quota may be too low
@@ -18812,6 +18860,8 @@ components:
       - TrainingNoRecipes
       - TrainingNotReady
       - TrainingRecommendedConflict
+      - ModelFolderUnchecked
+      - AdapterBaseUnconfirmed
       - ClusterOperationRunning
       - GPUQuotaInsufficient
       - GPUQuotaShort
@@ -25056,6 +25106,10 @@ components:
       type: object
     TrainingRunPlan:
       properties:
+        accelerator:
+          description: accelerator names the accelerators the run would hold, in words,
+            such as `2 nodes × 8 H100`; absent for a run without one.
+          type: string
         maxDuration:
           description: maxDuration is how long the run may run before it is stopped
             and fails, such as 24h.
@@ -31552,13 +31606,15 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ApplicationRollbackPlanResponse'
-          description: Rollback plan (dry-run or ineligible)
+          description: Rollback plan (dry run), including one that cannot be applied,
+            with its reason
         '202':
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ApplicationOperationResponse'
-          description: Rollback started
+          description: Rollback started; a rollback asked for again is answered with
+            the operation that already made it
         '400':
           content:
             application/json:
@@ -31595,10 +31651,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-          description: Another change to the application, to an application it serves
-            from or to an add-on it needs is in progress, application pinned, target
-            can no longer be rolled back to, or an application whose source is never
-            rolled back
+          description: 'The rollback cannot be applied (the plan''s reason: already
+            at the target, a target that can no longer be rolled back to, a source
+            that is never rolled back), the application is pinned, or another change
+            to the application, to an application it serves from or to an add-on it
+            needs is in progress'
         '500':
           content:
             application/json:
