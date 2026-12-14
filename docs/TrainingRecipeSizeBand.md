@@ -5,8 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**label** | **str** | label says the band in one plain line, such as &#x60;Default for models up to 1 GiB: no GPU, 8 GiB memory&#x60;. | [optional] 
 **max_model_size_gib** | **float** | maxModelSizeGib is the largest total size of the base model&#39;s files, in GiB, the band is for. | [optional] 
-**resources** | [**TrainingResources**](TrainingResources.md) | resources is the hardware a run of a model in the band gets. | [optional] 
+**resources** | [**TrainingResources**](TrainingResources.md) | resources is the default hardware of a run of a model in the band. | [optional] 
 
 ## Example
 

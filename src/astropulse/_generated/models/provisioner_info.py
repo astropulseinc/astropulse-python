@@ -24,7 +24,6 @@ class ProvisionerInfo(BaseModel):
     """
     ProvisionerInfo
     """ # noqa: E501
-    accelerator_min_kubernetes_version: Optional[StrictStr] = Field(default=None, description="The lowest Kubernetes version (major.minor) a cluster with an accelerator node group may run; set when AcceleratorNodeGroups is true.", alias="acceleratorMinKubernetesVersion", json_schema_extra={"examples": ["1.36"]})
     accelerator_node_groups: Optional[StrictBool] = Field(default=None, description="True when a node group may carry an accelerator (a GPU) on this provisioner.", alias="acceleratorNodeGroups")
     account_setup: Optional[AccountSetup] = Field(default=None, description="Names that setup when NeedsAccountSetup is true.", alias="accountSetup")
     creates_clusters: Optional[StrictBool] = Field(default=None, description="False for a provisioner that joins a cluster you already run instead of creating one.", alias="createsClusters")
@@ -34,7 +33,7 @@ class ProvisionerInfo(BaseModel):
     settings: Optional[List[SettingOptions]] = Field(default=None, description="The cluster and node group fields this provisioner offers, each with the values or the form of value it accepts; absent when the provisioner does not create clusters.")
     summary: Optional[StrictStr] = Field(default=None, description="Says in one line who runs the control plane and what you manage.")
     type: Optional[ProvisionerType] = Field(default=None, description="The value for provisioner.type in a cluster spec.")
-    __properties: ClassVar[List[str]] = ["acceleratorMinKubernetesVersion", "acceleratorNodeGroups", "accountSetup", "createsClusters", "displayName", "docsPath", "needsAccountSetup", "settings", "summary", "type"]
+    __properties: ClassVar[List[str]] = ["acceleratorNodeGroups", "accountSetup", "createsClusters", "displayName", "docsPath", "needsAccountSetup", "settings", "summary", "type"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -94,7 +93,6 @@ class ProvisionerInfo(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "acceleratorMinKubernetesVersion": obj.get("acceleratorMinKubernetesVersion"),
             "acceleratorNodeGroups": obj.get("acceleratorNodeGroups"),
             "accountSetup": obj.get("accountSetup"),
             "createsClusters": obj.get("createsClusters"),

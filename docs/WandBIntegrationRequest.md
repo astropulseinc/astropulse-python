@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**api_key** | **str** | apiKey is a W&amp;B API key, from https://wandb.ai/authorize. | 
-**entity** | **str** | entity is the W&amp;B team or user a run reports to when its tracking names no entity. Omitted, the API key&#39;s own user. | [optional] 
+**api_key** | **str** | apiKey is your W&amp;B API key, from wandb.ai/authorize. | 
+**entity** | **str** | entity is the W&amp;B team or user runs report to when a run names none. Left empty, the API key&#39;s own user. | [optional] 
 
 ## Example
 

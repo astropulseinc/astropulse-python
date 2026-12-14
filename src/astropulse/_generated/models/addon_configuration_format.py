@@ -33,6 +33,7 @@ class AddonConfigurationFormat(str, Enum):
     CapacityReservationID = 'CapacityReservationID'
     GCPServiceAccount = 'GCPServiceAccount'
     UUID = 'UUID'
+    Text = 'Text'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:
@@ -100,6 +101,7 @@ _LABELS: dict[str, str] = dict(zip(
         "Capacity reservation ID",
         "Google service account",
         "UUID",
+        "Text",
     ],
 ))
 _DESCRIPTIONS: dict[str, str] = dict(zip(
@@ -118,6 +120,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "An EC2 capacity reservation ID, such as cr-0123456789abcdef0.",
         "A Google service account's email, such as dns@my-project.iam.gserviceaccount.com.",
         "A UUID, such as 11111111-2222-3333-4444-555555555555.",
+        "Several lines of text, such as a script or a configuration file, kept as written.",
     ],
 ))
 

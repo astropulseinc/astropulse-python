@@ -29,6 +29,7 @@ class ApplicationVersionEntry(BaseModel):
     created_by: Optional[StrictStr] = Field(default=None, description="The actor (user id) who created the version.", alias="createdBy")
     created_by_display: Optional[StrictStr] = Field(default=None, description="The human-readable actor (name, falling back to email) resolved from CreatedBy, so the whole team can see WHO deployed/rolled back rather than a raw id. Best-effort: empty when the actor cannot be resolved. Org-scoped (the actor is an org member), so this does not leak identities across organizations.", alias="createdByDisplay")
     current: Optional[StrictBool] = Field(default=None, description="Indicates this version is the currently deployed desired state.")
+    display_status: Optional[StrictStr] = Field(default=None, description="The short text to show for this version in place of its state's display name: for a pending version whose run reports its own state, that state, such as `Running`; absent otherwise, when the state's display name applies.", alias="displayStatus")
     rollback_eligible: Optional[StrictBool] = Field(default=None, description="Indicates whether this version can be rolled back to today.", alias="rollbackEligible")
     rollback_pinned: Optional[StrictBool] = Field(default=None, description="Indicates the current version is held by a rollback pin (git moving-ref case).", alias="rollbackPinned")
     run: Optional[ApplicationVersionRun] = Field(default=None, description="run is the version's run, for a source type whose versions are runs; absent for every other source type.")
@@ -38,7 +39,7 @@ class ApplicationVersionEntry(BaseModel):
     state: Optional[ApplicationVersionState] = Field(default=None, description="The version lifecycle state.")
     unavailable_reason: Optional[StrictStr] = Field(default=None, description="Explains why a non-eligible version cannot be rolled back to; set whenever rollbackEligible is false. It is about rollback only: why a run cannot be served is `run.serveUnavailableReason`.", alias="unavailableReason")
     version: Optional[StrictStr] = Field(default=None, description="The Astro version label, e.g. \"v7\".")
-    __properties: ClassVar[List[str]] = ["createdAt", "createdBy", "createdByDisplay", "current", "rollbackEligible", "rollbackPinned", "run", "sourceIdentity", "sourceSummary", "sourceType", "state", "unavailableReason", "version"]
+    __properties: ClassVar[List[str]] = ["createdAt", "createdBy", "createdByDisplay", "current", "displayStatus", "rollbackEligible", "rollbackPinned", "run", "sourceIdentity", "sourceSummary", "sourceType", "state", "unavailableReason", "version"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -101,6 +102,7 @@ class ApplicationVersionEntry(BaseModel):
             "createdBy": obj.get("createdBy"),
             "createdByDisplay": obj.get("createdByDisplay"),
             "current": obj.get("current"),
+            "displayStatus": obj.get("displayStatus"),
             "rollbackEligible": obj.get("rollbackEligible"),
             "rollbackPinned": obj.get("rollbackPinned"),
             "run": ApplicationVersionRun.from_dict(obj["run"]) if obj.get("run") is not None else None,

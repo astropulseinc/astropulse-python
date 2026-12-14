@@ -5,7 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**artifact** | [**RunArtifact**](RunArtifact.md) | artifact is where the run saved what it produced, for a Training run its trained model; absent when it has none to serve, and &#x60;serveUnavailableReason&#x60; says why. | [optional] 
+**artifact** | [**RunArtifact**](RunArtifact.md) | artifact is where the run saved what it produced, for a Training run its trained model or adapter; absent when it has none to serve, and &#x60;serveUnavailableReason&#x60; says why. | [optional] 
+**checkpoints** | [**RunCheckpoints**](RunCheckpoints.md) | checkpoints are what the run&#39;s checkpoints folder held when one of its nodes last stopped before the version settled; absent when its cluster reported no listing taken since the run&#39;s latest attempt started (as for a run canceled, or stopped for its running time, while it ran), so what the folder held is not known, and once the run&#39;s folder is no longer kept. | [optional] 
 **serve_eligible** | **bool** | serveEligible is whether a Model source can serve the run&#39;s artifact now. | [optional] 
 **serve_unavailable_reason** | **str** | serveUnavailableReason says why a Model source cannot serve the run&#39;s artifact; set whenever serveEligible is false. | [optional] 
 

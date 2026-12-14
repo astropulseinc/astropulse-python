@@ -83,8 +83,8 @@ _LABELS: dict[str, str] = dict(zip(
 _DESCRIPTIONS: dict[str, str] = dict(zip(
     [member._value_ for member in ModelCacheBacking],
     [
-        "A copy on the local disk of each node in the listed node groups.",
-        "One copy on a volume the cluster already has, shared by every node. Not available yet.",
+        "A copy on each listed node's own disk.",
+        "One shared copy on a cluster volume; not available yet.",
     ],
 ))
 

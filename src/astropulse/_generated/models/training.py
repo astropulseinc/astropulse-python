@@ -13,6 +13,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from astropulse._generated.models.training_container import TrainingContainer
 from astropulse._generated.models.training_input import TrainingInput
 from astropulse._generated.models.training_resources import TrainingResources
@@ -33,7 +34,8 @@ class Training(BaseModel):
     base_model: Optional[TrainingInput] = Field(default=None, description="baseModel is the model training starts from, read to `/workspace/model` before the run starts. Required when `type` is `Recipe`; otherwise, omitted, nothing is read there.", alias="baseModel")
     container: Optional[TrainingContainer] = Field(default=None, description="container is your own training image or code and the command that runs it, set when `type` is `Container`.")
     dataset: Optional[TrainingInput] = Field(default=None, description="dataset is the training data, read to `/workspace/data` before the run starts. Required when `type` is `Recipe`; otherwise, omitted, nothing is read there.")
-    max_duration: Optional[StrictStr] = Field(default=None, description="maxDuration is how long the run may run before it is stopped and fails, such as 24h or 90m, from 1s to 720h (30 days). Omitted, a `Recipe` run takes its recipe's default and a `Container` run takes 24h.", alias="maxDuration")
+    max_duration: Optional[StrictStr] = Field(default=None, description="maxDuration is how long the run's code may run, summed across its restarts, before the run is stopped and fails, such as 24h or 90m, from 1s to 720h (30 days); reading its inputs before and publishing its model after do not count, and a run stops once maxDuration plus 24h10m has passed since the cluster last admitted it. Omitted, a `Recipe` run takes its recipe's default and a `Container` run takes 24h.", alias="maxDuration")
+    max_restarts: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=3, description="maxRestarts is how many times the run may restart after its code fails, such as when it exits with an error or runs out of memory, before it is stopped and fails, as JobSet's failurePolicy.maxRestarts counts them. A restart after the cluster took a node away (a drain, an eviction, a Spot reclaim, a lost node) counts none when that node's failure ended the attempt, but counts when another node's failure ended it first, and one after a requeue counts none. From 0 up to the model-training add-on's limit, which the dry run names; omitted, 3.", alias="maxRestarts")
     queue: Optional[WorkloadQueue] = Field(default=None, description="queue is the workload queue the run waits in for its resources, one the cluster's workload-queueing add-on declares. Omitted, the run is not queued.")
     recipe: Optional[TrainingRunRecipe] = Field(default=None, description="recipe is the training method to run, such as supervised fine-tuning, and the settings you give it. Set when `type` is `Recipe`.")
     resources: Optional[TrainingResources] = Field(default=None, description="resources is the hardware each node of the run gets and how many nodes it spans. Omitted, a recipe's resources for the base model's size; for a container, one node with no GPU.")
@@ -41,7 +43,7 @@ class Training(BaseModel):
     tracking: Optional[TrainingTracking] = Field(default=None, description="tracking is the experiment tracker the run reports to, one the organization has connected as an integration. Omitted, the run reports to none.")
     type: Optional[TrainingType] = Field(default=None, description="type is where the training code comes from: a recipe the cluster offers, or your own container. Only the member it names is set.")
     workspace: Optional[TrainingWorkspace] = Field(default=None, description="workspace is the volume the run keeps its inputs, checkpoints and output on.")
-    __properties: ClassVar[List[str]] = ["baseModel", "container", "dataset", "maxDuration", "queue", "recipe", "resources", "resumeFrom", "tracking", "type", "workspace"]
+    __properties: ClassVar[List[str]] = ["baseModel", "container", "dataset", "maxDuration", "maxRestarts", "queue", "recipe", "resources", "resumeFrom", "tracking", "type", "workspace"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -125,6 +127,7 @@ class Training(BaseModel):
             "container": TrainingContainer.from_dict(obj["container"]) if obj.get("container") is not None else None,
             "dataset": TrainingInput.from_dict(obj["dataset"]) if obj.get("dataset") is not None else None,
             "maxDuration": obj.get("maxDuration"),
+            "maxRestarts": obj.get("maxRestarts") if obj.get("maxRestarts") is not None else 3,
             "queue": WorkloadQueue.from_dict(obj["queue"]) if obj.get("queue") is not None else None,
             "recipe": TrainingRunRecipe.from_dict(obj["recipe"]) if obj.get("recipe") is not None else None,
             "resources": TrainingResources.from_dict(obj["resources"]) if obj.get("resources") is not None else None,

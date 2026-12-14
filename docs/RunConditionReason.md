@@ -39,6 +39,10 @@
 
 * `ExitedWithError` (value: `'ExitedWithError'`)
 
+* `ContainerStartFailed` (value: `'ContainerStartFailed'`)
+
+* `NotRetryable` (value: `'NotRetryable'`)
+
 * `DeadlineExceeded` (value: `'DeadlineExceeded'`)
 
 * `RuntimeNotSupported` (value: `'RuntimeNotSupported'`)
@@ -50,6 +54,8 @@
 * `PublishFailed` (value: `'PublishFailed'`)
 
 * `WorkspaceFull` (value: `'WorkspaceFull'`)
+
+* `WorkspaceUnwritable` (value: `'WorkspaceUnwritable'`)
 
 * `NoOutput` (value: `'NoOutput'`)
 

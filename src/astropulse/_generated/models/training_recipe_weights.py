@@ -84,7 +84,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
     [member._value_ for member in TrainingRecipeWeights],
     [
         "Trains every weight of the model.",
-        "Trains a small adapter, such as LoRA, and merges it into the model's weights, so the artifact is a full model.",
+        "Trains a small adapter, such as LoRA, beside the model's frozen weights.",
     ],
 ))
 

@@ -21,7 +21,7 @@ class TrainingFile(BaseModel):
     """
     TrainingFile
     """ # noqa: E501
-    content: Optional[StrictStr] = Field(default=None, description="content is the file's text.")
+    content: Optional[StrictStr] = Field(default=None, description="content is the file's text, its lines kept as written.")
     path: Optional[StrictStr] = Field(default=None, description="path is where the file is mounted, relative to `/config`, such as `train.yaml` or `configs/train.yaml`: letters, digits, dots, hyphens and underscores between slashes.")
     __properties: ClassVar[List[str]] = ["content", "path"]
 

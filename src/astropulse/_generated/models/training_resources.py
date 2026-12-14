@@ -26,7 +26,7 @@ class TrainingResources(BaseModel):
     accelerator: Optional[TrainingAccelerator] = Field(default=None, description="accelerator is the accelerator each node of the run needs. Omitted, the run takes no GPU.")
     cpu: Optional[StrictStr] = Field(default=None, description="cpu is each node's CPU, as a Kubernetes quantity such as `8` or `500m`. Omitted, the training runtime's own.")
     memory: Optional[StrictStr] = Field(default=None, description="memory is each node's memory, as a Kubernetes quantity such as `64Gi`. Omitted, the training runtime's own.")
-    node_count: Optional[Annotated[int, Field(le=1024, strict=True, ge=1)]] = Field(default=1, description="nodeCount is how many nodes the run spans, from 1 to 1024. Omitted, 1.", alias="nodeCount")
+    node_count: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=1, description="nodeCount is how many nodes the run spans, at least 1. Omitted, 1.", alias="nodeCount")
     __properties: ClassVar[List[str]] = ["accelerator", "cpu", "memory", "nodeCount"]
 
     model_config = ConfigDict(

@@ -24,9 +24,9 @@ class TrainingRecipeDefaults(BaseModel):
     """
     TrainingRecipeDefaults
     """ # noqa: E501
-    max_duration: Optional[StrictStr] = Field(default=None, description="maxDuration is how long a run may run before it is stopped and fails, such as 24h.", alias="maxDuration")
-    resources: Optional[TrainingResources] = Field(default=None, description="resources is the hardware a run gets when no size band applies; absent when the recipe sets none, so the run takes one node with no GPU.")
-    size_bands: Optional[List[TrainingRecipeSizeBand]] = Field(default=None, description="sizeBands are the hardware a run gets by the size of its base model's files, smallest first; the run takes the first band its model fits. Absent when the recipe gives none.", alias="sizeBands")
+    max_duration: Optional[StrictStr] = Field(default=None, description="maxDuration is how long a run's code may run, summed across its restarts, before the run is stopped and fails, such as 24h.", alias="maxDuration")
+    resources: Optional[TrainingResources] = Field(default=None, description="resources is the default hardware of a run that sets no `resources`, when the base model's size is not known or the recipe gives no size bands; absent when the recipe sets none, so the run takes one node with no GPU.")
+    size_bands: Optional[List[TrainingRecipeSizeBand]] = Field(default=None, description="sizeBands are the default hardware of a run that sets no `resources`, by the size of its base model's files, smallest first: the run takes the first band its model fits, else the last. A run's own `resources` replace them. Absent when the recipe gives none.", alias="sizeBands")
     workspace: Optional[TrainingWorkspace] = Field(default=None, description="workspace is the volume a run keeps its inputs, checkpoints and output on, when the run leaves `workspace` out.")
     __properties: ClassVar[List[str]] = ["maxDuration", "resources", "sizeBands", "workspace"]
 

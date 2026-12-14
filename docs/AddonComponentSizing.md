@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**resources** | [**AddonResourceRequirements**](AddonResourceRequirements.md) | The CPU and memory this component reserves and may use. Settings left out keep their current value. | [optional] 
+**resources** | [**AddonResourceRequirements**](AddonResourceRequirements.md) | The CPU and memory this component reserves and may use; the bounds, and what a value left out means, are those of &#x60;configuration.resources&#x60;. | [optional] 
 
 ## Example
 

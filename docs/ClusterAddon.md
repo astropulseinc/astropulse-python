@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **ingress_tls** | [**ClusterAddonIngressTLS**](ClusterAddonIngressTLS.md) | Reported for the nginx-ingress add-on only: the TLS modes it offers applications. | [optional] 
 **last_updated_at** | **str** | When it was last changed, RFC 3339. | [optional] 
 **model_cache** | [**ClusterAddonModelCacheReadiness**](ClusterAddonModelCacheReadiness.md) | Reported for the model-serving add-on only: what its weight cache holds on this cluster, and how the cluster&#39;s models read private artifacts. See ClusterAddonModelCacheReadiness. | [optional] 
+**model_serving** | [**ClusterAddonModelServingReadiness**](ClusterAddonModelServingReadiness.md) | Reported for the model-serving add-on only: the serving runtimes a model on this cluster is served with, and the models each suggests. | [optional] 
 **model_training** | [**ClusterAddonModelTrainingReadiness**](ClusterAddonModelTrainingReadiness.md) | Reported for the model-training add-on only: whether training applications can run on this cluster, and the training recipes it offers. | [optional] 
 **name** | **str** | The name of the Application serving this add-on on the cluster. | [optional] 
 **phase** | [**ApplicationStatus**](ApplicationStatus.md) | What the add-on&#39;s workload is doing now, in the same words as an application&#39;s phase. Absent before the add-on has a workload. | [optional] 

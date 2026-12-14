@@ -14,6 +14,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from astropulse._generated.models.training_resources import TrainingResources
+from astropulse._generated.models.training_run_cost import TrainingRunCost
 from astropulse._generated.models.training_workspace import TrainingWorkspace
 from typing import Optional, Set
 from typing_extensions import Self
@@ -23,11 +24,12 @@ class TrainingRunPlan(BaseModel):
     """
     TrainingRunPlan
     """ # noqa: E501
-    accelerator: Optional[StrictStr] = Field(default=None, description="accelerator names the accelerators the run would hold, in words, such as `2 nodes × 8 H100`; absent for a run without one.")
-    max_duration: Optional[StrictStr] = Field(default=None, description="maxDuration is how long the run may run before it is stopped and fails, such as 24h.", alias="maxDuration")
+    accelerator: Optional[StrictStr] = Field(default=None, description="accelerator names the accelerators the run would hold, in words, such as `8 H100 per node` or `2 nodes, 8 H100 per node`; absent for a run without one.")
+    cost: Optional[TrainingRunCost] = Field(default=None, description="cost estimates what the run's nodes cost at the cloud's list price, for an hour and for the code's time limit, maxDuration.")
+    max_duration: Optional[StrictStr] = Field(default=None, description="maxDuration is how long the run's code may run, summed across its restarts, before the run is stopped and fails, such as 24h; reading its inputs and publishing its model do not count.", alias="maxDuration")
     resources: Optional[TrainingResources] = Field(default=None, description="resources is how many nodes the run spans and the hardware each node gets; `cpu`, `memory` and `accelerator` are absent when neither the request nor its recipe sets them, so the training runtime's own.")
     workspace: Optional[TrainingWorkspace] = Field(default=None, description="workspace is the volume the run keeps its inputs, checkpoints and output on.")
-    __properties: ClassVar[List[str]] = ["accelerator", "maxDuration", "resources", "workspace"]
+    __properties: ClassVar[List[str]] = ["accelerator", "cost", "maxDuration", "resources", "workspace"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -68,6 +70,9 @@ class TrainingRunPlan(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of cost
+        if self.cost:
+            _dict['cost'] = self.cost.to_dict()
         # override the default output from pydantic by calling `to_dict()` of resources
         if self.resources:
             _dict['resources'] = self.resources.to_dict()
@@ -87,6 +92,7 @@ class TrainingRunPlan(BaseModel):
 
         _obj = cls.model_validate({
             "accelerator": obj.get("accelerator"),
+            "cost": TrainingRunCost.from_dict(obj["cost"]) if obj.get("cost") is not None else None,
             "maxDuration": obj.get("maxDuration"),
             "resources": TrainingResources.from_dict(obj["resources"]) if obj.get("resources") is not None else None,
             "workspace": TrainingWorkspace.from_dict(obj["workspace"]) if obj.get("workspace") is not None else None

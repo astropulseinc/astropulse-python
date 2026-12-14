@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **accelerator** | [**TrainingAccelerator**](TrainingAccelerator.md) | accelerator is the accelerator each node of the run needs. Omitted, the run takes no GPU. | [optional] 
 **cpu** | **str** | cpu is each node&#39;s CPU, as a Kubernetes quantity such as &#x60;8&#x60; or &#x60;500m&#x60;. Omitted, the training runtime&#39;s own. | [optional] 
 **memory** | **str** | memory is each node&#39;s memory, as a Kubernetes quantity such as &#x60;64Gi&#x60;. Omitted, the training runtime&#39;s own. | [optional] 
-**node_count** | **int** | nodeCount is how many nodes the run spans, from 1 to 1024. Omitted, 1. | [optional] [default to 1]
+**node_count** | **int** | nodeCount is how many nodes the run spans, at least 1. Omitted, 1. | [optional] [default to 1]
 
 ## Example
 

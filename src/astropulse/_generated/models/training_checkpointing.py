@@ -84,7 +84,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
     [member._value_ for member in TrainingCheckpointing],
     [
         "A run that is stopped and started again begins from its first step.",
-        "The code saves checkpoints in the checkpoint directory and resumes from the latest one it finds there.",
+        "The run saves its progress as it trains and, when it is stopped and started again, carries on from its last save.",
     ],
 ))
 

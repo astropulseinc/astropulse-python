@@ -45,6 +45,7 @@ class ErrorReason(str, Enum):
     AddonReleaseUnavailable = 'AddonReleaseUnavailable'
     AddonSizingRejected = 'AddonSizingRejected'
     AddonStatusFailed = 'AddonStatusFailed'
+    AddonVersionNoReturn = 'AddonVersionNoReturn'
     AddonVersionRetired = 'AddonVersionRetired'
     AgentCapabilityRequired = 'AgentCapabilityRequired'
     AgentCertificateRateLimited = 'AgentCertificateRateLimited'
@@ -332,6 +333,7 @@ _LABELS: dict[str, str] = dict(zip(
         "This add-on release isn't available",
         "Sizing refused",
         "Add-on status unavailable",
+        "No way back",
         "Version retired",
         "Agent upgrade needed",
         "Too many certificates",
@@ -570,6 +572,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The add-on release asked for or recorded is not available; update the add-on to its recommended release.",
         "A component's sizing is not valid; the message names the field and why.",
         "The add-on's status could not be read.",
+        "The add-on cannot be moved back to this release from the one it runs; delete it and install that release.",
         "This version of the add-on is past its end of support.",
         "The cluster's agent does not offer a feature the request needs.",
         "Agent certificates for this cluster were issued too often; try again later.",

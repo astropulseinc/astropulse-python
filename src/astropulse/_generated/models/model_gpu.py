@@ -24,7 +24,7 @@ class ModelGPU(BaseModel):
     ModelGPU
     """ # noqa: E501
     capacity_type: Optional[WorkloadCapacityType] = Field(default=None, description="How a replica's GPU node is bought.", alias="capacityType")
-    count_per_replica: Optional[Annotated[int, Field(le=64, strict=True, ge=1)]] = Field(default=None, description="How many devices one replica needs.", alias="countPerReplica")
+    count_per_replica: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="How many devices one replica needs.", alias="countPerReplica")
     model: Optional[StrictStr] = Field(default=None, description="The normalized GPU model (l4, a10g, a100, h100, ...), as the machine catalog names it.")
     vendor: Optional[StrictStr] = Field(default='nvidia', description="The GPU vendor: nvidia or amd.")
     __properties: ClassVar[List[str]] = ["capacityType", "countPerReplica", "model", "vendor"]

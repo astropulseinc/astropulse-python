@@ -3099,9 +3099,9 @@ class ApplicationsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApplicationHistoryResponse:
-        """Get application deploy history
+        """Get application version history
 
-        Returns the version history (deploys/rollbacks) for an application with rollback eligibility.
+        Returns an application's versions, newest first: each deploy, rollback or run, and whether it can be rolled back to. For a source whose versions are runs, each version's run block says what the run saved and whether it can be served, and a pending newest version shows its run's own state as reported, when it can be read.
 
         :param app_name: Application name (required)
         :type app_name: str
@@ -3171,9 +3171,9 @@ class ApplicationsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ApplicationHistoryResponse]:
-        """Get application deploy history
+        """Get application version history
 
-        Returns the version history (deploys/rollbacks) for an application with rollback eligibility.
+        Returns an application's versions, newest first: each deploy, rollback or run, and whether it can be rolled back to. For a source whose versions are runs, each version's run block says what the run saved and whether it can be served, and a pending newest version shows its run's own state as reported, when it can be read.
 
         :param app_name: Application name (required)
         :type app_name: str
@@ -3243,9 +3243,9 @@ class ApplicationsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Get application deploy history
+        """Get application version history
 
-        Returns the version history (deploys/rollbacks) for an application with rollback eligibility.
+        Returns an application's versions, newest first: each deploy, rollback or run, and whether it can be rolled back to. For a source whose versions are runs, each version's run block says what the run saved and whether it can be served, and a pending newest version shows its run's own state as reported, when it can be read.
 
         :param app_name: Application name (required)
         :type app_name: str

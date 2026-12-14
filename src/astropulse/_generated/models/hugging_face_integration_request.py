@@ -21,7 +21,7 @@ class HuggingFaceIntegrationRequest(BaseModel):
     """
     HuggingFaceIntegrationRequest
     """ # noqa: E501
-    token: StrictStr = Field(description="A Hugging Face user access token (starts with hf_). A read-only token is all AstroPulse needs.", json_schema_extra={"examples": ["hf_..."]})
+    token: StrictStr = Field(description="token is your Hugging Face user access token, from huggingface.co/settings/tokens. It starts with hf_, and a read-only token is all AstroPulse needs.", json_schema_extra={"examples": ["hf_..."]})
     __properties: ClassVar[List[str]] = ["token"]
 
     model_config = ConfigDict(

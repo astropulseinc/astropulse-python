@@ -14,6 +14,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from astropulse._generated.models.run_artifact import RunArtifact
+from astropulse._generated.models.run_checkpoints import RunCheckpoints
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -22,10 +23,11 @@ class ApplicationVersionRun(BaseModel):
     """
     ApplicationVersionRun
     """ # noqa: E501
-    artifact: Optional[RunArtifact] = Field(default=None, description="artifact is where the run saved what it produced, for a Training run its trained model; absent when it has none to serve, and `serveUnavailableReason` says why.")
+    artifact: Optional[RunArtifact] = Field(default=None, description="artifact is where the run saved what it produced, for a Training run its trained model or adapter; absent when it has none to serve, and `serveUnavailableReason` says why.")
+    checkpoints: Optional[RunCheckpoints] = Field(default=None, description="checkpoints are what the run's checkpoints folder held when one of its nodes last stopped before the version settled; absent when its cluster reported no listing taken since the run's latest attempt started (as for a run canceled, or stopped for its running time, while it ran), so what the folder held is not known, and once the run's folder is no longer kept.")
     serve_eligible: Optional[StrictBool] = Field(default=None, description="serveEligible is whether a Model source can serve the run's artifact now.", alias="serveEligible")
     serve_unavailable_reason: Optional[StrictStr] = Field(default=None, description="serveUnavailableReason says why a Model source cannot serve the run's artifact; set whenever serveEligible is false.", alias="serveUnavailableReason")
-    __properties: ClassVar[List[str]] = ["artifact", "serveEligible", "serveUnavailableReason"]
+    __properties: ClassVar[List[str]] = ["artifact", "checkpoints", "serveEligible", "serveUnavailableReason"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -69,6 +71,9 @@ class ApplicationVersionRun(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of artifact
         if self.artifact:
             _dict['artifact'] = self.artifact.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of checkpoints
+        if self.checkpoints:
+            _dict['checkpoints'] = self.checkpoints.to_dict()
         return _dict
 
     @classmethod
@@ -82,6 +87,7 @@ class ApplicationVersionRun(BaseModel):
 
         _obj = cls.model_validate({
             "artifact": RunArtifact.from_dict(obj["artifact"]) if obj.get("artifact") is not None else None,
+            "checkpoints": RunCheckpoints.from_dict(obj["checkpoints"]) if obj.get("checkpoints") is not None else None,
             "serveEligible": obj.get("serveEligible"),
             "serveUnavailableReason": obj.get("serveUnavailableReason")
         })

@@ -83,8 +83,8 @@ _LABELS: dict[str, str] = dict(zip(
 _DESCRIPTIONS: dict[str, str] = dict(zip(
     [member._value_ for member in ModelTrainingAddonOutputType],
     [
-        "The model stays in the run's folder on its workspace, and is served only in the same namespace on the same cluster.",
-        "Each run's model is copied to a new folder of its own under `bucket.uri`, served from any cluster.",
+        "Stays on this cluster's disk; served here only.",
+        "Copied to your bucket; served from any cluster.",
     ],
 ))
 

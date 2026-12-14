@@ -21,8 +21,8 @@ class MLflowIntegrationRequest(BaseModel):
     """
     MLflowIntegrationRequest
     """ # noqa: E501
-    token: Optional[StrictStr] = Field(default=None, description="token is a token the tracking server accepts as a bearer token. Omitted, runs report without one, and a token stored before is removed: a connect replaces the whole integration.", json_schema_extra={"examples": ["mlflow-token"]})
-    tracking_uri: StrictStr = Field(description="trackingUri is the MLflow tracking server's URL, as runs on your clusters reach it, with no credentials in it; an `https://` URL when `token` is set.", alias="trackingUri", json_schema_extra={"examples": ["https://mlflow.example.com"]})
+    token: Optional[StrictStr] = Field(default=None, description="token is a token your tracking server accepts as a bearer token. Left empty, runs report without one, and a token stored before is removed, since connecting replaces the whole integration.", json_schema_extra={"examples": ["mlflow-token"]})
+    tracking_uri: StrictStr = Field(description="trackingUri is your MLflow tracking server's URL, as runs on your clusters reach it, with no credentials in it. It must be an https:// URL when you give a token.", alias="trackingUri", json_schema_extra={"examples": ["https://mlflow.example.com"]})
     __properties: ClassVar[List[str]] = ["token", "trackingUri"]
 
     model_config = ConfigDict(

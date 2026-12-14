@@ -36,10 +36,14 @@ class NoticeCode(str, Enum):
     ModelContextAboveModel = 'ModelContextAboveModel'
     ModelCacheBelowArtifact = 'ModelCacheBelowArtifact'
     TrainingRecipeResources = 'TrainingRecipeResources'
-    TrainingModelAboveRecipeSizes = 'TrainingModelAboveRecipeSizes'
     TrainingWorkspaceBelowNeed = 'TrainingWorkspaceBelowNeed'
+    TrainingResourcesBelowRecipe = 'TrainingResourcesBelowRecipe'
+    TrainingOutputNotServable = 'TrainingOutputNotServable'
+    BucketReadUnchecked = 'BucketReadUnchecked'
     ImageArchitecturesUnverified = 'ImageArchitecturesUnverified'
     ImageArchitecturesNotOnNodes = 'ImageArchitecturesNotOnNodes'
+    ImageArchitecturesNotOnCluster = 'ImageArchitecturesNotOnCluster'
+    ImageArchitecturesOnSomeNodes = 'ImageArchitecturesOnSomeNodes'
     IntegrationNotConnected = 'IntegrationNotConnected'
     CredentialUnreadable = 'CredentialUnreadable'
     RepositoryReadWithoutCredential = 'RepositoryReadWithoutCredential'
@@ -48,7 +52,9 @@ class NoticeCode(str, Enum):
     TrainingNoRecipes = 'TrainingNoRecipes'
     TrainingNotReady = 'TrainingNotReady'
     TrainingRecommendedConflict = 'TrainingRecommendedConflict'
+    TrainingInputMoved = 'TrainingInputMoved'
     ModelFolderUnchecked = 'ModelFolderUnchecked'
+    ModelScalingUnchecked = 'ModelScalingUnchecked'
     AdapterBaseUnconfirmed = 'AdapterBaseUnconfirmed'
     ClusterOperationRunning = 'ClusterOperationRunning'
     GPUQuotaInsufficient = 'GPUQuotaInsufficient'
@@ -56,6 +62,7 @@ class NoticeCode(str, Enum):
     GPUQuotaUnverified = 'GPUQuotaUnverified'
     GPUQuotaNodeGroupLimited = 'GPUQuotaNodeGroupLimited'
     GPUCapacityUnverified = 'GPUCapacityUnverified'
+    GPUNotPlaceable = 'GPUNotPlaceable'
     ImageUnverified = 'ImageUnverified'
     ClusterOperationInProgress = 'ClusterOperationInProgress'
     ClusterNotReady = 'ClusterNotReady'
@@ -217,6 +224,7 @@ class NoticeCode(str, Enum):
     ApplicationDeleteFailed = 'ApplicationDeleteFailed'
     ApplicationRunFailed = 'ApplicationRunFailed'
     ApplicationRunNotStarting = 'ApplicationRunNotStarting'
+    ApplicationRunCanceled = 'ApplicationRunCanceled'
     ClientOutdated = 'ClientOutdated'
     NotificationChannelNotInPlan = 'NotificationChannelNotInPlan'
     FeatureNotInPlan = 'FeatureNotInPlan'
@@ -291,10 +299,14 @@ _LABELS: dict[str, str] = dict(zip(
         "Context is longer than the model's",
         "Cache size is smaller than the model",
         "Resources from the recipe",
-        "Model is larger than the recipe's sizes",
         "Workspace may be too small",
-        "Node architectures not known",
+        "Resources below the recipe's default",
+        "Run's model can't be served",
+        "Bucket not checked the way it is read",
+        "Image architectures not checked",
         "No node runs the image's architecture",
+        "Image does not run on the cluster's nodes",
+        "Some nodes do not run the image",
         "Integration not connected",
         "Credential unreadable",
         "Repository read without a credential",
@@ -303,7 +315,9 @@ _LABELS: dict[str, str] = dict(zip(
         "No training recipe offered",
         "Training can't run yet",
         "Several recipes marked recommended",
+        "Input moved since the last run",
         "Folder not checked before deploy",
+        "Scaling change not checked",
         "Adapter's base model not confirmed",
         "Waiting for a cluster operation",
         "GPU quota too low",
@@ -311,6 +325,7 @@ _LABELS: dict[str, str] = dict(zip(
         "GPU quota not checked",
         "Node group cannot add GPU nodes",
         "GPU capacity not checked",
+        "GPU can't be placed",
         "Image not checked",
         "An operation is running on the cluster",
         "The cluster isn't ready",
@@ -472,6 +487,7 @@ _LABELS: dict[str, str] = dict(zip(
         "Deleting the application failed",
         "The run failed",
         "The run can't start",
+        "The run was canceled",
         "This CLI is too old",
         "Not included in your plan",
         "Not available on your plan",
@@ -496,11 +512,15 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "A media limit is high enough that a replica's memory may not hold what the runtime reserves for it.",
         "The context length asked for is longer than the one the model's own files declare, so the model won't start.",
         "The model cache size is smaller than the model's files, so the cache holds more than its size counts.",
-        "The hardware the run takes from its recipe, for the size of its base model.",
-        "The base model's files are larger than every size the recipe gives resources for, so the run's resources may not hold it.",
+        "The hardware the run takes from its recipe's defaults, and why, when the run sets none of its own.",
         "The workspace the application asks for is smaller than what its run downloads and writes, so the run may fail for lack of room before it trains.",
-        "The application's image runs only on some node architectures, and AstroPulse does not know which the cluster can provide, so that was not checked.",
-        "The application's image runs only on some node architectures, and none of the cluster's nodes runs one of them now, so it waits until such a node joins.",
+        "The run sets its own resources, and some are below what its recipe gives a base model of its size, so the run may run out of memory before it trains.",
+        "The run keeps its model on its workspace, on storage one node mounts at a time, so no model application can serve it from there.",
+        "A model, base model or dataset in a bucket was not checked the way it is read, so a bucket that cannot be read fails the model or the run when it starts.",
+        "Whether an image runs on the cluster's node architectures was not checked: which architectures the image or the cluster's nodes have is not known.",
+        "An image runs only on some node architectures, and none of the cluster's nodes runs one of them now, so what runs it waits until such a node joins.",
+        "An image runs only on some node architectures, and the cluster's nodes can have none of them, so what needs it does not run there.",
+        "An image runs only on some node architectures, and some of the cluster's nodes run others, so a pod placed on one of those does not start.",
         "The application names one of the organization's integrations, and the organization has not connected it.",
         "A credential AstroPulse keeps can't be read; revoke it, then create or connect it again.",
         "The application's Git repository is read without a credential, so it must be public.",
@@ -509,7 +529,9 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The cluster's model-training add-on runs, but the cluster offers no training recipe.",
         "The cluster's model-training add-on is installed, but its configuration lacks what a training run needs.",
         "Several of the cluster's training recipes each claim to be the one to start with, so the cluster names none.",
+        "The branch or tag a base model or dataset names on Hugging Face now points at another commit than the one the application's last run downloaded.",
         "What a model's or an adapter's folder holds could not be checked before deploy, so a folder the runtime cannot load shows only when the model starts.",
+        "What a running model scales on now could not be read, so the deploy went ahead without saying what the change does to its scaling.",
         "An adapter's recorded base model differs from the model it is served on, or could not be compared with it, so a mismatch shows only when the model starts or in its answers.",
         "An operation runs on the cluster, and the application deploys once it finishes.",
         "The cloud account's quota cannot launch the node a GPU replica needs.",
@@ -517,6 +539,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The cloud account's GPU quota could not be checked; the request goes ahead.",
         "A GPU node group runs, but the quota cannot launch another of its nodes.",
         "Whether the cluster has the GPU the model asks for could not be checked; the request goes ahead.",
+        "The model needs a GPU, and the cluster cannot place a replica asking for one.",
         "Whether the registry has the application's image could not be checked with the image pull secrets its pods use; the request goes ahead.",
         "Another operation on the cluster must finish first.",
         "The cluster is not in a state that accepts this request.",
@@ -678,6 +701,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The application's delete stopped before it finished, so parts of it may still run.",
         "The application's newest run ended without finishing, such as when its code exited with an error or it ran out of time.",
         "The application's newest run is held back while it starts, such as when one of its containers cannot start.",
+        "The application's newest run was canceled before it finished; nothing runs until it is run again.",
         "The request was sent by a CLI too old to be understood; installing the latest one resolves it.",
         "The organization's plan does not include the notification channel.",
         "The organization's plan does not include this feature.",

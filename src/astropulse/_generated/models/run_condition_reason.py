@@ -38,12 +38,15 @@ class RunConditionReason(str, Enum):
     WaitingForCredentials = 'WaitingForCredentials'
     OutOfMemory = 'OutOfMemory'
     ExitedWithError = 'ExitedWithError'
+    ContainerStartFailed = 'ContainerStartFailed'
+    NotRetryable = 'NotRetryable'
     DeadlineExceeded = 'DeadlineExceeded'
     RuntimeNotSupported = 'RuntimeNotSupported'
     PodFailed = 'PodFailed'
     Publishing = 'Publishing'
     PublishFailed = 'PublishFailed'
     WorkspaceFull = 'WorkspaceFull'
+    WorkspaceUnwritable = 'WorkspaceUnwritable'
     NoOutput = 'NoOutput'
     Pending = 'Pending'
     NotReported = 'NotReported'
@@ -122,12 +125,15 @@ _LABELS: dict[str, str] = dict(zip(
         "Waiting for credentials",
         "Out of memory",
         "Exited with error",
+        "Container start failed",
+        "Not retryable",
         "Deadline exceeded",
         "Runtime not supported",
         "Pod failed",
         "Publishing",
         "Publish failed",
         "Workspace full",
+        "Workspace unwritable",
         "No output",
         "Pending",
         "Not reported",
@@ -157,12 +163,15 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "A container of the run waits for one of its credentials to be placed on the cluster.",
         "A container of the run ran out of memory and was stopped.",
         "A container of the run exited with an error.",
-        "The run used all of its running time and was stopped.",
+        "A container of the run could not start, such as when its image lacks /bin/sh, which AstroPulse's node launcher runs under, or the program its command runs.",
+        "The run's code exited with code 42, which asks not to be retried, so the run failed without restarting.",
+        "The run's code ran for its whole maxDuration, or the run ran past its own time limit, and it was stopped.",
         "The cluster cannot run the run's training runtime.",
         "A pod of the run failed or was evicted, such as when its node ran low on memory or went away.",
         "The run's training finished, and its model is being published.",
-        "The run's training finished, and publishing its model failed.",
+        "The run could not write its model to its output folder, either when it checked its access before training or when it published the trained model.",
         "The workspace had too little free space for the run to start.",
+        "The run could not create or write a folder of its own on its workspace.",
         "The training code finished and saved neither a model nor an adapter to its output folder.",
         "The cluster has not reported the run yet.",
         "The cluster does not report runs to AstroPulse, so the run's state is not known.",

@@ -35,13 +35,21 @@
 
 * `TrainingRecipeResources` (value: `'TrainingRecipeResources'`)
 
-* `TrainingModelAboveRecipeSizes` (value: `'TrainingModelAboveRecipeSizes'`)
-
 * `TrainingWorkspaceBelowNeed` (value: `'TrainingWorkspaceBelowNeed'`)
+
+* `TrainingResourcesBelowRecipe` (value: `'TrainingResourcesBelowRecipe'`)
+
+* `TrainingOutputNotServable` (value: `'TrainingOutputNotServable'`)
+
+* `BucketReadUnchecked` (value: `'BucketReadUnchecked'`)
 
 * `ImageArchitecturesUnverified` (value: `'ImageArchitecturesUnverified'`)
 
 * `ImageArchitecturesNotOnNodes` (value: `'ImageArchitecturesNotOnNodes'`)
+
+* `ImageArchitecturesNotOnCluster` (value: `'ImageArchitecturesNotOnCluster'`)
+
+* `ImageArchitecturesOnSomeNodes` (value: `'ImageArchitecturesOnSomeNodes'`)
 
 * `IntegrationNotConnected` (value: `'IntegrationNotConnected'`)
 
@@ -59,7 +67,11 @@
 
 * `TrainingRecommendedConflict` (value: `'TrainingRecommendedConflict'`)
 
+* `TrainingInputMoved` (value: `'TrainingInputMoved'`)
+
 * `ModelFolderUnchecked` (value: `'ModelFolderUnchecked'`)
+
+* `ModelScalingUnchecked` (value: `'ModelScalingUnchecked'`)
 
 * `AdapterBaseUnconfirmed` (value: `'AdapterBaseUnconfirmed'`)
 
@@ -74,6 +86,8 @@
 * `GPUQuotaNodeGroupLimited` (value: `'GPUQuotaNodeGroupLimited'`)
 
 * `GPUCapacityUnverified` (value: `'GPUCapacityUnverified'`)
+
+* `GPUNotPlaceable` (value: `'GPUNotPlaceable'`)
 
 * `ImageUnverified` (value: `'ImageUnverified'`)
 
@@ -396,6 +410,8 @@
 * `ApplicationRunFailed` (value: `'ApplicationRunFailed'`)
 
 * `ApplicationRunNotStarting` (value: `'ApplicationRunNotStarting'`)
+
+* `ApplicationRunCanceled` (value: `'ApplicationRunCanceled'`)
 
 * `ClientOutdated` (value: `'ClientOutdated'`)
 

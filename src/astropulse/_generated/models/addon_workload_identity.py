@@ -24,11 +24,12 @@ class AddonWorkloadIdentity(BaseModel):
     """ # noqa: E501
     aws_role_arn: Optional[StrictStr] = Field(default=None, description="The AWS IAM role the add-on runs as, such as `arn:aws:iam::123456789012:role/dns`.", alias="awsRoleArn")
     azure_client_id: Optional[StrictStr] = Field(default=None, description="The client ID of the Azure managed identity the add-on runs as.", alias="azureClientId")
+    azure_tenant_id: Optional[StrictStr] = Field(default=None, description="The ID of the Microsoft Entra tenant the managed identity is in, when it is not the cluster's own. Required on a cluster you registered, where AstroPulse cannot read the cluster's tenant.", alias="azureTenantId")
     cloud: Optional[WorkloadIdentityCloud] = Field(default=None, description="The cloud the identity belongs to, which decides the field it is set in. Left out, it is the cloud of the field that is set, or `Other` when only annotations or labels are.")
     gcp_service_account: Optional[StrictStr] = Field(default=None, description="The Google service account the add-on runs as, such as `dns@my-project.iam.gserviceaccount.com`.", alias="gcpServiceAccount")
     service_account_annotations: Optional[Dict[str, StrictStr]] = Field(default=None, description="Annotations your cloud needs on the add-on's service account, when `cloud` is `Other`.", alias="serviceAccountAnnotations")
     service_account_labels: Optional[Dict[str, StrictStr]] = Field(default=None, description="Labels your cloud needs on the add-on's workload identity, when `cloud` is `Other`.", alias="serviceAccountLabels")
-    __properties: ClassVar[List[str]] = ["awsRoleArn", "azureClientId", "cloud", "gcpServiceAccount", "serviceAccountAnnotations", "serviceAccountLabels"]
+    __properties: ClassVar[List[str]] = ["awsRoleArn", "azureClientId", "azureTenantId", "cloud", "gcpServiceAccount", "serviceAccountAnnotations", "serviceAccountLabels"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,6 +84,7 @@ class AddonWorkloadIdentity(BaseModel):
         _obj = cls.model_validate({
             "awsRoleArn": obj.get("awsRoleArn"),
             "azureClientId": obj.get("azureClientId"),
+            "azureTenantId": obj.get("azureTenantId"),
             "cloud": obj.get("cloud"),
             "gcpServiceAccount": obj.get("gcpServiceAccount"),
             "serviceAccountAnnotations": obj.get("serviceAccountAnnotations"),

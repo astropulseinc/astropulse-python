@@ -27,7 +27,7 @@ class ClusterAddonModelTrainingReadiness(BaseModel):
     ready: Optional[StrictBool] = Field(default=None, description="ready is whether training applications can run on the cluster now: the add-on's health checks pass and its configuration names what a run needs. Absent when the add-on's health is not reported, so it is not known.")
     recipe_count: Optional[StrictInt] = Field(default=None, description="recipeCount is how many training recipes the cluster offers; absent when the cluster has not reported them, so the number is not known.", alias="recipeCount")
     recipe_errors: Optional[List[TrainingRecipeError]] = Field(default=None, description="recipeErrors are the cluster's recipes that are not offered, each with why; absent when there are none.", alias="recipeErrors")
-    runtimes: Optional[List[StrictStr]] = Field(default=None, description="runtimes are the training runtimes a `Container` run on this cluster can name in `source.training.container.runtime`: the built-in one and each the cluster reports that a run can use; absent when the cluster has not reported them.")
+    runtimes: Optional[List[StrictStr]] = Field(default=None, description="runtimes are the training runtimes a `Container` run on this cluster can name in `source.training.container.runtime`: `astro-pytorch`, each other built-in runtime the add-on has installed, such as `astro-jax`, and each of the cluster's own that a run can use; absent when the cluster has not reported them.")
     __properties: ClassVar[List[str]] = ["notices", "ready", "recipeCount", "recipeErrors", "runtimes"]
 
     model_config = ConfigDict(

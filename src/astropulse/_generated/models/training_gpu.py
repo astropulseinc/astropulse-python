@@ -24,7 +24,7 @@ class TrainingGPU(BaseModel):
     TrainingGPU
     """ # noqa: E501
     capacity_type: Optional[WorkloadCapacityType] = Field(default=None, description="capacityType is how the run's GPU nodes are bought. `Spot` needs `container.checkpointing: Resumable`, or a recipe whose `checkpointing` is `Resumable`; `Any` takes Spot only for such a run, and is `OnDemand` for any other. Omitted, `Any`.", alias="capacityType")
-    count_per_node: Optional[Annotated[int, Field(le=64, strict=True, ge=1)]] = Field(default=None, description="countPerNode is how many GPUs each node of the run needs.", alias="countPerNode")
+    count_per_node: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="countPerNode is how many GPUs each node of the run needs.", alias="countPerNode")
     model: Optional[StrictStr] = Field(default=None, description="model is the GPU model as the machine catalog names it, such as `l4`, `a100` or `h100`. Omitted, any GPU of the vendor.")
     vendor: Optional[StrictStr] = Field(default='nvidia', description="vendor is the GPU vendor, `nvidia` or `amd`. Omitted, `nvidia`.")
     __properties: ClassVar[List[str]] = ["capacityType", "countPerNode", "model", "vendor"]

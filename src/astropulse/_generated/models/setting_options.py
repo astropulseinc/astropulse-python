@@ -32,9 +32,10 @@ class SettingOptions(BaseModel):
     format: Optional[SettingFormat] = Field(default=None, description="The form a text setting's value takes, such as `CIDR`; for a list, the form of each entry. Absent when any text is accepted, and for a setting with `enum`.")
     label: Optional[StrictStr] = Field(default=None, description="The setting's name for people, such as Release channel.")
     max_items: Optional[StrictInt] = Field(default=None, description="The most entries a list setting accepts; absent when the setting is not a list or has no limit.", alias="maxItems")
+    minimum_version: Optional[StrictStr] = Field(default=None, description="The oldest Kubernetes version the cluster may run to use the setting, such as `1.34.1-gke.1829001`; absent when every version the provisioner runs accepts it.", alias="minimumVersion")
     requirements: Optional[List[SettingValueRequirement]] = Field(default=None, description="Values in `enum` that run only on capacity the cloud account already holds, which no request field can supply, each with what that capacity must be. Absent when no value needs held capacity.")
     type: Optional[AddonFieldType] = Field(default=None, description="type is the kind of value the setting takes, such as `String` or `Integer`; a setting with `enum` takes text.")
-    __properties: ClassVar[List[str]] = ["default", "defaultReason", "description", "enum", "field", "format", "label", "maxItems", "requirements", "type"]
+    __properties: ClassVar[List[str]] = ["default", "defaultReason", "description", "enum", "field", "format", "label", "maxItems", "minimumVersion", "requirements", "type"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -102,6 +103,7 @@ class SettingOptions(BaseModel):
             "format": obj.get("format"),
             "label": obj.get("label"),
             "maxItems": obj.get("maxItems"),
+            "minimumVersion": obj.get("minimumVersion"),
             "requirements": [SettingValueRequirement.from_dict(_item) for _item in obj["requirements"]] if obj.get("requirements") is not None else None,
             "type": obj.get("type")
         })

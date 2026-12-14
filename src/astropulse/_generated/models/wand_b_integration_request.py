@@ -21,8 +21,8 @@ class WandBIntegrationRequest(BaseModel):
     """
     WandBIntegrationRequest
     """ # noqa: E501
-    api_key: StrictStr = Field(description="apiKey is a W&B API key, from https://wandb.ai/authorize.", alias="apiKey", json_schema_extra={"examples": ["0123456789abcdef0123456789abcdef01234567"]})
-    entity: Optional[StrictStr] = Field(default=None, description="entity is the W&B team or user a run reports to when its tracking names no entity. Omitted, the API key's own user.", json_schema_extra={"examples": ["acme-ml"]})
+    api_key: StrictStr = Field(description="apiKey is your W&B API key, from wandb.ai/authorize.", alias="apiKey", json_schema_extra={"examples": ["0123456789abcdef0123456789abcdef01234567"]})
+    entity: Optional[StrictStr] = Field(default=None, description="entity is the W&B team or user runs report to when a run names none. Left empty, the API key's own user.", json_schema_extra={"examples": ["acme-ml"]})
     __properties: ClassVar[List[str]] = ["apiKey", "entity"]
 
     model_config = ConfigDict(

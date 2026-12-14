@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**content** | **str** | content is the file&#39;s text. | [optional] 
+**content** | **str** | content is the file&#39;s text, its lines kept as written. | [optional] 
 **path** | **str** | path is where the file is mounted, relative to &#x60;/config&#x60;, such as &#x60;train.yaml&#x60; or &#x60;configs/train.yaml&#x60;: letters, digits, dots, hyphens and underscores between slashes. | [optional] 
 
 ## Example

@@ -22,7 +22,7 @@ class ModelFromRun(BaseModel):
     ModelFromRun
     """ # noqa: E501
     application: Optional[StrictStr] = Field(default=None, description="application is the application whose run saved the artifact.")
-    version: Optional[StrictStr] = Field(default=None, description="version is the run, as the application's history names it: `v` and the run's number, with no leading zero, at most 10 characters, such as `v3`. Omitted, it is the newest run whose artifact is a model.")
+    version: Optional[StrictStr] = Field(default=None, description="version is the run, as the application's history names it: `v` and the run's number, with no leading zero, at most 10 characters, such as `v3`. Omitted, it is the newest run its history says can be served (`serveEligible`), a model or an adapter.")
     __properties: ClassVar[List[str]] = ["application", "version"]
 
     model_config = ConfigDict(

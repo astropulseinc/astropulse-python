@@ -11,7 +11,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -22,8 +22,9 @@ class AddonFieldCondition(BaseModel):
     AddonFieldCondition
     """ # noqa: E501
     path: Optional[StrictStr] = Field(default=None, description="The other setting's dotted path within the same configuration.")
+    present: Optional[StrictBool] = Field(default=None, description="present is true when the setting applies while the other setting is set: a list with at least one entry, or any value; `values` is then empty.")
     values: Optional[List[StrictStr]] = Field(default=None, description="What it holds, written as in the configuration: `true` for a switch that is on, and an empty string for a setting left out with no `default`. A setting left out holds its `default`.")
-    __properties: ClassVar[List[str]] = ["path", "values"]
+    __properties: ClassVar[List[str]] = ["path", "present", "values"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -77,6 +78,7 @@ class AddonFieldCondition(BaseModel):
 
         _obj = cls.model_validate({
             "path": obj.get("path"),
+            "present": obj.get("present"),
             "values": obj.get("values")
         })
         return _obj

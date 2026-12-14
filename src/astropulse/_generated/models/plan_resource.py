@@ -24,6 +24,7 @@ class PlanResource(str, Enum):
     Clusters = 'Clusters'
     RegisteredClusters = 'RegisteredClusters'
     ApplicationProfiles = 'ApplicationProfiles'
+    ConcurrentTrainingRuns = 'ConcurrentTrainingRuns'
     ServiceAccounts = 'ServiceAccounts'
     APIKeys = 'APIKeys'
     NotificationSubscriptions = 'NotificationSubscriptions'
@@ -87,6 +88,7 @@ _LABELS: dict[str, str] = dict(zip(
         "Clusters",
         "Registered clusters",
         "Application profiles",
+        "Concurrent training runs",
         "Service accounts",
         "API keys",
         "Notification subscriptions",
@@ -101,6 +103,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "Clusters AstroPulse created for the organization.",
         "Clusters the organization registered with the AstroPulse agent.",
         "Application profiles in the organization.",
+        "Training runs pending or running in the organization at the same time.",
         "Active service accounts in the organization.",
         "Active API keys in the organization.",
         "Notification subscriptions in the organization.",

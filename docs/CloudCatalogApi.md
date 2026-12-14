@@ -444,8 +444,7 @@ List the provisioners each provider offers
 
 For each cloud AstroPulse supports, the ways it can create a cluster there: display name, a one-line summary of who
 runs the control plane and what you manage, the documentation page, and whether the account needs a one-time setup first.
-acceleratorNodeGroups says whether a node group may carry a GPU on that provisioner, and acceleratorMinKubernetesVersion
-the lowest Kubernetes version such a cluster may run; a create or update outside them is refused.
+acceleratorNodeGroups says whether a node group may carry a GPU on that provisioner; a create or update that adds one elsewhere is refused.
 
 ### Example
 

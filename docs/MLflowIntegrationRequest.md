@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**token** | **str** | token is a token the tracking server accepts as a bearer token. Omitted, runs report without one, and a token stored before is removed: a connect replaces the whole integration. | [optional] 
-**tracking_uri** | **str** | trackingUri is the MLflow tracking server&#39;s URL, as runs on your clusters reach it, with no credentials in it; an &#x60;https://&#x60; URL when &#x60;token&#x60; is set. | 
+**token** | **str** | token is a token your tracking server accepts as a bearer token. Left empty, runs report without one, and a token stored before is removed, since connecting replaces the whole integration. | [optional] 
+**tracking_uri** | **str** | trackingUri is your MLflow tracking server&#39;s URL, as runs on your clusters reach it, with no credentials in it. It must be an https:// URL when you give a token. | 
 
 ## Example
 

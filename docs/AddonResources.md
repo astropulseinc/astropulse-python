@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**cpu** | **str** | An amount of CPU in cores, from 10m to 16; 250m is a quarter of a core. Left out, an update keeps the current value. | [optional] 
-**memory** | **str** | An amount of memory, such as 512Mi, from 64Mi (or the component&#39;s default where that is lower) to 64Gi (64 GiB). Left out, an update keeps the current value; where AstroPulse sets a memory limit and you set none, a memory request is also the limit. | [optional] 
+**cpu** | **str** | An amount of CPU in cores, such as 250m (a quarter of a core) or 2. | [optional] 
+**memory** | **str** | An amount of memory, such as 512Mi or 2Gi. | [optional] 
 
 ## Example
 

@@ -23,8 +23,8 @@ class ModelResources(BaseModel):
     ModelResources
     """ # noqa: E501
     accelerator: Optional[ModelAccelerator] = Field(default=None, description="The accelerator one replica needs, named the way the cluster's node groups name theirs.")
-    cpu: Optional[StrictStr] = Field(default=None, description="The CPU budget for one replica, as a Kubernetes quantity (\"2\", \"500m\"). Left unset, a generative model on GPUs gets 3 per GPU and any other model the serving runtime's default. It matters most for CPU inference, where the runtime's throughput is the core count.")
-    memory: Optional[StrictStr] = Field(default=None, description="The memory limit for one replica, as a Kubernetes quantity (\"4Gi\"). Defaults to 4Gi for a generative model on CPU and 8Gi on a GPU; raise it when a replica runs out of memory.")
+    cpu: Optional[StrictStr] = Field(default=None, description="The CPU budget for one replica, as a Kubernetes quantity (\"2\", \"500m\"). Left unset, a generative model on GPUs gets 3 per GPU and any other model its serving runtime's default, 1 for the predictive runtimes. It matters most for CPU inference, where the runtime's throughput is the core count.")
+    memory: Optional[StrictStr] = Field(default=None, description="The memory limit for one replica, as a Kubernetes quantity (\"4Gi\"). Defaults to 4Gi for a generative model on CPU, 8Gi on a GPU, and 2Gi for a predictive model; raise it when a replica runs out of memory.")
     __properties: ClassVar[List[str]] = ["accelerator", "cpu", "memory"]
 
     model_config = ConfigDict(

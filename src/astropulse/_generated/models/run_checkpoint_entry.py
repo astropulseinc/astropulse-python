@@ -11,18 +11,23 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from datetime import datetime
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class ModelTrainingAddonInputs(BaseModel):
+class RunCheckpointEntry(BaseModel):
     """
-    ModelTrainingAddonInputs
+    RunCheckpointEntry
     """ # noqa: E501
-    region: Optional[StrictStr] = Field(default=None, description="region is the AWS region the `s3://` buckets runs read a base model or dataset from are in, such as `eu-west-1`; required for a run with an `s3://` input, and not used for other inputs.")
-    __properties: ClassVar[List[str]] = ["region"]
+    complete: Optional[StrictBool] = Field(default=None, description="complete reports whether it is a folder holding the marker; absent when the run's runtime declares no marker. A complete folder with a step is a checkpoint a resumed run continues from.")
+    name: Optional[StrictStr] = Field(default=None, description="name is the entry's name in the folder.")
+    saved_at: Optional[datetime] = Field(default=None, description="savedAt is when it was saved: when its marker was written for a complete checkpoint, else when the entry last changed.", alias="savedAt")
+    size_bytes: Optional[StrictInt] = Field(default=None, description="sizeBytes is what it holds on the workspace; absent for an entry the listing did not size, past the first 8 it lists.", alias="sizeBytes")
+    step: Optional[StrictInt] = Field(default=None, description="step is N in a name checkpoint-N, as Hugging Face Transformers names its checkpoints, with a marker; absent otherwise.")
+    __properties: ClassVar[List[str]] = ["complete", "name", "savedAt", "sizeBytes", "step"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -42,7 +47,7 @@ class ModelTrainingAddonInputs(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of ModelTrainingAddonInputs from a JSON string"""
+        """Create an instance of RunCheckpointEntry from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -67,7 +72,7 @@ class ModelTrainingAddonInputs(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of ModelTrainingAddonInputs from a dict"""
+        """Create an instance of RunCheckpointEntry from a dict"""
         if obj is None:
             return None
 
@@ -75,7 +80,11 @@ class ModelTrainingAddonInputs(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "region": obj.get("region")
+            "complete": obj.get("complete"),
+            "name": obj.get("name"),
+            "savedAt": obj.get("savedAt"),
+            "sizeBytes": obj.get("sizeBytes"),
+            "step": obj.get("step")
         })
         return _obj
 

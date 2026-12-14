@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **created_by** | **str** | The actor (user id) who created the version. | [optional] 
 **created_by_display** | **str** | The human-readable actor (name, falling back to email) resolved from CreatedBy, so the whole team can see WHO deployed/rolled back rather than a raw id. Best-effort: empty when the actor cannot be resolved. Org-scoped (the actor is an org member), so this does not leak identities across organizations. | [optional] 
 **current** | **bool** | Indicates this version is the currently deployed desired state. | [optional] 
+**display_status** | **str** | The short text to show for this version in place of its state&#39;s display name: for a pending version whose run reports its own state, that state, such as &#x60;Running&#x60;; absent otherwise, when the state&#39;s display name applies. | [optional] 
 **rollback_eligible** | **bool** | Indicates whether this version can be rolled back to today. | [optional] 
 **rollback_pinned** | **bool** | Indicates the current version is held by a rollback pin (git moving-ref case). | [optional] 
 **run** | [**ApplicationVersionRun**](ApplicationVersionRun.md) | run is the version&#39;s run, for a source type whose versions are runs; absent for every other source type. | [optional] 

@@ -11,21 +11,19 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional, Union
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class TrainingRecipeBaseModel(BaseModel):
+class ModelTrainingAddonPackages(BaseModel):
     """
-    TrainingRecipeBaseModel
+    ModelTrainingAddonPackages
     """ # noqa: E501
-    description: Optional[StrictStr] = Field(default=None, description="description says in one line what the model suits, in the recipe's words, such as `Small and fast, good to try first`.")
-    label: Optional[StrictStr] = Field(default=None, description="label is the model's name for people.")
-    size_gib: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="sizeGib is the total size of the model's files in GiB, as the recipe gives it; `defaults.sizeBands` says what hardware a run of a model that size gets.", alias="sizeGib")
-    uri: Optional[StrictStr] = Field(default=None, description="uri is the model's address, as `source.training.baseModel.uri` takes it, such as `hf://Qwen/Qwen3-0.6B`.")
-    __properties: ClassVar[List[str]] = ["description", "label", "sizeGib", "uri"]
+    file_hosts: Optional[List[StrictStr]] = Field(default=None, description="fileHosts are the hosts the package index serves package files from, when they are not the index's own host, such as `files.example.com`. Each is written like an `egress.hosts` entry and is set only together with `indexUrl`.", alias="fileHosts")
+    index_url: Optional[StrictStr] = Field(default=None, description="indexUrl is the Python package index a run's nodes install from, such as `https://pypi.example.com/simple`, an `https://` URL with no credentials in it. Left out, the add-on's default index.", alias="indexUrl", json_schema_extra={"examples": ["https://pypi.example.com/simple"]})
+    __properties: ClassVar[List[str]] = ["fileHosts", "indexUrl"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -45,7 +43,7 @@ class TrainingRecipeBaseModel(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of TrainingRecipeBaseModel from a JSON string"""
+        """Create an instance of ModelTrainingAddonPackages from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -70,7 +68,7 @@ class TrainingRecipeBaseModel(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of TrainingRecipeBaseModel from a dict"""
+        """Create an instance of ModelTrainingAddonPackages from a dict"""
         if obj is None:
             return None
 
@@ -78,10 +76,8 @@ class TrainingRecipeBaseModel(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "description": obj.get("description"),
-            "label": obj.get("label"),
-            "sizeGib": obj.get("sizeGib"),
-            "uri": obj.get("uri")
+            "fileHosts": obj.get("fileHosts"),
+            "indexUrl": obj.get("indexUrl")
         })
         return _obj
 

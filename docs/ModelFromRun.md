@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **application** | **str** | application is the application whose run saved the artifact. | [optional] 
-**version** | **str** | version is the run, as the application&#39;s history names it: &#x60;v&#x60; and the run&#39;s number, with no leading zero, at most 10 characters, such as &#x60;v3&#x60;. Omitted, it is the newest run whose artifact is a model. | [optional] 
+**version** | **str** | version is the run, as the application&#39;s history names it: &#x60;v&#x60; and the run&#39;s number, with no leading zero, at most 10 characters, such as &#x60;v3&#x60;. Omitted, it is the newest run its history says can be served (&#x60;serveEligible&#x60;), a model or an adapter. | [optional] 
 
 ## Example
 

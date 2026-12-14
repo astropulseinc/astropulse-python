@@ -109,12 +109,14 @@ __all__ = [
     "AddUserToOrganizationRequest",
     "AddonAutoScalingConfig",
     "AddonAvailability",
+    "AddonBucket",
     "AddonCloudAccess",
     "AddonComponentSizing",
     "AddonConfigurationField",
     "AddonConfigurationFormat",
     "AddonFieldCondition",
     "AddonFieldType",
+    "AddonNoneChoice",
     "AddonResourceRequirements",
     "AddonResources",
     "AddonServiceAccount",
@@ -164,8 +166,6 @@ __all__ = [
     "ApplicationRequest",
     "ApplicationRequestResponse",
     "ApplicationRerunRequest",
-    "ApplicationResourceList",
-    "ApplicationResourceRequirements",
     "ApplicationResponse",
     "ApplicationResumePlan",
     "ApplicationResumePlanResponse",
@@ -285,6 +285,7 @@ __all__ = [
     "ClusterAddonMetricsSeriesResponse",
     "ClusterAddonModelCacheNodeGroup",
     "ClusterAddonModelCacheReadiness",
+    "ClusterAddonModelServingReadiness",
     "ClusterAddonModelTrainingReadiness",
     "ClusterAddonNodeAddress",
     "ClusterAddonOperation",
@@ -471,6 +472,7 @@ __all__ = [
     "ExternalDNSPolicy",
     "ExternalDNSProvider",
     "Failure",
+    "FromRunResolution",
     "GCPConnectRequest",
     "GCPConnectStatus",
     "GCPConnectStatusResponse",
@@ -539,6 +541,7 @@ __all__ = [
     "InferenceRuntime",
     "InstanceType",
     "IntegrationState",
+    "InterconnectType",
     "K8sCluster",
     "K8sClusterAddonManifest",
     "K8sClusterAddonManifestResponse",
@@ -591,6 +594,7 @@ __all__ = [
     "ModelFormat",
     "ModelFromRun",
     "ModelGPU",
+    "ModelGPUNeed",
     "ModelMultimodal",
     "ModelPlacement",
     "ModelPlacementInstance",
@@ -604,22 +608,28 @@ __all__ = [
     "ModelScalingSignal",
     "ModelScalingTarget",
     "ModelServing",
+    "ModelServingAdapters",
     "ModelServingAddonConfiguration",
     "ModelServingCacheConfiguration",
+    "ModelServingRuntime",
     "ModelTask",
     "ModelTrainingAddonConfiguration",
+    "ModelTrainingAddonEgress",
     "ModelTrainingAddonExecution",
-    "ModelTrainingAddonInputs",
     "ModelTrainingAddonOutput",
     "ModelTrainingAddonOutputBucket",
     "ModelTrainingAddonOutputType",
+    "ModelTrainingAddonPackages",
     "ModelTrainingAddonWorkspace",
+    "ModelWeightLoading",
     "NetworkTraffic",
     "NextStep",
     "NginxAddonConfiguration",
     "NginxWildcardCertificate",
     "NodeGroup",
     "NodeGroupChangeType",
+    "NodeGroupInterconnect",
+    "NodeGroupPlacement",
     "NodeGroupRemoval",
     "NodeGroupState",
     "NodeGroupUpdateStrategy",
@@ -676,6 +686,7 @@ __all__ = [
     "Pagination",
     "PaginationResponse",
     "Permission",
+    "PlacementStrategy",
     "PlanId",
     "PlanLimitState",
     "PlanLimitUsage",
@@ -728,9 +739,12 @@ __all__ = [
     "RollingUpdateStrategy",
     "RunArtifact",
     "RunArtifactType",
+    "RunCheckpointEntry",
+    "RunCheckpoints",
     "RunCondition",
     "RunConditionReason",
     "RunConditionType",
+    "RunInputDownload",
     "RunMetric",
     "RunProgress",
     "RunRestart",
@@ -787,6 +801,7 @@ __all__ = [
     "StringResponse",
     "SubnetSpec",
     "SubnetType",
+    "SuggestedModel",
     "SupportedK8sVersionsResponse",
     "SupportedK8sVersionsResponseEnvelope",
     "SwitchOrgRequest",
@@ -811,7 +826,6 @@ __all__ = [
     "TrainingInput",
     "TrainingMLflow",
     "TrainingRecipe",
-    "TrainingRecipeBaseModel",
     "TrainingRecipeDataset",
     "TrainingRecipeDatasetFormat",
     "TrainingRecipeDefaults",
@@ -824,6 +838,7 @@ __all__ = [
     "TrainingRecipeWeights",
     "TrainingResources",
     "TrainingResumeFrom",
+    "TrainingRunCost",
     "TrainingRunPlan",
     "TrainingRunRecipe",
     "TrainingTrackerType",
@@ -998,12 +1013,14 @@ from astropulse._generated.models.account_setup import AccountSetup as AccountSe
 from astropulse._generated.models.add_user_to_organization_request import AddUserToOrganizationRequest as AddUserToOrganizationRequest
 from astropulse._generated.models.addon_auto_scaling_config import AddonAutoScalingConfig as AddonAutoScalingConfig
 from astropulse._generated.models.addon_availability import AddonAvailability as AddonAvailability
+from astropulse._generated.models.addon_bucket import AddonBucket as AddonBucket
 from astropulse._generated.models.addon_cloud_access import AddonCloudAccess as AddonCloudAccess
 from astropulse._generated.models.addon_component_sizing import AddonComponentSizing as AddonComponentSizing
 from astropulse._generated.models.addon_configuration_field import AddonConfigurationField as AddonConfigurationField
 from astropulse._generated.models.addon_configuration_format import AddonConfigurationFormat as AddonConfigurationFormat
 from astropulse._generated.models.addon_field_condition import AddonFieldCondition as AddonFieldCondition
 from astropulse._generated.models.addon_field_type import AddonFieldType as AddonFieldType
+from astropulse._generated.models.addon_none_choice import AddonNoneChoice as AddonNoneChoice
 from astropulse._generated.models.addon_resource_requirements import AddonResourceRequirements as AddonResourceRequirements
 from astropulse._generated.models.addon_resources import AddonResources as AddonResources
 from astropulse._generated.models.addon_service_account import AddonServiceAccount as AddonServiceAccount
@@ -1053,8 +1070,6 @@ from astropulse._generated.models.application_profile_response import Applicatio
 from astropulse._generated.models.application_request import ApplicationRequest as ApplicationRequest
 from astropulse._generated.models.application_request_response import ApplicationRequestResponse as ApplicationRequestResponse
 from astropulse._generated.models.application_rerun_request import ApplicationRerunRequest as ApplicationRerunRequest
-from astropulse._generated.models.application_resource_list import ApplicationResourceList as ApplicationResourceList
-from astropulse._generated.models.application_resource_requirements import ApplicationResourceRequirements as ApplicationResourceRequirements
 from astropulse._generated.models.application_response import ApplicationResponse as ApplicationResponse
 from astropulse._generated.models.application_resume_plan import ApplicationResumePlan as ApplicationResumePlan
 from astropulse._generated.models.application_resume_plan_response import ApplicationResumePlanResponse as ApplicationResumePlanResponse
@@ -1174,6 +1189,7 @@ from astropulse._generated.models.cluster_addon_metrics_series import ClusterAdd
 from astropulse._generated.models.cluster_addon_metrics_series_response import ClusterAddonMetricsSeriesResponse as ClusterAddonMetricsSeriesResponse
 from astropulse._generated.models.cluster_addon_model_cache_node_group import ClusterAddonModelCacheNodeGroup as ClusterAddonModelCacheNodeGroup
 from astropulse._generated.models.cluster_addon_model_cache_readiness import ClusterAddonModelCacheReadiness as ClusterAddonModelCacheReadiness
+from astropulse._generated.models.cluster_addon_model_serving_readiness import ClusterAddonModelServingReadiness as ClusterAddonModelServingReadiness
 from astropulse._generated.models.cluster_addon_model_training_readiness import ClusterAddonModelTrainingReadiness as ClusterAddonModelTrainingReadiness
 from astropulse._generated.models.cluster_addon_node_address import ClusterAddonNodeAddress as ClusterAddonNodeAddress
 from astropulse._generated.models.cluster_addon_operation import ClusterAddonOperation as ClusterAddonOperation
@@ -1360,6 +1376,7 @@ from astropulse._generated.models.external_dns_addon_configuration import Extern
 from astropulse._generated.models.external_dns_policy import ExternalDNSPolicy as ExternalDNSPolicy
 from astropulse._generated.models.external_dns_provider import ExternalDNSProvider as ExternalDNSProvider
 from astropulse._generated.models.failure import Failure as Failure
+from astropulse._generated.models.from_run_resolution import FromRunResolution as FromRunResolution
 from astropulse._generated.models.gcp_connect_request import GCPConnectRequest as GCPConnectRequest
 from astropulse._generated.models.gcp_connect_status import GCPConnectStatus as GCPConnectStatus
 from astropulse._generated.models.gcp_connect_status_response import GCPConnectStatusResponse as GCPConnectStatusResponse
@@ -1428,6 +1445,7 @@ from astropulse._generated.models.inference_metrics_summary import InferenceMetr
 from astropulse._generated.models.inference_runtime import InferenceRuntime as InferenceRuntime
 from astropulse._generated.models.instance_type import InstanceType as InstanceType
 from astropulse._generated.models.integration_state import IntegrationState as IntegrationState
+from astropulse._generated.models.interconnect_type import InterconnectType as InterconnectType
 from astropulse._generated.models.k8s_cluster import K8sCluster as K8sCluster
 from astropulse._generated.models.k8s_cluster_addon_manifest import K8sClusterAddonManifest as K8sClusterAddonManifest
 from astropulse._generated.models.k8s_cluster_addon_manifest_response import K8sClusterAddonManifestResponse as K8sClusterAddonManifestResponse
@@ -1480,6 +1498,7 @@ from astropulse._generated.models.model_cache_backing import ModelCacheBacking a
 from astropulse._generated.models.model_format import ModelFormat as ModelFormat
 from astropulse._generated.models.model_from_run import ModelFromRun as ModelFromRun
 from astropulse._generated.models.model_gpu import ModelGPU as ModelGPU
+from astropulse._generated.models.model_gpu_need import ModelGPUNeed as ModelGPUNeed
 from astropulse._generated.models.model_multimodal import ModelMultimodal as ModelMultimodal
 from astropulse._generated.models.model_placement import ModelPlacement as ModelPlacement
 from astropulse._generated.models.model_placement_instance import ModelPlacementInstance as ModelPlacementInstance
@@ -1493,22 +1512,28 @@ from astropulse._generated.models.model_scaling_rule import ModelScalingRule as 
 from astropulse._generated.models.model_scaling_signal import ModelScalingSignal as ModelScalingSignal
 from astropulse._generated.models.model_scaling_target import ModelScalingTarget as ModelScalingTarget
 from astropulse._generated.models.model_serving import ModelServing as ModelServing
+from astropulse._generated.models.model_serving_adapters import ModelServingAdapters as ModelServingAdapters
 from astropulse._generated.models.model_serving_addon_configuration import ModelServingAddonConfiguration as ModelServingAddonConfiguration
 from astropulse._generated.models.model_serving_cache_configuration import ModelServingCacheConfiguration as ModelServingCacheConfiguration
+from astropulse._generated.models.model_serving_runtime import ModelServingRuntime as ModelServingRuntime
 from astropulse._generated.models.model_task import ModelTask as ModelTask
 from astropulse._generated.models.model_training_addon_configuration import ModelTrainingAddonConfiguration as ModelTrainingAddonConfiguration
+from astropulse._generated.models.model_training_addon_egress import ModelTrainingAddonEgress as ModelTrainingAddonEgress
 from astropulse._generated.models.model_training_addon_execution import ModelTrainingAddonExecution as ModelTrainingAddonExecution
-from astropulse._generated.models.model_training_addon_inputs import ModelTrainingAddonInputs as ModelTrainingAddonInputs
 from astropulse._generated.models.model_training_addon_output import ModelTrainingAddonOutput as ModelTrainingAddonOutput
 from astropulse._generated.models.model_training_addon_output_bucket import ModelTrainingAddonOutputBucket as ModelTrainingAddonOutputBucket
 from astropulse._generated.models.model_training_addon_output_type import ModelTrainingAddonOutputType as ModelTrainingAddonOutputType
+from astropulse._generated.models.model_training_addon_packages import ModelTrainingAddonPackages as ModelTrainingAddonPackages
 from astropulse._generated.models.model_training_addon_workspace import ModelTrainingAddonWorkspace as ModelTrainingAddonWorkspace
+from astropulse._generated.models.model_weight_loading import ModelWeightLoading as ModelWeightLoading
 from astropulse._generated.models.network_traffic import NetworkTraffic as NetworkTraffic
 from astropulse._generated.models.next_step import NextStep as NextStep
 from astropulse._generated.models.nginx_addon_configuration import NginxAddonConfiguration as NginxAddonConfiguration
 from astropulse._generated.models.nginx_wildcard_certificate import NginxWildcardCertificate as NginxWildcardCertificate
 from astropulse._generated.models.node_group import NodeGroup as NodeGroup
 from astropulse._generated.models.node_group_change_type import NodeGroupChangeType as NodeGroupChangeType
+from astropulse._generated.models.node_group_interconnect import NodeGroupInterconnect as NodeGroupInterconnect
+from astropulse._generated.models.node_group_placement import NodeGroupPlacement as NodeGroupPlacement
 from astropulse._generated.models.node_group_removal import NodeGroupRemoval as NodeGroupRemoval
 from astropulse._generated.models.node_group_state import NodeGroupState as NodeGroupState
 from astropulse._generated.models.node_group_update_strategy import NodeGroupUpdateStrategy as NodeGroupUpdateStrategy
@@ -1565,6 +1590,7 @@ from astropulse._generated.models.outcome import Outcome as Outcome
 from astropulse._generated.models.pagination import Pagination as Pagination
 from astropulse._generated.models.pagination_response import PaginationResponse as PaginationResponse
 from astropulse._generated.models.permission import Permission as Permission
+from astropulse._generated.models.placement_strategy import PlacementStrategy as PlacementStrategy
 from astropulse._generated.models.plan_id import PlanId as PlanId
 from astropulse._generated.models.plan_limit_state import PlanLimitState as PlanLimitState
 from astropulse._generated.models.plan_limit_usage import PlanLimitUsage as PlanLimitUsage
@@ -1617,9 +1643,12 @@ from astropulse._generated.models.rollback_cluster_addon_request import Rollback
 from astropulse._generated.models.rolling_update_strategy import RollingUpdateStrategy as RollingUpdateStrategy
 from astropulse._generated.models.run_artifact import RunArtifact as RunArtifact
 from astropulse._generated.models.run_artifact_type import RunArtifactType as RunArtifactType
+from astropulse._generated.models.run_checkpoint_entry import RunCheckpointEntry as RunCheckpointEntry
+from astropulse._generated.models.run_checkpoints import RunCheckpoints as RunCheckpoints
 from astropulse._generated.models.run_condition import RunCondition as RunCondition
 from astropulse._generated.models.run_condition_reason import RunConditionReason as RunConditionReason
 from astropulse._generated.models.run_condition_type import RunConditionType as RunConditionType
+from astropulse._generated.models.run_input_download import RunInputDownload as RunInputDownload
 from astropulse._generated.models.run_metric import RunMetric as RunMetric
 from astropulse._generated.models.run_progress import RunProgress as RunProgress
 from astropulse._generated.models.run_restart import RunRestart as RunRestart
@@ -1676,6 +1705,7 @@ from astropulse._generated.models.string_list_response import StringListResponse
 from astropulse._generated.models.string_response import StringResponse as StringResponse
 from astropulse._generated.models.subnet_spec import SubnetSpec as SubnetSpec
 from astropulse._generated.models.subnet_type import SubnetType as SubnetType
+from astropulse._generated.models.suggested_model import SuggestedModel as SuggestedModel
 from astropulse._generated.models.supported_k8s_versions_response import SupportedK8sVersionsResponse as SupportedK8sVersionsResponse
 from astropulse._generated.models.supported_k8s_versions_response_envelope import SupportedK8sVersionsResponseEnvelope as SupportedK8sVersionsResponseEnvelope
 from astropulse._generated.models.switch_org_request import SwitchOrgRequest as SwitchOrgRequest
@@ -1700,7 +1730,6 @@ from astropulse._generated.models.training_gpu import TrainingGPU as TrainingGPU
 from astropulse._generated.models.training_input import TrainingInput as TrainingInput
 from astropulse._generated.models.training_m_lflow import TrainingMLflow as TrainingMLflow
 from astropulse._generated.models.training_recipe import TrainingRecipe as TrainingRecipe
-from astropulse._generated.models.training_recipe_base_model import TrainingRecipeBaseModel as TrainingRecipeBaseModel
 from astropulse._generated.models.training_recipe_dataset import TrainingRecipeDataset as TrainingRecipeDataset
 from astropulse._generated.models.training_recipe_dataset_format import TrainingRecipeDatasetFormat as TrainingRecipeDatasetFormat
 from astropulse._generated.models.training_recipe_defaults import TrainingRecipeDefaults as TrainingRecipeDefaults
@@ -1713,6 +1742,7 @@ from astropulse._generated.models.training_recipe_weight_format import TrainingR
 from astropulse._generated.models.training_recipe_weights import TrainingRecipeWeights as TrainingRecipeWeights
 from astropulse._generated.models.training_resources import TrainingResources as TrainingResources
 from astropulse._generated.models.training_resume_from import TrainingResumeFrom as TrainingResumeFrom
+from astropulse._generated.models.training_run_cost import TrainingRunCost as TrainingRunCost
 from astropulse._generated.models.training_run_plan import TrainingRunPlan as TrainingRunPlan
 from astropulse._generated.models.training_run_recipe import TrainingRunRecipe as TrainingRunRecipe
 from astropulse._generated.models.training_tracker_type import TrainingTrackerType as TrainingTrackerType

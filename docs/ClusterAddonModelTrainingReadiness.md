@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **ready** | **bool** | ready is whether training applications can run on the cluster now: the add-on&#39;s health checks pass and its configuration names what a run needs. Absent when the add-on&#39;s health is not reported, so it is not known. | [optional] 
 **recipe_count** | **int** | recipeCount is how many training recipes the cluster offers; absent when the cluster has not reported them, so the number is not known. | [optional] 
 **recipe_errors** | [**List[TrainingRecipeError]**](TrainingRecipeError.md) | recipeErrors are the cluster&#39;s recipes that are not offered, each with why; absent when there are none. | [optional] 
-**runtimes** | **List[str]** | runtimes are the training runtimes a &#x60;Container&#x60; run on this cluster can name in &#x60;source.training.container.runtime&#x60;: the built-in one and each the cluster reports that a run can use; absent when the cluster has not reported them. | [optional] 
+**runtimes** | **List[str]** | runtimes are the training runtimes a &#x60;Container&#x60; run on this cluster can name in &#x60;source.training.container.runtime&#x60;: &#x60;astro-pytorch&#x60;, each other built-in runtime the add-on has installed, such as &#x60;astro-jax&#x60;, and each of the cluster&#39;s own that a run can use; absent when the cluster has not reported them. | [optional] 
 
 ## Example
 

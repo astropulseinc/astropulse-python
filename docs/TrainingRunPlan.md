@@ -5,8 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**accelerator** | **str** | accelerator names the accelerators the run would hold, in words, such as &#x60;2 nodes × 8 H100&#x60;; absent for a run without one. | [optional] 
-**max_duration** | **str** | maxDuration is how long the run may run before it is stopped and fails, such as 24h. | [optional] 
+**accelerator** | **str** | accelerator names the accelerators the run would hold, in words, such as &#x60;8 H100 per node&#x60; or &#x60;2 nodes, 8 H100 per node&#x60;; absent for a run without one. | [optional] 
+**cost** | [**TrainingRunCost**](TrainingRunCost.md) | cost estimates what the run&#39;s nodes cost at the cloud&#39;s list price, for an hour and for the code&#39;s time limit, maxDuration. | [optional] 
+**max_duration** | **str** | maxDuration is how long the run&#39;s code may run, summed across its restarts, before the run is stopped and fails, such as 24h; reading its inputs and publishing its model do not count. | [optional] 
 **resources** | [**TrainingResources**](TrainingResources.md) | resources is how many nodes the run spans and the hardware each node gets; &#x60;cpu&#x60;, &#x60;memory&#x60; and &#x60;accelerator&#x60; are absent when neither the request nor its recipe sets them, so the training runtime&#39;s own. | [optional] 
 **workspace** | [**TrainingWorkspace**](TrainingWorkspace.md) | workspace is the volume the run keeps its inputs, checkpoints and output on. | [optional] 
 

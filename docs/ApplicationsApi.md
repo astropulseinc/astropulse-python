@@ -14,7 +14,7 @@ Method | HTTP request | Description
 [**get_application_endpoint**](ApplicationsApi.md#get_application_endpoint) | **GET** /api/v1/applications/{appName}/endpoint | Get an application&#39;s managed endpoint
 [**get_application_metrics_series**](ApplicationsApi.md#get_application_metrics_series) | **GET** /api/v1/applications/{appName}/metrics/series | Get one application&#39;s live resource-usage series
 [**get_application_spec**](ApplicationsApi.md#get_application_spec) | **GET** /api/v1/applications/{appName}/spec | Get application request specification
-[**list_application_history**](ApplicationsApi.md#list_application_history) | **GET** /api/v1/applications/{appName}/history | Get application deploy history
+[**list_application_history**](ApplicationsApi.md#list_application_history) | **GET** /api/v1/applications/{appName}/history | Get application version history
 [**list_application_sources**](ApplicationsApi.md#list_application_sources) | **GET** /api/v1/application-sources | List the application source types and their settings
 [**list_applications**](ApplicationsApi.md#list_applications) | **GET** /api/v1/applications | List all applications
 [**preview_application_deletion**](ApplicationsApi.md#preview_application_deletion) | **GET** /api/v1/applications/{appName}/deletion-preview | Preview an application&#39;s deletion
@@ -401,7 +401,7 @@ Name | Type | Description  | Notes
 **400** | Validation error in request parameters |  -  |
 **401** | Missing or invalid API key |  -  |
 **402** | Feature not available in current plan or application limit reached |  -  |
-**403** | Not authorized to deploy applications or insufficient permissions |  -  |
+**403** | Not authorized to deploy applications, insufficient permissions, or a plan limit is reached |  -  |
 **404** | Application profile not found or organization not found |  -  |
 **409** | Resource already exists, another change to the application, to an application it serves from or to an add-on it needs is in progress |  -  |
 **429** | Rate limit exceeded |  -  |
@@ -970,9 +970,9 @@ Name | Type | Description  | Notes
 # **list_application_history**
 > ApplicationHistoryResponse list_application_history(app_name)
 
-Get application deploy history
+Get application version history
 
-Returns the version history (deploys/rollbacks) for an application with rollback eligibility.
+Returns an application's versions, newest first: each deploy, rollback or run, and whether it can be rolled back to. For a source whose versions are runs, each version's run block says what the run saved and whether it can be served, and a pending newest version shows its run's own state as reported, when it can be read.
 
 ### Example
 
@@ -1014,7 +1014,7 @@ with astropulse._generated.ApiClient(configuration) as api_client:
     app_name = 'app_name_example' # str | Application name
 
     try:
-        # Get application deploy history
+        # Get application version history
         api_response = api_instance.list_application_history(app_name)
         print("The response of ApplicationsApi->list_application_history:\n")
         pprint(api_response)
@@ -1048,7 +1048,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Deploy history |  -  |
+**200** | Version history |  -  |
 **401** | Missing or invalid API key |  -  |
 **403** | Not authorized to read this application |  -  |
 **404** | Application or organization not found |  -  |
@@ -1516,7 +1516,7 @@ Name | Type | Description  | Notes
 **400** | Invalid application name or request body |  -  |
 **401** | Missing or invalid API key |  -  |
 **402** | Feature not available in current plan |  -  |
-**403** | Insufficient permissions |  -  |
+**403** | Insufficient permissions, or the plan&#39;s limit on concurrent training runs is reached |  -  |
 **404** | Application not found |  -  |
 **409** | The newest run has not finished, the application&#39;s source does not run to an end, its newest version kept no spec, or another change to the application is in progress |  -  |
 **500** | Internal server error |  -  |

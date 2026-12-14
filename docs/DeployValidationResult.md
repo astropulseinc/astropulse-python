@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **changes** | [**List[DeploymentDiffItem]**](DeploymentDiffItem.md) | The fields an apply would change from the application&#39;s newest version; absent for a new application or when nothing changes. | [optional] 
+**from_run** | [**FromRunResolution**](FromRunResolution.md) | What the source&#39;s fromRun resolves to: the run, the model served and what the run saved; absent when the source names no run. | [optional] 
 **message** | **str** | Describes the outcome; it names any check that did not finish. | [optional] 
 **notices** | [**List[Notice]**](Notice.md) | Say what the deploy would do differently from what the request asked; absent when there is nothing to say. | [optional] 
 **outcome** | [**Outcome**](Outcome.md) | Proceed when the application would deploy as submitted, and Blocked when a notice stops it. | [optional] 

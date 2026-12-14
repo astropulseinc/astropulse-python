@@ -11,20 +11,23 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from astropulse._generated.models.application_resource_list import ApplicationResourceList
+from astropulse._generated.models.workload_capacity_type import WorkloadCapacityType
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class ApplicationResourceRequirements(BaseModel):
+class TrainingRunCost(BaseModel):
     """
-    ApplicationResourceRequirements
+    TrainingRunCost
     """ # noqa: E501
-    limits: Optional[ApplicationResourceList] = Field(default=None, description="The most CPU and memory each replica may use, at least `requests`. A value left out is the profile's maximum.")
-    requests: Optional[ApplicationResourceList] = Field(default=None, description="The CPU and memory set aside for each replica. A value left out is its limit where one is set, and otherwise the profile's minimum.")
-    __properties: ClassVar[List[str]] = ["limits", "requests"]
+    capacity_type: Optional[WorkloadCapacityType] = Field(default=None, description="capacityType is the purchase option the prices are for: OnDemand, or Spot for a pool that buys only Spot.", alias="capacityType")
+    instance_type: Optional[StrictStr] = Field(default=None, description="instanceType is the instance each node is priced as, the cheapest priced one the GPU node pool launches for a node, such as g6.xlarge.", alias="instanceType")
+    message: Optional[StrictStr] = Field(default=None, description="message says the estimate, or why there is none, in a sentence.")
+    price_for_max_duration: Optional[StrictStr] = Field(default=None, description="priceForMaxDuration is every node's price for an hour times maxDuration, the time limit on the run's code, in USD; downloads, setup and publishing run outside that limit and are not counted.", alias="priceForMaxDuration")
+    price_per_hour: Optional[StrictStr] = Field(default=None, description="pricePerHour is every node's price for an hour, in USD, such as 1.61.", alias="pricePerHour")
+    __properties: ClassVar[List[str]] = ["capacityType", "instanceType", "message", "priceForMaxDuration", "pricePerHour"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -44,7 +47,7 @@ class ApplicationResourceRequirements(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of ApplicationResourceRequirements from a JSON string"""
+        """Create an instance of TrainingRunCost from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -65,17 +68,11 @@ class ApplicationResourceRequirements(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of limits
-        if self.limits:
-            _dict['limits'] = self.limits.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of requests
-        if self.requests:
-            _dict['requests'] = self.requests.to_dict()
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of ApplicationResourceRequirements from a dict"""
+        """Create an instance of TrainingRunCost from a dict"""
         if obj is None:
             return None
 
@@ -83,8 +80,11 @@ class ApplicationResourceRequirements(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "limits": ApplicationResourceList.from_dict(obj["limits"]) if obj.get("limits") is not None else None,
-            "requests": ApplicationResourceList.from_dict(obj["requests"]) if obj.get("requests") is not None else None
+            "capacityType": obj.get("capacityType"),
+            "instanceType": obj.get("instanceType"),
+            "message": obj.get("message"),
+            "priceForMaxDuration": obj.get("priceForMaxDuration"),
+            "pricePerHour": obj.get("pricePerHour")
         })
         return _obj
 

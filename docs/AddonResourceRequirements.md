@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**limits** | [**AddonResources**](AddonResources.md) | The most CPU and memory the component may use, at least &#x60;requests&#x60;. Where AstroPulse sets a limit and you set none, the memory request is also the memory limit and the CPU limit is at least the CPU request; set &#x60;limits&#x60; to make them differ. | [optional] 
-**requests** | [**AddonResources**](AddonResources.md) | The CPU and memory set aside for the component. Left out, an update keeps the current values and a new add-on gets AstroPulse&#39;s sizing. | [optional] 
+**limits** | [**AddonResources**](AddonResources.md) | The most CPU and memory the container may use, at least &#x60;requests&#x60;. | [optional] 
+**requests** | [**AddonResources**](AddonResources.md) | The CPU and memory reserved for the container. | [optional] 
 
 ## Example
 

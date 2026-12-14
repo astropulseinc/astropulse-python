@@ -16,6 +16,7 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from astropulse._generated.models.addon_configuration_format import AddonConfigurationFormat
 from astropulse._generated.models.addon_field_condition import AddonFieldCondition
 from astropulse._generated.models.addon_field_type import AddonFieldType
+from astropulse._generated.models.addon_none_choice import AddonNoneChoice
 from astropulse._generated.models.addon_unavailable_value import AddonUnavailableValue
 from typing import Optional, Set
 from typing_extensions import Self
@@ -37,11 +38,12 @@ class AddonConfigurationField(BaseModel):
     max_items: Optional[StrictInt] = Field(default=None, description="The most entries a list setting accepts, absent when it has no limit.", alias="maxItems")
     maximum: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The largest value a number setting accepts, absent when it has no upper bound.")
     minimum: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The smallest value a number setting accepts, absent when it has no lower bound.")
-    none_label: Optional[StrictStr] = Field(default=None, description="noneLabel is the choice of leaving the setting out, as a list of its values names it, such as `None, CPU model`; absent on every setting but a source's GPU request (`resources.accelerator`).", alias="noneLabel")
+    none_choices: Optional[List[AddonNoneChoice]] = Field(default=None, description="noneChoices are the choices a list of the setting's values offers that set no value, each with what it leaves out and when it is offered; absent on every setting but a source's GPU request (`resources.accelerator`).", alias="noneChoices")
     path: Optional[StrictStr] = Field(default=None, description="The setting's dotted path within the configuration it belongs to.")
     placeholder: Optional[StrictStr] = Field(default=None, description="A hint for an empty field: an example value such as 250m, or false, 0, [] or {} for its type, and empty for text with no example.")
     read_only: Optional[StrictBool] = Field(default=None, description="Shown for reference; clients don't offer to change it.", alias="readOnly")
     required: Optional[StrictBool] = Field(default=None, description="Marks a setting a configuration is refused without, wherever the setting applies (visibleWhen).")
+    schemes: Optional[List[StrictStr]] = Field(default=None, description="schemes are the places a Model source's location setting accepts, by scheme: `hf`, `s3`, `gs`, `pvc` and `oci` as the URI starts, and `azure-blob` for an Azure Blob Storage `https://` URL; absent on every other setting.")
     section: Optional[StrictStr] = Field(default=None, description="The heading this field belongs under, empty for a top-level one. It is the parent object's label, not its path.")
     suggested: Optional[StrictStr] = Field(default=None, description="A value AstroPulse knows would work on the cluster asked about, empty when it knows of none. It is never applied for you.")
     suggested_from: Optional[StrictStr] = Field(default=None, description="Says where the suggestion came from, so it reads as a proposal with a reason rather than a value that appeared.", alias="suggestedFrom")
@@ -49,7 +51,7 @@ class AddonConfigurationField(BaseModel):
     unavailable: Optional[List[AddonUnavailableValue]] = Field(default=None, description="Values in enum that are not accepted here, each with why; absent when every one is.")
     unavailable_note: Optional[StrictStr] = Field(default=None, description="unavailableNote is said of a value already set that matches nothing the cluster offers, such as `Set on this model`; absent on every setting but a source's GPU request (`resources.accelerator`).", alias="unavailableNote")
     visible_when: Optional[AddonFieldCondition] = Field(default=None, description="When the setting applies: while the other setting it names, itself applying, holds one of `values`. A client shows the setting only then; absent when it always applies.", alias="visibleWhen")
-    __properties: ClassVar[List[str]] = ["advanced", "default", "description", "enum", "enumSchema", "format", "itemLabel", "label", "leaf", "maxItems", "maximum", "minimum", "noneLabel", "path", "placeholder", "readOnly", "required", "section", "suggested", "suggestedFrom", "type", "unavailable", "unavailableNote", "visibleWhen"]
+    __properties: ClassVar[List[str]] = ["advanced", "default", "description", "enum", "enumSchema", "format", "itemLabel", "label", "leaf", "maxItems", "maximum", "minimum", "noneChoices", "path", "placeholder", "readOnly", "required", "schemes", "section", "suggested", "suggestedFrom", "type", "unavailable", "unavailableNote", "visibleWhen"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -90,6 +92,13 @@ class AddonConfigurationField(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in none_choices (list)
+        _items = []
+        if self.none_choices:
+            for _item_none_choices in self.none_choices:
+                if _item_none_choices:
+                    _items.append(_item_none_choices.to_dict())
+            _dict['noneChoices'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in unavailable (list)
         _items = []
         if self.unavailable:
@@ -124,11 +133,12 @@ class AddonConfigurationField(BaseModel):
             "maxItems": obj.get("maxItems"),
             "maximum": obj.get("maximum"),
             "minimum": obj.get("minimum"),
-            "noneLabel": obj.get("noneLabel"),
+            "noneChoices": [AddonNoneChoice.from_dict(_item) for _item in obj["noneChoices"]] if obj.get("noneChoices") is not None else None,
             "path": obj.get("path"),
             "placeholder": obj.get("placeholder"),
             "readOnly": obj.get("readOnly"),
             "required": obj.get("required"),
+            "schemes": obj.get("schemes"),
             "section": obj.get("section"),
             "suggested": obj.get("suggested"),
             "suggestedFrom": obj.get("suggestedFrom"),

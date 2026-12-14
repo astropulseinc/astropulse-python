@@ -21,7 +21,7 @@ class TrainingInput(BaseModel):
     """
     TrainingInput
     """ # noqa: E501
-    uri: Optional[StrictStr] = Field(default=None, description="uri is where the model or data comes from, such as a Hugging Face repository (`hf://Qwen/Qwen3-0.6B`) or a folder in a bucket. It is written `hf://<org>/<repo>`, `s3://<bucket>/<path>`, `gs://<bucket>/<path>`, `https://<account>.blob.core.windows.net/<container>/<path>`, or an earlier run's artifact on this application's workspace, `pvc://<claim>/runs/v<N>/output`. It names no revision or object version and carries no credential.")
+    uri: Optional[StrictStr] = Field(default=None, description="uri is where the model or data comes from: a Hugging Face repository, `hf://<org>/<repo>` or `hf://<org>/<repo>:<revision>` for a branch, tag or commit (`hf://Qwen/Qwen3-0.6B`), a folder in a bucket, `s3://<bucket>/<path>`, `gs://<bucket>/<path>` or `https://<account>.blob.core.windows.net/<container>/<path>`, or an earlier run's artifact on this application's workspace, `pvc://<claim>/runs/v<N>/output`. A repository is read at the commit its revision, or `main` when it names none, had when the spec was applied; a bucket is read as it is when the run starts, so the URI names no object version, and it carries no credential.")
     __properties: ClassVar[List[str]] = ["uri"]
 
     model_config = ConfigDict(

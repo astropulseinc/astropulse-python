@@ -26,11 +26,11 @@ class ApplicationHistory(BaseModel):
     ApplicationHistory
     """ # noqa: E501
     application_name: Optional[StrictStr] = Field(default=None, description="The user-facing application name.", alias="applicationName")
-    current_version: Optional[StrictStr] = Field(default=None, description="The Astro version currently deployed.", alias="currentVersion")
-    entries: Optional[List[ApplicationVersionEntry]] = Field(default=None, description="The deploy history, newest first.")
+    current_version: Optional[StrictStr] = Field(default=None, description="The current version: the one deployed, or for a source whose versions are runs, the newest whose run succeeded.", alias="currentVersion")
+    entries: Optional[List[ApplicationVersionEntry]] = Field(default=None, description="The versions, newest first.")
     notices: Optional[List[Notice]] = Field(default=None, description="Say what this history could not confirm, such as which versions can still be rolled back to; absent when there is nothing to say.")
     rollback_state: Optional[ApplicationRollbackState] = Field(default=None, description="The current Astro rollback/pin state.", alias="rollbackState")
-    timeline: Optional[List[TimelineEvent]] = Field(default=None, description="Merges deploys/rollbacks and live-state drift events, newest first.")
+    timeline: Optional[List[TimelineEvent]] = Field(default=None, description="Merges deploys, runs, rollbacks and live-state drift events, newest first.")
     __properties: ClassVar[List[str]] = ["applicationName", "currentVersion", "entries", "notices", "rollbackState", "timeline"]
 
     model_config = ConfigDict(

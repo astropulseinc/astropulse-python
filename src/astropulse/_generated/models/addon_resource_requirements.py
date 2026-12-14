@@ -22,8 +22,8 @@ class AddonResourceRequirements(BaseModel):
     """
     AddonResourceRequirements
     """ # noqa: E501
-    limits: Optional[AddonResources] = Field(default=None, description="The most CPU and memory the component may use, at least `requests`. Where AstroPulse sets a limit and you set none, the memory request is also the memory limit and the CPU limit is at least the CPU request; set `limits` to make them differ.")
-    requests: Optional[AddonResources] = Field(default=None, description="The CPU and memory set aside for the component. Left out, an update keeps the current values and a new add-on gets AstroPulse's sizing.")
+    limits: Optional[AddonResources] = Field(default=None, description="The most CPU and memory the container may use, at least `requests`.")
+    requests: Optional[AddonResources] = Field(default=None, description="The CPU and memory reserved for the container.")
     __properties: ClassVar[List[str]] = ["limits", "requests"]
 
     model_config = ConfigDict(

@@ -17,13 +17,14 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class ApplicationResourceList(BaseModel):
+class RunInputDownload(BaseModel):
     """
-    ApplicationResourceList
+    RunInputDownload
     """ # noqa: E501
-    cpu: Optional[StrictStr] = Field(default=None, description="An amount of CPU in cores, such as 250m (a quarter of a core) or 2.")
-    memory: Optional[StrictStr] = Field(default=None, description="An amount of memory, such as 512Mi or 2Gi.")
-    __properties: ClassVar[List[str]] = ["cpu", "memory"]
+    var_field: Optional[StrictStr] = Field(default=None, description="field is the spec field that names the input, such as `source.training.dataset.uri`.", alias="field")
+    fingerprint: Optional[StrictStr] = Field(default=None, description="fingerprint identifies the bucket files the run copied, `sha256:` and the digest of their sorted listing (path, size, and MD5 or modification time); absent for a Hugging Face input, and until the cluster reports it.")
+    git_commit_sha: Optional[StrictStr] = Field(default=None, description="gitCommitSha is the commit of the Hugging Face repository the run downloads, in full hex: the one the cluster reported, else the one AstroPulse resolved when the version was applied. Absent for an input read from elsewhere, and while neither is known.", alias="gitCommitSha")
+    __properties: ClassVar[List[str]] = ["field", "fingerprint", "gitCommitSha"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -43,7 +44,7 @@ class ApplicationResourceList(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of ApplicationResourceList from a JSON string"""
+        """Create an instance of RunInputDownload from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -68,7 +69,7 @@ class ApplicationResourceList(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of ApplicationResourceList from a dict"""
+        """Create an instance of RunInputDownload from a dict"""
         if obj is None:
             return None
 
@@ -76,8 +77,9 @@ class ApplicationResourceList(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "cpu": obj.get("cpu"),
-            "memory": obj.get("memory")
+            "field": obj.get("field"),
+            "fingerprint": obj.get("fingerprint"),
+            "gitCommitSha": obj.get("gitCommitSha")
         })
         return _obj
 

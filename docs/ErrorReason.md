@@ -53,6 +53,8 @@
 
 * `AddonStatusFailed` (value: `'AddonStatusFailed'`)
 
+* `AddonVersionNoReturn` (value: `'AddonVersionNoReturn'`)
+
 * `AddonVersionRetired` (value: `'AddonVersionRetired'`)
 
 * `AgentCapabilityRequired` (value: `'AgentCapabilityRequired'`)

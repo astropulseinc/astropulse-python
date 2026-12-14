@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **format** | [**SettingFormat**](SettingFormat.md) | The form a text setting&#39;s value takes, such as &#x60;CIDR&#x60;; for a list, the form of each entry. Absent when any text is accepted, and for a setting with &#x60;enum&#x60;. | [optional] 
 **label** | **str** | The setting&#39;s name for people, such as Release channel. | [optional] 
 **max_items** | **int** | The most entries a list setting accepts; absent when the setting is not a list or has no limit. | [optional] 
+**minimum_version** | **str** | The oldest Kubernetes version the cluster may run to use the setting, such as &#x60;1.34.1-gke.1829001&#x60;; absent when every version the provisioner runs accepts it. | [optional] 
 **requirements** | [**List[SettingValueRequirement]**](SettingValueRequirement.md) | Values in &#x60;enum&#x60; that run only on capacity the cloud account already holds, which no request field can supply, each with what that capacity must be. Absent when no value needs held capacity. | [optional] 
 **type** | [**AddonFieldType**](AddonFieldType.md) | type is the kind of value the setting takes, such as &#x60;String&#x60; or &#x60;Integer&#x60;; a setting with &#x60;enum&#x60; takes text. | [optional] 
 

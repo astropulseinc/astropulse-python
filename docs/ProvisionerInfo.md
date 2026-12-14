@@ -5,7 +5,6 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**accelerator_min_kubernetes_version** | **str** | The lowest Kubernetes version (major.minor) a cluster with an accelerator node group may run; set when AcceleratorNodeGroups is true. | [optional] 
 **accelerator_node_groups** | **bool** | True when a node group may carry an accelerator (a GPU) on this provisioner. | [optional] 
 **account_setup** | [**AccountSetup**](AccountSetup.md) | Names that setup when NeedsAccountSetup is true. | [optional] 
 **creates_clusters** | **bool** | False for a provisioner that joins a cluster you already run instead of creating one. | [optional] 

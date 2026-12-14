@@ -21,8 +21,8 @@ class AddonResources(BaseModel):
     """
     AddonResources
     """ # noqa: E501
-    cpu: Optional[StrictStr] = Field(default=None, description="An amount of CPU in cores, from 10m to 16; 250m is a quarter of a core. Left out, an update keeps the current value.", json_schema_extra={"examples": ["250m"]})
-    memory: Optional[StrictStr] = Field(default=None, description="An amount of memory, such as 512Mi, from 64Mi (or the component's default where that is lower) to 64Gi (64 GiB). Left out, an update keeps the current value; where AstroPulse sets a memory limit and you set none, a memory request is also the limit.", json_schema_extra={"examples": ["512Mi"]})
+    cpu: Optional[StrictStr] = Field(default=None, description="An amount of CPU in cores, such as 250m (a quarter of a core) or 2.", json_schema_extra={"examples": ["250m"]})
+    memory: Optional[StrictStr] = Field(default=None, description="An amount of memory, such as 512Mi or 2Gi.", json_schema_extra={"examples": ["512Mi"]})
     __properties: ClassVar[List[str]] = ["cpu", "memory"]
 
     model_config = ConfigDict(

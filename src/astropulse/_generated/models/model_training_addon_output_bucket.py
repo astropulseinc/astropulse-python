@@ -22,7 +22,7 @@ class ModelTrainingAddonOutputBucket(BaseModel):
     ModelTrainingAddonOutputBucket
     """ # noqa: E501
     region: Optional[StrictStr] = Field(default=None, description="region is the AWS region an `s3://` bucket is in, such as `us-east-1`; required for `s3://` and not used for other buckets.")
-    uri: Optional[StrictStr] = Field(default=None, description="uri is the folder, such as `s3://acme-ml-models/runs`, `gs://acme-ml-models/runs` or `https://acme.blob.core.windows.net/models/runs`; each run's model is copied to a new folder of its own under it, named after the application and the run and never used again.")
+    uri: Optional[StrictStr] = Field(default=None, description="uri is the folder, such as `s3://acme-ml-models/runs`, `gs://acme-ml-models/runs` or `https://acme.blob.core.windows.net/models/runs`, its path using only letters, digits and `- _ . =`; each run's model is copied to a new folder of its own under it, named after the application and the run and never used again.")
     __properties: ClassVar[List[str]] = ["region", "uri"]
 
     model_config = ConfigDict(
