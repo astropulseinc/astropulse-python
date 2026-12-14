@@ -23,9 +23,9 @@ class AuditEventList(BaseModel):
     """
     AuditEventList
     """ # noqa: E501
-    events: Optional[List[AuditEvent]] = Field(default=None, description="The list of audit events for the current page")
-    next_page_token: Optional[StrictStr] = Field(default=None, description="Continues the listing when passed back as pageToken; empty on the last page.", alias="nextPageToken")
-    pagination: Optional[PaginationResponse] = Field(default=None, description="Contains pagination metadata")
+    events: Optional[List[AuditEvent]] = Field(default=None, description="events are the audit events on this page, newest first.")
+    next_page_token: Optional[StrictStr] = Field(default=None, description="nextPageToken continues the listing when passed back as `pageToken`; omitted on the last page.", alias="nextPageToken")
+    pagination: Optional[PaginationResponse] = Field(default=None, description="pagination is where this page sits in the whole listing.")
     __properties: ClassVar[List[str]] = ["events", "nextPageToken", "pagination"]
 
     model_config = ConfigDict(

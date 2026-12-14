@@ -21,12 +21,12 @@ class AgentCertificateBundle(BaseModel):
     """
     AgentCertificateBundle
     """ # noqa: E501
-    ca_certificate: Optional[StrictStr] = Field(default=None, description="The PEM-encoded certificate authority the agent trusts.", alias="caCertificate")
-    certificate: Optional[StrictStr] = Field(default=None, description="The PEM-encoded certificate.")
-    expires_at: Optional[StrictStr] = Field(default=None, description="The RFC 3339 time the certificate expires.", alias="expiresAt")
-    namespace: Optional[StrictStr] = Field(default=None, description="The namespace of the agent's TLS Secret.")
-    previous_certificate_accepted_until: Optional[StrictStr] = Field(default=None, description="The RFC 3339 time the agent's current certificate stops being accepted, unless the agent connects with this one first; empty when the agent had none.", alias="previousCertificateAcceptedUntil")
-    secret_name: Optional[StrictStr] = Field(default=None, description="The name of the agent's TLS Secret.", alias="secretName")
+    ca_certificate: Optional[StrictStr] = Field(default=None, description="caCertificate is the PEM-encoded certificate authority the agent trusts.", alias="caCertificate")
+    certificate: Optional[StrictStr] = Field(default=None, description="certificate is the PEM-encoded certificate.")
+    expires_at: Optional[StrictStr] = Field(default=None, description="expiresAt is the RFC 3339 time the certificate expires.", alias="expiresAt")
+    namespace: Optional[StrictStr] = Field(default=None, description="namespace is the namespace of the agent's TLS Secret.")
+    previous_certificate_accepted_until: Optional[StrictStr] = Field(default=None, description="previousCertificateAcceptedUntil is the RFC 3339 time the agent's current certificate stops being accepted, unless the agent connects with this one first; empty when the agent had none.", alias="previousCertificateAcceptedUntil")
+    secret_name: Optional[StrictStr] = Field(default=None, description="secretName is the name of the agent's TLS Secret.", alias="secretName")
     __properties: ClassVar[List[str]] = ["caCertificate", "certificate", "expiresAt", "namespace", "previousCertificateAcceptedUntil", "secretName"]
 
     model_config = ConfigDict(

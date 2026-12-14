@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **label** | **str** | Names the pool for a person: what its nodes are for and how they come and go, for example \&quot;GPU pool (autoscaled)\&quot; or \&quot;Node group platform\&quot;. | [optional] 
 **name** | **str** | The pool&#39;s name on the cluster: the node group&#39;s, or the autoscaling node pool&#39;s. | [optional] 
 **node_group** | **str** | The name of the node group in workerNodes this pool is, when it is one of them. | [optional] 
-**sets** | [**List[ObservedNodeSet]**](ObservedNodeSet.md) | Group the pool&#39;s nodes by machine type, capacity type and zone. | [optional] 
+**sets** | [**List[ObservedNodeSet]**](ObservedNodeSet.md) | Group the pool&#39;s nodes by machine type, capacity type, zone and architecture. | [optional] 
 **truncated** | **bool** | True when the pool has more sets than are listed. | [optional] 
 
 ## Example

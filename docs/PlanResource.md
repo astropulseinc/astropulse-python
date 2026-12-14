@@ -11,6 +11,8 @@
 
 * `ApplicationProfiles` (value: `'ApplicationProfiles'`)
 
+* `ConcurrentTrainingRuns` (value: `'ConcurrentTrainingRuns'`)
+
 * `ServiceAccounts` (value: `'ServiceAccounts'`)
 
 * `APIKeys` (value: `'APIKeys'`)

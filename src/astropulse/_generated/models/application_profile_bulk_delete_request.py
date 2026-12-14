@@ -21,7 +21,7 @@ class ApplicationProfileBulkDeleteRequest(BaseModel):
     """
     ApplicationProfileBulkDeleteRequest
     """ # noqa: E501
-    profile_names: List[StrictStr] = Field(alias="profileNames")
+    profile_names: List[StrictStr] = Field(description="ProfileName is the names of the profiles to delete.", alias="profileNames")
     __properties: ClassVar[List[str]] = ["profileNames"]
 
     model_config = ConfigDict(

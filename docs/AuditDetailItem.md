@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**key** | **str** | The detail&#39;s key in details. | 
-**label** | **str** | What the detail is, in words, such as \&quot;Changed fields\&quot;. | 
-**value** | **str** | The detail&#39;s value in words. | 
+**key** | **str** | key is the detail&#39;s key in &#x60;details&#x60;. | 
+**label** | **str** | label is what the detail is, in words, such as \&quot;Changed fields\&quot;. | 
+**value** | **str** | value is the detail&#39;s value in words. | 
 
 ## Example
 

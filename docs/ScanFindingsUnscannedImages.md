@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**count** | **int** | How many images could not be scanned for this reason; 0 when not known. | [optional] 
-**images** | **List[str]** | Names up to three of them; Count includes the rest. | [optional] 
-**notice** | [**Notice**](Notice.md) | Says why these images have no findings and what to do; its code is &#x60;ScanRegistryDenied&#x60;, &#x60;ScanTimedOut&#x60;, &#x60;ScanResultNotStored&#x60; or &#x60;ScanNoteUnreadable&#x60;. | [optional] 
+**count** | **int** | count is how many images could not be scanned for this reason; 0 when not known. | [optional] 
+**images** | **List[str]** | images are up to three of the images; &#x60;count&#x60; includes the rest. | [optional] 
+**notice** | [**Notice**](Notice.md) | notice says why the images have no findings and what to do, with code &#x60;ScanRegistryDenied&#x60;, &#x60;ScanTimedOut&#x60;, &#x60;ScanResultNotStored&#x60; or &#x60;ScanNoteUnreadable&#x60;. | [optional] 
 
 ## Example
 

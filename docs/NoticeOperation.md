@@ -13,6 +13,8 @@
 
 * `BulkDeleteApplicationProfiles` (value: `'bulkDeleteApplicationProfiles'`)
 
+* `CancelApplication` (value: `'cancelApplication'`)
+
 * `CancelClusterOperation` (value: `'cancelClusterOperation'`)
 
 * `ClaimDomain` (value: `'claimDomain'`)
@@ -31,7 +33,11 @@
 
 * `ConnectHuggingface` (value: `'connectHuggingface'`)
 
+* `ConnectMLflow` (value: `'connectMLflow'`)
+
 * `ConnectSelfHosted` (value: `'connectSelfHosted'`)
+
+* `ConnectWandB` (value: `'connectWandB'`)
 
 * `CreateAccessPolicyKey` (value: `'createAccessPolicyKey'`)
 
@@ -81,9 +87,17 @@
 
 * `DetectGithubInstallations` (value: `'detectGithubInstallations'`)
 
+* `DisconnectCloudConnection` (value: `'disconnectCloudConnection'`)
+
 * `DisconnectHuggingface` (value: `'disconnectHuggingface'`)
 
+* `DisconnectMLflow` (value: `'disconnectMLflow'`)
+
+* `DisconnectWandB` (value: `'disconnectWandB'`)
+
 * `DismissCloudConnection` (value: `'dismissCloudConnection'`)
+
+* `EstimateClusterInfrastructure` (value: `'estimateClusterInfrastructure'`)
 
 * `ExportAuditEvents` (value: `'exportAuditEvents'`)
 
@@ -92,6 +106,8 @@
 * `GenerateClusterKubeconfig` (value: `'generateClusterKubeconfig'`)
 
 * `GetAccessPolicy` (value: `'getAccessPolicy'`)
+
+* `GetAlertRule` (value: `'getAlertRule'`)
 
 * `GetApiKey` (value: `'getApiKey'`)
 
@@ -177,11 +193,15 @@
 
 * `GetGcpCredentials` (value: `'getGcpCredentials'`)
 
+* `GetGithubApp` (value: `'getGithubApp'`)
+
 * `GetGithubInstallation` (value: `'getGithubInstallation'`)
 
 * `GetGithubRepositoryFile` (value: `'getGithubRepositoryFile'`)
 
 * `GetHuggingfaceIntegration` (value: `'getHuggingfaceIntegration'`)
+
+* `GetMLflowIntegration` (value: `'getMLflowIntegration'`)
 
 * `GetMachineType` (value: `'getMachineType'`)
 
@@ -196,6 +216,8 @@
 * `GetOrganizationPlan` (value: `'getOrganizationPlan'`)
 
 * `GetOrganizationUsage` (value: `'getOrganizationUsage'`)
+
+* `GetPlatformVersion` (value: `'getPlatformVersion'`)
 
 * `GetPricing` (value: `'getPricing'`)
 
@@ -213,17 +235,23 @@
 
 * `GetVaultLease` (value: `'getVaultLease'`)
 
+* `GetWandBIntegration` (value: `'getWandBIntegration'`)
+
 * `IssueClusterAgentCertificate` (value: `'issueClusterAgentCertificate'`)
 
 * `ListAccessPolicies` (value: `'listAccessPolicies'`)
 
 * `ListAccessPolicyKeys` (value: `'listAccessPolicyKeys'`)
 
+* `ListAlertRules` (value: `'listAlertRules'`)
+
 * `ListApiKeys` (value: `'listApiKeys'`)
 
 * `ListApplicationHistory` (value: `'listApplicationHistory'`)
 
 * `ListApplicationProfiles` (value: `'listApplicationProfiles'`)
+
+* `ListApplicationSources` (value: `'listApplicationSources'`)
 
 * `ListApplications` (value: `'listApplications'`)
 
@@ -246,6 +274,8 @@
 * `ListClusterOperations` (value: `'listClusterOperations'`)
 
 * `ListClusterProgress` (value: `'listClusterProgress'`)
+
+* `ListClusterTrainingRecipes` (value: `'listClusterTrainingRecipes'`)
 
 * `ListClusters` (value: `'listClusters'`)
 
@@ -287,6 +317,8 @@
 
 * `ListRegionAccelerators` (value: `'listRegionAccelerators'`)
 
+* `ListRegionDefaultZones` (value: `'listRegionDefaultZones'`)
+
 * `ListRegionZones` (value: `'listRegionZones'`)
 
 * `ListServiceAccountKeys` (value: `'listServiceAccountKeys'`)
@@ -297,15 +329,21 @@
 
 * `MapGithubInstallation` (value: `'mapGithubInstallation'`)
 
+* `PreviewApplicationDeletion` (value: `'previewApplicationDeletion'`)
+
 * `RegisterClusterAgent` (value: `'registerClusterAgent'`)
 
 * `RemoveOrganizationMember` (value: `'removeOrganizationMember'`)
 
 * `ReopenApplicationEndpoint` (value: `'reopenApplicationEndpoint'`)
 
+* `ReplaceAlertRule` (value: `'replaceAlertRule'`)
+
 * `ReplaceVaultLease` (value: `'replaceVaultLease'`)
 
 * `RequestClusterApproval` (value: `'requestClusterApproval'`)
+
+* `RerunApplication` (value: `'rerunApplication'`)
 
 * `ResumeApplication` (value: `'resumeApplication'`)
 
@@ -376,6 +414,8 @@
 * `ValidateApiKey` (value: `'validateApiKey'`)
 
 * `ValidateGithubPath` (value: `'validateGithubPath'`)
+
+* `VerifyAuditIntegrity` (value: `'verifyAuditIntegrity'`)
 
 * `VerifyDomain` (value: `'verifyDomain'`)
 

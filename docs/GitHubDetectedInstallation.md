@@ -6,7 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **account_login** | **str** |  | [optional] 
-**account_type** | [**GitHubAccountType**](GitHubAccountType.md) | Whether the installation is on a personal account or an organization. | [optional] 
+**account_slug** | **str** | The slug of the GitHub enterprise the installation is on; present only when &#x60;accountType&#x60; is &#x60;Enterprise&#x60;, which has no login. | [optional] 
+**account_type** | [**GitHubAccountType**](GitHubAccountType.md) | Whether the installation is on a personal account, an organization or an enterprise. | [optional] 
 **installation_id** | **str** |  | [optional] 
 **status** | [**GitHubInstallationStatus**](GitHubInstallationStatus.md) | Whether the installation can be used. | [optional] 
 

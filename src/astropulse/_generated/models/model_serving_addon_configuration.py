@@ -13,6 +13,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from astropulse._generated.models.addon_bucket import AddonBucket
 from astropulse._generated.models.addon_workload_identity import AddonWorkloadIdentity
 from astropulse._generated.models.cloud_access_mode import CloudAccessMode
 from astropulse._generated.models.model_serving_cache_configuration import ModelServingCacheConfiguration
@@ -24,11 +25,12 @@ class ModelServingAddonConfiguration(BaseModel):
     """
     ModelServingAddonConfiguration
     """ # noqa: E501
+    buckets: Optional[List[AddonBucket]] = Field(default=None, description="buckets are the bucket folders the cluster's models read their files from, at most 10; it can't be combined with `secretRef`. On a cluster AstroPulse created, with no `identity` set, AstroPulse creates the identity models read as, allowed only these folders.")
     cloud_access: Optional[CloudAccessMode] = Field(default=None, description="How models sign in to private model storage. Left out, it is `Identity` when `identity` is set, `Secret` when `secretRef` is set, and `None` otherwise.", alias="cloudAccess")
     identity: Optional[AddonWorkloadIdentity] = Field(default=None, description="The cloud identity models and the weight cache run as to read private model files.")
     model_cache: Optional[ModelServingCacheConfiguration] = Field(default=None, description="Keeps model weights on the cluster, so a replica starting where they are held reads them instead of downloading them. Left out, every replica downloads its own weights.", alias="modelCache")
     secret_ref: Optional[StrictStr] = Field(default=None, description="The name of a Secret in the add-on's namespace that models read private model files with. Use it only where a cloud identity can't be used; it can't be combined with `identity`.", alias="secretRef")
-    __properties: ClassVar[List[str]] = ["cloudAccess", "identity", "modelCache", "secretRef"]
+    __properties: ClassVar[List[str]] = ["buckets", "cloudAccess", "identity", "modelCache", "secretRef"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -69,6 +71,13 @@ class ModelServingAddonConfiguration(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in buckets (list)
+        _items = []
+        if self.buckets:
+            for _item_buckets in self.buckets:
+                if _item_buckets:
+                    _items.append(_item_buckets.to_dict())
+            _dict['buckets'] = _items
         # override the default output from pydantic by calling `to_dict()` of identity
         if self.identity:
             _dict['identity'] = self.identity.to_dict()
@@ -87,6 +96,7 @@ class ModelServingAddonConfiguration(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "buckets": [AddonBucket.from_dict(_item) for _item in obj["buckets"]] if obj.get("buckets") is not None else None,
             "cloudAccess": obj.get("cloudAccess"),
             "identity": AddonWorkloadIdentity.from_dict(obj["identity"]) if obj.get("identity") is not None else None,
             "modelCache": ModelServingCacheConfiguration.from_dict(obj["modelCache"]) if obj.get("modelCache") is not None else None,

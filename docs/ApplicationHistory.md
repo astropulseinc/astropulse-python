@@ -6,11 +6,11 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **application_name** | **str** | The user-facing application name. | [optional] 
-**current_version** | **str** | The Astro version currently deployed. | [optional] 
-**entries** | [**List[ApplicationVersionEntry]**](ApplicationVersionEntry.md) | The deploy history, newest first. | [optional] 
+**current_version** | **str** | The current version: the one deployed, or for a source whose versions are runs, the newest whose run succeeded. | [optional] 
+**entries** | [**List[ApplicationVersionEntry]**](ApplicationVersionEntry.md) | The versions, newest first. | [optional] 
 **notices** | [**List[Notice]**](Notice.md) | Say what this history could not confirm, such as which versions can still be rolled back to; absent when there is nothing to say. | [optional] 
 **rollback_state** | [**ApplicationRollbackState**](ApplicationRollbackState.md) | The current Astro rollback/pin state. | [optional] 
-**timeline** | [**List[TimelineEvent]**](TimelineEvent.md) | Merges deploys/rollbacks and live-state drift events, newest first. | [optional] 
+**timeline** | [**List[TimelineEvent]**](TimelineEvent.md) | Merges deploys, runs, rollbacks and live-state drift events, newest first. | [optional] 
 
 ## Example
 

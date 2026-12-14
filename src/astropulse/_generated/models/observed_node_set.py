@@ -13,6 +13,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from astropulse._generated.models.cpu_architecture import CPUArchitecture
 from astropulse._generated.models.instance_type import InstanceType
 from astropulse._generated.models.observed_node_gpu import ObservedNodeGPU
 from typing import Optional, Set
@@ -23,6 +24,7 @@ class ObservedNodeSet(BaseModel):
     """
     ObservedNodeSet
     """ # noqa: E501
+    architecture: Optional[CPUArchitecture] = Field(default=None, description="architecture is the nodes' CPU architecture. Omitted when the nodes do not say, or run one AstroPulse does not run.")
     capacity_type: Optional[InstanceType] = Field(default=None, description="How the nodes are bought. Omitted when the provider does not state it.", alias="capacityType")
     cordoned: Optional[StrictInt] = Field(default=None, description="How many of them take no new workloads while nothing says they are being removed. Omitted when none.")
     count: Optional[StrictInt] = Field(default=None, description="How many nodes are in the set.")
@@ -31,7 +33,7 @@ class ObservedNodeSet(BaseModel):
     machine_type: Optional[StrictStr] = Field(default=None, description="The nodes' machine type, for example g6.xlarge. Omitted when the nodes do not say.", alias="machineType")
     ready: Optional[StrictInt] = Field(default=None, description="How many of them are ready. Omitted when not reported.")
     zone: Optional[StrictStr] = Field(default=None, description="The nodes' availability zone. Omitted when the nodes do not say.")
-    __properties: ClassVar[List[str]] = ["capacityType", "cordoned", "count", "draining", "gpus", "machineType", "ready", "zone"]
+    __properties: ClassVar[List[str]] = ["architecture", "capacityType", "cordoned", "count", "draining", "gpus", "machineType", "ready", "zone"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -91,6 +93,7 @@ class ObservedNodeSet(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "architecture": obj.get("architecture"),
             "capacityType": obj.get("capacityType"),
             "cordoned": obj.get("cordoned"),
             "count": obj.get("count"),

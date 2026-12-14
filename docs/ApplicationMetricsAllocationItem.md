@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**complete** | **bool** | False when any contributing sample reported partial coverage. | [optional] 
-**dimensions** | [**MetricsDimensions**](MetricsDimensions.md) | What was measured. | [optional] 
-**name** | **str** | The application this reading belongs to. | [optional] 
-**sample_count** | **int** | How many stored samples this window-averaged reading is built from. Complete is false if any one of them reported partial coverage — render as partial, never averaged in as if whole. | [optional] 
+**complete** | **bool** | complete is false when any contributing sample reported partial coverage. | [optional] 
+**dimensions** | [**MetricsDimensions**](MetricsDimensions.md) | dimensions is what was measured. | [optional] 
+**name** | **str** | name is the application&#39;s generated name (generatedAppName), the same name cost allocations use. | [optional] 
+**sample_count** | **int** | sampleCount is how many stored samples the reading is built from. | [optional] 
 
 ## Example
 

@@ -5,13 +5,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**channel** | [**NotificationChannelType**](NotificationChannelType.md) | The channel notifications are delivered through. | [optional] 
-**config** | [**NotificationIntegrationConfig**](NotificationIntegrationConfig.md) |  | [optional] 
-**created_at** | **str** | When the integration was first configured | [optional] 
-**enabled** | **bool** | Reports whether notifications are delivered through this channel | [optional] 
-**id** | **str** | The identifier of the integration | [optional] 
-**org_id** | **str** | The organization the integration belongs to | [optional] 
-**updated_at** | **str** | When the integration was last changed | [optional] 
+**channel** | [**NotificationChannelType**](NotificationChannelType.md) | channel is the channel notifications are delivered through. | [optional] 
+**config** | [**NotificationIntegrationConfig**](NotificationIntegrationConfig.md) | config is the channel&#39;s delivery settings; absent until the channel is configured. | [optional] 
+**created_at** | **str** | createdAt is when the integration was first configured. | [optional] 
+**enabled** | **bool** | enabled reports whether notifications are delivered through this channel. | [optional] 
+**id** | **str** | id is the identifier of the integration. | [optional] 
+**org_id** | **str** | orgId is the organization the integration belongs to. | [optional] 
+**updated_at** | **str** | updatedAt is when the integration was last changed. | [optional] 
 
 ## Example
 

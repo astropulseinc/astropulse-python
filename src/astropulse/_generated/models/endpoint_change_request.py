@@ -11,7 +11,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -21,7 +21,7 @@ class EndpointChangeRequest(BaseModel):
     """
     EndpointChangeRequest
     """ # noqa: E501
-    generation: Optional[StrictInt] = None
+    generation: Optional[StrictInt] = Field(default=None, description="generation is the endpoint's generation as last read; a change made since is refused rather than overwritten.")
     __properties: ClassVar[List[str]] = ["generation"]
 
     model_config = ConfigDict(

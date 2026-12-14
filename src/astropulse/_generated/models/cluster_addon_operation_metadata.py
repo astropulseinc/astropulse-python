@@ -13,6 +13,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from astropulse._generated.models.cluster_addon_rollback_change import ClusterAddonRollbackChange
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -21,8 +22,9 @@ class ClusterAddonOperationMetadata(BaseModel):
     """
     ClusterAddonOperationMetadata
     """ # noqa: E501
+    rollback: Optional[ClusterAddonRollbackChange] = Field(default=None, description="For a rollback dry run, the version the add-on runs now and the one the rollback returns it to; absent otherwise.")
     warning: Optional[StrictStr] = Field(default=None, description="Something that succeeded but is worth reading.")
-    __properties: ClassVar[List[str]] = ["warning"]
+    __properties: ClassVar[List[str]] = ["rollback", "warning"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -63,6 +65,9 @@ class ClusterAddonOperationMetadata(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of rollback
+        if self.rollback:
+            _dict['rollback'] = self.rollback.to_dict()
         return _dict
 
     @classmethod
@@ -75,6 +80,7 @@ class ClusterAddonOperationMetadata(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "rollback": ClusterAddonRollbackChange.from_dict(obj["rollback"]) if obj.get("rollback") is not None else None,
             "warning": obj.get("warning")
         })
         return _obj

@@ -32,9 +32,11 @@ class ExternalDNSAddonConfiguration(BaseModel):
     identity: Optional[AddonWorkloadIdentity] = Field(default=None, description="The cloud identity external-dns runs as to change records in your DNS zone. On an EKS cluster AstroPulse created it defaults to the role made for it; on a registered cluster using Route 53, set this or `secretRef`.")
     policy: Optional[ExternalDNSPolicy] = Field(default=None, description="What external-dns may do to the records it owns. Left out, an update keeps the current value and a new add-on uses `Sync`.")
     provider: Optional[ExternalDNSProvider] = Field(default=None, description="The DNS service that holds your zone. Left out, it is the cluster's own cloud, and refused when that is not known.")
+    resource_group: Optional[StrictStr] = Field(default=None, description="The Azure resource group that holds your DNS zone: up to 90 letters, digits, '_', '-', '.', '(' or ')', not ending in '.'. Required when `cloudAccess` is `Identity` and the provider is `azure`; refused otherwise.", alias="resourceGroup")
     secret_ref: Optional[StrictStr] = Field(default=None, description="The name of a Secret in the add-on's namespace holding DNS provider credentials. Use it only where a cloud identity can't be used, such as a zone in another cloud; it can't be combined with `identity`.", alias="secretRef")
+    subscription_id: Optional[StrictStr] = Field(default=None, description="The Azure subscription that holds your DNS zone. Left out, it is the cluster's subscription.", alias="subscriptionId")
     txt_owner_id: Optional[StrictStr] = Field(default=None, description="The owner name written on this cluster's DNS records, so clusters sharing a zone leave each other's records alone. Left out, it keeps the current value, or on a first install is made from the cluster's name.", alias="txtOwnerId")
-    __properties: ClassVar[List[str]] = ["cloudAccess", "domainFilter", "dryRun", "gatewayRoutes", "identity", "policy", "provider", "secretRef", "txtOwnerId"]
+    __properties: ClassVar[List[str]] = ["cloudAccess", "domainFilter", "dryRun", "gatewayRoutes", "identity", "policy", "provider", "resourceGroup", "secretRef", "subscriptionId", "txtOwnerId"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -97,7 +99,9 @@ class ExternalDNSAddonConfiguration(BaseModel):
             "identity": AddonWorkloadIdentity.from_dict(obj["identity"]) if obj.get("identity") is not None else None,
             "policy": obj.get("policy"),
             "provider": obj.get("provider"),
+            "resourceGroup": obj.get("resourceGroup"),
             "secretRef": obj.get("secretRef"),
+            "subscriptionId": obj.get("subscriptionId"),
             "txtOwnerId": obj.get("txtOwnerId")
         })
         return _obj

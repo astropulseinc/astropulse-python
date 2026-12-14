@@ -5,13 +5,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**app_name** | **str** | The application the hostname serves. | [optional] 
-**created_at** | **datetime** | When the hostname was bound. | [optional] 
-**failure_reason** | **str** | Why the binding failed; absent unless it did. | [optional] 
-**hostname** | **str** | The bound hostname. | [optional] 
-**hostname_source** | [**DomainHostnameSource**](DomainHostnameSource.md) | Where the hostname came from. | [optional] 
-**status** | [**DomainBindingStatus**](DomainBindingStatus.md) | Whether the hostname serves the application yet. | [optional] 
-**updated_at** | **datetime** | When the binding last changed. | [optional] 
+**app_name** | **str** | appName is the application the hostname serves. | [optional] 
+**created_at** | **datetime** | createdAt is when the hostname was bound. | [optional] 
+**failure_reason** | **str** | failureReason is why the binding failed; absent unless it did. | [optional] 
+**hostname** | **str** | hostname is the bound hostname. | [optional] 
+**hostname_source** | [**DomainHostnameSource**](DomainHostnameSource.md) | hostnameSource is where the hostname came from. | [optional] 
+**status** | [**DomainBindingStatus**](DomainBindingStatus.md) | status says whether the hostname serves the application yet. | [optional] 
+**updated_at** | **datetime** | updatedAt is when the binding last changed. | [optional] 
 
 ## Example
 

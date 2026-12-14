@@ -9,7 +9,8 @@ Name | Type | Description | Notes
 **image** | [**Image**](Image.md) | Configuration, used when type is Image | [optional] 
 **model** | [**Model**](Model.md) | Configuration, used when type is Model | [optional] 
 **repository** | [**Repository**](Repository.md) | Configuration, used when type is Repository | [optional] 
-**type** | [**SourceType**](SourceType.md) | Specifies the type of source (Image, Helm, YAML, Repository, Model) | [optional] 
+**training** | [**Training**](Training.md) | training is the run&#39;s configuration, used when type is Training. | [optional] 
+**type** | [**SourceType**](SourceType.md) | Specifies the type of source (Image, Helm, YAML, Repository, Model, Training) | [optional] 
 **yaml** | [**YAML**](YAML.md) | Configuration, used when type is YAML | [optional] 
 
 ## Example

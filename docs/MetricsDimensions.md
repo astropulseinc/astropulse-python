@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**average_cpu_cores_used** | **float** | The CPU used across the reading. | [optional] 
-**memory_working_set_bytes** | **float** | The memory held across it. | [optional] 
-**network_receive_bytes_per_second** | **float** | The network receive and transmit rates are absent (not zero) unless every sample contributing to this reading carried a network measurement — never present when any contributor&#39;s source was metrics-api, and never present at cluster scope unless every reporting application observed network. A zero here would read as \&quot;no traffic,\&quot; which looks exactly like an outage. | [optional] 
-**network_transmit_bytes_per_second** | **float** |  | [optional] 
+**average_cpu_cores_used** | **float** | averageCpuCoresUsed is the CPU used across the reading. | [optional] 
+**memory_working_set_bytes** | **float** | memoryWorkingSetBytes is the memory held across it. | [optional] 
+**network_receive_bytes_per_second** | **float** | networkReceiveBytesPerSecond is the bytes received per second; absent, not zero, unless every sample in the reading measured network. | [optional] 
+**network_transmit_bytes_per_second** | **float** | networkTransmitBytesPerSecond is the bytes sent per second; absent, not zero, unless every sample in the reading measured network. | [optional] 
 
 ## Example
 

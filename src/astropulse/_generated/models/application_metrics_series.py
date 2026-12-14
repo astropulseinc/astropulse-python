@@ -26,15 +26,15 @@ class ApplicationMetricsSeries(BaseModel):
     """
     ApplicationMetricsSeries
     """ # noqa: E501
-    accelerator_summary: Optional[AcceleratorMetricsSummary] = Field(default=None, description="What the application's accelerators did across the whole window, present only for an application holding a device. Use it for the range's figures: a point describes its own window.", alias="acceleratorSummary")
-    application_name: Optional[StrictStr] = Field(default=None, description="The application's own name.", alias="applicationName")
-    cluster_id: Optional[StrictStr] = Field(default=None, description="Identifies that cluster.", alias="clusterId")
-    cluster_name: Optional[StrictStr] = Field(default=None, description="The cluster the application runs on.", alias="clusterName")
-    generated_app_name: Optional[StrictStr] = Field(default=None, description="The name AstroPulse gave the workload in-cluster.", alias="generatedAppName")
-    inference_summary: Optional[InferenceMetricsSummary] = Field(default=None, description="The model's behaviour across the whole window, present only for an application that serves one. Use it for \"the p99 over this range\": the per-point percentiles describe their own windows and must never be averaged together.", alias="inferenceSummary")
-    points: Optional[List[MetricsSeriesPoint]] = Field(default=None, description="The samples in the window, oldest first. A window with no stored sample is absent rather than reported as zero.")
-    queue_summary: Optional[QueueMetricsSummary] = Field(default=None, description="The application's life in its workload queue across the whole window, present only for an application whose pods name a queue.", alias="queueSummary")
-    window: Optional[CostWindow] = Field(default=None, description="The time range these points cover.")
+    accelerator_summary: Optional[AcceleratorMetricsSummary] = Field(default=None, description="acceleratorSummary is what the application's accelerators did across the whole window, present only for an application holding a device. Use it for the range's figures: a point describes its own window.", alias="acceleratorSummary")
+    application_name: Optional[StrictStr] = Field(default=None, description="applicationName is the application's own name.", alias="applicationName")
+    cluster_id: Optional[StrictStr] = Field(default=None, description="clusterId identifies that cluster.", alias="clusterId")
+    cluster_name: Optional[StrictStr] = Field(default=None, description="clusterName is the cluster the application runs on.", alias="clusterName")
+    generated_app_name: Optional[StrictStr] = Field(default=None, description="generatedAppName is the name AstroPulse gave the workload in-cluster.", alias="generatedAppName")
+    inference_summary: Optional[InferenceMetricsSummary] = Field(default=None, description="inferenceSummary is the model's behaviour across the whole window, present only for an application that serves one. Use it for \"the p99 over this range\": the per-point percentiles describe their own windows and must never be averaged together.", alias="inferenceSummary")
+    points: Optional[List[MetricsSeriesPoint]] = Field(default=None, description="points is the samples in the window, oldest first. A window with no stored sample is absent rather than reported as zero.")
+    queue_summary: Optional[QueueMetricsSummary] = Field(default=None, description="queueSummary is the application's life in its workload queue across the whole window, present only for an application whose pods name a queue.", alias="queueSummary")
+    window: Optional[CostWindow] = Field(default=None, description="window is the time range these points cover.")
     __properties: ClassVar[List[str]] = ["acceleratorSummary", "applicationName", "clusterId", "clusterName", "generatedAppName", "inferenceSummary", "points", "queueSummary", "window"]
 
     model_config = ConfigDict(

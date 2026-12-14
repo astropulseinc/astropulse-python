@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**org_id** | **str** |  | [optional] 
-**org_name** | **str** |  | [optional] 
-**org_namespace** | **str** |  | [optional] 
+**org_id** | **str** | orgId identifies the organization. | [optional] 
+**org_name** | **str** | orgName is the organization&#39;s name. | [optional] 
+**org_namespace** | **str** | orgNamespace is the Kubernetes namespace the organization&#39;s applications run in. | [optional] 
 
 ## Example
 

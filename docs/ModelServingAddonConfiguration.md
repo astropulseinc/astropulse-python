@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**buckets** | [**List[AddonBucket]**](AddonBucket.md) | buckets are the bucket folders the cluster&#39;s models read their files from, at most 10; it can&#39;t be combined with &#x60;secretRef&#x60;. On a cluster AstroPulse created, with no &#x60;identity&#x60; set, AstroPulse creates the identity models read as, allowed only these folders. | [optional] 
 **cloud_access** | [**CloudAccessMode**](CloudAccessMode.md) | How models sign in to private model storage. Left out, it is &#x60;Identity&#x60; when &#x60;identity&#x60; is set, &#x60;Secret&#x60; when &#x60;secretRef&#x60; is set, and &#x60;None&#x60; otherwise. | [optional] 
 **identity** | [**AddonWorkloadIdentity**](AddonWorkloadIdentity.md) | The cloud identity models and the weight cache run as to read private model files. | [optional] 
 **model_cache** | [**ModelServingCacheConfiguration**](ModelServingCacheConfiguration.md) | Keeps model weights on the cluster, so a replica starting where they are held reads them instead of downloading them. Left out, every replica downloads its own weights. | [optional] 

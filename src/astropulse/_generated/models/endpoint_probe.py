@@ -24,12 +24,12 @@ class EndpointProbe(BaseModel):
     """
     EndpointProbe
     """ # noqa: E501
-    message: Optional[StrictStr] = None
-    method: Optional[StrictStr] = None
-    path: Optional[StrictStr] = None
-    reach: Optional[EndpointProbeReach] = Field(default=None, description="What the endpoint's hostname did when tried from inside the cluster.")
-    result: Optional[EndpointProbeResult] = Field(default=None, description="What the probe found.")
-    vantage: Optional[EndpointProbeVantage] = Field(default=None, description="Where the probe was sent from.")
+    message: Optional[StrictStr] = Field(default=None, description="message explains the result in plain words.")
+    method: Optional[StrictStr] = Field(default=None, description="method is the HTTP method the probe used.")
+    path: Optional[StrictStr] = Field(default=None, description="path is the path the probe requested.")
+    reach: Optional[EndpointProbeReach] = Field(default=None, description="reach is what the endpoint's hostname did when tried from inside the cluster.")
+    result: Optional[EndpointProbeResult] = Field(default=None, description="result is what the probe found.")
+    vantage: Optional[EndpointProbeVantage] = Field(default=None, description="vantage is where the probe was sent from.")
     __properties: ClassVar[List[str]] = ["message", "method", "path", "reach", "result", "vantage"]
 
     model_config = ConfigDict(

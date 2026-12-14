@@ -23,10 +23,10 @@ class K8sClusterRegistration(BaseModel):
     """
     K8sClusterRegistration
     """ # noqa: E501
-    api_version: Optional[StrictStr] = Field(default=None, description="The API version. Must be \"platform.astropulse.io/v1\" when provided.", alias="apiVersion")
-    kind: Optional[StrictStr] = Field(default=None, description="The resource kind. Must be \"K8sClusterRegistration\" when provided.")
-    metadata: Optional[ObjectMeta] = Field(default=None, description="The optional manifest metadata block. When metadata.name is set and spec.clusterName is omitted, metadata.name is used as the cluster name.")
-    spec: Optional[RegisterClusterRequest] = Field(default=None, description="The registration specification.")
+    api_version: Optional[StrictStr] = Field(default=None, description="apiVersion is the API version. Must be \"platform.astropulse.io/v1\" when provided.", alias="apiVersion")
+    kind: Optional[StrictStr] = Field(default=None, description="kind is the resource kind. Must be \"K8sClusterRegistration\" when provided.")
+    metadata: Optional[ObjectMeta] = Field(default=None, description="metadata is the optional manifest metadata block. When metadata.name is set and spec.clusterName is omitted, metadata.name is used as the cluster name.")
+    spec: Optional[RegisterClusterRequest] = Field(default=None, description="spec is the registration specification.")
     __properties: ClassVar[List[str]] = ["apiVersion", "kind", "metadata", "spec"]
 
     model_config = ConfigDict(

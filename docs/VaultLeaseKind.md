@@ -5,7 +5,9 @@
 
 * `Huggingface` (value: `'huggingface'`)
 
-* `Registry` (value: `'registry'`)
+* `Wandb` (value: `'wandb'`)
+
+* `Mlflow` (value: `'mlflow'`)
 
 * `ModelProvider` (value: `'model-provider'`)
 

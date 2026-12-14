@@ -5,12 +5,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**cluster_id** | **str** | The cluster the operation acted on. | [optional] 
-**error** | [**Failure**](Failure.md) | Contains failure details when the operation failed. | [optional] 
-**message** | **str** | Provides human-readable details. | [optional] 
-**notices** | [**List[Notice]**](Notice.md) | Say what the request did and the one next step. | [optional] 
-**outcome** | [**Outcome**](Outcome.md) | Whether the request goes ahead, when it answers with notices. | [optional] 
-**status** | [**ClusterStatus**](ClusterStatus.md) | The cluster&#39;s status once the operation returned. | [optional] 
+**cluster_id** | **str** | clusterId is the cluster the operation acted on. | [optional] 
+**error** | [**Failure**](Failure.md) | error contains failure details when the operation failed. | [optional] 
+**message** | **str** | message provides human-readable details. | [optional] 
+**notices** | [**List[Notice]**](Notice.md) | notices say what the request did and the one next step. | [optional] 
+**outcome** | [**Outcome**](Outcome.md) | outcome says whether the request goes ahead, when it answers with notices. | [optional] 
+**status** | [**ClusterStatus**](ClusterStatus.md) | status is the cluster&#39;s status once the operation returned. | [optional] 
 
 ## Example
 

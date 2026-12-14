@@ -93,7 +93,7 @@ _LABELS: dict[str, str] = dict(zip(
 _DESCRIPTIONS: dict[str, str] = dict(zip(
     [member._value_ for member in NotificationTopic],
     [
-        "Each stage of an application's deployments, as it starts, succeeds or fails.",
+        "Each stage of an application's deployments, as it starts, succeeds or fails, and the end of each of its runs, as it succeeds, fails or is canceled.",
         "Each stage of a cluster's creation, updates and deletion.",
         "Notices about your organization's billing; every organization receives them.",
         "A payment for your organization did not go through; every organization receives them.",

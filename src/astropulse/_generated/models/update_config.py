@@ -22,13 +22,14 @@ class UpdateConfig(BaseModel):
     UpdateConfig
     """ # noqa: E501
     allow_downgrade: Optional[StrictBool] = Field(default=None, description="Permits rollback to an older Kubernetes version. Required when target version is older than current version. Default: false (downgrades rejected for safety).", alias="allowDowngrade")
+    allow_unsupported_addons: Optional[StrictBool] = Field(default=None, description="Upgrades Kubernetes even when an installed add-on's release does not support the target version. Without it, such an upgrade is refused and names the add-on release to apply first. Default: false.", alias="allowUnsupportedAddons")
     dry_run: Optional[StrictBool] = Field(default=None, description="Validates the update without executing it. Returns the execution plan with preflight results, selected strategy, estimated duration, and any blocking issues. Default: false.", alias="dryRun")
     generate_report: Optional[StrictBool] = Field(default=None, description="Produces a comprehensive readiness report including the execution plan, strategy selection rationale, risk assessment, and provider-specific recommendations. Default: false.", alias="generateReport")
     max_surge: Optional[StrictStr] = Field(default=None, description="How many extra nodes may be added above the desired count during the update, as a count (\"1\") or a percentage (\"25%\"). When omitted, each node group keeps its own setting.", alias="maxSurge")
     max_unavailable: Optional[StrictStr] = Field(default=None, description="How many nodes may be unavailable at once during the update, as a count (\"2\") or a percentage (\"25%\"). When omitted, each node group keeps its own setting.", alias="maxUnavailable")
     reapply: Optional[StrictBool] = Field(default=None, description="Applies the named node groups even when they are unchanged, which replaces their nodes on a self-hosted cluster. Default: false.")
     replace_running: Optional[StrictBool] = Field(default=None, description="Cancels the update that is running on the cluster and starts this one once it has stopped. Without it, an update sent while another runs is refused. Default: false.", alias="replaceRunning")
-    __properties: ClassVar[List[str]] = ["allowDowngrade", "dryRun", "generateReport", "maxSurge", "maxUnavailable", "reapply", "replaceRunning"]
+    __properties: ClassVar[List[str]] = ["allowDowngrade", "allowUnsupportedAddons", "dryRun", "generateReport", "maxSurge", "maxUnavailable", "reapply", "replaceRunning"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,6 +83,7 @@ class UpdateConfig(BaseModel):
 
         _obj = cls.model_validate({
             "allowDowngrade": obj.get("allowDowngrade"),
+            "allowUnsupportedAddons": obj.get("allowUnsupportedAddons"),
             "dryRun": obj.get("dryRun"),
             "generateReport": obj.get("generateReport"),
             "maxSurge": obj.get("maxSurge"),

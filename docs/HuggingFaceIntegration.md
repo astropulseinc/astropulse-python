@@ -5,14 +5,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**connected** | **bool** | Reports whether a usable token is stored for the organization. | [optional] 
-**connected_by** | **str** | The user who connected the current token. Admins only. | [optional] 
-**connected_by_display** | **str** | Names that user, by name and email; empty when unknown. Admins only. | [optional] 
-**message** | **str** | Says what to do when the state needs action; empty otherwise. | [optional] 
-**state** | [**HuggingFaceIntegrationState**](HuggingFaceIntegrationState.md) | How the organization&#39;s token stands. A token that can&#39;t be read is used by nothing until it is revoked and connected again. | [optional] 
-**token_fingerprint** | **str** | The last four characters of the stored token; empty when not connected, and omitted for callers who are not organization admins. | [optional] 
-**updated_at** | **str** | When the token was last connected or rotated (RFC 3339); empty when not connected. | [optional] 
-**verified_at** | **str** | When Hugging Face last accepted the token (RFC 3339). A token is stored only after Hugging Face accepts it. | [optional] 
+**connected** | **bool** | connected is true exactly when state is &#x60;Connected&#x60;. | [optional] 
+**connected_by** | **str** | connectedBy is the user who connected the current credential. Admins only. | [optional] 
+**connected_by_display** | **str** | connectedByDisplay names that user, by name and email; omitted when unknown. Admins only. | [optional] 
+**message** | **str** | message says what to do when the state needs action; omitted otherwise. | [optional] 
+**state** | [**IntegrationState**](IntegrationState.md) | state is how the organization&#39;s integration stands. An integration that can&#39;t be read is used by nothing until it is revoked and connected again. | [optional] 
+**token_fingerprint** | **str** | The last four characters of the stored token; omitted when not connected and for callers who are not organization admins. | [optional] 
+**updated_at** | **datetime** | updatedAt is when the integration was last connected or its credential replaced (RFC 3339); omitted when not connected. | [optional] 
+**verified_at** | **datetime** | When Hugging Face last accepted the token (RFC 3339). A token is stored only after Hugging Face accepts it. | [optional] 
 
 ## Example
 

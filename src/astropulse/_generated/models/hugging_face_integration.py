@@ -11,9 +11,10 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from astropulse._generated.models.hugging_face_integration_state import HuggingFaceIntegrationState
+from astropulse._generated.models.integration_state import IntegrationState
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -22,14 +23,14 @@ class HuggingFaceIntegration(BaseModel):
     """
     HuggingFaceIntegration
     """ # noqa: E501
-    connected: Optional[StrictBool] = Field(default=None, description="Reports whether a usable token is stored for the organization.")
-    connected_by: Optional[StrictStr] = Field(default=None, description="The user who connected the current token. Admins only.", alias="connectedBy")
-    connected_by_display: Optional[StrictStr] = Field(default=None, description="Names that user, by name and email; empty when unknown. Admins only.", alias="connectedByDisplay")
-    message: Optional[StrictStr] = Field(default=None, description="Says what to do when the state needs action; empty otherwise.")
-    state: Optional[HuggingFaceIntegrationState] = Field(default=None, description="How the organization's token stands. A token that can't be read is used by nothing until it is revoked and connected again.")
-    token_fingerprint: Optional[StrictStr] = Field(default=None, description="The last four characters of the stored token; empty when not connected, and omitted for callers who are not organization admins.", alias="tokenFingerprint")
-    updated_at: Optional[StrictStr] = Field(default=None, description="When the token was last connected or rotated (RFC 3339); empty when not connected.", alias="updatedAt")
-    verified_at: Optional[StrictStr] = Field(default=None, description="When Hugging Face last accepted the token (RFC 3339). A token is stored only after Hugging Face accepts it.", alias="verifiedAt")
+    connected: Optional[StrictBool] = Field(default=None, description="connected is true exactly when state is `Connected`.")
+    connected_by: Optional[StrictStr] = Field(default=None, description="connectedBy is the user who connected the current credential. Admins only.", alias="connectedBy")
+    connected_by_display: Optional[StrictStr] = Field(default=None, description="connectedByDisplay names that user, by name and email; omitted when unknown. Admins only.", alias="connectedByDisplay")
+    message: Optional[StrictStr] = Field(default=None, description="message says what to do when the state needs action; omitted otherwise.")
+    state: Optional[IntegrationState] = Field(default=None, description="state is how the organization's integration stands. An integration that can't be read is used by nothing until it is revoked and connected again.")
+    token_fingerprint: Optional[StrictStr] = Field(default=None, description="The last four characters of the stored token; omitted when not connected and for callers who are not organization admins.", alias="tokenFingerprint")
+    updated_at: Optional[datetime] = Field(default=None, description="updatedAt is when the integration was last connected or its credential replaced (RFC 3339); omitted when not connected.", alias="updatedAt")
+    verified_at: Optional[datetime] = Field(default=None, description="When Hugging Face last accepted the token (RFC 3339). A token is stored only after Hugging Face accepts it.", alias="verifiedAt")
     __properties: ClassVar[List[str]] = ["connected", "connectedBy", "connectedByDisplay", "message", "state", "tokenFingerprint", "updatedAt", "verifiedAt"]
 
     model_config = ConfigDict(

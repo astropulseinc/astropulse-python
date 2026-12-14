@@ -21,8 +21,8 @@ class AccessPolicyKeyRequest(BaseModel):
     """
     AccessPolicyKeyRequest
     """ # noqa: E501
-    expires_at: Optional[StrictStr] = Field(default=None, description="When the key stops working; omit it for a key that does not expire.", alias="expiresAt")
-    label: StrictStr = Field(description="Names who the key is for, at most 63 characters.")
+    expires_at: Optional[StrictStr] = Field(default=None, description="expiresAt is when the key stops working; omit it for a key that does not expire.", alias="expiresAt")
+    label: StrictStr = Field(description="label names who the key is for, at most 63 characters.")
     __properties: ClassVar[List[str]] = ["expiresAt", "label"]
 
     model_config = ConfigDict(

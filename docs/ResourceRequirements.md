@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**cpu** | [**CPUResources**](CPUResources.md) | Represents the CPU resource requirements, including minimum and maximum limits. | 
-**memory** | [**MemResources**](MemResources.md) | Represents the memory resource requirements, including minimum and maximum limits. Default unit is Gi. | 
+**cpu** | [**CPUResources**](CPUResources.md) | cpu is the CPU each replica requests and is limited to. | 
+**memory** | [**MemResources**](MemResources.md) | memory is the memory each replica requests and is limited to, in Gi by default. | 
 
 ## Example
 

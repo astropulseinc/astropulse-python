@@ -48,7 +48,7 @@ class PricingApi:
     ) -> PricingDataResponse:
         """Get complete pricing data
 
-        Returns all active pricing plans and categories. No authentication required.
+        Returns all active pricing plans and categories.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -82,6 +82,7 @@ class PricingApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PricingDataResponse",
             '400': "ErrorResponse",
+            '401': "ErrorResponse",
             '429': "ErrorResponse",
             '500': "ErrorResponse",
         }
@@ -114,7 +115,7 @@ class PricingApi:
     ) -> ApiResponse[PricingDataResponse]:
         """Get complete pricing data
 
-        Returns all active pricing plans and categories. No authentication required.
+        Returns all active pricing plans and categories.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -148,6 +149,7 @@ class PricingApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PricingDataResponse",
             '400': "ErrorResponse",
+            '401': "ErrorResponse",
             '429': "ErrorResponse",
             '500': "ErrorResponse",
         }
@@ -180,7 +182,7 @@ class PricingApi:
     ) -> RESTResponseType:
         """Get complete pricing data
 
-        Returns all active pricing plans and categories. No authentication required.
+        Returns all active pricing plans and categories.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -214,6 +216,7 @@ class PricingApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PricingDataResponse",
             '400': "ErrorResponse",
+            '401': "ErrorResponse",
             '429': "ErrorResponse",
             '500': "ErrorResponse",
         }

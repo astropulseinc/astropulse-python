@@ -17,6 +17,7 @@ from astropulse._generated.models.preflight_check import PreflightCheck
 from astropulse._generated.models.provider import Provider
 from astropulse._generated.models.provisioner_type import ProvisionerType
 from astropulse._generated.models.rolling_update_strategy import RollingUpdateStrategy
+from astropulse._generated.models.upgrade_plan_managed_addon import UpgradePlanManagedAddon
 from astropulse._generated.models.upgrade_plan_phase import UpgradePlanPhase
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,6 +29,7 @@ class UpgradePlan(BaseModel):
     """ # noqa: E501
     cluster_name: Optional[StrictStr] = Field(default=None, description="The name of the cluster being upgraded", alias="clusterName")
     current_version: Optional[StrictStr] = Field(default=None, description="The current Kubernetes version", alias="currentVersion")
+    managed_addons: Optional[List[UpgradePlanManagedAddon]] = Field(default=None, description="The cloud-managed add-ons the update moves, each from and to its version. Present when the update names `managedAddons`.", alias="managedAddons")
     phases: Optional[List[UpgradePlanPhase]] = Field(default=None, description="Lists the upgrade phases in execution order")
     preflight_checks: Optional[List[PreflightCheck]] = Field(default=None, description="Contains automated validation checks run before the upgrade", alias="preflightChecks")
     provider: Optional[Provider] = Field(default=None, description="The cloud the cluster runs in.")
@@ -36,7 +38,7 @@ class UpgradePlan(BaseModel):
     rolling_strategy: Optional[RollingUpdateStrategy] = Field(default=None, description="Describes how existing nodes are replaced; absent when the update only creates node groups.", alias="rollingStrategy")
     target_version: Optional[StrictStr] = Field(default=None, description="The target Kubernetes version", alias="targetVersion")
     unfinished_checks: Optional[List[StrictStr]] = Field(default=None, description="Names the checks that did not finish, so they neither passed nor failed; run the dry run again.", alias="unfinishedChecks")
-    __properties: ClassVar[List[str]] = ["clusterName", "currentVersion", "phases", "preflightChecks", "provider", "provisionerType", "region", "rollingStrategy", "targetVersion", "unfinishedChecks"]
+    __properties: ClassVar[List[str]] = ["clusterName", "currentVersion", "managedAddons", "phases", "preflightChecks", "provider", "provisionerType", "region", "rollingStrategy", "targetVersion", "unfinishedChecks"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -77,6 +79,13 @@ class UpgradePlan(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in managed_addons (list)
+        _items = []
+        if self.managed_addons:
+            for _item_managed_addons in self.managed_addons:
+                if _item_managed_addons:
+                    _items.append(_item_managed_addons.to_dict())
+            _dict['managedAddons'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in phases (list)
         _items = []
         if self.phases:
@@ -108,6 +117,7 @@ class UpgradePlan(BaseModel):
         _obj = cls.model_validate({
             "clusterName": obj.get("clusterName"),
             "currentVersion": obj.get("currentVersion"),
+            "managedAddons": [UpgradePlanManagedAddon.from_dict(_item) for _item in obj["managedAddons"]] if obj.get("managedAddons") is not None else None,
             "phases": [UpgradePlanPhase.from_dict(_item) for _item in obj["phases"]] if obj.get("phases") is not None else None,
             "preflightChecks": [PreflightCheck.from_dict(_item) for _item in obj["preflightChecks"]] if obj.get("preflightChecks") is not None else None,
             "provider": obj.get("provider"),

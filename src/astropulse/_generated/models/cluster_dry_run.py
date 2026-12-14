@@ -14,6 +14,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from astropulse._generated.models.dry_run_verdict import DryRunVerdict
+from astropulse._generated.models.node_group_zones import NodeGroupZones
 from astropulse._generated.models.notice import Notice
 from astropulse._generated.models.preflight_check import PreflightCheck
 from astropulse._generated.models.resolved_node_group import ResolvedNodeGroup
@@ -28,13 +29,14 @@ class ClusterDryRun(BaseModel):
     checks: Optional[List[PreflightCheck]] = Field(default=None, description="The checks a create runs before it starts, the account connection first. A check whose status is Fail carries its fix in remediation; Warn does not block.")
     complete: Optional[StrictBool] = Field(default=None, description="False when some checks did not finish; unfinishedChecks names them and the dry run should be run again.")
     message: Optional[StrictStr] = Field(default=None, description="The verdict in words; it names each failed check and its fix, and any check that did not finish.")
+    node_group_zones: Optional[List[NodeGroupZones]] = Field(default=None, description="The zones each node group would run in, in the order the request lists the node groups.", alias="nodeGroupZones")
     notices: Optional[List[Notice]] = Field(default=None, description="Warnings about the cluster the create would make; they don't stop it.")
     resolved_node_groups: Optional[List[ResolvedNodeGroup]] = Field(default=None, description="The node groups that named an accelerator but no machine type, with the machine types AstroPulse chose for them, in name order.", alias="resolvedNodeGroups")
     title: StrictStr = Field(description="The verdict as a headline to show.")
     unfinished_checks: Optional[List[StrictStr]] = Field(default=None, description="The checks that did not finish, so they neither passed nor failed.", alias="unfinishedChecks")
     valid: Optional[StrictBool] = Field(default=None, description="True when every check finished and none failed, so a create with the same body would start.")
     verdict: DryRunVerdict = Field(description="How the dry run ended.")
-    __properties: ClassVar[List[str]] = ["checks", "complete", "message", "notices", "resolvedNodeGroups", "title", "unfinishedChecks", "valid", "verdict"]
+    __properties: ClassVar[List[str]] = ["checks", "complete", "message", "nodeGroupZones", "notices", "resolvedNodeGroups", "title", "unfinishedChecks", "valid", "verdict"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,6 +84,13 @@ class ClusterDryRun(BaseModel):
                 if _item_checks:
                     _items.append(_item_checks.to_dict())
             _dict['checks'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in node_group_zones (list)
+        _items = []
+        if self.node_group_zones:
+            for _item_node_group_zones in self.node_group_zones:
+                if _item_node_group_zones:
+                    _items.append(_item_node_group_zones.to_dict())
+            _dict['nodeGroupZones'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in notices (list)
         _items = []
         if self.notices:
@@ -111,6 +120,7 @@ class ClusterDryRun(BaseModel):
             "checks": [PreflightCheck.from_dict(_item) for _item in obj["checks"]] if obj.get("checks") is not None else None,
             "complete": obj.get("complete"),
             "message": obj.get("message"),
+            "nodeGroupZones": [NodeGroupZones.from_dict(_item) for _item in obj["nodeGroupZones"]] if obj.get("nodeGroupZones") is not None else None,
             "notices": [Notice.from_dict(_item) for _item in obj["notices"]] if obj.get("notices") is not None else None,
             "resolvedNodeGroups": [ResolvedNodeGroup.from_dict(_item) for _item in obj["resolvedNodeGroups"]] if obj.get("resolvedNodeGroups") is not None else None,
             "title": obj.get("title"),

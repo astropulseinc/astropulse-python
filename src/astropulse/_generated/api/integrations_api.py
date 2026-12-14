@@ -12,6 +12,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictStr
 from typing import List, Optional
 from typing_extensions import Annotated
+from astropulse._generated.models.git_hub_app_response import GitHubAppResponse
 from astropulse._generated.models.git_hub_branch_list_response import GitHubBranchListResponse
 from astropulse._generated.models.git_hub_content_list_response import GitHubContentListResponse
 from astropulse._generated.models.git_hub_detect_request import GitHubDetectRequest
@@ -30,6 +31,8 @@ from astropulse._generated.models.git_hub_repository_token_request import GitHub
 from astropulse._generated.models.git_hub_token_response import GitHubTokenResponse
 from astropulse._generated.models.hugging_face_integration_request import HuggingFaceIntegrationRequest
 from astropulse._generated.models.hugging_face_integration_response import HuggingFaceIntegrationResponse
+from astropulse._generated.models.m_lflow_integration_request import MLflowIntegrationRequest
+from astropulse._generated.models.m_lflow_integration_response import MLflowIntegrationResponse
 from astropulse._generated.models.self_hosted_connection_response import SelfHostedConnectionResponse
 from astropulse._generated.models.vault_lease_kind import VaultLeaseKind
 from astropulse._generated.models.vault_lease_list_response import VaultLeaseListResponse
@@ -37,6 +40,8 @@ from astropulse._generated.models.vault_lease_replace_request import VaultLeaseR
 from astropulse._generated.models.vault_lease_response import VaultLeaseResponse
 from astropulse._generated.models.vault_lease_scope import VaultLeaseScope
 from astropulse._generated.models.vault_revocation_response import VaultRevocationResponse
+from astropulse._generated.models.wand_b_integration_request import WandBIntegrationRequest
+from astropulse._generated.models.wand_b_integration_response import WandBIntegrationResponse
 
 from astropulse._generated.api_client import ApiClient, RequestSerialized
 from astropulse._generated.api_response import ApiResponse
@@ -385,7 +390,7 @@ class IntegrationsApi:
     ) -> GitHubInstallationResponse:
         """Claim a GitHub installation
 
-        Links a GitHub App installation to the organization when the given GitHub user token proves its user administers the account the app is installed on: an admin of that GitHub organization, or the personal account's own user. Organization owner only; the token is not stored.
+        Links a GitHub App installation to the organization when the given GitHub user token proves its user administers the account the app is installed on: an admin of that GitHub organization, an owner of that GitHub enterprise, or the personal account's own user. Organization owner only; the token is not stored.
 
         :param git_hub_installation_claim_request: The installation and the person's GitHub user token (required)
         :type git_hub_installation_claim_request: GitHubInstallationClaimRequest
@@ -457,7 +462,7 @@ class IntegrationsApi:
     ) -> ApiResponse[GitHubInstallationResponse]:
         """Claim a GitHub installation
 
-        Links a GitHub App installation to the organization when the given GitHub user token proves its user administers the account the app is installed on: an admin of that GitHub organization, or the personal account's own user. Organization owner only; the token is not stored.
+        Links a GitHub App installation to the organization when the given GitHub user token proves its user administers the account the app is installed on: an admin of that GitHub organization, an owner of that GitHub enterprise, or the personal account's own user. Organization owner only; the token is not stored.
 
         :param git_hub_installation_claim_request: The installation and the person's GitHub user token (required)
         :type git_hub_installation_claim_request: GitHubInstallationClaimRequest
@@ -529,7 +534,7 @@ class IntegrationsApi:
     ) -> RESTResponseType:
         """Claim a GitHub installation
 
-        Links a GitHub App installation to the organization when the given GitHub user token proves its user administers the account the app is installed on: an admin of that GitHub organization, or the personal account's own user. Organization owner only; the token is not stored.
+        Links a GitHub App installation to the organization when the given GitHub user token proves its user administers the account the app is installed on: an admin of that GitHub organization, an owner of that GitHub enterprise, or the personal account's own user. Organization owner only; the token is not stored.
 
         :param git_hub_installation_claim_request: The installation and the person's GitHub user token (required)
         :type git_hub_installation_claim_request: GitHubInstallationClaimRequest
@@ -1259,6 +1264,628 @@ class IntegrationsApi:
         return self.api_client.param_serialize(
             method='PUT',
             resource_path='/api/v1/integrations/huggingface',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def connect_m_lflow(
+        self,
+        m_lflow_integration_request: Annotated[MLflowIntegrationRequest, Field(description="MLflow tracking server and token")],
+        x_astro_organization_id: Annotated[Optional[StrictStr], Field(description="Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> MLflowIntegrationResponse:
+        """Connect MLflow
+
+        Stores the MLflow tracking server the organization's training runs report to, and the token they authenticate with, so a run with tracking type MLflow reports there. Each connect replaces the whole integration, as the Hugging Face and W&B connects do: a token left out is not kept from before, so runs then report without one. The token is never returned.
+
+        :param m_lflow_integration_request: MLflow tracking server and token (required)
+        :type m_lflow_integration_request: MLflowIntegrationRequest
+        :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
+        :type x_astro_organization_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._connect_m_lflow_serialize(
+            m_lflow_integration_request=m_lflow_integration_request,
+            x_astro_organization_id=x_astro_organization_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "MLflowIntegrationResponse",
+            '400': "ErrorResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '409': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def connect_m_lflow_with_http_info(
+        self,
+        m_lflow_integration_request: Annotated[MLflowIntegrationRequest, Field(description="MLflow tracking server and token")],
+        x_astro_organization_id: Annotated[Optional[StrictStr], Field(description="Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[MLflowIntegrationResponse]:
+        """Connect MLflow
+
+        Stores the MLflow tracking server the organization's training runs report to, and the token they authenticate with, so a run with tracking type MLflow reports there. Each connect replaces the whole integration, as the Hugging Face and W&B connects do: a token left out is not kept from before, so runs then report without one. The token is never returned.
+
+        :param m_lflow_integration_request: MLflow tracking server and token (required)
+        :type m_lflow_integration_request: MLflowIntegrationRequest
+        :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
+        :type x_astro_organization_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._connect_m_lflow_serialize(
+            m_lflow_integration_request=m_lflow_integration_request,
+            x_astro_organization_id=x_astro_organization_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "MLflowIntegrationResponse",
+            '400': "ErrorResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '409': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def connect_m_lflow_without_preload_content(
+        self,
+        m_lflow_integration_request: Annotated[MLflowIntegrationRequest, Field(description="MLflow tracking server and token")],
+        x_astro_organization_id: Annotated[Optional[StrictStr], Field(description="Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Connect MLflow
+
+        Stores the MLflow tracking server the organization's training runs report to, and the token they authenticate with, so a run with tracking type MLflow reports there. Each connect replaces the whole integration, as the Hugging Face and W&B connects do: a token left out is not kept from before, so runs then report without one. The token is never returned.
+
+        :param m_lflow_integration_request: MLflow tracking server and token (required)
+        :type m_lflow_integration_request: MLflowIntegrationRequest
+        :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
+        :type x_astro_organization_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._connect_m_lflow_serialize(
+            m_lflow_integration_request=m_lflow_integration_request,
+            x_astro_organization_id=x_astro_organization_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "MLflowIntegrationResponse",
+            '400': "ErrorResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '409': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _connect_m_lflow_serialize(
+        self,
+        m_lflow_integration_request,
+        x_astro_organization_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        if x_astro_organization_id is not None:
+            _header_params['X-Astro-Organization-ID'] = x_astro_organization_id
+        # process the form parameters
+        # process the body parameter
+        if m_lflow_integration_request is not None:
+            _body_params = m_lflow_integration_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth', 
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='PUT',
+            resource_path='/api/v1/integrations/mlflow',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def connect_wand_b(
+        self,
+        wand_b_integration_request: Annotated[WandBIntegrationRequest, Field(description="W&B API key and default entity")],
+        x_astro_organization_id: Annotated[Optional[StrictStr], Field(description="Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> WandBIntegrationResponse:
+        """Connect Weights & Biases
+
+        Stores the organization's W&B API key, and the entity runs report to when their tracking names none, so a training run with tracking type WandB reports to W&B. Replaces any key connected before; the key is never returned.
+
+        :param wand_b_integration_request: W&B API key and default entity (required)
+        :type wand_b_integration_request: WandBIntegrationRequest
+        :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
+        :type x_astro_organization_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._connect_wand_b_serialize(
+            wand_b_integration_request=wand_b_integration_request,
+            x_astro_organization_id=x_astro_organization_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WandBIntegrationResponse",
+            '400': "ErrorResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '409': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def connect_wand_b_with_http_info(
+        self,
+        wand_b_integration_request: Annotated[WandBIntegrationRequest, Field(description="W&B API key and default entity")],
+        x_astro_organization_id: Annotated[Optional[StrictStr], Field(description="Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[WandBIntegrationResponse]:
+        """Connect Weights & Biases
+
+        Stores the organization's W&B API key, and the entity runs report to when their tracking names none, so a training run with tracking type WandB reports to W&B. Replaces any key connected before; the key is never returned.
+
+        :param wand_b_integration_request: W&B API key and default entity (required)
+        :type wand_b_integration_request: WandBIntegrationRequest
+        :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
+        :type x_astro_organization_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._connect_wand_b_serialize(
+            wand_b_integration_request=wand_b_integration_request,
+            x_astro_organization_id=x_astro_organization_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WandBIntegrationResponse",
+            '400': "ErrorResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '409': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def connect_wand_b_without_preload_content(
+        self,
+        wand_b_integration_request: Annotated[WandBIntegrationRequest, Field(description="W&B API key and default entity")],
+        x_astro_organization_id: Annotated[Optional[StrictStr], Field(description="Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Connect Weights & Biases
+
+        Stores the organization's W&B API key, and the entity runs report to when their tracking names none, so a training run with tracking type WandB reports to W&B. Replaces any key connected before; the key is never returned.
+
+        :param wand_b_integration_request: W&B API key and default entity (required)
+        :type wand_b_integration_request: WandBIntegrationRequest
+        :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
+        :type x_astro_organization_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._connect_wand_b_serialize(
+            wand_b_integration_request=wand_b_integration_request,
+            x_astro_organization_id=x_astro_organization_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WandBIntegrationResponse",
+            '400': "ErrorResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '409': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _connect_wand_b_serialize(
+        self,
+        wand_b_integration_request,
+        x_astro_organization_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        if x_astro_organization_id is not None:
+            _header_params['X-Astro-Organization-ID'] = x_astro_organization_id
+        # process the form parameters
+        # process the body parameter
+        if wand_b_integration_request is not None:
+            _body_params = wand_b_integration_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth', 
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='PUT',
+            resource_path='/api/v1/integrations/wandb',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -2671,6 +3298,819 @@ class IntegrationsApi:
 
 
     @validate_call
+    def disconnect_m_lflow(
+        self,
+        x_astro_organization_id: Annotated[Optional[StrictStr], Field(description="Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> MLflowIntegrationResponse:
+        """Disconnect MLflow
+
+        Deletes the organization's stored MLflow integration. Within about ten minutes it is withdrawn from your clusters' training runs; a run whose tracking names MLflow then waits for it. The token stays valid at the tracking server until it is revoked there. Repeating the call has no further effect.
+
+        :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
+        :type x_astro_organization_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._disconnect_m_lflow_serialize(
+            x_astro_organization_id=x_astro_organization_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "MLflowIntegrationResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def disconnect_m_lflow_with_http_info(
+        self,
+        x_astro_organization_id: Annotated[Optional[StrictStr], Field(description="Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[MLflowIntegrationResponse]:
+        """Disconnect MLflow
+
+        Deletes the organization's stored MLflow integration. Within about ten minutes it is withdrawn from your clusters' training runs; a run whose tracking names MLflow then waits for it. The token stays valid at the tracking server until it is revoked there. Repeating the call has no further effect.
+
+        :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
+        :type x_astro_organization_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._disconnect_m_lflow_serialize(
+            x_astro_organization_id=x_astro_organization_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "MLflowIntegrationResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def disconnect_m_lflow_without_preload_content(
+        self,
+        x_astro_organization_id: Annotated[Optional[StrictStr], Field(description="Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Disconnect MLflow
+
+        Deletes the organization's stored MLflow integration. Within about ten minutes it is withdrawn from your clusters' training runs; a run whose tracking names MLflow then waits for it. The token stays valid at the tracking server until it is revoked there. Repeating the call has no further effect.
+
+        :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
+        :type x_astro_organization_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._disconnect_m_lflow_serialize(
+            x_astro_organization_id=x_astro_organization_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "MLflowIntegrationResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _disconnect_m_lflow_serialize(
+        self,
+        x_astro_organization_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        if x_astro_organization_id is not None:
+            _header_params['X-Astro-Organization-ID'] = x_astro_organization_id
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth', 
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='DELETE',
+            resource_path='/api/v1/integrations/mlflow',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def disconnect_wand_b(
+        self,
+        x_astro_organization_id: Annotated[Optional[StrictStr], Field(description="Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> WandBIntegrationResponse:
+        """Disconnect Weights & Biases
+
+        Deletes the organization's stored W&B integration. Within about ten minutes the key is withdrawn from your clusters' training runs; a run whose tracking names WandB then waits for it. The key stays valid at W&B until it is revoked there. Repeating the call has no further effect.
+
+        :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
+        :type x_astro_organization_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._disconnect_wand_b_serialize(
+            x_astro_organization_id=x_astro_organization_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WandBIntegrationResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def disconnect_wand_b_with_http_info(
+        self,
+        x_astro_organization_id: Annotated[Optional[StrictStr], Field(description="Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[WandBIntegrationResponse]:
+        """Disconnect Weights & Biases
+
+        Deletes the organization's stored W&B integration. Within about ten minutes the key is withdrawn from your clusters' training runs; a run whose tracking names WandB then waits for it. The key stays valid at W&B until it is revoked there. Repeating the call has no further effect.
+
+        :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
+        :type x_astro_organization_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._disconnect_wand_b_serialize(
+            x_astro_organization_id=x_astro_organization_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WandBIntegrationResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def disconnect_wand_b_without_preload_content(
+        self,
+        x_astro_organization_id: Annotated[Optional[StrictStr], Field(description="Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Disconnect Weights & Biases
+
+        Deletes the organization's stored W&B integration. Within about ten minutes the key is withdrawn from your clusters' training runs; a run whose tracking names WandB then waits for it. The key stays valid at W&B until it is revoked there. Repeating the call has no further effect.
+
+        :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
+        :type x_astro_organization_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._disconnect_wand_b_serialize(
+            x_astro_organization_id=x_astro_organization_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WandBIntegrationResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _disconnect_wand_b_serialize(
+        self,
+        x_astro_organization_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        if x_astro_organization_id is not None:
+            _header_params['X-Astro-Organization-ID'] = x_astro_organization_id
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth', 
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='DELETE',
+            resource_path='/api/v1/integrations/wandb',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_github_app(
+        self,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> GitHubAppResponse:
+        """Get the GitHub App
+
+        Returns the GitHub App that repositories are connected through: its ID, slug and page on GitHub. Any organization member may read it.
+
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_github_app_serialize(
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GitHubAppResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_github_app_with_http_info(
+        self,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[GitHubAppResponse]:
+        """Get the GitHub App
+
+        Returns the GitHub App that repositories are connected through: its ID, slug and page on GitHub. Any organization member may read it.
+
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_github_app_serialize(
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GitHubAppResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_github_app_without_preload_content(
+        self,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get the GitHub App
+
+        Returns the GitHub App that repositories are connected through: its ID, slug and page on GitHub. Any organization member may read it.
+
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_github_app_serialize(
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GitHubAppResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_github_app_serialize(
+        self,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth', 
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/api/v1/integrations/github/app',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def get_github_installation(
         self,
         installation_id: Annotated[StrictStr, Field(description="Installation ID")],
@@ -3532,6 +4972,283 @@ class IntegrationsApi:
 
 
     @validate_call
+    def get_m_lflow_integration(
+        self,
+        x_astro_organization_id: Annotated[Optional[StrictStr], Field(description="Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> MLflowIntegrationResponse:
+        """Get MLflow integration status
+
+        Reports whether the organization has connected MLflow, when, its tracking server and the token's last four characters. The token itself is never returned. For a member who is not an organization admin, tokenFingerprint is omitted.
+
+        :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
+        :type x_astro_organization_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_m_lflow_integration_serialize(
+            x_astro_organization_id=x_astro_organization_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "MLflowIntegrationResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_m_lflow_integration_with_http_info(
+        self,
+        x_astro_organization_id: Annotated[Optional[StrictStr], Field(description="Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[MLflowIntegrationResponse]:
+        """Get MLflow integration status
+
+        Reports whether the organization has connected MLflow, when, its tracking server and the token's last four characters. The token itself is never returned. For a member who is not an organization admin, tokenFingerprint is omitted.
+
+        :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
+        :type x_astro_organization_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_m_lflow_integration_serialize(
+            x_astro_organization_id=x_astro_organization_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "MLflowIntegrationResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_m_lflow_integration_without_preload_content(
+        self,
+        x_astro_organization_id: Annotated[Optional[StrictStr], Field(description="Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get MLflow integration status
+
+        Reports whether the organization has connected MLflow, when, its tracking server and the token's last four characters. The token itself is never returned. For a member who is not an organization admin, tokenFingerprint is omitted.
+
+        :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
+        :type x_astro_organization_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_m_lflow_integration_serialize(
+            x_astro_organization_id=x_astro_organization_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "MLflowIntegrationResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_m_lflow_integration_serialize(
+        self,
+        x_astro_organization_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        if x_astro_organization_id is not None:
+            _header_params['X-Astro-Organization-ID'] = x_astro_organization_id
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth', 
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/api/v1/integrations/mlflow',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def get_vault_lease(
         self,
         lease_id: Annotated[StrictStr, Field(description="Lease ID: a UUID, or the unreadable--<kind>--<scope> ID a listed unreadable entry carries")],
@@ -3814,6 +5531,283 @@ class IntegrationsApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/api/v1/vault/leases/{leaseId}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_wand_b_integration(
+        self,
+        x_astro_organization_id: Annotated[Optional[StrictStr], Field(description="Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> WandBIntegrationResponse:
+        """Get Weights & Biases integration status
+
+        Reports whether the organization has connected W&B, when, its default entity and the API key's last four characters. The key itself is never returned. For a member who is not an organization admin, apiKeyFingerprint is omitted.
+
+        :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
+        :type x_astro_organization_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_wand_b_integration_serialize(
+            x_astro_organization_id=x_astro_organization_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WandBIntegrationResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_wand_b_integration_with_http_info(
+        self,
+        x_astro_organization_id: Annotated[Optional[StrictStr], Field(description="Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[WandBIntegrationResponse]:
+        """Get Weights & Biases integration status
+
+        Reports whether the organization has connected W&B, when, its default entity and the API key's last four characters. The key itself is never returned. For a member who is not an organization admin, apiKeyFingerprint is omitted.
+
+        :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
+        :type x_astro_organization_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_wand_b_integration_serialize(
+            x_astro_organization_id=x_astro_organization_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WandBIntegrationResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_wand_b_integration_without_preload_content(
+        self,
+        x_astro_organization_id: Annotated[Optional[StrictStr], Field(description="Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get Weights & Biases integration status
+
+        Reports whether the organization has connected W&B, when, its default entity and the API key's last four characters. The key itself is never returned. For a member who is not an organization admin, apiKeyFingerprint is omitted.
+
+        :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
+        :type x_astro_organization_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_wand_b_integration_serialize(
+            x_astro_organization_id=x_astro_organization_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WandBIntegrationResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_wand_b_integration_serialize(
+        self,
+        x_astro_organization_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        if x_astro_organization_id is not None:
+            _header_params['X-Astro-Organization-ID'] = x_astro_organization_id
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth', 
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/api/v1/integrations/wandb',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -4656,7 +6650,7 @@ class IntegrationsApi:
     ) -> VaultLeaseListResponse:
         """List the organization's credentials
 
-        Lists the credentials your organization has given AstroPulse (a Hugging Face token, a registry login, a self-hosted cluster's cloud keys, ...), one page at a time, oldest first. Each entry says what the credential is, what it powers, who stored it, and when it was stored, rotated and last checked. A credential's value is never returned. Filter by kind, cluster or scope; pass nextPageToken back as pageToken for the next page. Every member may list; for a member who is not an organization admin each entry omits leaseId, path, producer, version, updatedAt, expiresAt, createdBy, lastWrittenBy, fingerprint and last4. A credential AstroPulse cannot read is listed with state Unreadable: revoke it and connect it again.
+        Lists the credentials your organization has given AstroPulse (a Hugging Face token, a model provider key, a self-hosted cluster's cloud keys, ...), one page at a time, oldest first. Each entry says what the credential is, what it powers, who stored it, and when it was stored, rotated and last checked. A credential's value is never returned. Filter by kind, cluster or scope; pass nextPageToken back as pageToken for the next page. Every member may list; for a member who is not an organization admin each entry omits leaseId, path, producer, version, updatedAt, expiresAt, createdBy, lastWrittenBy, fingerprint and last4. A credential AstroPulse cannot read is listed with state Unreadable: revoke it and connect it again.
 
         :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
         :type x_astro_organization_id: str
@@ -4749,7 +6743,7 @@ class IntegrationsApi:
     ) -> ApiResponse[VaultLeaseListResponse]:
         """List the organization's credentials
 
-        Lists the credentials your organization has given AstroPulse (a Hugging Face token, a registry login, a self-hosted cluster's cloud keys, ...), one page at a time, oldest first. Each entry says what the credential is, what it powers, who stored it, and when it was stored, rotated and last checked. A credential's value is never returned. Filter by kind, cluster or scope; pass nextPageToken back as pageToken for the next page. Every member may list; for a member who is not an organization admin each entry omits leaseId, path, producer, version, updatedAt, expiresAt, createdBy, lastWrittenBy, fingerprint and last4. A credential AstroPulse cannot read is listed with state Unreadable: revoke it and connect it again.
+        Lists the credentials your organization has given AstroPulse (a Hugging Face token, a model provider key, a self-hosted cluster's cloud keys, ...), one page at a time, oldest first. Each entry says what the credential is, what it powers, who stored it, and when it was stored, rotated and last checked. A credential's value is never returned. Filter by kind, cluster or scope; pass nextPageToken back as pageToken for the next page. Every member may list; for a member who is not an organization admin each entry omits leaseId, path, producer, version, updatedAt, expiresAt, createdBy, lastWrittenBy, fingerprint and last4. A credential AstroPulse cannot read is listed with state Unreadable: revoke it and connect it again.
 
         :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
         :type x_astro_organization_id: str
@@ -4842,7 +6836,7 @@ class IntegrationsApi:
     ) -> RESTResponseType:
         """List the organization's credentials
 
-        Lists the credentials your organization has given AstroPulse (a Hugging Face token, a registry login, a self-hosted cluster's cloud keys, ...), one page at a time, oldest first. Each entry says what the credential is, what it powers, who stored it, and when it was stored, rotated and last checked. A credential's value is never returned. Filter by kind, cluster or scope; pass nextPageToken back as pageToken for the next page. Every member may list; for a member who is not an organization admin each entry omits leaseId, path, producer, version, updatedAt, expiresAt, createdBy, lastWrittenBy, fingerprint and last4. A credential AstroPulse cannot read is listed with state Unreadable: revoke it and connect it again.
+        Lists the credentials your organization has given AstroPulse (a Hugging Face token, a model provider key, a self-hosted cluster's cloud keys, ...), one page at a time, oldest first. Each entry says what the credential is, what it powers, who stored it, and when it was stored, rotated and last checked. A credential's value is never returned. Filter by kind, cluster or scope; pass nextPageToken back as pageToken for the next page. Every member may list; for a member who is not an organization admin each entry omits leaseId, path, producer, version, updatedAt, expiresAt, createdBy, lastWrittenBy, fingerprint and last4. A credential AstroPulse cannot read is listed with state Unreadable: revoke it and connect it again.
 
         :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
         :type x_astro_organization_id: str

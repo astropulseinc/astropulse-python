@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**generation** | **int** |  | [optional] 
+**generation** | **int** | generation is the endpoint&#39;s generation as last read; a change made since is refused rather than overwritten. | [optional] 
 
 ## Example
 

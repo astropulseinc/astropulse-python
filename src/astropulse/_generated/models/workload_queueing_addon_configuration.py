@@ -26,8 +26,8 @@ class WorkloadQueueingAddonConfiguration(BaseModel):
     WorkloadQueueingAddonConfiguration
     """ # noqa: E501
     cluster_queues: Optional[List[WorkloadClusterQueue]] = Field(default=None, description="The queues that share the cluster's capacity; a model application picks one in `model.queue.name`. Left out, one queue named `default` gets the cluster's whole GPU capacity.", alias="clusterQueues")
-    gang_scheduling: Optional[WorkloadQueueingGangScheduling] = Field(default=None, description="Starts a workload only when all its pods can run: if they aren't all ready within the timeout, it is stopped and queued again.", alias="gangScheduling")
-    integrations: Optional[List[WorkloadQueueingIntegration]] = Field(default=None, description="The kinds of workload the queues accept; a kind other than batch/job needs its own controller on the cluster. Left out, only batch/job is accepted.")
+    gang_scheduling: Optional[WorkloadQueueingGangScheduling] = Field(default=None, description="Starts a workload only when all its pods can run: if they aren't all ready within the timeout, it is stopped and queued again. While it is on, the queues don't accept training runs, whose steps start one after another, so it can't be turned on while a training application names a queue.", alias="gangScheduling")
+    integrations: Optional[List[WorkloadQueueingIntegration]] = Field(default=None, description="More kinds of workload for the queues to accept, beside training runs, accepted unless gang scheduling is on. A model application needs deployment here. Left out, it is batch/job.")
     local_queues: Optional[List[WorkloadLocalQueue]] = Field(default=None, description="Connects namespaces of yours to a queue. An application that names a queue gets its own connection without one here.", alias="localQueues")
     __properties: ClassVar[List[str]] = ["clusterQueues", "gangScheduling", "integrations", "localQueues"]
 

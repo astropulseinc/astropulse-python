@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**max_audio_clips_per_prompt** | **int** | How many audio clips one request may carry. Named for clips rather than for audio because that is what the runtime counts: one item is one attached clip, whatever its length. | [optional] 
+**max_audio_clips_per_prompt** | **int** | How many audio clips one request may carry, whatever each clip&#39;s length. | [optional] 
 **max_images_per_prompt** | **int** | How many images one request may carry. The field most vision models need: document and chart understanding routinely sends several pages in one message, and one image is a common runtime default. | [optional] 
 **max_videos_per_prompt** | **int** | How many video clips one request may carry. A clip costs far more than an image -- the runtime samples frames from it and each frame is an image -- so this is the limit to keep small. | [optional] 
 

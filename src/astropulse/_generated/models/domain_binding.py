@@ -24,13 +24,13 @@ class DomainBinding(BaseModel):
     """
     DomainBinding
     """ # noqa: E501
-    app_name: Optional[StrictStr] = Field(default=None, description="The application the hostname serves.", alias="appName")
-    created_at: Optional[datetime] = Field(default=None, description="When the hostname was bound.", alias="createdAt")
-    failure_reason: Optional[StrictStr] = Field(default=None, description="Why the binding failed; absent unless it did.", alias="failureReason")
-    hostname: Optional[StrictStr] = Field(default=None, description="The bound hostname.")
-    hostname_source: Optional[DomainHostnameSource] = Field(default=None, description="Where the hostname came from.", alias="hostnameSource")
-    status: Optional[DomainBindingStatus] = Field(default=None, description="Whether the hostname serves the application yet.")
-    updated_at: Optional[datetime] = Field(default=None, description="When the binding last changed.", alias="updatedAt")
+    app_name: Optional[StrictStr] = Field(default=None, description="appName is the application the hostname serves.", alias="appName")
+    created_at: Optional[datetime] = Field(default=None, description="createdAt is when the hostname was bound.", alias="createdAt")
+    failure_reason: Optional[StrictStr] = Field(default=None, description="failureReason is why the binding failed; absent unless it did.", alias="failureReason")
+    hostname: Optional[StrictStr] = Field(default=None, description="hostname is the bound hostname.")
+    hostname_source: Optional[DomainHostnameSource] = Field(default=None, description="hostnameSource is where the hostname came from.", alias="hostnameSource")
+    status: Optional[DomainBindingStatus] = Field(default=None, description="status says whether the hostname serves the application yet.")
+    updated_at: Optional[datetime] = Field(default=None, description="updatedAt is when the binding last changed.", alias="updatedAt")
     __properties: ClassVar[List[str]] = ["appName", "createdAt", "failureReason", "hostname", "hostnameSource", "status", "updatedAt"]
 
     model_config = ConfigDict(

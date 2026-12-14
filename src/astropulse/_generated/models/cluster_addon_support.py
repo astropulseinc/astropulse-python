@@ -25,9 +25,10 @@ class ClusterAddonSupport(BaseModel):
     """ # noqa: E501
     deprecated_on: Optional[date] = Field(default=None, description="The date this version was deprecated, as YYYY-MM-DD.", alias="deprecatedOn")
     end_of_support: Optional[date] = Field(default=None, description="The date this version is retired, as YYYY-MM-DD.", alias="endOfSupport")
-    recommended: Optional[StrictStr] = Field(default=None, description="The version to move to. Empty when this is the recommended version.")
+    recommended: Optional[StrictStr] = Field(default=None, description="The version to move to. Empty when this is the recommended version, or when the add-on itself is deprecated.")
+    replaced_by: Optional[StrictStr] = Field(default=None, description="The add-on to move to when the add-on itself is deprecated, such as gateway.", alias="replacedBy")
     status: Optional[ClusterAddonSupportStatus] = Field(default=None, description="Where the version is in its support lifecycle.")
-    __properties: ClassVar[List[str]] = ["deprecatedOn", "endOfSupport", "recommended", "status"]
+    __properties: ClassVar[List[str]] = ["deprecatedOn", "endOfSupport", "recommended", "replacedBy", "status"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,6 +84,7 @@ class ClusterAddonSupport(BaseModel):
             "deprecatedOn": obj.get("deprecatedOn"),
             "endOfSupport": obj.get("endOfSupport"),
             "recommended": obj.get("recommended"),
+            "replacedBy": obj.get("replacedBy"),
             "status": obj.get("status")
         })
         return _obj

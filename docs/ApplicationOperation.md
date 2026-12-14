@@ -6,13 +6,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **application_name** | **str** | The user-facing application name. | [optional] 
-**current_version** | **str** | The version deployed before the operation. | [optional] 
+**current_version** | **str** | The version deployed before the operation; for a cancel, the version canceled. | [optional] 
 **message** | **str** | A human-readable status message. | [optional] 
-**next_actions** | **List[str]** | Concrete follow-up commands for humans/automation. | [optional] 
-**operation_id** | **str** | The idempotency/correlation id for this operation. | [optional] 
-**phase** | [**ApplicationRollbackState**](ApplicationRollbackState.md) | The current Astro rollback/resume state. | [optional] 
+**next_actions** | **List[str]** | The label of each next step, in plain words; nextSteps has the steps themselves. | [optional] 
+**next_steps** | [**List[NextStep]**](NextStep.md) | What to do next, in order; each step names the operation that takes it. | [optional] 
+**operation_id** | **str** | The idempotency/correlation id of the operation: a rollback, resume, cancel or rerun. | [optional] 
+**phase** | [**ApplicationRollbackState**](ApplicationRollbackState.md) | The application&#39;s rollback state once a rollback or resume started; absent for an operation that does not change it, such as a cancel. | [optional] 
 **progress_url** | **str** | The polling/streaming endpoint for live progress. | [optional] 
-**target_version** | **str** | The version being rolled back/resumed to. | [optional] 
+**target_version** | **str** | The version a rollback or resume moves to, or the run a rerun starts; absent for a cancel. | [optional] 
 **workflow_id** | **str** | AstroPulse&#39;s execution id for this operation. It is opaque: quote it in a support request, do not parse or store it. | [optional] 
 
 ## Example

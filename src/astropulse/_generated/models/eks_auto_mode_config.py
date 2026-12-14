@@ -25,7 +25,7 @@ class EKSAutoModeConfig(BaseModel):
     """ # noqa: E501
     enable_gpu_node_pool: Optional[StrictBool] = Field(default=None, description="Lets EKS Auto Mode provision GPU instances (optional, default false). AWS owns the NVIDIA driver and device plugin on these nodes; AstroPulse renders only the NodePool. Nodes are tainted nvidia.com/gpu:NoSchedule, so pods need a matching toleration.", alias="enableGpuNodePool")
     gpu_capacity_types: Optional[List[InstanceType]] = Field(default=None, description="The purchase options the GPU pool may buy: `OnDemand`, `Spot` or both. A new cluster's pool buys `OnDemand`, and an existing one keeps what it buys unless this is set.", alias="gpuCapacityTypes")
-    gpu_limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = Field(default=None, description="The maximum number of GPUs the GPU node pool may provision, counted across the pool (optional, 1-1000, default 10). Ignored unless the GPU node pool is enabled.", alias="gpuLimit")
+    gpu_limit: Optional[Annotated[int, Field(le=4294967295, strict=True, ge=1)]] = Field(default=None, description="The maximum number of GPUs the GPU node pool may provision, counted across the pool (optional, at least 1, default 10). Ignored unless the GPU node pool is enabled.", alias="gpuLimit")
     __properties: ClassVar[List[str]] = ["enableGpuNodePool", "gpuCapacityTypes", "gpuLimit"]
 
     model_config = ConfigDict(

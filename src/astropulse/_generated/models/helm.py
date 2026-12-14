@@ -23,8 +23,8 @@ class Helm(BaseModel):
     """
     Helm
     """ # noqa: E501
-    repo: Optional[HelmRepo] = Field(default=None, description="Contains repository details for the Helm chart")
-    values: Optional[Values] = Field(default=None, description="Defines the values for the Helm chart")
+    repo: Optional[HelmRepo] = Field(default=None, description="repo is the chart repository and the chart to deploy from it.")
+    values: Optional[Values] = Field(default=None, description="values are the chart values. Omitted deploys the chart's own defaults.")
     __properties: ClassVar[List[str]] = ["repo", "values"]
 
     model_config = ConfigDict(

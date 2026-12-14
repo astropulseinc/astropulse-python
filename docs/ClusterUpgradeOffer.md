@@ -6,6 +6,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **available** | **bool** | True when the cluster can be upgraded to nextVersion. | [optional] 
+**extended_support_ends_at** | **date** | The date the provider ends extended support of the cluster&#39;s version. Omitted when the provider publishes none. | [optional] 
+**forced_upgrade_at** | **date** | The date the cloud provider starts upgrading the cluster itself if it still runs its version. Omitted when the provider does not upgrade clusters itself or publishes no date. | [optional] 
+**forced_upgrade_version** | **str** | The Kubernetes minor version the cloud provider&#39;s own upgrade moves the cluster to, such as \&quot;1.37\&quot;. Present with forcedUpgradeAt. | [optional] 
 **in_extended_support** | **bool** | True when the cluster&#39;s version is past standard support and in the provider&#39;s extended support. | [optional] 
 **label** | **str** | A few words for a list cell, such as \&quot;1.37 available\&quot;. | [optional] 
 **latest_version** | **str** | The newest Kubernetes version AstroPulse supports for this cluster. | [optional] 

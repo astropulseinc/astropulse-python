@@ -32,6 +32,7 @@ class ApplicationCostSummary(BaseModel):
     costs: Optional[List[CostTotal]] = None
     coverage_percent: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="coveragePercent")
     dimensions: Optional[CostDimensions] = None
+    empty_message: Optional[StrictStr] = Field(default=None, description="Says why the window has no cost and what to do next. Set only when reporting is false.", alias="emptyMessage")
     expected_windows: Optional[StrictInt] = Field(default=None, alias="expectedWindows")
     gap_windows: Optional[StrictInt] = Field(default=None, alias="gapWindows")
     measured_windows: Optional[StrictInt] = Field(default=None, alias="measuredWindows")
@@ -43,7 +44,7 @@ class ApplicationCostSummary(BaseModel):
     reporting: Optional[StrictBool] = None
     unpriced_windows: Optional[StrictInt] = Field(default=None, description="The number of measured hours with no price: their usage is in the dimensions and not in the costs.", alias="unpricedWindows")
     window: Optional[CostWindow] = None
-    __properties: ClassVar[List[str]] = ["applicationName", "clusterId", "clusterName", "complete", "costs", "coveragePercent", "dimensions", "expectedWindows", "gapWindows", "measuredWindows", "missingWindows", "pricedFrom", "pricedWindows", "pricingNotes", "reportedWindows", "reporting", "unpricedWindows", "window"]
+    __properties: ClassVar[List[str]] = ["applicationName", "clusterId", "clusterName", "complete", "costs", "coveragePercent", "dimensions", "emptyMessage", "expectedWindows", "gapWindows", "measuredWindows", "missingWindows", "pricedFrom", "pricedWindows", "pricingNotes", "reportedWindows", "reporting", "unpricedWindows", "window"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -123,6 +124,7 @@ class ApplicationCostSummary(BaseModel):
             "costs": [CostTotal.from_dict(_item) for _item in obj["costs"]] if obj.get("costs") is not None else None,
             "coveragePercent": obj.get("coveragePercent"),
             "dimensions": CostDimensions.from_dict(obj["dimensions"]) if obj.get("dimensions") is not None else None,
+            "emptyMessage": obj.get("emptyMessage"),
             "expectedWindows": obj.get("expectedWindows"),
             "gapWindows": obj.get("gapWindows"),
             "measuredWindows": obj.get("measuredWindows"),

@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**event_count** | **int** | The number of events for this user | [optional] 
-**name** | **str** | The display name of the user | [optional] 
-**user_id** | **str** | The unique identifier of the user | [optional] 
+**event_count** | **int** | eventCount is the number of events the actor performed in the period. | [optional] 
+**name** | **str** | name is the actor&#39;s display name; the actor&#39;s ID when no name was recorded. | [optional] 
+**user_id** | **str** | userId identifies the actor: a person&#39;s ID, or &#x60;service_account:&#x60; and the service account&#39;s ID. | [optional] 
 
 ## Example
 

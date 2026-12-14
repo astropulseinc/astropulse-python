@@ -21,7 +21,7 @@ class AddonUnavailableValue(BaseModel):
     """
     AddonUnavailableValue
     """ # noqa: E501
-    reason: Optional[StrictStr] = Field(default=None, description="Why the cluster does not offer it, and what would.")
+    reason: Optional[StrictStr] = Field(default=None, description="Why it is not accepted, and what would be.")
     value: Optional[StrictStr] = Field(default=None, description="The value, as written in the configuration.")
     __properties: ClassVar[List[str]] = ["reason", "value"]
 

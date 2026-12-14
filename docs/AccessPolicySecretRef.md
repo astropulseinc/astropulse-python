@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **str** |  | [optional] 
+**name** | **str** | name is the Secret&#39;s name, a DNS label. | [optional] 
 
 ## Example
 

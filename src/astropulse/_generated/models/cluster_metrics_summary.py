@@ -23,16 +23,16 @@ class ClusterMetricsSummary(BaseModel):
     """
     ClusterMetricsSummary
     """ # noqa: E501
-    application_count: Optional[StrictInt] = Field(default=None, description="Every platform-managed application deployed to the cluster, regardless of whether it reported in this window.", alias="applicationCount")
-    cluster_id: Optional[StrictStr] = Field(default=None, description="Identifies the cluster.", alias="clusterId")
-    cluster_name: Optional[StrictStr] = Field(default=None, description="Its name.", alias="clusterName")
-    complete: Optional[StrictBool] = Field(default=None, description="False if any one reporting application had a sample with partial coverage — the collector could not reach every workload instance it expected. True when there were zero incomplete samples, including when there were zero samples at all.")
-    empty_message: Optional[StrictStr] = Field(default=None, description="Says why no application reported usage in the window and what to do next. Set only when none did.", alias="emptyMessage")
-    last_received_at: Optional[StrictStr] = Field(default=None, description="The most recent sample window-end across every reporting application, absent when nothing reported.", alias="lastReceivedAt")
-    reporting_application_count: Optional[StrictInt] = Field(default=None, description="The subset of ApplicationCount that had at least one stored sample in the window. The gap between the two counts is exactly how many applications reported nothing — never inferred from a zero reading.", alias="reportingApplicationCount")
-    sample_count: Optional[StrictInt] = Field(default=None, description="The total stored samples every reporting application contributed in the window.", alias="sampleCount")
-    totals: Optional[MetricsDimensions] = Field(default=None, description="What every reporting application added up to.")
-    window: Optional[CostWindow] = Field(default=None, description="The time range this summary covers.")
+    application_count: Optional[StrictInt] = Field(default=None, description="applicationCount is every platform-managed application deployed to the cluster, regardless of whether it reported in this window.", alias="applicationCount")
+    cluster_id: Optional[StrictStr] = Field(default=None, description="clusterId identifies the cluster.", alias="clusterId")
+    cluster_name: Optional[StrictStr] = Field(default=None, description="clusterName is its name.", alias="clusterName")
+    complete: Optional[StrictBool] = Field(default=None, description="complete is false when any sample in the window missed some of the application's instances; true when none did, including when there were no samples.")
+    empty_message: Optional[StrictStr] = Field(default=None, description="emptyMessage says why no application reported usage in the window and what to do next. Set only when none did.", alias="emptyMessage")
+    last_received_at: Optional[StrictStr] = Field(default=None, description="lastReceivedAt is the most recent sample window-end across every reporting application, absent when nothing reported.", alias="lastReceivedAt")
+    reporting_application_count: Optional[StrictInt] = Field(default=None, description="reportingApplicationCount is how many of those applications had at least one sample in the window.", alias="reportingApplicationCount")
+    sample_count: Optional[StrictInt] = Field(default=None, description="sampleCount is the total stored samples every reporting application contributed in the window.", alias="sampleCount")
+    totals: Optional[MetricsDimensions] = Field(default=None, description="totals is what every reporting application added up to.")
+    window: Optional[CostWindow] = Field(default=None, description="window is the time range this summary covers.")
     __properties: ClassVar[List[str]] = ["applicationCount", "clusterId", "clusterName", "complete", "emptyMessage", "lastReceivedAt", "reportingApplicationCount", "sampleCount", "totals", "window"]
 
     model_config = ConfigDict(

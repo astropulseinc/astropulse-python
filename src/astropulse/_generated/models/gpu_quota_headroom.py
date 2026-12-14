@@ -28,13 +28,14 @@ class GPUQuotaHeadroom(BaseModel):
     capacity_type: Optional[InstanceType] = Field(default=None, description="The purchase option: OnDemand or Spot.", alias="capacityType")
     code: Optional[StrictStr] = Field(default=None, description="The quota's code, for example L-3819A6DF.")
     in_use: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="How much of the quota is already in use; absent when unverified.", alias="inUse")
+    label: Optional[StrictStr] = Field(default=None, description="The purchase option's quota in a few words, such as \"Spot: 8 of 32 vCPUs free\" or \"On-Demand: quota not read (Access denied)\".")
     limit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The quota's current value; absent when unverified.")
     name: Optional[StrictStr] = Field(default=None, description="The quota's name, for example All G and VT Spot Instance Requests.")
     needed: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="How much of the quota one node needs; absent when unverified.")
     state: Optional[GPUQuotaState] = Field(default=None, description="Whether the quota has room for the node.")
     unit: Optional[StrictStr] = Field(default=None, description="What the quota counts: vCPU or GPU.")
     unverified_reason: Optional[GPUQuotaUnverifiedReason] = Field(default=None, description="Why the quota was not read, when state is Unverified.", alias="unverifiedReason")
-    __properties: ClassVar[List[str]] = ["available", "capacityType", "code", "inUse", "limit", "name", "needed", "state", "unit", "unverifiedReason"]
+    __properties: ClassVar[List[str]] = ["available", "capacityType", "code", "inUse", "label", "limit", "name", "needed", "state", "unit", "unverifiedReason"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -91,6 +92,7 @@ class GPUQuotaHeadroom(BaseModel):
             "capacityType": obj.get("capacityType"),
             "code": obj.get("code"),
             "inUse": obj.get("inUse"),
+            "label": obj.get("label"),
             "limit": obj.get("limit"),
             "name": obj.get("name"),
             "needed": obj.get("needed"),

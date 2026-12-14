@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**reason** | **str** | Recorded with the cancellation. | [optional] 
+**reason** | **str** | reason is recorded with the cancellation. | [optional] 
 
 ## Example
 

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **enable_gpu_node_pool** | **bool** | Lets EKS Auto Mode provision GPU instances (optional, default false). AWS owns the NVIDIA driver and device plugin on these nodes; AstroPulse renders only the NodePool. Nodes are tainted nvidia.com/gpu:NoSchedule, so pods need a matching toleration. | [optional] 
 **gpu_capacity_types** | [**List[InstanceType]**](InstanceType.md) | The purchase options the GPU pool may buy: &#x60;OnDemand&#x60;, &#x60;Spot&#x60; or both. A new cluster&#39;s pool buys &#x60;OnDemand&#x60;, and an existing one keeps what it buys unless this is set. | [optional] 
-**gpu_limit** | **int** | The maximum number of GPUs the GPU node pool may provision, counted across the pool (optional, 1-1000, default 10). Ignored unless the GPU node pool is enabled. | [optional] 
+**gpu_limit** | **int** | The maximum number of GPUs the GPU node pool may provision, counted across the pool (optional, at least 1, default 10). Ignored unless the GPU node pool is enabled. | [optional] 
 
 ## Example
 

@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**display_name** | **str** |  | [optional] 
-**name** | **str** |  | [optional] 
-**type** | [**ScanFindingOwnerType**](ScanFindingOwnerType.md) |  | [optional] 
+**display_name** | **str** | displayName is the name to show for the owner. | [optional] 
+**name** | **str** | name is the application&#39;s name, or the add-on&#39;s type such as &#x60;vulnerability-scanning&#x60;. | [optional] 
+**type** | [**ScanFindingOwnerType**](ScanFindingOwnerType.md) | type says whether the owner is an application or an add-on. | [optional] 
 
 ## Example
 

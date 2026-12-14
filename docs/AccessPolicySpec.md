@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**allowed_origins** | **List[str]** | Websites whose pages may call endpoints that use this policy from a browser, each as an origin such as https://app.example.com. Empty means no browser access from other sites. | [optional] 
-**api_keys** | [**AccessPolicyAPIKeys**](AccessPolicyAPIKeys.md) |  | [optional] 
-**jwt** | [**AccessPolicyJWT**](AccessPolicyJWT.md) |  | [optional] 
+**allowed_origins** | **List[str]** | allowedOrigins lists the websites whose pages may call endpoints that use this policy from a browser, each as an origin such as https://app.example.com. Empty means no browser access from other sites. | [optional] 
+**api_keys** | [**AccessPolicyAPIKeys**](AccessPolicyAPIKeys.md) | apiKeys accepts callers that present an API key. Set this or jwt. | [optional] 
+**jwt** | [**AccessPolicyJWT**](AccessPolicyJWT.md) | jwt accepts tokens from your identity provider. Set this or apiKeys. | [optional] 
 
 ## Example
 

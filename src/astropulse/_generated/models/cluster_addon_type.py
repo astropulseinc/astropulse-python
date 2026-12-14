@@ -32,6 +32,7 @@ class ClusterAddonType(str, Enum):
     Gateway = 'gateway'
     WorkloadQueueing = 'workload-queueing'
     AcceleratorMetrics = 'accelerator-metrics'
+    ModelTraining = 'model-training'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:
@@ -98,6 +99,7 @@ _LABELS: dict[str, str] = dict(zip(
         "Gateway",
         "Workload Queueing",
         "Accelerator Metrics",
+        "Model Training",
     ],
 ))
 _DESCRIPTIONS: dict[str, str] = dict(zip(
@@ -115,6 +117,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "Exposes model endpoints securely",
         "Queues jobs fairly within quotas",
         "Tracks GPU usage per app",
+        "Trains AI models on your cluster",
     ],
 ))
 

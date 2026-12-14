@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**port** | **int** | The container port the application listens on (optional, default 8080). Must be 1024 or above, so the port binds on any node regardless of that node&#39;s unprivileged-port threshold. | [optional] 
-**registry** | **str** | The image registry | [optional] 
-**repository** | **str** | name is the name of the image | [optional] 
-**tag** | **str** | The image tag | [optional] 
+**port** | **int** | port is the container port the application listens on, from 1024 to 65535. Omitted is 8080. | [optional] [default to 8080]
+**registry** | **str** | registry is the registry host the image is pulled from, such as &#x60;ghcr.io&#x60;. Omitted pulls from Docker Hub. | [optional] 
+**repository** | **str** | repository is the image&#39;s name within its registry, such as &#x60;astropulse/latency&#x60;. | [optional] 
+**tag** | **str** | tag is the image tag to deploy, such as &#x60;v1.0.0&#x60;. | [optional] 
 
 ## Example
 

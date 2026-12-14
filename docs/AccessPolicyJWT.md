@@ -5,11 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**audiences** | **List[str]** | The aud values accepted; a token must carry at least one. | [optional] 
-**identity** | [**AccessPolicyIdentity**](AccessPolicyIdentity.md) |  | [optional] 
-**issuer** | **str** | The provider&#39;s issuer URL, exactly as its tokens carry it in iss. | [optional] 
-**jwks_uri** | **str** | The provider&#39;s key set URL. Leave it empty to use the one the issuer&#39;s discovery document names. | [optional] 
-**require** | [**List[AccessPolicyClaim]**](AccessPolicyClaim.md) | Lists claims a token must carry, each with the values accepted. | [optional] 
+**audiences** | **List[str]** | audiences is the aud values accepted; a token must carry at least one. | [optional] 
+**identity** | [**AccessPolicyIdentity**](AccessPolicyIdentity.md) | identity forwards a token claim to the application; a policy that sets it is refused. | [optional] 
+**issuer** | **str** | issuer is the provider&#39;s issuer URL, exactly as its tokens carry it in iss. | [optional] 
+**jwks_uri** | **str** | jwksUri is the provider&#39;s key set URL. Leave it empty to use the one the issuer&#39;s discovery document names. | [optional] 
+**require** | [**List[AccessPolicyClaim]**](AccessPolicyClaim.md) | require lists claims a token must carry, each with the values accepted. | [optional] 
 
 ## Example
 

@@ -22,9 +22,9 @@ class Values(BaseModel):
     """
     Values
     """ # noqa: E501
-    files: Optional[List[StrictStr]] = Field(default=None, description="The files containing the values, used when type is `Files`; for a `Repository` source they are relative to the repository path.")
-    object: Optional[Dict[str, Any]] = Field(default=None, description="The values as key-value pairs, used when type is `Object`.")
-    type: Optional[HelmValueType] = Field(default=None, description="Where the values are written.")
+    files: Optional[List[StrictStr]] = Field(default=None, description="files are the values files, used when `type` is `Files`; for a `Repository` source they are relative to `path`.")
+    object: Optional[Dict[str, Any]] = Field(default=None, description="object is the values written inline, used when `type` is `Object`. They are kept in the version history as written, so pass a secret by reference to a Kubernetes Secret the chart reads.")
+    type: Optional[HelmValueType] = Field(default=None, description="type is where the values are written: `Files` or `Object`.")
     __properties: ClassVar[List[str]] = ["files", "object", "type"]
 
     model_config = ConfigDict(

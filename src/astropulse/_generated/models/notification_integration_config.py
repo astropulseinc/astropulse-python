@@ -22,15 +22,15 @@ class NotificationIntegrationConfig(BaseModel):
     """
     NotificationIntegrationConfig
     """ # noqa: E501
-    addresses: Optional[List[StrictStr]] = Field(default=None, description="Lists the email recipients of an email integration")
-    bot_token_ref: Optional[StrictStr] = Field(default=None, description="Names the bot token of a Slack app installation", alias="botTokenRef")
-    channel: Optional[StrictStr] = Field(default=None, description="The Slack channel notifications are posted to")
-    enabled: Optional[StrictBool] = Field(default=None, description="Reports whether the delivery channel is enabled")
-    installed_by: Optional[List[StrictStr]] = Field(default=None, description="Lists the users who installed the Slack app", alias="installedBy")
-    type: Optional[SlackConfigType] = Field(default=None, description="How a Slack integration is connected.")
-    webhook_configured: Optional[StrictBool] = Field(default=None, description="Reports whether a Slack webhook URL is saved for this channel. The saved URL is never returned in full.", alias="webhookConfigured")
-    webhook_url: Optional[StrictStr] = Field(default=None, description="The saved Slack webhook URL with its secret part replaced by asterisks. To keep the saved URL, leave this field out or send it back unchanged; to change it, send a complete new URL.", alias="webhookUrl")
-    workspace_id: Optional[StrictStr] = Field(default=None, description="The Slack workspace of an app installation", alias="workspaceId")
+    addresses: Optional[List[StrictStr]] = Field(default=None, description="addresses lists the email recipients of an email integration.")
+    bot_token_ref: Optional[StrictStr] = Field(default=None, description="botTokenRef names the bot token of a Slack app installation.", alias="botTokenRef")
+    channel: Optional[StrictStr] = Field(default=None, description="channel is the Slack channel notifications are posted to.")
+    enabled: Optional[StrictBool] = Field(default=None, description="enabled reports whether the delivery channel is enabled.")
+    installed_by: Optional[List[StrictStr]] = Field(default=None, description="installedBy lists the users who installed the Slack app.", alias="installedBy")
+    type: Optional[SlackConfigType] = Field(default=None, description="type is how a Slack integration is connected.")
+    webhook_configured: Optional[StrictBool] = Field(default=None, description="webhookConfigured reports whether a Slack webhook URL is saved for this channel. The saved URL is never returned in full.", alias="webhookConfigured")
+    webhook_url: Optional[StrictStr] = Field(default=None, description="webhookUrl is the saved Slack webhook URL with its secret part replaced by asterisks. To keep the saved URL, leave this field out or send it back unchanged; to change it, send a complete new URL.", alias="webhookUrl")
+    workspace_id: Optional[StrictStr] = Field(default=None, description="workspaceId is the Slack workspace of an app installation.", alias="workspaceId")
     __properties: ClassVar[List[str]] = ["addresses", "botTokenRef", "channel", "enabled", "installedBy", "type", "webhookConfigured", "webhookUrl", "workspaceId"]
 
     model_config = ConfigDict(

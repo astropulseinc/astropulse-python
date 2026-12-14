@@ -5,16 +5,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**allocations** | [**List[ApplicationMetricsAllocationItem]**](ApplicationMetricsAllocationItem.md) | Page-limited by the request&#39;s limit/offset. Unlike ClusterCostAllocation&#39;s opaque, window-pinning NextPageToken, paging here is plain offset+limit: a metrics read is a live re-query of a small ephemeral store, not an accounting read over an immutable billing window, so there is nothing to pin and reissuing the read for the next page is always current. | [optional] 
-**cluster_id** | **str** | Identifies the cluster. | [optional] 
-**cluster_name** | **str** | Its name. | [optional] 
-**empty_message** | **str** | Says why no application is listed and what to do next. Set only when none reported usage in the window, or none matched the search. | [optional] 
-**has_more** | **bool** | Reports whether another page follows. | [optional] 
-**returned_items** | **int** | How many of them this page carries. | [optional] 
-**sort_by** | [**ClusterMetricsSortField**](ClusterMetricsSortField.md) | The dimension the page is ordered on. | [optional] 
-**sort_order** | [**SortOrder**](SortOrder.md) | The direction the page is ordered in. | [optional] 
-**total_items** | **int** | How many applications reported in the window. | [optional] 
-**window** | [**CostWindow**](CostWindow.md) | The time range these readings cover. | [optional] 
+**allocations** | [**List[ApplicationMetricsAllocationItem]**](ApplicationMetricsAllocationItem.md) | allocations is the applications on this page, paged by the request&#39;s limit and offset. | [optional] 
+**cluster_id** | **str** | clusterId identifies the cluster. | [optional] 
+**cluster_name** | **str** | clusterName is its name. | [optional] 
+**empty_message** | **str** | emptyMessage says why no application is listed and what to do next. Set only when none reported usage in the window, or none matched the search. | [optional] 
+**has_more** | **bool** | hasMore reports whether another page follows. | [optional] 
+**returned_items** | **int** | returnedItems is how many of them this page carries. | [optional] 
+**sort_by** | [**ClusterMetricsSortField**](ClusterMetricsSortField.md) | sortBy is the dimension the page is ordered on. | [optional] 
+**sort_order** | [**SortOrder**](SortOrder.md) | sortOrder is the direction the page is ordered in. | [optional] 
+**total_items** | **int** | totalItems is how many applications reported in the window. | [optional] 
+**window** | [**CostWindow**](CostWindow.md) | window is the time range these readings cover. | [optional] 
 
 ## Example
 

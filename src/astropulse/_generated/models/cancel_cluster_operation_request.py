@@ -21,7 +21,7 @@ class CancelClusterOperationRequest(BaseModel):
     """
     CancelClusterOperationRequest
     """ # noqa: E501
-    reason: Optional[StrictStr] = Field(default=None, description="Recorded with the cancellation.")
+    reason: Optional[StrictStr] = Field(default=None, description="reason is recorded with the cancellation.")
     __properties: ClassVar[List[str]] = ["reason"]
 
     model_config = ConfigDict(

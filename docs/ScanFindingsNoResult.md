@@ -5,11 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**label** | **str** | A few words for a table cell or a badge. | [optional] 
-**message** | **str** | One or two sentences saying why there is no result and what to change. | [optional] 
-**notice** | [**Notice**](Notice.md) | Set when a result is overdue (&#x60;ScanOverdue&#x60;), with the step that gets it scanned. | [optional] 
-**owner** | [**ScanFindingOwner**](ScanFindingOwner.md) | The application or add-on. | [optional] 
-**reason** | [**ScanFindingsNoResultReason**](ScanFindingsNoResultReason.md) | Why there is no result. | [optional] 
+**label** | **str** | label is a short name for the reason. | [optional] 
+**message** | **str** | message is one or two sentences on why there is no result and what to change. | [optional] 
+**notice** | [**Notice**](Notice.md) | notice is the step that gets the result, with code &#x60;ScanOverdue&#x60;; present only when the result is overdue. | [optional] 
+**owner** | [**ScanFindingOwner**](ScanFindingOwner.md) | owner is the application or add-on with no result. | [optional] 
+**reason** | [**ScanFindingsNoResultReason**](ScanFindingsNoResultReason.md) | reason is why there is no result. | [optional] 
 
 ## Example
 

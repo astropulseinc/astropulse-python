@@ -23,9 +23,9 @@ class AgentCertificateStatus(BaseModel):
     """
     AgentCertificateStatus
     """ # noqa: E501
-    expires_at: Optional[StrictStr] = Field(default=None, description="The RFC 3339 time the certificate expires.", alias="expiresAt")
-    notice: Optional[Notice] = Field(default=None, description="What this means and what to do, when the certificate is expiring or expired.")
-    state: Optional[AgentCertificateState] = Field(default=None, description="Whether the certificate is still good, about to expire or expired.")
+    expires_at: Optional[StrictStr] = Field(default=None, description="expiresAt is the RFC 3339 time the certificate expires.", alias="expiresAt")
+    notice: Optional[Notice] = Field(default=None, description="notice is what this means and what to do, when the certificate is expiring or expired.")
+    state: Optional[AgentCertificateState] = Field(default=None, description="state says whether the certificate is still good, about to expire or expired.")
     __properties: ClassVar[List[str]] = ["expiresAt", "notice", "state"]
 
     model_config = ConfigDict(

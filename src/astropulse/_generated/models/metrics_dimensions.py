@@ -21,10 +21,10 @@ class MetricsDimensions(BaseModel):
     """
     MetricsDimensions
     """ # noqa: E501
-    average_cpu_cores_used: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The CPU used across the reading.", alias="averageCpuCoresUsed")
-    memory_working_set_bytes: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The memory held across it.", alias="memoryWorkingSetBytes")
-    network_receive_bytes_per_second: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The network receive and transmit rates are absent (not zero) unless every sample contributing to this reading carried a network measurement — never present when any contributor's source was metrics-api, and never present at cluster scope unless every reporting application observed network. A zero here would read as \"no traffic,\" which looks exactly like an outage.", alias="networkReceiveBytesPerSecond")
-    network_transmit_bytes_per_second: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="networkTransmitBytesPerSecond")
+    average_cpu_cores_used: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="averageCpuCoresUsed is the CPU used across the reading.", alias="averageCpuCoresUsed")
+    memory_working_set_bytes: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="memoryWorkingSetBytes is the memory held across it.", alias="memoryWorkingSetBytes")
+    network_receive_bytes_per_second: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="networkReceiveBytesPerSecond is the bytes received per second; absent, not zero, unless every sample in the reading measured network.", alias="networkReceiveBytesPerSecond")
+    network_transmit_bytes_per_second: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="networkTransmitBytesPerSecond is the bytes sent per second; absent, not zero, unless every sample in the reading measured network.", alias="networkTransmitBytesPerSecond")
     __properties: ClassVar[List[str]] = ["averageCpuCoresUsed", "memoryWorkingSetBytes", "networkReceiveBytesPerSecond", "networkTransmitBytesPerSecond"]
 
     model_config = ConfigDict(

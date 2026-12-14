@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**api_version** | **str** | The API version. Must be \&quot;platform.astropulse.io/v1\&quot; when provided. | [optional] 
-**kind** | **str** | The resource kind. Must be \&quot;ApplicationProfile\&quot; when provided. | [optional] 
-**metadata** | [**ObjectMeta**](ObjectMeta.md) | The optional manifest metadata block. When metadata.name is set and spec.profileName is omitted, metadata.name is used as the profile name. | [optional] 
-**spec** | [**ApplicationProfileRequest**](ApplicationProfileRequest.md) | Contains the application profile parameters. | [optional] 
+**api_version** | **str** | apiVersion is the API version. Must be \&quot;platform.astropulse.io/v1\&quot; when provided. | [optional] 
+**kind** | **str** | kind is the resource kind. Must be \&quot;ApplicationProfile\&quot; when provided. | [optional] 
+**metadata** | [**ObjectMeta**](ObjectMeta.md) | metadata is the optional manifest metadata block. When metadata.name is set and spec.profileName is omitted, metadata.name is used as the profile name. | [optional] 
+**spec** | [**ApplicationProfileRequest**](ApplicationProfileRequest.md) | spec contains the application profile parameters. | [optional] 
 
 ## Example
 

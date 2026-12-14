@@ -8,15 +8,22 @@ Method | HTTP request | Description
 [**claim_github_installation**](IntegrationsApi.md#claim_github_installation) | **POST** /api/v1/integrations/github/installations/claim | Claim a GitHub installation
 [**complete_github_installation**](IntegrationsApi.md#complete_github_installation) | **GET** /api/v1/integrations/github/callback | Process GitHub App installation callback
 [**connect_huggingface**](IntegrationsApi.md#connect_huggingface) | **PUT** /api/v1/integrations/huggingface | Connect Hugging Face
+[**connect_m_lflow**](IntegrationsApi.md#connect_m_lflow) | **PUT** /api/v1/integrations/mlflow | Connect MLflow
+[**connect_wand_b**](IntegrationsApi.md#connect_wand_b) | **PUT** /api/v1/integrations/wandb | Connect Weights &amp; Biases
 [**create_github_installation_token**](IntegrationsApi.md#create_github_installation_token) | **POST** /api/v1/integrations/github/installations/{installation_id}/token | Generate installation token
 [**create_github_repository_token**](IntegrationsApi.md#create_github_repository_token) | **POST** /api/v1/integrations/github/repository-token | Generate repository token
 [**delete_github_installation**](IntegrationsApi.md#delete_github_installation) | **DELETE** /api/v1/integrations/github/installations/{installation_id} | Delete GitHub installation
 [**detect_github_installations**](IntegrationsApi.md#detect_github_installations) | **POST** /api/v1/integrations/github/installations/detect | Detect and sync GitHub installations
 [**disconnect_huggingface**](IntegrationsApi.md#disconnect_huggingface) | **DELETE** /api/v1/integrations/huggingface | Disconnect Hugging Face
+[**disconnect_m_lflow**](IntegrationsApi.md#disconnect_m_lflow) | **DELETE** /api/v1/integrations/mlflow | Disconnect MLflow
+[**disconnect_wand_b**](IntegrationsApi.md#disconnect_wand_b) | **DELETE** /api/v1/integrations/wandb | Disconnect Weights &amp; Biases
+[**get_github_app**](IntegrationsApi.md#get_github_app) | **GET** /api/v1/integrations/github/app | Get the GitHub App
 [**get_github_installation**](IntegrationsApi.md#get_github_installation) | **GET** /api/v1/integrations/github/installations/{installation_id} | Get a specific GitHub installation
 [**get_github_repository_file**](IntegrationsApi.md#get_github_repository_file) | **GET** /api/v1/integrations/github/repository/file | Get file content
 [**get_huggingface_integration**](IntegrationsApi.md#get_huggingface_integration) | **GET** /api/v1/integrations/huggingface | Get Hugging Face integration status
+[**get_m_lflow_integration**](IntegrationsApi.md#get_m_lflow_integration) | **GET** /api/v1/integrations/mlflow | Get MLflow integration status
 [**get_vault_lease**](IntegrationsApi.md#get_vault_lease) | **GET** /api/v1/vault/leases/{leaseId} | Get one credential
+[**get_wand_b_integration**](IntegrationsApi.md#get_wand_b_integration) | **GET** /api/v1/integrations/wandb | Get Weights &amp; Biases integration status
 [**list_github_installation_repositories**](IntegrationsApi.md#list_github_installation_repositories) | **GET** /api/v1/integrations/github/installations/{installation_id}/repositories | List repositories for a GitHub installation
 [**list_github_installations**](IntegrationsApi.md#list_github_installations) | **GET** /api/v1/integrations/github/installations | List GitHub installations
 [**list_github_repository_branches**](IntegrationsApi.md#list_github_repository_branches) | **GET** /api/v1/integrations/github/repository/branches | List repository branches
@@ -126,7 +133,7 @@ Name | Type | Description  | Notes
 
 Claim a GitHub installation
 
-Links a GitHub App installation to the organization when the given GitHub user token proves its user administers the account the app is installed on: an admin of that GitHub organization, or the personal account's own user. Organization owner only; the token is not stored.
+Links a GitHub App installation to the organization when the given GitHub user token proves its user administers the account the app is installed on: an admin of that GitHub organization, an owner of that GitHub enterprise, or the personal account's own user. Organization owner only; the token is not stored.
 
 ### Example
 
@@ -391,8 +398,198 @@ Name | Type | Description  | Notes
 **200** | Integration status |  -  |
 **400** | Invalid token, or Hugging Face rejected it |  -  |
 **401** | Missing or invalid authentication |  -  |
-**403** | Caller is not an organization admin |  -  |
+**403** | Caller uses a service account key, or is not an organization admin |  -  |
 **409** | A stored token can&#39;t be read (reason CredentialUnreadable): revoke it, then connect again |  -  |
+**429** | Rate limit exceeded |  -  |
+**500** | Internal server error |  -  |
+**503** | Credential storage is not configured |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **connect_m_lflow**
+> MLflowIntegrationResponse connect_m_lflow(m_lflow_integration_request, x_astro_organization_id=x_astro_organization_id)
+
+Connect MLflow
+
+Stores the MLflow tracking server the organization's training runs report to, and the token they authenticate with, so a run with tracking type MLflow reports there. Each connect replaces the whole integration, as the Hugging Face and W&B connects do: a token left out is not kept from before, so runs then report without one. The token is never returned.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import astropulse._generated
+from astropulse._generated.models.m_lflow_integration_request import MLflowIntegrationRequest
+from astropulse._generated.models.m_lflow_integration_response import MLflowIntegrationResponse
+from astropulse._generated.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.astropulse.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = astropulse._generated.Configuration(
+    host = "https://api.astropulse.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = astropulse._generated.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with astropulse._generated.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = astropulse._generated.IntegrationsApi(api_client)
+    m_lflow_integration_request = astropulse._generated.MLflowIntegrationRequest() # MLflowIntegrationRequest | MLflow tracking server and token
+    x_astro_organization_id = 'x_astro_organization_id_example' # str | Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own. (optional)
+
+    try:
+        # Connect MLflow
+        api_response = api_instance.connect_m_lflow(m_lflow_integration_request, x_astro_organization_id=x_astro_organization_id)
+        print("The response of IntegrationsApi->connect_m_lflow:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IntegrationsApi->connect_m_lflow: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **m_lflow_integration_request** | [**MLflowIntegrationRequest**](MLflowIntegrationRequest.md)| MLflow tracking server and token | 
+ **x_astro_organization_id** | **str**| Organization to act in with a bearer token; defaults to the user&#39;s current organization. Ignored with an API key, which carries its own. | [optional] 
+
+### Return type
+
+[**MLflowIntegrationResponse**](MLflowIntegrationResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Integration status |  -  |
+**400** | A field is missing or invalid |  -  |
+**401** | Missing or invalid authentication |  -  |
+**403** | Caller uses a service account key, or is not an organization admin |  -  |
+**409** | A stored credential can&#39;t be read (reason CredentialUnreadable): revoke it, then connect again |  -  |
+**429** | Rate limit exceeded |  -  |
+**500** | Internal server error |  -  |
+**503** | Credential storage is not configured |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **connect_wand_b**
+> WandBIntegrationResponse connect_wand_b(wand_b_integration_request, x_astro_organization_id=x_astro_organization_id)
+
+Connect Weights & Biases
+
+Stores the organization's W&B API key, and the entity runs report to when their tracking names none, so a training run with tracking type WandB reports to W&B. Replaces any key connected before; the key is never returned.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import astropulse._generated
+from astropulse._generated.models.wand_b_integration_request import WandBIntegrationRequest
+from astropulse._generated.models.wand_b_integration_response import WandBIntegrationResponse
+from astropulse._generated.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.astropulse.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = astropulse._generated.Configuration(
+    host = "https://api.astropulse.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = astropulse._generated.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with astropulse._generated.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = astropulse._generated.IntegrationsApi(api_client)
+    wand_b_integration_request = astropulse._generated.WandBIntegrationRequest() # WandBIntegrationRequest | W&B API key and default entity
+    x_astro_organization_id = 'x_astro_organization_id_example' # str | Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own. (optional)
+
+    try:
+        # Connect Weights & Biases
+        api_response = api_instance.connect_wand_b(wand_b_integration_request, x_astro_organization_id=x_astro_organization_id)
+        print("The response of IntegrationsApi->connect_wand_b:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IntegrationsApi->connect_wand_b: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **wand_b_integration_request** | [**WandBIntegrationRequest**](WandBIntegrationRequest.md)| W&amp;B API key and default entity | 
+ **x_astro_organization_id** | **str**| Organization to act in with a bearer token; defaults to the user&#39;s current organization. Ignored with an API key, which carries its own. | [optional] 
+
+### Return type
+
+[**WandBIntegrationResponse**](WandBIntegrationResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Integration status |  -  |
+**400** | A field is missing or invalid |  -  |
+**401** | Missing or invalid authentication |  -  |
+**403** | Caller uses a service account key, or is not an organization admin |  -  |
+**409** | A stored credential can&#39;t be read (reason CredentialUnreadable): revoke it, then connect again |  -  |
 **429** | Rate limit exceeded |  -  |
 **500** | Internal server error |  -  |
 **503** | Credential storage is not configured |  -  |
@@ -839,10 +1036,275 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Integration status |  -  |
 **401** | Missing or invalid authentication |  -  |
-**403** | Caller is not an organization admin |  -  |
+**403** | Caller uses a service account key, or is not an organization admin |  -  |
 **429** | Rate limit exceeded |  -  |
 **500** | Internal server error |  -  |
 **503** | Credential storage is not configured |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **disconnect_m_lflow**
+> MLflowIntegrationResponse disconnect_m_lflow(x_astro_organization_id=x_astro_organization_id)
+
+Disconnect MLflow
+
+Deletes the organization's stored MLflow integration. Within about ten minutes it is withdrawn from your clusters' training runs; a run whose tracking names MLflow then waits for it. The token stays valid at the tracking server until it is revoked there. Repeating the call has no further effect.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import astropulse._generated
+from astropulse._generated.models.m_lflow_integration_response import MLflowIntegrationResponse
+from astropulse._generated.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.astropulse.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = astropulse._generated.Configuration(
+    host = "https://api.astropulse.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = astropulse._generated.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with astropulse._generated.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = astropulse._generated.IntegrationsApi(api_client)
+    x_astro_organization_id = 'x_astro_organization_id_example' # str | Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own. (optional)
+
+    try:
+        # Disconnect MLflow
+        api_response = api_instance.disconnect_m_lflow(x_astro_organization_id=x_astro_organization_id)
+        print("The response of IntegrationsApi->disconnect_m_lflow:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IntegrationsApi->disconnect_m_lflow: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **x_astro_organization_id** | **str**| Organization to act in with a bearer token; defaults to the user&#39;s current organization. Ignored with an API key, which carries its own. | [optional] 
+
+### Return type
+
+[**MLflowIntegrationResponse**](MLflowIntegrationResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Integration status |  -  |
+**401** | Missing or invalid authentication |  -  |
+**403** | Caller uses a service account key, or is not an organization admin |  -  |
+**429** | Rate limit exceeded |  -  |
+**500** | Internal server error |  -  |
+**503** | Credential storage is not configured |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **disconnect_wand_b**
+> WandBIntegrationResponse disconnect_wand_b(x_astro_organization_id=x_astro_organization_id)
+
+Disconnect Weights & Biases
+
+Deletes the organization's stored W&B integration. Within about ten minutes the key is withdrawn from your clusters' training runs; a run whose tracking names WandB then waits for it. The key stays valid at W&B until it is revoked there. Repeating the call has no further effect.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import astropulse._generated
+from astropulse._generated.models.wand_b_integration_response import WandBIntegrationResponse
+from astropulse._generated.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.astropulse.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = astropulse._generated.Configuration(
+    host = "https://api.astropulse.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = astropulse._generated.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with astropulse._generated.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = astropulse._generated.IntegrationsApi(api_client)
+    x_astro_organization_id = 'x_astro_organization_id_example' # str | Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own. (optional)
+
+    try:
+        # Disconnect Weights & Biases
+        api_response = api_instance.disconnect_wand_b(x_astro_organization_id=x_astro_organization_id)
+        print("The response of IntegrationsApi->disconnect_wand_b:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IntegrationsApi->disconnect_wand_b: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **x_astro_organization_id** | **str**| Organization to act in with a bearer token; defaults to the user&#39;s current organization. Ignored with an API key, which carries its own. | [optional] 
+
+### Return type
+
+[**WandBIntegrationResponse**](WandBIntegrationResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Integration status |  -  |
+**401** | Missing or invalid authentication |  -  |
+**403** | Caller uses a service account key, or is not an organization admin |  -  |
+**429** | Rate limit exceeded |  -  |
+**500** | Internal server error |  -  |
+**503** | Credential storage is not configured |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_github_app**
+> GitHubAppResponse get_github_app()
+
+Get the GitHub App
+
+Returns the GitHub App that repositories are connected through: its ID, slug and page on GitHub. Any organization member may read it.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import astropulse._generated
+from astropulse._generated.models.git_hub_app_response import GitHubAppResponse
+from astropulse._generated.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.astropulse.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = astropulse._generated.Configuration(
+    host = "https://api.astropulse.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = astropulse._generated.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with astropulse._generated.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = astropulse._generated.IntegrationsApi(api_client)
+
+    try:
+        # Get the GitHub App
+        api_response = api_instance.get_github_app()
+        print("The response of IntegrationsApi->get_github_app:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IntegrationsApi->get_github_app: %s\n" % e)
+```
+
+
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**GitHubAppResponse**](GitHubAppResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The GitHub App |  -  |
+**401** | Missing or invalid credentials |  -  |
+**403** | Not a member of the organization |  -  |
+**429** | Rate limit exceeded |  -  |
+**503** | The GitHub integration is not configured correctly, or GitHub could not be reached |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1111,7 +1573,97 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Integration status |  -  |
 **401** | Missing or invalid authentication |  -  |
-**403** | Caller is not a member of the organization |  -  |
+**403** | Caller uses a service account key, or is not a member of the organization |  -  |
+**429** | Rate limit exceeded |  -  |
+**500** | Internal server error |  -  |
+**503** | Credential storage is not configured |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_m_lflow_integration**
+> MLflowIntegrationResponse get_m_lflow_integration(x_astro_organization_id=x_astro_organization_id)
+
+Get MLflow integration status
+
+Reports whether the organization has connected MLflow, when, its tracking server and the token's last four characters. The token itself is never returned. For a member who is not an organization admin, tokenFingerprint is omitted.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import astropulse._generated
+from astropulse._generated.models.m_lflow_integration_response import MLflowIntegrationResponse
+from astropulse._generated.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.astropulse.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = astropulse._generated.Configuration(
+    host = "https://api.astropulse.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = astropulse._generated.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with astropulse._generated.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = astropulse._generated.IntegrationsApi(api_client)
+    x_astro_organization_id = 'x_astro_organization_id_example' # str | Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own. (optional)
+
+    try:
+        # Get MLflow integration status
+        api_response = api_instance.get_m_lflow_integration(x_astro_organization_id=x_astro_organization_id)
+        print("The response of IntegrationsApi->get_m_lflow_integration:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IntegrationsApi->get_m_lflow_integration: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **x_astro_organization_id** | **str**| Organization to act in with a bearer token; defaults to the user&#39;s current organization. Ignored with an API key, which carries its own. | [optional] 
+
+### Return type
+
+[**MLflowIntegrationResponse**](MLflowIntegrationResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Integration status |  -  |
+**401** | Missing or invalid authentication |  -  |
+**403** | Caller uses a service account key, or is not a member of the organization |  -  |
 **429** | Rate limit exceeded |  -  |
 **500** | Internal server error |  -  |
 **503** | Credential storage is not configured |  -  |
@@ -1206,11 +1758,101 @@ Name | Type | Description  | Notes
 **200** | The credential |  -  |
 **400** | The lease ID is not valid |  -  |
 **401** | Missing or invalid authentication |  -  |
-**403** | Caller is not an organization admin |  -  |
+**403** | Caller uses a service account key, or is not an organization admin |  -  |
 **404** | The organization holds no such credential; reason LeaseNotFound |  -  |
 **429** | Rate limit exceeded; reason VaultRateLimited |  -  |
 **500** | Internal server error |  -  |
 **503** | The vault is not configured or cannot be reached; reason VaultUnavailable |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_wand_b_integration**
+> WandBIntegrationResponse get_wand_b_integration(x_astro_organization_id=x_astro_organization_id)
+
+Get Weights & Biases integration status
+
+Reports whether the organization has connected W&B, when, its default entity and the API key's last four characters. The key itself is never returned. For a member who is not an organization admin, apiKeyFingerprint is omitted.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import astropulse._generated
+from astropulse._generated.models.wand_b_integration_response import WandBIntegrationResponse
+from astropulse._generated.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.astropulse.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = astropulse._generated.Configuration(
+    host = "https://api.astropulse.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = astropulse._generated.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with astropulse._generated.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = astropulse._generated.IntegrationsApi(api_client)
+    x_astro_organization_id = 'x_astro_organization_id_example' # str | Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own. (optional)
+
+    try:
+        # Get Weights & Biases integration status
+        api_response = api_instance.get_wand_b_integration(x_astro_organization_id=x_astro_organization_id)
+        print("The response of IntegrationsApi->get_wand_b_integration:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IntegrationsApi->get_wand_b_integration: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **x_astro_organization_id** | **str**| Organization to act in with a bearer token; defaults to the user&#39;s current organization. Ignored with an API key, which carries its own. | [optional] 
+
+### Return type
+
+[**WandBIntegrationResponse**](WandBIntegrationResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Integration status |  -  |
+**401** | Missing or invalid authentication |  -  |
+**403** | Caller uses a service account key, or is not a member of the organization |  -  |
+**429** | Rate limit exceeded |  -  |
+**500** | Internal server error |  -  |
+**503** | Credential storage is not configured |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1480,7 +2122,7 @@ Name | Type | Description  | Notes
 
 List the organization's credentials
 
-Lists the credentials your organization has given AstroPulse (a Hugging Face token, a registry login, a self-hosted
+Lists the credentials your organization has given AstroPulse (a Hugging Face token, a model provider key, a self-hosted
 cluster's cloud keys, ...), one page at a time, oldest first. Each entry says what the credential is, what it powers, who
 stored it, and when it was stored, rotated and last checked. A credential's value is never returned. Filter by kind,
 cluster or scope; pass nextPageToken back as pageToken for the next page. Every member may list; for a member
@@ -1577,7 +2219,7 @@ Name | Type | Description  | Notes
 **200** | One page of credentials |  -  |
 **400** | A filter or page token is not valid |  -  |
 **401** | Missing or invalid authentication |  -  |
-**403** | Caller is not a member of the organization |  -  |
+**403** | Caller uses a service account key, or is not a member of the organization |  -  |
 **429** | Rate limit exceeded; reason VaultRateLimited |  -  |
 **500** | Internal server error |  -  |
 **503** | The vault is not configured or cannot be reached; reason VaultUnavailable |  -  |
@@ -1763,7 +2405,7 @@ Name | Type | Description  | Notes
 **200** | New key checked and stored |  -  |
 **400** | The key is refused, does not match the credential&#39;s cloud, or the credential is not a self-hosted cluster&#39;s key |  -  |
 **401** | Missing or invalid authentication |  -  |
-**403** | Caller is not an organization admin |  -  |
+**403** | Caller uses a service account key, or is not an organization admin |  -  |
 **404** | The organization holds no such credential; reason LeaseNotFound |  -  |
 **409** | AstroPulse has no account and region on record for the cluster |  -  |
 **429** | Rate limit exceeded; reason VaultRateLimited |  -  |
@@ -1862,7 +2504,7 @@ Name | Type | Description  | Notes
 **200** | Credential revoked |  -  |
 **400** | The lease ID is not valid, or the key&#39;s cluster has an operation in progress; reason ClusterOperationInProgress |  -  |
 **401** | Missing or invalid authentication |  -  |
-**403** | Caller is not an organization admin |  -  |
+**403** | Caller uses a service account key, or is not an organization admin |  -  |
 **404** | The organization holds no such credential; reason LeaseNotFound |  -  |
 **409** | The credential changed while it was being revoked; reason LeaseChanged |  -  |
 **429** | Rate limit exceeded; reason VaultRateLimited |  -  |

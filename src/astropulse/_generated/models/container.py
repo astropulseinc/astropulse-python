@@ -22,8 +22,8 @@ class Container(BaseModel):
     """
     Container
     """ # noqa: E501
-    max_size: Annotated[int, Field(strict=True, ge=1)] = Field(description="The maximum number of container replicas (required, minimum: 1, must be >= MinSize)", alias="maxSize")
-    min_size: Annotated[int, Field(strict=True, ge=1)] = Field(description="The minimum number of container replicas (required, minimum: 1)", alias="minSize")
+    max_size: Annotated[int, Field(strict=True, ge=1)] = Field(description="maxSize is the most replicas, at least minSize.", alias="maxSize")
+    min_size: Annotated[int, Field(strict=True, ge=1)] = Field(description="minSize is the fewest replicas, at least 1.", alias="minSize")
     __properties: ClassVar[List[str]] = ["maxSize", "minSize"]
 
     model_config = ConfigDict(

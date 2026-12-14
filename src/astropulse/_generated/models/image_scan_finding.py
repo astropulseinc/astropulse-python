@@ -22,10 +22,10 @@ class ImageScanFinding(BaseModel):
     """
     ImageScanFinding
     """ # noqa: E501
-    container_count: Optional[StrictInt] = Field(default=None, description="How many containers in this workload run this image. Blast radius, never a multiplier on Counts.", alias="containerCount")
-    counts: Optional[ScanFindingsSeverityCounts] = Field(default=None, description="The distinct findings in this image, deduplicated by vulnerability, package, and installed version.")
-    fixable: Optional[StrictInt] = Field(default=None, description="How many of Counts have a published fixed version — the difference between \"bump the tag\" and \"accept or replace\".")
-    image: Optional[StrictStr] = Field(default=None, description="The repository and tag or digest to update when remediating a finding.")
+    container_count: Optional[StrictInt] = Field(default=None, description="containerCount is how many containers in the workload run the image; the image's `counts` are not multiplied by it.", alias="containerCount")
+    counts: Optional[ScanFindingsSeverityCounts] = Field(default=None, description="counts are the vulnerabilities in the image by severity, each vulnerability, package and installed version counted once.")
+    fixable: Optional[StrictInt] = Field(default=None, description="fixable is how many of the vulnerabilities in `counts` have a fixed version available.")
+    image: Optional[StrictStr] = Field(default=None, description="image is the image reference, with its tag or digest.")
     __properties: ClassVar[List[str]] = ["containerCount", "counts", "fixable", "image"]
 
     model_config = ConfigDict(

@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **limits** | [**List[PlanLimitUsage]**](PlanLimitUsage.md) | One entry per resource the plan limits by number; a resource with no limit is left out. | [optional] 
 **plan** | **str** | The plan&#39;s id, such as developer. | [optional] 
 **plan_name** | **str** | The plan&#39;s name, such as Developer. | [optional] 
+**upgrades** | **List[str]** | The ids of the plans the organization can move to, in the pricing&#39;s order, such as enterprise; empty on the top plan. The plans listing gives each one&#39;s name and how to move to it. | [optional] 
 
 ## Example
 

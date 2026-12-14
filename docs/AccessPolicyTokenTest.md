@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**token** | **str** | The JWT, with or without the Bearer prefix. | 
+**token** | **str** | token is the JWT, with or without the Bearer prefix. | 
 
 ## Example
 

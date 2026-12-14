@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **changes** | [**List[DeploymentDiffItem]**](DeploymentDiffItem.md) | The fields an apply would change from the application&#39;s newest version; absent for a new application or when nothing changes. | [optional] 
+**from_run** | [**FromRunResolution**](FromRunResolution.md) | What the source&#39;s fromRun resolves to: the run, the model served and what the run saved; absent when the source names no run. | [optional] 
 **message** | **str** | Describes the outcome; it names any check that did not finish. | [optional] 
 **notices** | [**List[Notice]**](Notice.md) | Say what the deploy would do differently from what the request asked; absent when there is nothing to say. | [optional] 
 **outcome** | [**Outcome**](Outcome.md) | Proceed when the application would deploy as submitted, and Blocked when a notice stops it. | [optional] 
@@ -14,6 +15,7 @@ Name | Type | Description | Notes
 **scaling** | [**ModelScalingRule**](ModelScalingRule.md) | How a model&#39;s replicas would scale; absent for other source types. | [optional] 
 **target_namespace** | **str** | The namespace on the cluster the application would run in. | [optional] 
 **title** | **str** | The verdict as a headline to show. | [optional] 
+**training** | [**TrainingRunPlan**](TrainingRunPlan.md) | training is what a training run would get: the hardware, time and workspace the request sets, with what its recipe or the platform fills in for what it leaves out; absent for other source types. | [optional] 
 **unfinished_checks** | **List[str]** | Names the checks that did not finish, so they neither passed nor failed. | [optional] 
 **verdict** | [**DryRunVerdict**](DryRunVerdict.md) | How the dry run ended: Passed, Failed, or Unfinished when some checks did not finish and none failed. | [optional] 
 

@@ -23,14 +23,14 @@ class ApplicationProfile(BaseModel):
     """
     ApplicationProfile
     """ # noqa: E501
-    cluster_name: Optional[StrictStr] = Field(default=None, description="The name of the cluster.", alias="clusterName")
+    cluster_name: Optional[StrictStr] = Field(default=None, description="clusterName is the name of the cluster.", alias="clusterName")
     cluster_selection: Optional[ClusterSelection] = Field(default=None, alias="clusterSelection")
     constraints: Optional[Constraints] = Field(default=None, description="Specifies different constraint that the underlying infrastructe has to adhere to run the application.")
-    id: Optional[StrictStr] = Field(default=None, description="The unique identifier of the application profile.")
-    name: Optional[StrictStr] = Field(default=None, description="The name of the application profile.")
-    namespace: Optional[StrictStr] = Field(default=None, description="The Kubernetes namespace where the profile resides.")
-    org_id: Optional[StrictStr] = Field(default=None, description="The organization ID.", alias="orgId")
-    slug: Optional[StrictStr] = Field(default=None, description="The unique identifier of the application profile.")
+    id: Optional[StrictStr] = Field(default=None, description="id is the unique identifier of the application profile.")
+    name: Optional[StrictStr] = Field(default=None, description="name is the name of the application profile.")
+    namespace: Optional[StrictStr] = Field(default=None, description="namespace is the Kubernetes namespace where the profile resides.")
+    org_id: Optional[StrictStr] = Field(default=None, description="orgId is the organization ID.", alias="orgId")
+    slug: Optional[StrictStr] = Field(default=None, description="slug is the unique identifier of the application profile.")
     __properties: ClassVar[List[str]] = ["clusterName", "clusterSelection", "constraints", "id", "name", "namespace", "orgId", "slug"]
 
     model_config = ConfigDict(

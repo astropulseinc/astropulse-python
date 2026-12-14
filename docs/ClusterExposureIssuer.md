@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **message** | **str** | The Ready condition&#39;s message, or why the issuer was not observed. | [optional] 
 **name** | **str** | The ClusterIssuer&#39;s name; empty when the cluster has none. | [optional] 
 **observed** | **bool** | Reports whether the cluster&#39;s agent reported this ClusterIssuer. | [optional] 
-**ready** | **str** | The observed Ready condition: True, False or Unknown. Empty when not observed. | [optional] 
+**ready** | [**ConditionStatus**](ConditionStatus.md) | The ClusterIssuer&#39;s Ready condition as the cluster&#39;s agent observed it; absent when not observed. | [optional] 
 **refusal** | **str** | Empty when an application can be exposed with this issuer now; otherwise the reason a deploy is refused, as the deploy reports it. | [optional] 
 **source** | [**ClusterExposureOwner**](ClusterExposureOwner.md) | Platform for the cert-manager add-on&#39;s own issuer, Cluster for one named by the cluster&#39;s exposure settings, None otherwise. | [optional] 
 

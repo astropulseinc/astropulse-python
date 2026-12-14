@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**channel** | [**NotificationChannelType**](NotificationChannelType.md) | The channel notifications are delivered through. | [optional] 
-**config** | [**NotificationIntegrationConfigRequest**](NotificationIntegrationConfigRequest.md) | The channel&#39;s settings. | [optional] 
-**enabled** | **bool** | Whether notifications are delivered through this channel. | [optional] 
+**channel** | [**NotificationChannelType**](NotificationChannelType.md) | channel is the channel notifications are delivered through. | [optional] 
+**config** | [**NotificationIntegrationConfigRequest**](NotificationIntegrationConfigRequest.md) | config is the channel&#39;s settings. | [optional] 
+**enabled** | **bool** | enabled says whether notifications are delivered through this channel. | [optional] 
 
 ## Example
 

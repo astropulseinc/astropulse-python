@@ -9,6 +9,8 @@ Name | Type | Description | Notes
 **current_version** | **str** | The version installed right now, as vN. | [optional] 
 **entries** | [**List[ClusterAddonHistoryEntry]**](ClusterAddonHistoryEntry.md) | The versions this add-on has run, newest first. | [optional] 
 **notices** | [**List[Notice]**](Notice.md) | Say what this history could not confirm, such as which versions can still be rolled back to; absent when there is nothing to say. | [optional] 
+**rollback_state** | [**ApplicationRollbackState**](ApplicationRollbackState.md) | Whether a rollback holds this add-on now. | [optional] 
+**timeline** | [**List[TimelineEvent]**](TimelineEvent.md) | The add-on&#39;s applies, rollbacks and drift, newest first. | [optional] 
 
 ## Example
 

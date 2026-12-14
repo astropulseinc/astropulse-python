@@ -22,16 +22,16 @@ class UserProfile(BaseModel):
     """
     UserProfile
     """ # noqa: E501
-    created_at: Optional[StrictStr] = Field(default=None, description="The timestamp when the user account was created (RFC 3339 format)", alias="createdAt")
-    current_org_id: Optional[StrictStr] = Field(default=None, description="The user's currently active organization ID", alias="currentOrgId")
-    email: Optional[StrictStr] = Field(default=None, description="The user's email address")
-    identity_provider: Optional[StrictStr] = Field(default=None, description="The sign-in method the user registered with.", alias="identityProvider")
-    login_count: Optional[StrictInt] = Field(default=None, description="The total number of times the user has logged in", alias="loginCount")
-    name: Optional[StrictStr] = Field(default=None, description="The user's display name")
-    organization: Optional[List[Organization]] = Field(default=None, description="Contains all organizations the user belongs to")
-    preferred_organization_id: Optional[StrictStr] = Field(default=None, description="The user's default organization ID", alias="preferredOrganizationId")
-    roles: Optional[List[StrictStr]] = Field(default=None, description="The list of roles assigned to the user")
-    user_id: Optional[StrictStr] = Field(default=None, description="The unique user identifier (UUID format)", alias="userId")
+    created_at: Optional[StrictStr] = Field(default=None, description="createdAt is the timestamp when the user account was created (RFC 3339 format).", alias="createdAt")
+    current_org_id: Optional[StrictStr] = Field(default=None, description="currentOrgId is the user's currently active organization ID.", alias="currentOrgId")
+    email: Optional[StrictStr] = Field(default=None, description="email is the user's email address.")
+    identity_provider: Optional[StrictStr] = Field(default=None, description="identityProvider is the sign-in method the user registered with.", alias="identityProvider")
+    login_count: Optional[StrictInt] = Field(default=None, description="loginCount is the total number of times the user has logged in.", alias="loginCount")
+    name: Optional[StrictStr] = Field(default=None, description="name is the user's display name.")
+    organization: Optional[List[Organization]] = Field(default=None, description="organization contains all organizations the user belongs to.")
+    preferred_organization_id: Optional[StrictStr] = Field(default=None, description="preferredOrganizationId is the user's default organization ID.", alias="preferredOrganizationId")
+    roles: Optional[List[StrictStr]] = Field(default=None, description="roles is the list of roles assigned to the user.")
+    user_id: Optional[StrictStr] = Field(default=None, description="userId is the unique user identifier (UUID format).", alias="userId")
     __properties: ClassVar[List[str]] = ["createdAt", "currentOrgId", "email", "identityProvider", "loginCount", "name", "organization", "preferredOrganizationId", "roles", "userId"]
 
     model_config = ConfigDict(

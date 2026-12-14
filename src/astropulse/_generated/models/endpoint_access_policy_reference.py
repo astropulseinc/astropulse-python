@@ -11,8 +11,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from astropulse._generated.models.endpoint_access_policy_none import EndpointAccessPolicyNone
 from typing import Optional, Set
 from typing_extensions import Self
@@ -24,7 +25,7 @@ class EndpointAccessPolicyReference(BaseModel):
     """ # noqa: E501
     name: Optional[StrictStr] = Field(default=None, description="Of the organization's access policy to enforce on the endpoint.")
     var_none: Optional[EndpointAccessPolicyNone] = Field(default=None, description="Opts the endpoint out of caller authentication: anyone who reaches the hostname can call it. Compared exactly; applying it needs organization owner authority and is audited.", alias="none")
-    revision: Optional[StrictInt] = Field(default=None, description="Of the named policy this deployment is bound to. Resolved by the API at apply (omit it to take the latest) and preserved in deployment and rollback snapshots, so a policy update reaches an application on its next deploy, never silently.")
+    revision: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Of the named policy this deployment is bound to. Resolved by the API at apply (omit it to take the latest) and preserved in deployment and rollback snapshots, so a policy update reaches an application on its next deploy, never silently.")
     __properties: ClassVar[List[str]] = ["name", "none", "revision"]
 
     model_config = ConfigDict(

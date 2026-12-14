@@ -25,7 +25,8 @@ class GitHubInstallation(BaseModel):
     """ # noqa: E501
     account_id: Optional[StrictStr] = Field(default=None, description="The ID of the GitHub account the installation is on.", alias="accountId")
     account_login: Optional[StrictStr] = Field(default=None, description="The login of the GitHub account the installation is on.", alias="accountLogin")
-    account_type: Optional[GitHubAccountType] = Field(default=None, description="Whether the installation is on a personal account or an organization.", alias="accountType")
+    account_slug: Optional[StrictStr] = Field(default=None, description="The slug of the GitHub enterprise the installation is on; present only when `accountType` is `Enterprise`, which has no login.", alias="accountSlug")
+    account_type: Optional[GitHubAccountType] = Field(default=None, description="Whether the installation is on a personal account, an organization or an enterprise.", alias="accountType")
     created_at: Optional[StrictStr] = Field(default=None, description="When the installation was first linked.", alias="createdAt")
     created_by_user_id: Optional[StrictStr] = Field(default=None, description="The user who linked the installation.", alias="createdByUserId")
     id: Optional[StrictStr] = Field(default=None, description="The installation's ID on GitHub.")
@@ -35,7 +36,7 @@ class GitHubInstallation(BaseModel):
     suspended_at: Optional[StrictStr] = Field(default=None, description="When GitHub suspended the installation, if it is suspended.", alias="suspendedAt")
     updated_at: Optional[StrictStr] = Field(default=None, description="When the installation was last changed.", alias="updatedAt")
     updated_by_user_id: Optional[StrictStr] = Field(default=None, description="The user who last changed the installation.", alias="updatedByUserId")
-    __properties: ClassVar[List[str]] = ["accountId", "accountLogin", "accountType", "createdAt", "createdByUserId", "id", "linkedElsewhere", "organizationId", "status", "suspendedAt", "updatedAt", "updatedByUserId"]
+    __properties: ClassVar[List[str]] = ["accountId", "accountLogin", "accountSlug", "accountType", "createdAt", "createdByUserId", "id", "linkedElsewhere", "organizationId", "status", "suspendedAt", "updatedAt", "updatedByUserId"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -90,6 +91,7 @@ class GitHubInstallation(BaseModel):
         _obj = cls.model_validate({
             "accountId": obj.get("accountId"),
             "accountLogin": obj.get("accountLogin"),
+            "accountSlug": obj.get("accountSlug"),
             "accountType": obj.get("accountType"),
             "createdAt": obj.get("createdAt"),
             "createdByUserId": obj.get("createdByUserId"),

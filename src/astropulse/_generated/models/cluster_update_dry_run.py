@@ -14,6 +14,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from astropulse._generated.models.cluster_status import ClusterStatus
+from astropulse._generated.models.deployment_diff_item import DeploymentDiffItem
 from astropulse._generated.models.dry_run_verdict import DryRunVerdict
 from astropulse._generated.models.notice import Notice
 from astropulse._generated.models.outcome import Outcome
@@ -27,6 +28,7 @@ class ClusterUpdateDryRun(BaseModel):
     """
     ClusterUpdateDryRun
     """ # noqa: E501
+    changes: Optional[List[DeploymentDiffItem]] = Field(default=None, description="Each value the update sets that differs from the cluster's own, with its value before and after.")
     cluster_id: Optional[StrictStr] = Field(default=None, description="The unique cluster identifier", alias="clusterId")
     errors: Optional[List[StrictStr]] = Field(default=None, description="Contains validation error messages that block the update.")
     message: Optional[StrictStr] = Field(default=None, description="Provides human-readable details about the result")
@@ -38,7 +40,7 @@ class ClusterUpdateDryRun(BaseModel):
     upgrade_report: Optional[UpgradeReadinessReport] = Field(default=None, description="Contains a comprehensive readiness analysis (present when generateReport is true)", alias="upgradeReport")
     validation_passed: Optional[StrictBool] = Field(default=None, description="True when every check finished and none failed.", alias="validationPassed")
     verdict: DryRunVerdict = Field(description="How the dry run ended.")
-    __properties: ClassVar[List[str]] = ["clusterId", "errors", "message", "notices", "outcome", "status", "title", "upgradePlan", "upgradeReport", "validationPassed", "verdict"]
+    __properties: ClassVar[List[str]] = ["changes", "clusterId", "errors", "message", "notices", "outcome", "status", "title", "upgradePlan", "upgradeReport", "validationPassed", "verdict"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -79,6 +81,13 @@ class ClusterUpdateDryRun(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in changes (list)
+        _items = []
+        if self.changes:
+            for _item_changes in self.changes:
+                if _item_changes:
+                    _items.append(_item_changes.to_dict())
+            _dict['changes'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in notices (list)
         _items = []
         if self.notices:
@@ -104,6 +113,7 @@ class ClusterUpdateDryRun(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "changes": [DeploymentDiffItem.from_dict(_item) for _item in obj["changes"]] if obj.get("changes") is not None else None,
             "clusterId": obj.get("clusterId"),
             "errors": obj.get("errors"),
             "message": obj.get("message"),

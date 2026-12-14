@@ -11,8 +11,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from astropulse._generated.models.model_scaling_metric import ModelScalingMetric
 from typing import Optional, Set
 from typing_extensions import Self
@@ -22,9 +23,9 @@ class ModelScaling(BaseModel):
     """
     ModelScaling
     """ # noqa: E501
-    max_replicas: Optional[StrictInt] = Field(default=None, description="The ceiling. Defaults to minReplicas, or 1. Equal to minReplicas, the model runs at that fixed count with no autoscaler.", alias="maxReplicas")
+    max_replicas: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="The ceiling. Defaults to minReplicas, or 1. Equal to minReplicas, the model runs at that fixed count with no autoscaler.", alias="maxReplicas")
     metric: Optional[ModelScalingMetric] = Field(default=None, description="The signal replicas follow, and needs maxReplicas above minReplicas. Left unset, AstroPulse chooses the one that suits the model.")
-    min_replicas: Optional[StrictInt] = Field(default=None, description="The floor, at least 1. Scaling to zero is not supported: it needs a request-driven wake-up path in front of the predictor, and without one a model at zero replicas never comes back.", alias="minReplicas")
+    min_replicas: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=1, description="The fewest replicas the model runs, at least 1; scaling to zero is not supported.", alias="minReplicas")
     __properties: ClassVar[List[str]] = ["maxReplicas", "metric", "minReplicas"]
 
     model_config = ConfigDict(
@@ -83,7 +84,7 @@ class ModelScaling(BaseModel):
         _obj = cls.model_validate({
             "maxReplicas": obj.get("maxReplicas"),
             "metric": ModelScalingMetric.from_dict(obj["metric"]) if obj.get("metric") is not None else None,
-            "minReplicas": obj.get("minReplicas")
+            "minReplicas": obj.get("minReplicas") if obj.get("minReplicas") is not None else 1
         })
         return _obj
 

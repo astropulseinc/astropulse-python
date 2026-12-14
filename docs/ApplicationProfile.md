@@ -5,14 +5,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**cluster_name** | **str** | The name of the cluster. | [optional] 
+**cluster_name** | **str** | clusterName is the name of the cluster. | [optional] 
 **cluster_selection** | [**ClusterSelection**](ClusterSelection.md) |  | [optional] 
 **constraints** | [**Constraints**](Constraints.md) | Specifies different constraint that the underlying infrastructe has to adhere to run the application. | [optional] 
-**id** | **str** | The unique identifier of the application profile. | [optional] 
-**name** | **str** | The name of the application profile. | [optional] 
-**namespace** | **str** | The Kubernetes namespace where the profile resides. | [optional] 
-**org_id** | **str** | The organization ID. | [optional] 
-**slug** | **str** | The unique identifier of the application profile. | [optional] 
+**id** | **str** | id is the unique identifier of the application profile. | [optional] 
+**name** | **str** | name is the name of the application profile. | [optional] 
+**namespace** | **str** | namespace is the Kubernetes namespace where the profile resides. | [optional] 
+**org_id** | **str** | orgId is the organization ID. | [optional] 
+**slug** | **str** | slug is the unique identifier of the application profile. | [optional] 
 
 ## Example
 

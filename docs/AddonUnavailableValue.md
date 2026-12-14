@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**reason** | **str** | Why the cluster does not offer it, and what would. | [optional] 
+**reason** | **str** | Why it is not accepted, and what would be. | [optional] 
 **value** | **str** | The value, as written in the configuration. | [optional] 
 
 ## Example

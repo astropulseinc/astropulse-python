@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**org_id** | **str** |  | 
+**org_id** | **str** | orgId is the organization to make active. | 
 
 ## Example
 

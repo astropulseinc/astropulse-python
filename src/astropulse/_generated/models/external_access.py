@@ -26,7 +26,7 @@ class ExternalAccess(BaseModel):
     ExternalAccess
     """ # noqa: E501
     access_policy_ref: Optional[EndpointAccessPolicyReference] = Field(default=None, alias="accessPolicyRef")
-    access_type: Optional[ExternalAccessType] = Field(default=None, description="Defines the external access type", alias="accessType")
+    access_type: Optional[ExternalAccessType] = Field(default=None, description="How the application is reached from outside the cluster.", alias="accessType")
     dns_endpoint: Optional[StrictStr] = Field(default=None, description="The resolved served hostname. For image and model applications it is derived from domain/hostname. For Helm and repository applications it is the hostname the chart serves, shown for reference. example: sub.domain.com", alias="dnsEndpoint")
     domain: Optional[StrictStr] = Field(default=None, description="(image and model applications): a verified domain to generate the app's hostname under; the app is served at <app>.<domain>. Mutually exclusive with hostname. example: example.com")
     exposure: Optional[EndpointExposure] = Field(default=None, description="Who can reach the endpoint: Public (from the internet) or Private (only from inside the cluster's network). Omitted takes the default of the path that serves it: the Ingress or Gateway add-on's Exposure setting, or Public for a LoadBalancer.")

@@ -22,12 +22,12 @@ class AgentCapabilityStatus(BaseModel):
     """
     AgentCapabilityStatus
     """ # noqa: E501
-    display_name: Optional[StrictStr] = Field(default=None, description="The capability's name as people read it (e.g. \"cost reporting\").", alias="displayName")
-    idle: Optional[StrictBool] = Field(default=None, description="True when the capability is ready and has nothing on the cluster to check yet; the message says what is missing.")
-    message: Optional[StrictStr] = Field(default=None, description="One complete sentence saying what the state means for this capability on this cluster.")
-    name: Optional[StrictStr] = Field(default=None, description="The capability's identifier (e.g. \"health-v1\").")
-    state: Optional[AgentCapabilityState] = Field(default=None, description="The capability's state. A capability that is running and has no data to report yet is reported as Starting, with `waiting` set.")
-    waiting: Optional[StrictBool] = Field(default=None, description="True when the capability is running and is waiting for its first data. Nothing is wrong with it; the message says what it waits for.")
+    display_name: Optional[StrictStr] = Field(default=None, description="displayName is the capability's name as people read it (e.g. \"cost reporting\").", alias="displayName")
+    idle: Optional[StrictBool] = Field(default=None, description="idle is true when the capability is ready and has nothing on the cluster to check yet; the message says what is missing.")
+    message: Optional[StrictStr] = Field(default=None, description="message is one complete sentence saying what the state means for this capability on this cluster.")
+    name: Optional[StrictStr] = Field(default=None, description="name is the capability's identifier (e.g. \"health-v1\").")
+    state: Optional[AgentCapabilityState] = Field(default=None, description="state is the capability's state. A capability that is running and has no data to report yet is reported as Starting, with `waiting` set.")
+    waiting: Optional[StrictBool] = Field(default=None, description="waiting is true when the capability is running and is waiting for its first data. Nothing is wrong with it; the message says what it waits for.")
     __properties: ClassVar[List[str]] = ["displayName", "idle", "message", "name", "state", "waiting"]
 
     model_config = ConfigDict(

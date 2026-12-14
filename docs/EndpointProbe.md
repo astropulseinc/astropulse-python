@@ -5,12 +5,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**message** | **str** |  | [optional] 
-**method** | **str** |  | [optional] 
-**path** | **str** |  | [optional] 
-**reach** | [**EndpointProbeReach**](EndpointProbeReach.md) | What the endpoint&#39;s hostname did when tried from inside the cluster. | [optional] 
-**result** | [**EndpointProbeResult**](EndpointProbeResult.md) | What the probe found. | [optional] 
-**vantage** | [**EndpointProbeVantage**](EndpointProbeVantage.md) | Where the probe was sent from. | [optional] 
+**message** | **str** | message explains the result in plain words. | [optional] 
+**method** | **str** | method is the HTTP method the probe used. | [optional] 
+**path** | **str** | path is the path the probe requested. | [optional] 
+**reach** | [**EndpointProbeReach**](EndpointProbeReach.md) | reach is what the endpoint&#39;s hostname did when tried from inside the cluster. | [optional] 
+**result** | [**EndpointProbeResult**](EndpointProbeResult.md) | result is what the probe found. | [optional] 
+**vantage** | [**EndpointProbeVantage**](EndpointProbeVantage.md) | vantage is where the probe was sent from. | [optional] 
 
 ## Example
 

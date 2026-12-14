@@ -21,8 +21,8 @@ class CreateDomainBindingRequest(BaseModel):
     """
     CreateDomainBindingRequest
     """ # noqa: E501
-    app_name: StrictStr = Field(alias="appName")
-    hostname: Optional[StrictStr] = None
+    app_name: StrictStr = Field(description="appName is the application to serve.", alias="appName")
+    hostname: Optional[StrictStr] = Field(default=None, description="hostname is the hostname to serve it on, under the domain. Omit it for a generated one.")
     __properties: ClassVar[List[str]] = ["appName", "hostname"]
 
     model_config = ConfigDict(

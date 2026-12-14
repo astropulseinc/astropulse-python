@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **description** | **str** | Explains what was checked and the result | [optional] 
 **development_credentials** | **bool** | True on the Account Connection check when a local development platform creates the cluster with its own credentials instead of a connection. | [optional] 
 **name** | **str** | The check name (e.g. \&quot;Version Compatibility\&quot;, \&quot;Cloud Provider Capacity\&quot;) | [optional] 
+**next_step** | [**NextStep**](NextStep.md) | The step that resolves the check, when there is one; for a caller who may not take it, it asks an organization admin. | [optional] 
 **reason_code** | [**PreflightReasonCode**](PreflightReasonCode.md) | Why the check did not pass. Empty when the check has none. | [optional] 
 **remediation** | **str** | Provides actionable steps when status is &#x60;Fail&#x60; | [optional] 
 **requires_connection** | **bool** | True when the check is answered by reaching the cluster&#39;s connected cloud account, so it cannot pass until a real account is connected. | [optional] 

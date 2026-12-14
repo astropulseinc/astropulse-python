@@ -24,6 +24,7 @@ Method | HTTP request | Description
 [**issue_cluster_agent_certificate**](ClustersApi.md#issue_cluster_agent_certificate) | **POST** /api/v1/clusters/{clusterName}/agent/certificate | Sign a new certificate for a cluster&#39;s agent
 [**list_cluster_operations**](ClustersApi.md#list_cluster_operations) | **GET** /api/v1/clusters/{clusterName}/operations | Get cluster operation history
 [**list_cluster_progress**](ClustersApi.md#list_cluster_progress) | **GET** /api/v1/clusters/progress | List cluster progress for all clusters
+[**list_cluster_training_recipes**](ClustersApi.md#list_cluster_training_recipes) | **GET** /api/v1/clusters/{clusterName}/training-recipes | List the training recipes a cluster offers
 [**list_clusters**](ClustersApi.md#list_clusters) | **GET** /api/v1/clusters | List all clusters for your organization
 [**register_cluster_agent**](ClustersApi.md#register_cluster_agent) | **POST** /api/v1/clusters/{clusterName}/agent | Register an agent on a cluster
 [**request_cluster_approval**](ClustersApi.md#request_cluster_approval) | **POST** /api/v1/clusters/approval | Request cluster operation approval
@@ -1980,6 +1981,102 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **list_cluster_training_recipes**
+> TrainingRecipeListResponse list_cluster_training_recipes(cluster_name, page_size=page_size, page_token=page_token)
+
+List the training recipes a cluster offers
+
+Returns the training methods a `Training` application with `source.training.type` `Recipe` can name on the cluster, by name, as its agent last reported them. `reportedAt` is absent when they are not known: not reported yet, or the model-training add-on is not installed.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import astropulse._generated
+from astropulse._generated.models.training_recipe_list_response import TrainingRecipeListResponse
+from astropulse._generated.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.astropulse.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = astropulse._generated.Configuration(
+    host = "https://api.astropulse.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = astropulse._generated.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with astropulse._generated.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = astropulse._generated.ClustersApi(api_client)
+    cluster_name = 'cluster_name_example' # str | Cluster name
+    page_size = 50 # int | Recipes per page; above 100 reads as 100, and 0 or none as 50 (optional) (default to 50)
+    page_token = 'page_token_example' # str | The nextPageToken of the previous page (optional)
+
+    try:
+        # List the training recipes a cluster offers
+        api_response = api_instance.list_cluster_training_recipes(cluster_name, page_size=page_size, page_token=page_token)
+        print("The response of ClustersApi->list_cluster_training_recipes:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ClustersApi->list_cluster_training_recipes: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cluster_name** | **str**| Cluster name | 
+ **page_size** | **int**| Recipes per page; above 100 reads as 100, and 0 or none as 50 | [optional] [default to 50]
+ **page_token** | **str**| The nextPageToken of the previous page | [optional] 
+
+### Return type
+
+[**TrainingRecipeListResponse**](TrainingRecipeListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Invalid cluster name, page size or page token |  -  |
+**401** | Missing or invalid API key |  -  |
+**403** | User does not have permission to view this cluster |  -  |
+**404** | Cluster not found |  -  |
+**429** | Rate limit exceeded |  -  |
+**500** | Internal server error |  -  |
+**503** | The cluster or its recipes are temporarily unavailable |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **list_clusters**
 > K8sClusterListResponse list_clusters(provider_id=provider_id)
 
@@ -2354,7 +2451,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**101** | Switching Protocols - WebSocket connection established |  -  |
+**101** | Switching Protocols - WebSocket connection established; every message on it is a StreamMessage |  -  |
 **200** | Ticket request: a single-use ticket for this stream, valid for at most 30 seconds |  -  |
 **400** | Invalid cluster ID or WebSocket upgrade failed |  -  |
 **401** | Missing or invalid API key |  -  |

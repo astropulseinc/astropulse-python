@@ -11,6 +11,10 @@
 
 * `EndpointTLSMode` (value: `'EndpointTLSMode'`)
 
+* `AddonRequirement` (value: `'AddonRequirement'`)
+
+* `AddonRequirementUnverified` (value: `'AddonRequirementUnverified'`)
+
 * `ScalingFixed` (value: `'ScalingFixed'`)
 
 * `ScalingCPUOnGPU` (value: `'ScalingCPUOnGPU'`)
@@ -29,6 +33,48 @@
 
 * `ModelCacheBelowArtifact` (value: `'ModelCacheBelowArtifact'`)
 
+* `TrainingRecipeResources` (value: `'TrainingRecipeResources'`)
+
+* `TrainingWorkspaceBelowNeed` (value: `'TrainingWorkspaceBelowNeed'`)
+
+* `TrainingResourcesBelowRecipe` (value: `'TrainingResourcesBelowRecipe'`)
+
+* `TrainingOutputNotServable` (value: `'TrainingOutputNotServable'`)
+
+* `BucketReadUnchecked` (value: `'BucketReadUnchecked'`)
+
+* `ImageArchitecturesUnverified` (value: `'ImageArchitecturesUnverified'`)
+
+* `ImageArchitecturesNotOnNodes` (value: `'ImageArchitecturesNotOnNodes'`)
+
+* `ImageArchitecturesNotOnCluster` (value: `'ImageArchitecturesNotOnCluster'`)
+
+* `ImageArchitecturesOnSomeNodes` (value: `'ImageArchitecturesOnSomeNodes'`)
+
+* `IntegrationNotConnected` (value: `'IntegrationNotConnected'`)
+
+* `CredentialUnreadable` (value: `'CredentialUnreadable'`)
+
+* `RepositoryReadWithoutCredential` (value: `'RepositoryReadWithoutCredential'`)
+
+* `TrainingRecipeNotReported` (value: `'TrainingRecipeNotReported'`)
+
+* `TrainingRecipeAgentOutdated` (value: `'TrainingRecipeAgentOutdated'`)
+
+* `TrainingNoRecipes` (value: `'TrainingNoRecipes'`)
+
+* `TrainingNotReady` (value: `'TrainingNotReady'`)
+
+* `TrainingRecommendedConflict` (value: `'TrainingRecommendedConflict'`)
+
+* `TrainingInputMoved` (value: `'TrainingInputMoved'`)
+
+* `ModelFolderUnchecked` (value: `'ModelFolderUnchecked'`)
+
+* `ModelScalingUnchecked` (value: `'ModelScalingUnchecked'`)
+
+* `AdapterBaseUnconfirmed` (value: `'AdapterBaseUnconfirmed'`)
+
 * `ClusterOperationRunning` (value: `'ClusterOperationRunning'`)
 
 * `GPUQuotaInsufficient` (value: `'GPUQuotaInsufficient'`)
@@ -40,6 +86,10 @@
 * `GPUQuotaNodeGroupLimited` (value: `'GPUQuotaNodeGroupLimited'`)
 
 * `GPUCapacityUnverified` (value: `'GPUCapacityUnverified'`)
+
+* `GPUNotPlaceable` (value: `'GPUNotPlaceable'`)
+
+* `ImageUnverified` (value: `'ImageUnverified'`)
 
 * `ClusterOperationInProgress` (value: `'ClusterOperationInProgress'`)
 
@@ -245,6 +295,8 @@
 
 * `AddonVersionChange` (value: `'AddonVersionChange'`)
 
+* `AddonVersionChosen` (value: `'AddonVersionChosen'`)
+
 * `AddonConfigurationAdvice` (value: `'AddonConfigurationAdvice'`)
 
 * `AddonModelsRedeploy` (value: `'AddonModelsRedeploy'`)
@@ -260,6 +312,8 @@
 * `AddonFollowUp` (value: `'AddonFollowUp'`)
 
 * `AddonDependencies` (value: `'AddonDependencies'`)
+
+* `AddonSettingChange` (value: `'AddonSettingChange'`)
 
 * `ScannerRestart` (value: `'ScannerRestart'`)
 
@@ -345,11 +399,19 @@
 
 * `ApplicationLiveStateUnread` (value: `'ApplicationLiveStateUnread'`)
 
+* `ApplicationStatusLastObserved` (value: `'ApplicationStatusLastObserved'`)
+
 * `ApplicationCannotScale` (value: `'ApplicationCannotScale'`)
 
 * `ApplicationRollbackWindowUnconfirmed` (value: `'ApplicationRollbackWindowUnconfirmed'`)
 
 * `ApplicationDeleteFailed` (value: `'ApplicationDeleteFailed'`)
+
+* `ApplicationRunFailed` (value: `'ApplicationRunFailed'`)
+
+* `ApplicationRunNotStarting` (value: `'ApplicationRunNotStarting'`)
+
+* `ApplicationRunCanceled` (value: `'ApplicationRunCanceled'`)
 
 * `ClientOutdated` (value: `'ClientOutdated'`)
 

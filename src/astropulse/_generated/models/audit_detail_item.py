@@ -21,9 +21,9 @@ class AuditDetailItem(BaseModel):
     """
     AuditDetailItem
     """ # noqa: E501
-    key: StrictStr = Field(description="The detail's key in details.")
-    label: StrictStr = Field(description="What the detail is, in words, such as \"Changed fields\".")
-    value: StrictStr = Field(description="The detail's value in words.")
+    key: StrictStr = Field(description="key is the detail's key in `details`.")
+    label: StrictStr = Field(description="label is what the detail is, in words, such as \"Changed fields\".")
+    value: StrictStr = Field(description="value is the detail's value in words.")
     __properties: ClassVar[List[str]] = ["key", "label", "value"]
 
     model_config = ConfigDict(

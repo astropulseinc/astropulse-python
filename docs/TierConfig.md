@@ -5,16 +5,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**container** | [**Container**](Container.md) |  | [optional] 
-**horizontal_auto_scaling** | [**HPA**](HPA.md) |  | [optional] 
-**id** | **str** |  | [optional] 
-**multi_zone_deployment** | **bool** |  | [optional] 
-**name** | **str** |  | [optional] 
-**org_id** | **str** |  | [optional] 
-**placement_preference** | [**AffinityType**](AffinityType.md) |  | [optional] 
-**priority_level** | [**PriorityClassType**](PriorityClassType.md) |  | [optional] 
-**resources** | [**ResourceRequirements**](ResourceRequirements.md) |  | [optional] 
-**vertical_auto_scaling** | [**VPA**](VPA.md) |  | [optional] 
+**container** | [**Container**](Container.md) | container is the fewest and most replicas the tier runs. | [optional] 
+**horizontal_auto_scaling** | [**HPA**](HPA.md) | HPA is how the replica count scales with load. | [optional] 
+**id** | **str** | id identifies the tier. | [optional] 
+**multi_zone_deployment** | **bool** | multiZoneDeployment is true when replicas are spread across the cluster&#39;s zones. | [optional] 
+**name** | **str** | name is the tier&#39;s name. | [optional] 
+**org_id** | **str** | orgId is the organization the tier belongs to. | [optional] 
+**placement_preference** | [**AffinityType**](AffinityType.md) | placementPreference is how strictly replicas are kept on separate nodes. | [optional] 
+**priority_level** | [**PriorityClassType**](PriorityClassType.md) | priorityLevel is the priority class the application&#39;s pods run with. | [optional] 
+**resources** | [**ResourceRequirements**](ResourceRequirements.md) | resources is the CPU and memory each replica requests and is limited to. | [optional] 
+**vertical_auto_scaling** | [**VPA**](VPA.md) | VPA is how each replica&#39;s CPU and memory requests are adjusted to its use. | [optional] 
 
 ## Example
 

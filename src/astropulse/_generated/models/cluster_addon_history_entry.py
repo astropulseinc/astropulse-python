@@ -14,6 +14,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from astropulse._generated.models.application_version_state import ApplicationVersionState
+from astropulse._generated.models.cluster_addon_configuration import ClusterAddonConfiguration
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -22,14 +23,17 @@ class ClusterAddonHistoryEntry(BaseModel):
     """
     ClusterAddonHistoryEntry
     """ # noqa: E501
+    addon_version: Optional[StrictStr] = Field(default=None, description="The add-on version this entry deployed, as `spec.version` takes it; absent on an entry recorded before it was kept.", alias="addonVersion")
+    configuration: Optional[ClusterAddonConfiguration] = Field(default=None, description="The configuration this entry deployed; absent on an entry recorded before it was kept.")
     created_at: Optional[StrictStr] = Field(default=None, description="When this version was applied, RFC 3339.", alias="createdAt")
     created_by_display: Optional[StrictStr] = Field(default=None, description="Names whoever applied it.", alias="createdByDisplay")
     current: Optional[StrictBool] = Field(default=None, description="Marks the version installed right now.")
     rollback_eligible: Optional[StrictBool] = Field(default=None, description="Marks a version this add-on can be rolled back to.", alias="rollbackEligible")
+    rollback_of: Optional[StrictStr] = Field(default=None, description="The entry this one rolled back to, as vN; absent on an entry that was applied.", alias="rollbackOf")
     state: Optional[ApplicationVersionState] = Field(default=None, description="How this version ended: whether it converged, failed, or is still settling.")
     unavailable_reason: Optional[StrictStr] = Field(default=None, description="Says why this version cannot be rolled back to; set whenever rollbackEligible is false.", alias="unavailableReason")
     version: Optional[StrictStr] = Field(default=None, description="This entry's version as vN; a rollback to it takes N as its target version.")
-    __properties: ClassVar[List[str]] = ["createdAt", "createdByDisplay", "current", "rollbackEligible", "state", "unavailableReason", "version"]
+    __properties: ClassVar[List[str]] = ["addonVersion", "configuration", "createdAt", "createdByDisplay", "current", "rollbackEligible", "rollbackOf", "state", "unavailableReason", "version"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -70,6 +74,9 @@ class ClusterAddonHistoryEntry(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of configuration
+        if self.configuration:
+            _dict['configuration'] = self.configuration.to_dict()
         return _dict
 
     @classmethod
@@ -82,10 +89,13 @@ class ClusterAddonHistoryEntry(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "addonVersion": obj.get("addonVersion"),
+            "configuration": ClusterAddonConfiguration.from_dict(obj["configuration"]) if obj.get("configuration") is not None else None,
             "createdAt": obj.get("createdAt"),
             "createdByDisplay": obj.get("createdByDisplay"),
             "current": obj.get("current"),
             "rollbackEligible": obj.get("rollbackEligible"),
+            "rollbackOf": obj.get("rollbackOf"),
             "state": obj.get("state"),
             "unavailableReason": obj.get("unavailableReason"),
             "version": obj.get("version")

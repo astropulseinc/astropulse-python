@@ -5,12 +5,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**critical** | **int** |  | [optional] 
-**high** | **int** |  | [optional] 
-**low** | **int** |  | [optional] 
-**medium** | **int** |  | [optional] 
-**var_none** | **int** | The scanner&#39;s informational bucket (no assigned severity). | [optional] 
-**unknown** | **int** |  | [optional] 
+**critical** | **int** | critical is how many vulnerabilities are rated critical. | [optional] 
+**high** | **int** | high is how many vulnerabilities are rated high. | [optional] 
+**low** | **int** | low is how many vulnerabilities are rated low. | [optional] 
+**medium** | **int** | medium is how many vulnerabilities are rated medium. | [optional] 
+**var_none** | **int** | none is how many findings are informational only, with no severity assigned. | [optional] 
+**unknown** | **int** | unknown is how many vulnerabilities have no severity rating. | [optional] 
 
 ## Example
 

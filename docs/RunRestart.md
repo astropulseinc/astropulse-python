@@ -1,0 +1,32 @@
+# RunRestart
+
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**continued_from_percent** | **int** | continuedFromPercent is the first percent done above 0 the run&#39;s code reported after the restart, where it went on from; absent until the cluster reports it. | [optional] 
+**message** | **str** | message is the restart in words, such as &#x60;Restarted at 42%; continued from 40%.&#x60;, written by the platform. | [optional] 
+**restarted_at_percent** | **int** | restartedAtPercent is the last percent done the run&#39;s code reported before the restart; absent when it reported none. | [optional] 
+**started_at** | **datetime** | startedAt is when the restarted run&#39;s nodes had all started, the attempt&#39;s own start; the run&#39;s first admission is &#x60;admittedAt&#x60;. | [optional] 
+
+## Example
+
+```python
+from astropulse._generated.models.run_restart import RunRestart
+
+# TODO update the JSON string below
+json = "{}"
+# create an instance of RunRestart from a JSON string
+run_restart_instance = RunRestart.from_json(json)
+# print the JSON string representation of the object
+print(RunRestart.to_json())
+
+# convert the object into a dict
+run_restart_dict = run_restart_instance.to_dict()
+# create an instance of RunRestart from a dict
+run_restart_from_dict = RunRestart.from_dict(run_restart_dict)
+```
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

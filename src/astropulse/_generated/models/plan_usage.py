@@ -25,7 +25,8 @@ class PlanUsage(BaseModel):
     limits: Optional[List[PlanLimitUsage]] = Field(default=None, description="One entry per resource the plan limits by number; a resource with no limit is left out.")
     plan: Optional[StrictStr] = Field(default=None, description="The plan's id, such as developer.")
     plan_name: Optional[StrictStr] = Field(default=None, description="The plan's name, such as Developer.", alias="planName")
-    __properties: ClassVar[List[str]] = ["limits", "plan", "planName"]
+    upgrades: Optional[List[StrictStr]] = Field(default=None, description="The ids of the plans the organization can move to, in the pricing's order, such as enterprise; empty on the top plan. The plans listing gives each one's name and how to move to it.")
+    __properties: ClassVar[List[str]] = ["limits", "plan", "planName", "upgrades"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -87,7 +88,8 @@ class PlanUsage(BaseModel):
         _obj = cls.model_validate({
             "limits": [PlanLimitUsage.from_dict(_item) for _item in obj["limits"]] if obj.get("limits") is not None else None,
             "plan": obj.get("plan"),
-            "planName": obj.get("planName")
+            "planName": obj.get("planName"),
+            "upgrades": obj.get("upgrades")
         })
         return _obj
 

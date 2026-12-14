@@ -23,9 +23,9 @@ class NotificationIntegrationRequest(BaseModel):
     """
     NotificationIntegrationRequest
     """ # noqa: E501
-    channel: Optional[NotificationChannelType] = Field(default=None, description="The channel notifications are delivered through.")
-    config: Optional[NotificationIntegrationConfigRequest] = Field(default=None, description="The channel's settings.")
-    enabled: Optional[StrictBool] = Field(default=None, description="Whether notifications are delivered through this channel.")
+    channel: Optional[NotificationChannelType] = Field(default=None, description="channel is the channel notifications are delivered through.")
+    config: Optional[NotificationIntegrationConfigRequest] = Field(default=None, description="config is the channel's settings.")
+    enabled: Optional[StrictBool] = Field(default=None, description="enabled says whether notifications are delivered through this channel.")
     __properties: ClassVar[List[str]] = ["channel", "config", "enabled"]
 
     model_config = ConfigDict(

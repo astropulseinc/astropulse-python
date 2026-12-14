@@ -12,7 +12,9 @@ Name | Type | Description | Notes
 **identity** | [**AddonWorkloadIdentity**](AddonWorkloadIdentity.md) | The cloud identity external-dns runs as to change records in your DNS zone. On an EKS cluster AstroPulse created it defaults to the role made for it; on a registered cluster using Route 53, set this or &#x60;secretRef&#x60;. | [optional] 
 **policy** | [**ExternalDNSPolicy**](ExternalDNSPolicy.md) | What external-dns may do to the records it owns. Left out, an update keeps the current value and a new add-on uses &#x60;Sync&#x60;. | [optional] 
 **provider** | [**ExternalDNSProvider**](ExternalDNSProvider.md) | The DNS service that holds your zone. Left out, it is the cluster&#39;s own cloud, and refused when that is not known. | [optional] 
+**resource_group** | **str** | The Azure resource group that holds your DNS zone: up to 90 letters, digits, &#39;_&#39;, &#39;-&#39;, &#39;.&#39;, &#39;(&#39; or &#39;)&#39;, not ending in &#39;.&#39;. Required when &#x60;cloudAccess&#x60; is &#x60;Identity&#x60; and the provider is &#x60;azure&#x60;; refused otherwise. | [optional] 
 **secret_ref** | **str** | The name of a Secret in the add-on&#39;s namespace holding DNS provider credentials. Use it only where a cloud identity can&#39;t be used, such as a zone in another cloud; it can&#39;t be combined with &#x60;identity&#x60;. | [optional] 
+**subscription_id** | **str** | The Azure subscription that holds your DNS zone. Left out, it is the cluster&#39;s subscription. | [optional] 
 **txt_owner_id** | **str** | The owner name written on this cluster&#39;s DNS records, so clusters sharing a zone leave each other&#39;s records alone. Left out, it keeps the current value, or on a first install is made from the cluster&#39;s name. | [optional] 
 
 ## Example

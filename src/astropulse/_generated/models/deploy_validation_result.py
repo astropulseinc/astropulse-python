@@ -15,11 +15,13 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from astropulse._generated.models.deployment_diff_item import DeploymentDiffItem
 from astropulse._generated.models.dry_run_verdict import DryRunVerdict
+from astropulse._generated.models.from_run_resolution import FromRunResolution
 from astropulse._generated.models.model_placement import ModelPlacement
 from astropulse._generated.models.model_runtime_choice import ModelRuntimeChoice
 from astropulse._generated.models.model_scaling_rule import ModelScalingRule
 from astropulse._generated.models.notice import Notice
 from astropulse._generated.models.outcome import Outcome
+from astropulse._generated.models.training_run_plan import TrainingRunPlan
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,6 +31,7 @@ class DeployValidationResult(BaseModel):
     DeployValidationResult
     """ # noqa: E501
     changes: Optional[List[DeploymentDiffItem]] = Field(default=None, description="The fields an apply would change from the application's newest version; absent for a new application or when nothing changes.")
+    from_run: Optional[FromRunResolution] = Field(default=None, description="What the source's fromRun resolves to: the run, the model served and what the run saved; absent when the source names no run.", alias="fromRun")
     message: Optional[StrictStr] = Field(default=None, description="Describes the outcome; it names any check that did not finish.")
     notices: Optional[List[Notice]] = Field(default=None, description="Say what the deploy would do differently from what the request asked; absent when there is nothing to say.")
     outcome: Optional[Outcome] = Field(default=None, description="Proceed when the application would deploy as submitted, and Blocked when a notice stops it.")
@@ -37,9 +40,10 @@ class DeployValidationResult(BaseModel):
     scaling: Optional[ModelScalingRule] = Field(default=None, description="How a model's replicas would scale; absent for other source types.")
     target_namespace: Optional[StrictStr] = Field(default=None, description="The namespace on the cluster the application would run in.", alias="targetNamespace")
     title: Optional[StrictStr] = Field(default=None, description="The verdict as a headline to show.")
+    training: Optional[TrainingRunPlan] = Field(default=None, description="training is what a training run would get: the hardware, time and workspace the request sets, with what its recipe or the platform fills in for what it leaves out; absent for other source types.")
     unfinished_checks: Optional[List[StrictStr]] = Field(default=None, description="Names the checks that did not finish, so they neither passed nor failed.", alias="unfinishedChecks")
     verdict: Optional[DryRunVerdict] = Field(default=None, description="How the dry run ended: Passed, Failed, or Unfinished when some checks did not finish and none failed.")
-    __properties: ClassVar[List[str]] = ["changes", "message", "notices", "outcome", "placement", "runtime", "scaling", "targetNamespace", "title", "unfinishedChecks", "verdict"]
+    __properties: ClassVar[List[str]] = ["changes", "fromRun", "message", "notices", "outcome", "placement", "runtime", "scaling", "targetNamespace", "title", "training", "unfinishedChecks", "verdict"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -87,6 +91,9 @@ class DeployValidationResult(BaseModel):
                 if _item_changes:
                     _items.append(_item_changes.to_dict())
             _dict['changes'] = _items
+        # override the default output from pydantic by calling `to_dict()` of from_run
+        if self.from_run:
+            _dict['fromRun'] = self.from_run.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in notices (list)
         _items = []
         if self.notices:
@@ -103,6 +110,9 @@ class DeployValidationResult(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of scaling
         if self.scaling:
             _dict['scaling'] = self.scaling.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of training
+        if self.training:
+            _dict['training'] = self.training.to_dict()
         return _dict
 
     @classmethod
@@ -116,6 +126,7 @@ class DeployValidationResult(BaseModel):
 
         _obj = cls.model_validate({
             "changes": [DeploymentDiffItem.from_dict(_item) for _item in obj["changes"]] if obj.get("changes") is not None else None,
+            "fromRun": FromRunResolution.from_dict(obj["fromRun"]) if obj.get("fromRun") is not None else None,
             "message": obj.get("message"),
             "notices": [Notice.from_dict(_item) for _item in obj["notices"]] if obj.get("notices") is not None else None,
             "outcome": obj.get("outcome"),
@@ -124,6 +135,7 @@ class DeployValidationResult(BaseModel):
             "scaling": ModelScalingRule.from_dict(obj["scaling"]) if obj.get("scaling") is not None else None,
             "targetNamespace": obj.get("targetNamespace"),
             "title": obj.get("title"),
+            "training": TrainingRunPlan.from_dict(obj["training"]) if obj.get("training") is not None else None,
             "unfinishedChecks": obj.get("unfinishedChecks"),
             "verdict": obj.get("verdict")
         })

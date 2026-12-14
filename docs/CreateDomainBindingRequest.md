@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**app_name** | **str** |  | 
-**hostname** | **str** |  | [optional] 
+**app_name** | **str** | appName is the application to serve. | 
+**hostname** | **str** | hostname is the hostname to serve it on, under the domain. Omit it for a generated one. | [optional] 
 
 ## Example
 

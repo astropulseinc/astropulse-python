@@ -22,16 +22,16 @@ class RegisterClusterRequest(BaseModel):
     """
     RegisterClusterRequest
     """ # noqa: E501
-    agent_namespace: Optional[StrictStr] = Field(default=None, description="Where the Astro agent is installed. It is persisted so agent-driven add-ons can place their local control ConfigMaps correctly.", alias="agentNamespace")
-    agent_update: Optional[StrictBool] = Field(default=None, description="Returns the manifest that upgrades the agent of a cluster that is already registered, keeping its identity. It requires dryRun.", alias="agentUpdate")
-    architecture: Optional[CPUArchitecture] = Field(default=None, description="The CPU architecture the cluster's nodes run.")
-    cluster_name: Optional[StrictStr] = Field(default=None, description="The cluster name. Set from the URL path param — ignored if provided in body.", alias="clusterName")
-    dry_run: Optional[StrictBool] = Field(default=None, description="Generates the agent manifest without persisting the cluster or waiting for agent connection.", alias="dryRun")
-    kubernetes_version: Optional[StrictStr] = Field(default=None, description="Optional. If omitted, it is detected from the cluster.", alias="kubernetesVersion")
-    labels: Optional[Dict[str, StrictStr]] = Field(default=None, description="Key/value pairs stored on the cluster, following the Kubernetes label rules. Keys are Kubernetes label keys, not under kubernetes.io or k8s.io; values are 1-63 letters, digits, '-', '_' and '.', starting and ending with a letter or digit.")
-    provisioner: Optional[StrictStr] = Field(default=None, description="Set automatically by the server — ignored if provided in the request body.")
-    provisioner_config: Optional[Dict[str, StrictStr]] = Field(default=None, description="What is known about the cluster: \"provider\", detected from the kubeconfig, and on EKS \"eksComputeMode\" when it is known.", alias="provisionerConfig")
-    region: Optional[StrictStr] = Field(default=None, description="The cloud region or zone the cluster runs in, such as us-east-1, or local for a cluster outside a cloud. Defaults to local.")
+    agent_namespace: Optional[StrictStr] = Field(default=None, description="agentNamespace is where the Astro agent is installed. It is persisted so agent-driven add-ons can place their local control ConfigMaps correctly.", alias="agentNamespace")
+    agent_update: Optional[StrictBool] = Field(default=None, description="agentUpdate returns the manifest that upgrades the agent of a cluster that is already registered, keeping its identity. It requires dryRun.", alias="agentUpdate")
+    architecture: Optional[CPUArchitecture] = Field(default=None, description="architecture is the CPU architecture the cluster's nodes run.")
+    cluster_name: Optional[StrictStr] = Field(default=None, description="clusterName is the cluster name, taken from the path; ignored in the request body.", alias="clusterName")
+    dry_run: Optional[StrictBool] = Field(default=None, description="dryRun generates the agent manifest without persisting the cluster or waiting for agent connection.", alias="dryRun")
+    kubernetes_version: Optional[StrictStr] = Field(default=None, description="kubernetesVersion is the cluster's Kubernetes version; omitted, it is detected from the cluster.", alias="kubernetesVersion")
+    labels: Optional[Dict[str, StrictStr]] = Field(default=None, description="labels are key/value pairs stored on the cluster, following the Kubernetes label rules. Keys are Kubernetes label keys, not under kubernetes.io or k8s.io; values are 1-63 letters, digits, '-', '_' and '.', starting and ending with a letter or digit.")
+    provisioner: Optional[StrictStr] = Field(default=None, description="provisioner is set by AstroPulse; it is ignored in the request body.")
+    provisioner_config: Optional[Dict[str, StrictStr]] = Field(default=None, description="provisionerConfig is what is known about the cluster: \"provider\", detected from the kubeconfig, and on EKS \"eksComputeMode\" when it is known.", alias="provisionerConfig")
+    region: Optional[StrictStr] = Field(default=None, description="region is the cloud region or zone the cluster runs in, such as us-east-1, or local for a cluster outside a cloud. Defaults to local.")
     __properties: ClassVar[List[str]] = ["agentNamespace", "agentUpdate", "architecture", "clusterName", "dryRun", "kubernetesVersion", "labels", "provisioner", "provisionerConfig", "region"]
 
     model_config = ConfigDict(

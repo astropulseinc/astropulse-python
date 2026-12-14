@@ -21,8 +21,8 @@ class MemResources(BaseModel):
     """
     MemResources
     """ # noqa: E501
-    maximum: StrictStr = Field(description="The maximum memory allocation (required, must be >= Minimum). Format: Kubernetes memory quantity with suffix (e.g. \"512Mi\", \"1Gi\", \"2G\").")
-    minimum: StrictStr = Field(description="The minimum memory allocation (required). Format: Kubernetes memory quantity with suffix (e.g. \"512Mi\", \"1Gi\", \"2G\").")
+    maximum: StrictStr = Field(description="maximum is the maximum memory allocation (required, must be >= Minimum). Format: Kubernetes memory quantity with suffix (e.g. \"512Mi\", \"1Gi\", \"2G\").")
+    minimum: StrictStr = Field(description="minimum is the minimum memory allocation (required). Format: Kubernetes memory quantity with suffix (e.g. \"512Mi\", \"1Gi\", \"2G\").")
     __properties: ClassVar[List[str]] = ["maximum", "minimum"]
 
     model_config = ConfigDict(

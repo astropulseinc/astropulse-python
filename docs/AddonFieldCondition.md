@@ -5,7 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**path** | **str** | The other setting&#39;s dotted path within the add-on&#39;s configuration. | [optional] 
+**path** | **str** | The other setting&#39;s dotted path within the same configuration. | [optional] 
+**present** | **bool** | present is true when the setting applies while the other setting is set: a list with at least one entry, or any value; &#x60;values&#x60; is then empty. | [optional] 
 **values** | **List[str]** | What it holds, written as in the configuration: &#x60;true&#x60; for a switch that is on, and an empty string for a setting left out with no &#x60;default&#x60;. A setting left out holds its &#x60;default&#x60;. | [optional] 
 
 ## Example

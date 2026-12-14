@@ -5,9 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**cloud_read_cache_disabled** | **bool** | Turns off keeping cloud-account read results for the org, so every read goes to the account. Off by default. | [optional] 
-**deploy_preview_access** | **bool** |  | [optional] 
-**nova_chat_enabled** | **bool** | The global rollout gate for Nova chat. When false (default), users must have a per-user grant (nova_users.nova_chat_access on the Nova orchestrator side) to use the chat. When true, chat is open to all org members. Flip globally to GA the feature. | [optional] 
+**deploy_preview_access** | **bool** | deployPreviewAccess is true when the organization can use the Prompt to Production preview. False by default. | [optional] 
+**nova_chat_enabled** | **bool** | novaChatEnabled is true when every member of the organization can use Nova chat. False by default. | [optional] 
 
 ## Example
 

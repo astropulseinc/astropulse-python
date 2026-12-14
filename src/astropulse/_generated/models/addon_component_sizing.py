@@ -22,7 +22,7 @@ class AddonComponentSizing(BaseModel):
     """
     AddonComponentSizing
     """ # noqa: E501
-    resources: Optional[AddonResourceRequirements] = Field(default=None, description="The CPU and memory this component reserves and may use. Settings left out keep their current value.")
+    resources: Optional[AddonResourceRequirements] = Field(default=None, description="The CPU and memory this component reserves and may use; the bounds, and what a value left out means, are those of `configuration.resources`.")
     __properties: ClassVar[List[str]] = ["resources"]
 
     model_config = ConfigDict(

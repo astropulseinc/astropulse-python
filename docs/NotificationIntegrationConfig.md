@@ -5,15 +5,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**addresses** | **List[str]** | Lists the email recipients of an email integration | [optional] 
-**bot_token_ref** | **str** | Names the bot token of a Slack app installation | [optional] 
-**channel** | **str** | The Slack channel notifications are posted to | [optional] 
-**enabled** | **bool** | Reports whether the delivery channel is enabled | [optional] 
-**installed_by** | **List[str]** | Lists the users who installed the Slack app | [optional] 
-**type** | [**SlackConfigType**](SlackConfigType.md) | How a Slack integration is connected. | [optional] 
-**webhook_configured** | **bool** | Reports whether a Slack webhook URL is saved for this channel. The saved URL is never returned in full. | [optional] 
-**webhook_url** | **str** | The saved Slack webhook URL with its secret part replaced by asterisks. To keep the saved URL, leave this field out or send it back unchanged; to change it, send a complete new URL. | [optional] 
-**workspace_id** | **str** | The Slack workspace of an app installation | [optional] 
+**addresses** | **List[str]** | addresses lists the email recipients of an email integration. | [optional] 
+**bot_token_ref** | **str** | botTokenRef names the bot token of a Slack app installation. | [optional] 
+**channel** | **str** | channel is the Slack channel notifications are posted to. | [optional] 
+**enabled** | **bool** | enabled reports whether the delivery channel is enabled. | [optional] 
+**installed_by** | **List[str]** | installedBy lists the users who installed the Slack app. | [optional] 
+**type** | [**SlackConfigType**](SlackConfigType.md) | type is how a Slack integration is connected. | [optional] 
+**webhook_configured** | **bool** | webhookConfigured reports whether a Slack webhook URL is saved for this channel. The saved URL is never returned in full. | [optional] 
+**webhook_url** | **str** | webhookUrl is the saved Slack webhook URL with its secret part replaced by asterisks. To keep the saved URL, leave this field out or send it back unchanged; to change it, send a complete new URL. | [optional] 
+**workspace_id** | **str** | workspaceId is the Slack workspace of an app installation. | [optional] 
 
 ## Example
 

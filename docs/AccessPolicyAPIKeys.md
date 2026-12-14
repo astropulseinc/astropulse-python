@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**header** | **str** | Where callers send the key: Authorization (the default) or x-api-key. | [optional] 
-**managed** | **bool** | Keeps the policy&#39;s keys in AstroPulse, where you create, list and revoke them. | [optional] 
-**secret_ref** | [**AccessPolicySecretRef**](AccessPolicySecretRef.md) |  | [optional] 
+**header** | **str** | header is where callers send the key: Authorization (the default) or x-api-key. | [optional] 
+**managed** | **bool** | managed keeps the policy&#39;s keys in AstroPulse, where you create, list and revoke them. | [optional] 
+**secret_ref** | [**AccessPolicySecretRef**](AccessPolicySecretRef.md) | secretRef is a Secret you keep in the application&#39;s namespace with the accepted keys. Set this or managed. | [optional] 
 
 ## Example
 

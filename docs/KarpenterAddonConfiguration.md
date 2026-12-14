@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **gpu_disruption** | [**KarpenterDisruption**](KarpenterDisruption.md) | When GPU nodes are removed or replaced to save cost; &#x60;gpuLimit&#x60; still caps GPU spend. | [optional] 
 **gpu_instance_families** | **List[str]** | The instance families GPU nodes may use, such as g6 or g5, at most 32. | [optional] 
 **gpu_instance_sizes** | **List[str]** | The instance sizes GPU nodes may use, such as xlarge or 2xlarge, at most 32. | [optional] 
-**gpu_limit** | **int** | The most GPUs the GPU node pool may run in total, from 1 to 1000. | [optional] [default to 10]
+**gpu_limit** | **int** | The most GPUs the GPU node pool may run in total, at least 1. | [optional] [default to 10]
 **gpu_max_memory_gi_b_per_node** | **int** | The most memory one GPU node may have, in GiB, from 1 to 32768. | [optional] 
 **gpu_max_vcpu_per_node** | **int** | The most CPU cores one GPU node may have, from 1 to 1024. Left out, the smallest size that fits each workload and your quota is chosen. | [optional] 
 **gpu_node_drain_timeout** | **str** | How long a GPU node being removed waits for its pods to finish, up to 24h, or &#x60;None&#x60; for no limit. Left out, a new pool uses 1h and an existing one keeps its current value. | [optional] 

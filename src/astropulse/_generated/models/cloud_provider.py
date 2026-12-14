@@ -23,8 +23,8 @@ class CloudProvider(BaseModel):
     """
     CloudProvider
     """ # noqa: E501
-    provider: CloudProviderName = Field(description="The cloud provider.")
-    region: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The cloud provider region (required, minimum 1 character). Provider-specific format: AWS (e.g. \"us-east-1\"), GCP (e.g. \"us-central1\"), Azure (e.g. \"eastus\").")
+    provider: CloudProviderName = Field(description="provider is the cloud provider.")
+    region: Annotated[str, Field(min_length=1, strict=True)] = Field(description="region is the cloud provider region (required, minimum 1 character). Provider-specific format: AWS (e.g. \"us-east-1\"), GCP (e.g. \"us-central1\"), Azure (e.g. \"eastus\").")
     __properties: ClassVar[List[str]] = ["provider", "region"]
 
     model_config = ConfigDict(

@@ -21,10 +21,10 @@ class Repo(BaseModel):
     """
     Repo
     """ # noqa: E501
-    path: Optional[StrictStr] = Field(default=None, description="The path within the repository")
-    release_name: Optional[StrictStr] = Field(default=None, description="The name of the Helm release", alias="releaseName")
-    repo_url: Optional[StrictStr] = Field(default=None, description="The URL of the repository", alias="repoURL")
-    target_revision: Optional[StrictStr] = Field(default=None, description="The branch, tag, or commit SHA to use", alias="targetRevision")
+    path: Optional[StrictStr] = Field(default=None, description="path is the directory within the repository.")
+    release_name: Optional[StrictStr] = Field(default=None, description="releaseName is the Helm release name for a `Repository` source. Omitted is the application's name. It cannot change once set.", alias="releaseName")
+    repo_url: Optional[StrictStr] = Field(default=None, description="repoURL is the Git repository, as an `https://` URL ending in `.git` or a `git@` address.", alias="repoURL")
+    target_revision: Optional[StrictStr] = Field(default=None, description="targetRevision is the branch, tag or commit to deploy.", alias="targetRevision")
     __properties: ClassVar[List[str]] = ["path", "releaseName", "repoURL", "targetRevision"]
 
     model_config = ConfigDict(

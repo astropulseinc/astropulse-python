@@ -25,12 +25,12 @@ class ClusterOperationResult(BaseModel):
     """
     ClusterOperationResult
     """ # noqa: E501
-    cluster_id: Optional[StrictStr] = Field(default=None, description="The cluster the operation acted on.", alias="clusterId")
-    error: Optional[Failure] = Field(default=None, description="Contains failure details when the operation failed.")
-    message: Optional[StrictStr] = Field(default=None, description="Provides human-readable details.")
-    notices: Optional[List[Notice]] = Field(default=None, description="Say what the request did and the one next step.")
-    outcome: Optional[Outcome] = Field(default=None, description="Whether the request goes ahead, when it answers with notices.")
-    status: Optional[ClusterStatus] = Field(default=None, description="The cluster's status once the operation returned.")
+    cluster_id: Optional[StrictStr] = Field(default=None, description="clusterId is the cluster the operation acted on.", alias="clusterId")
+    error: Optional[Failure] = Field(default=None, description="error contains failure details when the operation failed.")
+    message: Optional[StrictStr] = Field(default=None, description="message provides human-readable details.")
+    notices: Optional[List[Notice]] = Field(default=None, description="notices say what the request did and the one next step.")
+    outcome: Optional[Outcome] = Field(default=None, description="outcome says whether the request goes ahead, when it answers with notices.")
+    status: Optional[ClusterStatus] = Field(default=None, description="status is the cluster's status once the operation returned.")
     __properties: ClassVar[List[str]] = ["clusterId", "error", "message", "notices", "outcome", "status"]
 
     model_config = ConfigDict(

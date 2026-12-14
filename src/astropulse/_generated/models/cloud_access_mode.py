@@ -85,9 +85,9 @@ _LABELS: dict[str, str] = dict(zip(
 _DESCRIPTIONS: dict[str, str] = dict(zip(
     [member._value_ for member in CloudAccessMode],
     [
-        "The add-on uses no identity or Secret of yours; on an EKS cluster AstroPulse created, it runs as the role AstroPulse made for it.",
-        "The add-on runs as a cloud identity you created, set in `identity`.",
-        "The add-on reads credentials from the Secret `secretRef` names, in its namespace.",
+        "Uses no cloud role or key of yours.",
+        "Runs as a cloud role you created.",
+        "Signs in with keys kept in a Kubernetes Secret.",
     ],
 ))
 

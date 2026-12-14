@@ -21,9 +21,9 @@ class RegistrationInstructions(BaseModel):
     """
     RegistrationInstructions
     """ # noqa: E501
-    message: Optional[StrictStr] = Field(default=None, description="A human-readable instruction for the user.")
-    script_content: Optional[StrictStr] = Field(default=None, description="The setup script content.", alias="scriptContent")
-    url: Optional[StrictStr] = Field(default=None, description="The setup URL for completing registration.")
+    message: Optional[StrictStr] = Field(default=None, description="message is a human-readable instruction for the user.")
+    script_content: Optional[StrictStr] = Field(default=None, description="scriptContent is the setup script content.", alias="scriptContent")
+    url: Optional[StrictStr] = Field(default=None, description="url is the setup URL for completing registration.")
     __properties: ClassVar[List[str]] = ["message", "scriptContent", "url"]
 
     model_config = ConfigDict(

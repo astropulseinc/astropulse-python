@@ -21,10 +21,9 @@ class APIKeyFeatureFlags(BaseModel):
     """
     APIKeyFeatureFlags
     """ # noqa: E501
-    cloud_read_cache_disabled: Optional[StrictBool] = Field(default=None, description="True when cloud account reads are never served from a saved result.", alias="cloudReadCacheDisabled")
-    deploy_preview_access: Optional[StrictBool] = Field(default=None, description="True when the organization can use deploy previews.", alias="deployPreviewAccess")
-    nova_chat_enabled: Optional[StrictBool] = Field(default=None, description="True when Nova chat is open to every member of the organization.", alias="novaChatEnabled")
-    __properties: ClassVar[List[str]] = ["cloudReadCacheDisabled", "deployPreviewAccess", "novaChatEnabled"]
+    deploy_preview_access: Optional[StrictBool] = Field(default=None, description="deployPreviewAccess is true when the organization can use the Prompt to Production preview. False by default.", alias="deployPreviewAccess")
+    nova_chat_enabled: Optional[StrictBool] = Field(default=None, description="novaChatEnabled is true when every member of the organization can use Nova chat. False by default.", alias="novaChatEnabled")
+    __properties: ClassVar[List[str]] = ["deployPreviewAccess", "novaChatEnabled"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -77,7 +76,6 @@ class APIKeyFeatureFlags(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "cloudReadCacheDisabled": obj.get("cloudReadCacheDisabled"),
             "deployPreviewAccess": obj.get("deployPreviewAccess"),
             "novaChatEnabled": obj.get("novaChatEnabled")
         })

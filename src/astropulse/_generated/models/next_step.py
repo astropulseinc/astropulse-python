@@ -23,13 +23,14 @@ class NextStep(BaseModel):
     """
     NextStep
     """ # noqa: E501
+    var_field: Optional[StrictStr] = Field(default=None, description="The field of the operation's request spec that the step changes, as a dotted path such as source.training.resources.memory, the way a refusal names a field. Omitted when the step changes no single field.", alias="field")
     label: Optional[StrictStr] = Field(default=None, description="Says the step in a few words, at most 40 characters.")
     operation: Optional[NoticeOperation] = Field(default=None, description="The operationId of the API operation that takes the step; absent when the step is not an API call.")
     params: Optional[Dict[str, StrictStr]] = Field(default=None, description="The operation's path and query parameters, by name.")
     request: Optional[Dict[str, Any]] = Field(default=None, description="The operation's request body, or the part of it already known.")
     shell: Optional[ShellCommand] = Field(default=None, description="The command to run in a cloud shell or terminal, when the step needs one.")
     url: Optional[StrictStr] = Field(default=None, description="The page to open for a step taken outside AstroPulse, such as a cloud console page.")
-    __properties: ClassVar[List[str]] = ["label", "operation", "params", "request", "shell", "url"]
+    __properties: ClassVar[List[str]] = ["field", "label", "operation", "params", "request", "shell", "url"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -85,6 +86,7 @@ class NextStep(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "field": obj.get("field"),
             "label": obj.get("label"),
             "operation": obj.get("operation"),
             "params": obj.get("params"),

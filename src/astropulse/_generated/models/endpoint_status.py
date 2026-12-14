@@ -27,20 +27,20 @@ class EndpointStatus(BaseModel):
     """
     EndpointStatus
     """ # noqa: E501
-    allowed_origins: Optional[List[EndpointOrigin]] = Field(default=None, description="The websites whose pages can call the endpoint from a browser, each with where it comes from. Reported only while URL is reported.", alias="allowedOrigins")
-    application: Optional[StrictStr] = None
-    cluster: Optional[StrictStr] = None
-    desired_state: Optional[EndpointDesiredState] = Field(default=None, alias="desiredState")
-    dns: Optional[EndpointDNSObservation] = Field(default=None, description="What AstroPulse observed of the endpoint's hostname: whether it resolves, and whether that is the address the cluster's gateway publishes. Only reported while URL is reported.")
-    generation: Optional[StrictInt] = None
-    message: Optional[StrictStr] = Field(default=None, description="Says in plain words why the endpoint is Pending or in Error, or on Ready what a caller must send, how far its address was checked and any warning about it.")
-    notices: Optional[List[Notice]] = Field(default=None, description="What to do about the endpoint's state, each with its next step.")
-    observed_at: Optional[StrictStr] = Field(default=None, alias="observedAt")
-    phase: Optional[EndpointPhase] = None
-    policy: Optional[StrictStr] = None
-    policy_revision: Optional[StrictInt] = Field(default=None, alias="policyRevision")
-    probe: Optional[EndpointProbe] = None
-    url: Optional[StrictStr] = Field(default=None, description="The address to call. It is shown while the endpoint is open and Ready, and is empty otherwise; message says how far the address was checked.")
+    allowed_origins: Optional[List[EndpointOrigin]] = Field(default=None, description="allowedOrigins is the websites whose pages can call the endpoint from a browser, each with where it comes from. Reported only while URL is reported.", alias="allowedOrigins")
+    application: Optional[StrictStr] = Field(default=None, description="application is the application the endpoint serves.")
+    cluster: Optional[StrictStr] = Field(default=None, description="cluster is the cluster the application runs on.")
+    desired_state: Optional[EndpointDesiredState] = Field(default=None, description="desiredState says whether the endpoint is meant to be open or closed.", alias="desiredState")
+    dns: Optional[EndpointDNSObservation] = Field(default=None, description="dns is what AstroPulse observed of the endpoint's hostname: whether it resolves, and whether that is the address the cluster's gateway publishes. Only reported while URL is reported.")
+    generation: Optional[StrictInt] = Field(default=None, description="generation is the endpoint's version; send it back on close or reopen so a concurrent change is refused instead of overwritten.")
+    message: Optional[StrictStr] = Field(default=None, description="message says in plain words why the endpoint is Pending or in Error, or on Ready what a caller must send, how far its address was checked and any warning about it.")
+    notices: Optional[List[Notice]] = Field(default=None, description="notices is what to do about the endpoint's state, each with its next step.")
+    observed_at: Optional[StrictStr] = Field(default=None, description="observedAt is when the cluster last reported the endpoint's phase.", alias="observedAt")
+    phase: Optional[EndpointPhase] = Field(default=None, description="phase is the cluster's latest report for the endpoint while it is fresh, and Pending otherwise; Ready only once a probe was refused.")
+    policy: Optional[StrictStr] = Field(default=None, description="policy is the access policy that decides who may call the endpoint.")
+    policy_revision: Optional[StrictInt] = Field(default=None, description="policyRevision is the revision of that policy the endpoint is set to enforce.", alias="policyRevision")
+    probe: Optional[EndpointProbe] = Field(default=None, description="probe is the last check that the endpoint refuses an unauthenticated request; absent until one has run.")
+    url: Optional[StrictStr] = Field(default=None, description="url is the address to call. It is shown while the endpoint is open and Ready, and is empty otherwise; message says how far the address was checked.")
     __properties: ClassVar[List[str]] = ["allowedOrigins", "application", "cluster", "desiredState", "dns", "generation", "message", "notices", "observedAt", "phase", "policy", "policyRevision", "probe", "url"]
 
     model_config = ConfigDict(

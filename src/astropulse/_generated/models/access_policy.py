@@ -23,14 +23,14 @@ class AccessPolicy(BaseModel):
     """
     AccessPolicy
     """ # noqa: E501
-    api_version: Optional[StrictStr] = Field(default=None, alias="apiVersion")
-    kind: Optional[StrictStr] = None
-    metadata: Optional[ObjectMeta] = None
-    open_endpoints: Optional[List[StrictStr]] = Field(default=None, description="Names the applications whose open endpoint this policy currently protects. Set by AstroPulse; ignored on apply.", alias="openEndpoints")
-    references: Optional[List[StrictStr]] = None
-    revision: Optional[StrictInt] = None
-    spec: Optional[AccessPolicySpec] = None
-    updated_at: Optional[StrictStr] = Field(default=None, alias="updatedAt")
+    api_version: Optional[StrictStr] = Field(default=None, description="apiVersion is always platform.astropulse.io/v1.", alias="apiVersion")
+    kind: Optional[StrictStr] = Field(default=None, description="kind is always AccessPolicy.")
+    metadata: Optional[ObjectMeta] = Field(default=None, description="metadata is the policy's name, a DNS label of at most 63 characters, and its annotations.")
+    open_endpoints: Optional[List[StrictStr]] = Field(default=None, description="openEndpoints names the applications whose open endpoint this policy currently protects. Set by AstroPulse; ignored on apply.", alias="openEndpoints")
+    references: Optional[List[StrictStr]] = Field(default=None, description="references names the applications deployed with this policy that still exist; the policy cannot be deleted while any is listed. Set by AstroPulse; ignored on apply.")
+    revision: Optional[StrictInt] = Field(default=None, description="revision is the policy's revision number. On update, send the current one; zero creates a new policy.")
+    spec: Optional[AccessPolicySpec] = Field(default=None, description="spec is how callers authenticate: exactly one of jwt or apiKeys.")
+    updated_at: Optional[StrictStr] = Field(default=None, description="updatedAt is when this revision was saved. Set by AstroPulse; ignored on apply.", alias="updatedAt")
     __properties: ClassVar[List[str]] = ["apiVersion", "kind", "metadata", "openEndpoints", "references", "revision", "spec", "updatedAt"]
 
     model_config = ConfigDict(
