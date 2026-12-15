@@ -29502,7 +29502,7 @@ info:
     tools, and authorized automation.'
   termsOfService: https://astropulse.io/terms
   title: AstroPulse Platform API
-  version: v1.0.6
+  version: v1.0.7
   x-scalar-sdk-installation:
   - description: '```sh
 
