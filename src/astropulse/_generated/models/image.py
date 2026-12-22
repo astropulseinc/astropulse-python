@@ -22,7 +22,7 @@ class Image(BaseModel):
     """
     Image
     """ # noqa: E501
-    port: Optional[Annotated[int, Field(le=65535, strict=True, ge=1024)]] = Field(default=8080, description="port is the container port the application listens on, from 1024 to 65535. Omitted is 8080.")
+    port: Optional[Annotated[int, Field(le=65535, strict=True, ge=1024)]] = Field(default=8080, description="port is the container port the application listens on, from 1024 to 65535; a replica takes traffic, and reads ready, only once something answers there. Omitted is 8080.")
     registry: Optional[StrictStr] = Field(default=None, description="registry is the registry host the image is pulled from, such as `ghcr.io`. Omitted pulls from Docker Hub.")
     repository: Optional[StrictStr] = Field(default=None, description="repository is the image's name within its registry, such as `astropulse/latency`.")
     tag: Optional[StrictStr] = Field(default=None, description="tag is the image tag to deploy, such as `v1.0.0`.")

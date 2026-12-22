@@ -27,6 +27,7 @@ class ClusterGroup(str, Enum):
     Failed = 'Failed'
     ApprovalPending = 'ApprovalPending'
     Inactive = 'Inactive'
+    Disconnected = 'Disconnected'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:
@@ -88,6 +89,7 @@ _LABELS: dict[str, str] = dict(zip(
         "Failed",
         "Pending approval",
         "Inactive",
+        "Disconnected",
     ],
 ))
 _DESCRIPTIONS: dict[str, str] = dict(zip(
@@ -100,6 +102,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The cluster's last operation failed.",
         "The cluster is waiting for an owner's approval.",
         "The cluster was deleted or unregistered.",
+        "AstroPulse can't reach or manage the cluster right now; its connectivityNotice says why and what to do.",
     ],
 ))
 

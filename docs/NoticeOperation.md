@@ -43,6 +43,8 @@
 
 * `CreateApiKey` (value: `'createApiKey'`)
 
+* `CreateApplicationProfile` (value: `'createApplicationProfile'`)
+
 * `CreateCluster` (value: `'createCluster'`)
 
 * `CreateClusterAccessToken` (value: `'createClusterAccessToken'`)
@@ -393,6 +395,8 @@
 
 * `UnsubscribeNotifications` (value: `'unsubscribeNotifications'`)
 
+* `UpdateApplicationProfile` (value: `'updateApplicationProfile'`)
+
 * `UpdateCluster` (value: `'updateCluster'`)
 
 * `UpdateClusterAddon` (value: `'updateClusterAddon'`)
@@ -404,8 +408,6 @@
 * `UpdateServiceAccount` (value: `'updateServiceAccount'`)
 
 * `UpsertAccessPolicy` (value: `'upsertAccessPolicy'`)
-
-* `UpsertApplicationProfile` (value: `'upsertApplicationProfile'`)
 
 * `UpsertNotificationIntegration` (value: `'upsertNotificationIntegration'`)
 

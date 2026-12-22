@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**enabled** | **bool** | Turns all-or-nothing starts on. | [optional] 
+**enabled** | **bool** | Turns all-or-nothing starts on. Left out, off: a training run&#39;s steps start one after another, so its pods are never all ready at once and every run would be stopped and queued again at each timeout. | [optional] 
 **timeout** | **str** | How long all pods of a started workload have to become ready, such as 10m. Left out, it is 10m. | [optional] [default to '10m']
 
 ## Example

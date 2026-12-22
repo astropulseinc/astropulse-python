@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **deprecated_on** | **date** | The date this version was deprecated, as YYYY-MM-DD. | [optional] 
 **end_of_support** | **date** | The date this version is retired, as YYYY-MM-DD. | [optional] 
+**message** | **str** | Says what the version&#39;s support means and what to move to, as a whole sentence; empty for the recommended version and for a supported one with no end of support. | [optional] 
 **recommended** | **str** | The version to move to. Empty when this is the recommended version, or when the add-on itself is deprecated. | [optional] 
 **replaced_by** | **str** | The add-on to move to when the add-on itself is deprecated, such as gateway. | [optional] 
 **status** | [**ClusterAddonSupportStatus**](ClusterAddonSupportStatus.md) | Where the version is in its support lifecycle. | [optional] 

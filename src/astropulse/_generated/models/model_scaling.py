@@ -25,7 +25,7 @@ class ModelScaling(BaseModel):
     """ # noqa: E501
     max_replicas: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="The ceiling. Defaults to minReplicas, or 1. Equal to minReplicas, the model runs at that fixed count with no autoscaler.", alias="maxReplicas")
     metric: Optional[ModelScalingMetric] = Field(default=None, description="The signal replicas follow, and needs maxReplicas above minReplicas. Left unset, AstroPulse chooses the one that suits the model.")
-    min_replicas: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=1, description="The fewest replicas the model runs, at least 1; scaling to zero is not supported.", alias="minReplicas")
+    min_replicas: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=1, description="The fewest replicas the model runs, at least 1; scaling to zero is not supported.", alias="minReplicas")
     __properties: ClassVar[List[str]] = ["maxReplicas", "metric", "minReplicas"]
 
     model_config = ConfigDict(

@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **generate_report** | **bool** | Produces a comprehensive readiness report including the execution plan, strategy selection rationale, risk assessment, and provider-specific recommendations. Default: false. | [optional] 
 **max_surge** | **str** | How many extra nodes may be added above the desired count during the update, as a count (\&quot;1\&quot;) or a percentage (\&quot;25%\&quot;). When omitted, each node group keeps its own setting. | [optional] 
 **max_unavailable** | **str** | How many nodes may be unavailable at once during the update, as a count (\&quot;2\&quot;) or a percentage (\&quot;25%\&quot;). When omitted, each node group keeps its own setting. | [optional] 
-**reapply** | **bool** | Applies the named node groups even when they are unchanged, which replaces their nodes on a self-hosted cluster. Default: false. | [optional] 
+**reapply** | **bool** | Applies the named node groups even when they are unchanged, which replaces their nodes on a self-hosted cluster, and installs add-ons the cluster lacks even after an install of them failed. Default: false. | [optional] 
 **replace_running** | **bool** | Cancels the update that is running on the cluster and starts this one once it has stopped. Without it, an update sent while another runs is refused. Default: false. | [optional] 
 
 ## Example

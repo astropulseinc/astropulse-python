@@ -23,9 +23,11 @@ class ModelResources(BaseModel):
     ModelResources
     """ # noqa: E501
     accelerator: Optional[ModelAccelerator] = Field(default=None, description="The accelerator one replica needs, named the way the cluster's node groups name theirs.")
-    cpu: Optional[StrictStr] = Field(default=None, description="The CPU budget for one replica, as a Kubernetes quantity (\"2\", \"500m\"). Left unset, a generative model on GPUs gets 3 per GPU and any other model its serving runtime's default, 1 for the predictive runtimes. It matters most for CPU inference, where the runtime's throughput is the core count.")
+    cpu: Optional[StrictStr] = Field(default=None, description="The CPU budget for one replica, as a Kubernetes quantity (\"2\", \"500m\"). Left unset, a generative model gets 3 per GPU on GPUs and 3 on CPU, and any other model its serving runtime's default, 1 for the predictive runtimes. It matters most for CPU inference, where the runtime's throughput is the core count.")
+    instance_types: Optional[List[StrictStr]] = Field(default=None, description="The machine types a replica on CPU may run on, by the node.kubernetes.io/instance-type label of their nodes, at most 16. Left unset, a generative model on CPU runs on machines whose CPU has AVX-512, which vLLM's full CPU kernels need, and any other model wherever it fits. A GPU replica's machines follow its accelerator.", alias="instanceTypes")
     memory: Optional[StrictStr] = Field(default=None, description="The memory limit for one replica, as a Kubernetes quantity (\"4Gi\"). Defaults to 4Gi for a generative model on CPU, 8Gi on a GPU, and 2Gi for a predictive model; raise it when a replica runs out of memory.")
-    __properties: ClassVar[List[str]] = ["accelerator", "cpu", "memory"]
+    shared_memory: Optional[StrictStr] = Field(default=None, description="The replica's /dev/shm, a memory-backed volume, as a Kubernetes quantity (\"8Gi\"). Defaults to half the memory on a replica with more than one GPU, whose GPUs share data through it, and none otherwise. It counts against memory.", alias="sharedMemory")
+    __properties: ClassVar[List[str]] = ["accelerator", "cpu", "instanceTypes", "memory", "sharedMemory"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,7 +85,9 @@ class ModelResources(BaseModel):
         _obj = cls.model_validate({
             "accelerator": ModelAccelerator.from_dict(obj["accelerator"]) if obj.get("accelerator") is not None else None,
             "cpu": obj.get("cpu"),
-            "memory": obj.get("memory")
+            "instanceTypes": obj.get("instanceTypes"),
+            "memory": obj.get("memory"),
+            "sharedMemory": obj.get("sharedMemory")
         })
         return _obj
 

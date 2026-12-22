@@ -28,7 +28,7 @@ class NginxAddonConfiguration(BaseModel):
     annotations: Optional[Dict[str, StrictStr]] = Field(default=None, description="Extra annotations on the controller's load balancer Service, for settings your cloud reads from there.")
     auto_scaling: Optional[AddonAutoScalingConfig] = Field(default=None, description="Adds and removes controller copies as load changes.", alias="autoScaling")
     default_tls_mode: Optional[TLSMode] = Field(default=None, description="The TLS mode of an application that names none. Left out, it is `Wildcard` when the wildcard certificate is on and `Certificate` otherwise.", alias="defaultTlsMode")
-    enable_node_port: Optional[StrictBool] = Field(default=None, description="Serves the controller on a port of every node instead of a cloud load balancer; turn it on for a cluster that cannot create one.", alias="enableNodePort")
+    enable_node_port: Optional[StrictBool] = Field(default=False, description="Serves the controller on a port of every node instead of a cloud load balancer; turn it on for a cluster that cannot create one.", alias="enableNodePort")
     exposure: Optional[EndpointExposure] = Field(default=None, description="Who can reach the controller's load balancer, and so every application it serves.")
     ingress_class_name: Optional[StrictStr] = Field(default='nginx', description="The ingress class applications use to choose this controller. Left out, it is `nginx`.", alias="ingressClassName")
     node_selector: Optional[StrictStr] = Field(default=None, description="Runs the controller only on nodes with this label, written key=value.", alias="nodeSelector")
@@ -97,7 +97,7 @@ class NginxAddonConfiguration(BaseModel):
             "annotations": obj.get("annotations"),
             "autoScaling": AddonAutoScalingConfig.from_dict(obj["autoScaling"]) if obj.get("autoScaling") is not None else None,
             "defaultTlsMode": obj.get("defaultTlsMode"),
-            "enableNodePort": obj.get("enableNodePort"),
+            "enableNodePort": obj.get("enableNodePort") if obj.get("enableNodePort") is not None else False,
             "exposure": obj.get("exposure"),
             "ingressClassName": obj.get("ingressClassName") if obj.get("ingressClassName") is not None else 'nginx',
             "nodeSelector": obj.get("nodeSelector"),

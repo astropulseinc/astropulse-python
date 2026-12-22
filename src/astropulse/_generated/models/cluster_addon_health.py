@@ -27,9 +27,11 @@ class ClusterAddonHealth(BaseModel):
     checks: Optional[List[ClusterAddonHealthCheck]] = Field(default=None, description="The individual results behind Healthy.")
     healthy: Optional[StrictBool] = Field(default=None, description="The single answer: is the add-on's own workload working?")
     last_checked: Optional[StrictStr] = Field(default=None, description="When the cluster last reported, RFC 3339.", alias="lastChecked")
+    last_known: Optional[StrictBool] = Field(default=None, description="True when AstroPulse reaches the cluster only through its agent and the agent is not connected: the checks below are what the cluster last reported, as of lastChecked (absent when that time is not known), not its current state. The summary says so.", alias="lastKnown")
     notices: Optional[List[Notice]] = Field(default=None, description="Say what the add-on's current health stops on the cluster, each with the one step to take.")
     overall_status: Optional[ClusterAddonStatus] = Field(default=None, description="Summarises the checks below in one word.", alias="overallStatus")
-    __properties: ClassVar[List[str]] = ["checks", "healthy", "lastChecked", "notices", "overallStatus"]
+    summary: Optional[StrictStr] = Field(default=None, description="summary counts the checks below in words, such as \"1 of 2 checks passing, 1 waiting\" or \"1 check failing\"; a check that waits is never counted as failing. Absent when there are no checks.")
+    __properties: ClassVar[List[str]] = ["checks", "healthy", "lastChecked", "lastKnown", "notices", "overallStatus", "summary"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -99,8 +101,10 @@ class ClusterAddonHealth(BaseModel):
             "checks": [ClusterAddonHealthCheck.from_dict(_item) for _item in obj["checks"]] if obj.get("checks") is not None else None,
             "healthy": obj.get("healthy"),
             "lastChecked": obj.get("lastChecked"),
+            "lastKnown": obj.get("lastKnown"),
             "notices": [Notice.from_dict(_item) for _item in obj["notices"]] if obj.get("notices") is not None else None,
-            "overallStatus": obj.get("overallStatus")
+            "overallStatus": obj.get("overallStatus"),
+            "summary": obj.get("summary")
         })
         return _obj
 

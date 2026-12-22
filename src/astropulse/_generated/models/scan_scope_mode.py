@@ -86,8 +86,8 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
     [member._value_ for member in ScanScopeMode],
     [
         "Scans every namespace except kube-system and the managed add-ons' own.",
-        "Scans only the namespaces in `includeNamespaces`.",
-        "Scans every namespace except those in `excludeNamespaces`.",
+        "Scans only the namespaces you list.",
+        "Scans every namespace except those you list.",
     ],
 ))
 

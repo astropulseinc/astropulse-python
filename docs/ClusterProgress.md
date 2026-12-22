@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **operation_type** | [**OperationType**](OperationType.md) | What the operation does. | [optional] 
 **organization_id** | **str** | Owns the cluster. | [optional] 
 **progress_percentage** | **int** | How far through it is, 0 to 100. | [optional] 
+**provider_step** | [**ProviderStep**](ProviderStep.md) | The long step the cloud provider runs now, as it reports it. Present only while the operation is in progress and such a step runs; check it again on each read. | [optional] 
 **recent_events** | [**List[ProgressEvent]**](ProgressEvent.md) | The tail of the event stream, newest last. | [optional] 
 **started_at** | **datetime** | When the operation began. | [optional] 
 **status** | [**OperationStatus**](OperationStatus.md) | Where it has got to. | [optional] 

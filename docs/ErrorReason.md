@@ -91,6 +91,8 @@
 
 * `AppDeleteValidationError` (value: `'AppDeleteValidationError'`)
 
+* `AppDeployInterrupted` (value: `'AppDeployInterrupted'`)
+
 * `AppDeploymentFailed` (value: `'AppDeploymentFailed'`)
 
 * `AppLifecycleOwnershipMismatch` (value: `'AppLifecycleOwnershipMismatch'`)
@@ -224,6 +226,10 @@
 * `IdentityResolutionFailed` (value: `'IdentityResolutionFailed'`)
 
 * `ImmutableConfiguration` (value: `'ImmutableConfiguration'`)
+
+* `IntegrationCredentialRejected` (value: `'IntegrationCredentialRejected'`)
+
+* `IntegrationEntityNotAllowed` (value: `'IntegrationEntityNotAllowed'`)
 
 * `InternalError` (value: `'InternalError'`)
 

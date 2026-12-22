@@ -25,6 +25,7 @@ class RunConditionReason(str, Enum):
     WaitingForCapacity = 'WaitingForCapacity'
     Preempted = 'Preempted'
     Initializing = 'Initializing'
+    DownloadingInputs = 'DownloadingInputs'
     Running = 'Running'
     Restarting = 'Restarting'
     NotAdmitted = 'NotAdmitted'
@@ -52,6 +53,7 @@ class RunConditionReason(str, Enum):
     NotReported = 'NotReported'
     RunRemoved = 'RunRemoved'
     Canceled = 'Canceled'
+    IntegrationDisconnected = 'IntegrationDisconnected'
     VersionFailed = 'VersionFailed'
 
     @classmethod
@@ -112,6 +114,7 @@ _LABELS: dict[str, str] = dict(zip(
         "Waiting for capacity",
         "Preempted",
         "Initializing",
+        "Downloading inputs",
         "Running",
         "Restarting",
         "Not admitted",
@@ -139,6 +142,7 @@ _LABELS: dict[str, str] = dict(zip(
         "Not reported",
         "Run removed",
         "Canceled",
+        "Integration disconnected",
         "Version failed",
     ],
 ))
@@ -150,6 +154,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The run holds its quota and waits for nodes to run on.",
         "Work of a higher priority took the run's quota; the run waits to run again.",
         "The run's nodes are starting.",
+        "The run is copying its base model, dataset or code onto its workspace before its nodes start.",
         "The run's code is running.",
         "The run's nodes are starting again after a failure.",
         "The run cannot start until it is admitted.",
@@ -177,6 +182,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The cluster does not report runs to AstroPulse, so the run's state is not known.",
         "The run was deleted from its cluster before it was seen to end.",
         "The run was canceled.",
+        "The organization disconnected an integration the run read credentials from, so the run was stopped.",
         "The run's version failed with no report of the run from its cluster.",
     ],
 ))

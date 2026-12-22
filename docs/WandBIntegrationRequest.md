@@ -5,7 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**api_key** | **str** | apiKey is your W&amp;B API key, from wandb.ai/authorize. | 
+**api_key** | **str** | apiKey is your W&amp;B API key. | 
+**base_url** | **str** | baseUrl is your W&amp;B server&#39;s https:// URL, for W&amp;B Dedicated Cloud or a self-hosted server. Left empty, W&amp;B cloud. | [optional] 
 **entity** | **str** | entity is the W&amp;B team or user runs report to when a run names none. Left empty, the API key&#39;s own user. | [optional] 
 
 ## Example

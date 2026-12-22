@@ -411,7 +411,7 @@ Name | Type | Description  | Notes
 
 Connect MLflow
 
-Stores the MLflow tracking server the organization's training runs report to, and the token they authenticate with, so a run with tracking type MLflow reports there. Each connect replaces the whole integration, as the Hugging Face and W&B connects do: a token left out is not kept from before, so runs then report without one. The token is never returned.
+Stores the MLflow tracking server the organization's training runs report to, and the token they authenticate with, so a run with tracking type MLflow reports there. Each connect replaces the whole integration, as the Hugging Face and W&B connects do: a token left out is not kept from before, so runs then report without one. A public https:// server is asked first and a refusal stores nothing; any other address is stored unchecked, and message says so. The token is never returned.
 
 ### Example
 
@@ -506,7 +506,7 @@ Name | Type | Description  | Notes
 
 Connect Weights & Biases
 
-Stores the organization's W&B API key, and the entity runs report to when their tracking names none, so a training run with tracking type WandB reports to W&B. Replaces any key connected before; the key is never returned.
+Stores the organization's W&B API key, the entity runs report to when their tracking names none, and the W&B server they report to (W&B cloud unless baseUrl names one), so a training run with tracking type WandB reports there. The key is always checked with that server first and stored only if it accepts the key and, when an entity is given, the key's user can use that entity: otherwise the connect is refused (400). When AstroPulse cannot reach the server nothing is stored (503), so a server only your clusters reach cannot be connected. Replaces any integration connected before; the key is never returned.
 
 ### Example
 
@@ -586,13 +586,13 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Integration status |  -  |
-**400** | A field is missing or invalid |  -  |
+**400** | A field is missing or invalid, W&amp;B did not accept the API key (reason IntegrationCredentialRejected), or the key&#39;s user cannot use the entity (reason IntegrationEntityNotAllowed) |  -  |
 **401** | Missing or invalid authentication |  -  |
 **403** | Caller uses a service account key, or is not an organization admin |  -  |
 **409** | A stored credential can&#39;t be read (reason CredentialUnreadable): revoke it, then connect again |  -  |
 **429** | Rate limit exceeded |  -  |
 **500** | Internal server error |  -  |
-**503** | Credential storage is not configured |  -  |
+**503** | Credential storage is not configured, or AstroPulse could not reach the W&amp;B server to check the key |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -958,7 +958,7 @@ Name | Type | Description  | Notes
 
 Disconnect Hugging Face
 
-Deletes the organization's stored Hugging Face token. Within about ten minutes the token is withdrawn from your clusters: running model pods keep what they downloaded, and new or restarted model pods read gated models only through a Secret the cluster's model-serving add-on names, if one is set. The token stays valid at Hugging Face until it is revoked there. Repeating the call has no further effect.
+Deletes the organization's stored Hugging Face token. Within about ten minutes the token is withdrawn from your clusters: running model pods keep what they downloaded, and new or restarted model pods read gated models only through a Secret the cluster's model-serving add-on names, if one is set. A training run that reads with the token is stopped, at once or within about ten minutes, and its run status says it failed as IntegrationDisconnected. The token stays valid at Hugging Face until it is revoked there. Repeating the call has no further effect.
 
 ### Example
 
@@ -1048,7 +1048,7 @@ Name | Type | Description  | Notes
 
 Disconnect MLflow
 
-Deletes the organization's stored MLflow integration. Within about ten minutes it is withdrawn from your clusters' training runs; a run whose tracking names MLflow then waits for it. The token stays valid at the tracking server until it is revoked there. Repeating the call has no further effect.
+Deletes the organization's stored MLflow integration. A training run whose tracking names MLflow is stopped, at once or within about ten minutes, and its run status says it failed as IntegrationDisconnected; within about ten minutes the integration is withdrawn from your clusters. The token stays valid at the tracking server until it is revoked there. Repeating the call has no further effect.
 
 ### Example
 
@@ -1138,7 +1138,7 @@ Name | Type | Description  | Notes
 
 Disconnect Weights & Biases
 
-Deletes the organization's stored W&B integration. Within about ten minutes the key is withdrawn from your clusters' training runs; a run whose tracking names WandB then waits for it. The key stays valid at W&B until it is revoked there. Repeating the call has no further effect.
+Deletes the organization's stored W&B integration. A training run whose tracking names WandB is stopped, at once or within about ten minutes, and its run status says it failed as IntegrationDisconnected; within about ten minutes the key is withdrawn from your clusters. The key stays valid at W&B until it is revoked there. Repeating the call has no further effect.
 
 ### Example
 
@@ -1771,7 +1771,7 @@ Name | Type | Description  | Notes
 
 Get Weights & Biases integration status
 
-Reports whether the organization has connected W&B, when, its default entity and the API key's last four characters. The key itself is never returned. For a member who is not an organization admin, apiKeyFingerprint is omitted.
+Reports whether the organization has connected W&B, when, its default entity, its W&B server when not W&B cloud, and the API key's last four characters. The key itself is never returned. For a member who is not an organization admin, apiKeyFingerprint is omitted.
 
 ### Example
 

@@ -11,7 +11,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -21,7 +21,7 @@ class MLflowIntegrationRequest(BaseModel):
     """
     MLflowIntegrationRequest
     """ # noqa: E501
-    token: Optional[StrictStr] = Field(default=None, description="token is a token your tracking server accepts as a bearer token. Left empty, runs report without one, and a token stored before is removed, since connecting replaces the whole integration.", json_schema_extra={"examples": ["mlflow-token"]})
+    token: Optional[SecretStr] = Field(default=None, description="token is a token your tracking server accepts as a bearer token. Left empty, runs report without one, and a token stored before is removed, since connecting replaces the whole integration.")
     tracking_uri: StrictStr = Field(description="trackingUri is your MLflow tracking server's URL, as runs on your clusters reach it, with no credentials in it. It must be an https:// URL when you give a token.", alias="trackingUri", json_schema_extra={"examples": ["https://mlflow.example.com"]})
     __properties: ClassVar[List[str]] = ["token", "trackingUri"]
 

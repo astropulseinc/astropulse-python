@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **annotations** | **Dict[str, str]** | Extra annotations on the controller&#39;s load balancer Service, for settings your cloud reads from there. | [optional] 
 **auto_scaling** | [**AddonAutoScalingConfig**](AddonAutoScalingConfig.md) | Adds and removes controller copies as load changes. | [optional] 
 **default_tls_mode** | [**TLSMode**](TLSMode.md) | The TLS mode of an application that names none. Left out, it is &#x60;Wildcard&#x60; when the wildcard certificate is on and &#x60;Certificate&#x60; otherwise. | [optional] 
-**enable_node_port** | **bool** | Serves the controller on a port of every node instead of a cloud load balancer; turn it on for a cluster that cannot create one. | [optional] 
+**enable_node_port** | **bool** | Serves the controller on a port of every node instead of a cloud load balancer; turn it on for a cluster that cannot create one. | [optional] [default to False]
 **exposure** | [**EndpointExposure**](EndpointExposure.md) | Who can reach the controller&#39;s load balancer, and so every application it serves. | [optional] 
 **ingress_class_name** | **str** | The ingress class applications use to choose this controller. Left out, it is &#x60;nginx&#x60;. | [optional] [default to 'nginx']
 **node_selector** | **str** | Runs the controller only on nodes with this label, written key&#x3D;value. | [optional] 

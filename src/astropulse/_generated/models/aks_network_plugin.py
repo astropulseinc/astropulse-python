@@ -21,7 +21,6 @@ class AKSNetworkPlugin(str, Enum):
     allowed enum values
     """
     Azure = 'Azure'
-    Kubenet = 'Kubenet'
     None_ = 'None'
 
     @classmethod
@@ -78,7 +77,6 @@ _LABELS: dict[str, str] = dict(zip(
     [member._value_ for member in AKSNetworkPlugin],
     [
         "Azure CNI",
-        "Kubenet",
         "None",
     ],
 ))
@@ -86,7 +84,6 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
     [member._value_ for member in AKSNetworkPlugin],
     [
         "Pods get addresses from Azure's container networking.",
-        "Pods get addresses from a range only the cluster uses; Azure is retiring it.",
         "AKS installs no network plugin; you bring your own.",
     ],
 ))

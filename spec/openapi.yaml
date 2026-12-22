@@ -115,11 +115,24 @@ components:
         networkPluginMode:
           allOf:
           - $ref: '#/components/schemas/AKSNetworkPluginMode'
-          default: Overlay
-          description: How the Azure CNI plugin assigns pod addresses. Defaults to
-            `Overlay` when networkPlugin is `Azure`.
-          x-help: How the Azure CNI plugin assigns pod addresses. Defaults to `Overlay`
-            when networkPlugin is `Azure`.
+          description: 'How the Azure CNI plugin assigns pod addresses; only with
+            networkPlugin `Azure`. Left out, it is `Overlay` with
+
+            `Azure` and not set with any other plugin.'
+          x-help: How the Azure CNI plugin assigns pod addresses; only with networkPlugin
+            `Azure`. Left out, it is `Overlay` with `Azure` and not set with any other
+            plugin.
+        networkPolicy:
+          allOf:
+          - $ref: '#/components/schemas/AKSNetworkPolicy'
+          description: 'The engine that enforces Kubernetes network policies; set
+            only when the cluster is created.
+
+            Defaults to `Cilium` (Azure CNI powered by Cilium) when networkPlugin
+            is `Azure`, and `None` when it is `None`.'
+          x-help: The engine that enforces Kubernetes network policies; set only when
+            the cluster is created. Defaults to `Cilium` (Azure CNI powered by Cilium)
+            when networkPlugin is `Azure`, and `None` when it is `None`.
         nodeOsUpgradeChannel:
           allOf:
           - $ref: '#/components/schemas/AKSNodeOSUpgradeChannel'
@@ -174,25 +187,19 @@ components:
     AKSNetworkPlugin:
       enum:
       - Azure
-      - Kubenet
       - None
       type: string
       x-enum-comments:
         Azure: Pods get addresses from Azure's container networking.
-        Kubenet: Pods get addresses from a range only the cluster uses; Azure is retiring
-          it.
         None_: AKS installs no network plugin; you bring your own.
       x-enum-descriptions:
       - Pods get addresses from Azure's container networking.
-      - Pods get addresses from a range only the cluster uses; Azure is retiring it.
       - AKS installs no network plugin; you bring your own.
       x-enum-labels:
       - Azure CNI
-      - Kubenet
       - None
       x-enum-varnames:
       - Azure
-      - Kubenet
       - None_
     AKSNetworkPluginMode:
       enum:
@@ -207,6 +214,30 @@ components:
       - Overlay
       x-enum-varnames:
       - Overlay
+    AKSNetworkPolicy:
+      enum:
+      - Cilium
+      - Calico
+      - None
+      type: string
+      x-enum-comments:
+        Calico: Calico enforces network policies.
+        Cilium: Azure CNI powered by Cilium enforces network policies; needs networkPlugin
+          Azure.
+        None_: Nothing enforces network policies; every pod can reach every other.
+      x-enum-descriptions:
+      - Azure CNI powered by Cilium enforces network policies; needs networkPlugin
+        Azure.
+      - Calico enforces network policies.
+      - Nothing enforces network policies; every pod can reach every other.
+      x-enum-labels:
+      - Cilium
+      - Calico
+      - None
+      x-enum-varnames:
+      - Cilium
+      - Calico
+      - None_
     AKSNodeOSUpgradeChannel:
       enum:
       - NodeImage
@@ -1074,7 +1105,7 @@ components:
           type: number
         hardwareSlowdownFraction:
           description: hardwareSlowdownFraction is the mean fraction (0..1) of the
-            window the hardware slowed a device, for a power brake or a fault.
+            window the hardware slowed a device for an external power brake.
           type: number
         memoryTotalBytes:
           description: memoryTotalBytes is the devices' total memory, summed across
@@ -1113,10 +1144,12 @@ components:
             "Hardware slowdown". Empty when nothing did or the cause is unknown.'
           type: string
         throttledFraction:
-          description: 'throttledFraction is the mean fraction (0..1) of the window
-            a device
+          description: 'throttledFraction is at least this fraction (0..1) of the
+            window a device
 
-            ran slower because of a power cap, a thermal limit or a hardware slowdown.'
+            ran slower because of a power cap, a thermal limit or a hardware power
+
+            brake: the largest of the three fractions below, since they can overlap.'
           type: number
         utilization:
           description: utilization is the mean fraction (0..1) of the window the devices
@@ -1141,7 +1174,7 @@ components:
           type: number
         hardwareSlowdownFraction:
           description: hardwareSlowdownFraction is the mean fraction (0..1) of the
-            range the hardware slowed a device, for a power brake or a fault.
+            range the hardware slowed a device for an external power brake.
           type: number
         measuredSeconds:
           description: 'measuredSeconds is how much of the requested range had stored
@@ -1186,8 +1219,9 @@ components:
             "Hardware slowdown". Empty when nothing did or the cause is unknown.'
           type: string
         throttledFraction:
-          description: throttledFraction is the mean fraction (0..1) of the range
-            a device ran slower for any reason.
+          description: throttledFraction is at least this fraction (0..1) of the range
+            a device ran slower for a power cap, a thermal limit or a hardware power
+            brake.
           type: number
         utilization:
           description: utilization is the mean fraction (0..1) of the range the devices
@@ -2342,6 +2376,26 @@ components:
             `default`. A setting left out holds its `default`.'
           items:
             type: string
+          type: array
+      type: object
+    AddonFieldOption:
+      properties:
+        label:
+          description: The value for display, with what it is on this cluster.
+          type: string
+        value:
+          description: The value as it is written in the configuration.
+          type: string
+      type: object
+    AddonFieldOptions:
+      properties:
+        field:
+          description: The setting's dotted path, as in configuration.
+          type: string
+        values:
+          description: The values, in the order to offer them.
+          items:
+            $ref: '#/components/schemas/AddonFieldOption'
           type: array
       type: object
     AddonFieldType:
@@ -3762,16 +3816,16 @@ components:
             it or labels it with one application''s identity -- several applications
             may share it. Immutable once set.'
         profileName:
-          description: 'The application profile name (1-50 characters, valid DNS name),
-            required unless source.model.fromRun names a run,
+          description: 'The application profile name (required, 1-50 characters, valid
+            DNS name), unless source.model.fromRun names a run,
 
             whose application''s profile it then takes. Immutable once set — cannot
             be changed after application creation.'
           maxLength: 50
           type: string
-          x-help: The application profile name (1-50 characters, valid DNS name),
-            required unless source.model.fromRun names a run, whose application's
-            profile it then takes. Immutable once set — cannot be changed after application
+          x-help: The application profile name (required, 1-50 characters, valid DNS
+            name), unless source.model.fromRun names a run, whose application's profile
+            it then takes. Immutable once set — cannot be changed after application
             creation.
         resources:
           allOf:
@@ -4174,11 +4228,11 @@ components:
           type: array
         countedRestartCount:
           description: 'countedRestartCount is how many of `restartCount` counted
-            toward `maxRestarts`, as the run''s JobSet counts them (`restartsCountTowardsMax`):
-            restarts after a failure, such as the code exiting with an error or running
-            out of memory. A restart after the cluster took a node pod away (a drain,
-            an eviction, a preemption, a deleted node) counts none when that pod''s
-            failure ended the attempt, and a requeue is no restart of the JobSet.
+            toward `maxRestarts`: restarts after a failure, such as the code exiting
+            with an error or running out of memory, or its node running low on memory,
+            disk or process IDs and stopping a node pod. A restart after the cluster
+            took a node pod away (a drain, a preemption, a node shut down or deleted)
+            counts none when that pod''s failure ended the attempt, nor does a requeue.
             Absent until the cluster reports the run.'
           type: integer
         durationSeconds:
@@ -5817,14 +5871,10 @@ components:
             an EKS cluster AstroPulse created defaults to the cluster's Route 53 zones.
           x-when: issuerType:|LetsEncrypt|LetsEncryptStaging
         email:
-          description: 'The address Let''s Encrypt registers your account under and
-            sends expiry
-
-            notices to. Required for the Let''s Encrypt issuers.'
+          description: Optional. Used only as the contact on the Let's Encrypt account.
           type: string
           x-format: Email
-          x-help: The address Let's Encrypt registers your account under and sends
-            expiry notices to. Required for the Let's Encrypt issuers.
+          x-help: Optional. Used only as the contact on the Let's Encrypt account.
           x-when: issuerType:|LetsEncrypt|LetsEncryptStaging
         enableClusterIssuer:
           default: true
@@ -6609,6 +6659,20 @@ components:
             this cluster has for the exporter to measure. See
 
             ClusterAddonAcceleratorReadiness.'
+        actions:
+          description: 'The actions the caller can take on the add-on now, each the
+            API call
+
+            that takes it: its install while it was never installed, else a
+
+            resync, a rollback when its newest version never succeeded, and an
+
+            update to its newest release. Empty while a change is under way.
+
+            Rollback to a chosen earlier version is read from the add-on''s history.'
+          items:
+            $ref: '#/components/schemas/NextStep'
+          type: array
         availableUpgrades:
           description: 'The versions it can move to, ordered oldest to
 
@@ -6641,6 +6705,10 @@ components:
             changes what to show; absent otherwise, when its status's display name
             applies.
           type: string
+        displayVersion:
+          description: 'The version to show for the add-on: currentVersion, else upstreamVersion;
+            absent when neither is known.'
+          type: string
         endpointAuthentication:
           description: 'Lists the access-policy mechanisms (jwt,
 
@@ -6663,7 +6731,9 @@ components:
         findingsPolicy:
           description: 'Says which findings the vulnerability-scanning add-on
 
-            leaves out of its results. Absent on every other add-on.'
+            leaves out of its results; text between backticks is inline code. Absent
+
+            on every other add-on.'
           type: string
         health:
           allOf:
@@ -6675,7 +6745,14 @@ components:
           description: 'Reported for the nginx-ingress add-on only: the TLS modes
             it offers applications.'
         lastUpdatedAt:
-          description: When it was last changed, RFC 3339.
+          description: 'When the add-on''s newest change was applied, RFC 3339: the
+            createdAt of
+
+            the newest entry in its history. Only an install, an update, a rollback
+
+            or a resync that retries a failed change moves it; a status or health
+
+            change does not.'
           type: string
         modelCache:
           allOf:
@@ -6745,6 +6822,14 @@ components:
 
             failed or why no upgrade is offered. Empty when there is nothing to explain.'
           type: string
+        statusTone:
+          allOf:
+          - $ref: '#/components/schemas/StateTone'
+          description: 'How the add-on reads at a glance: `Error` for a failure of
+            the add-on or its workload, a blocking notice, a failing check or a retired
+            version; `Warning` for a warning notice or a deprecated version; `Progress`
+            while work, its workload''s included, is in flight or a check waits; `Success`
+            once installed; `Neutral` otherwise.'
         support:
           allOf:
           - $ref: '#/components/schemas/ClusterAddonSupport'
@@ -6892,12 +6977,32 @@ components:
 
             documentation site.'
           type: string
+        fieldOptions:
+          description: 'Values this cluster has for settings that name one of its
+            own things, such as a storage binding or a node group,
+
+            read when the catalog is read. Suggestions only: any value can still be
+            typed, and Review judges it.'
+          items:
+            $ref: '#/components/schemas/AddonFieldOptions'
+          type: array
         incompatibilityReason:
           description: 'Says why it cannot be installed now: what rules it out when
             Compatible is
 
             false, or why no installable version is listed.'
           type: string
+        installableVersionLabels:
+          additionalProperties:
+            type: string
+          description: 'How a person reads an installable version that is not a published
+
+            release, keyed by the version: "custom build" and a short form of what
+
+            identifies it, as the installed add-on reads. A release reads as itself
+
+            and has no entry.'
+          type: object
         installableVersions:
           description: 'The versions of this add-on that can be installed on this
             cluster,
@@ -6906,6 +7011,13 @@ components:
           items:
             type: string
           type: array
+        installableVersionsNotice:
+          allOf:
+          - $ref: '#/components/schemas/Notice'
+          description: 'Says that a compatible add-on lists no version only for now,
+            with the
+
+            step that reads the catalog again; absent otherwise.'
         sharedConfiguration:
           description: 'What every add-on accepts, flattened to dotted
 
@@ -7279,6 +7391,15 @@ components:
         lastChecked:
           description: When the cluster last reported, RFC 3339.
           type: string
+        lastKnown:
+          description: 'True when AstroPulse reaches the cluster only through its
+            agent and the agent is not connected: the checks
+
+            below are what the cluster last reported, as of lastChecked (absent when
+            that time is not known), not its
+
+            current state. The summary says so.'
+          type: boolean
         notices:
           description: Say what the add-on's current health stops on the cluster,
             each with the one step to take.
@@ -7289,6 +7410,11 @@ components:
           allOf:
           - $ref: '#/components/schemas/ClusterAddonStatus'
           description: Summarises the checks below in one word.
+        summary:
+          description: summary counts the checks below in words, such as "1 of 2 checks
+            passing, 1 waiting" or "1 check failing"; a check that waits is never
+            counted as failing. Absent when there are no checks.
+          type: string
       type: object
     ClusterAddonHealthCheck:
       properties:
@@ -7298,6 +7424,9 @@ components:
 
             check yet. An idle check always has a message saying what is missing.'
           type: boolean
+        label:
+          description: The check's name to show a person, such as "Queue metrics".
+          type: string
         message:
           description: Says what was found, when passing alone does not explain it.
           type: string
@@ -7585,15 +7714,23 @@ components:
             not known.'
           type: boolean
         recipeCount:
-          description: recipeCount is how many training recipes the cluster offers;
-            absent when the cluster has not reported them, so the number is not known.
+          description: recipeCount is how many training recipes the cluster offers
+            that run on its nodes; absent when the cluster has not reported them,
+            so the number is not known.
           type: integer
         recipeErrors:
-          description: recipeErrors are the cluster's recipes that are not offered,
-            each with why; absent when there are none.
+          description: recipeErrors are the cluster's recipes that are not offered
+            or whose image runs on none of its nodes' architectures, each with why;
+            absent when there are none.
           items:
             $ref: '#/components/schemas/TrainingRecipeError'
           type: array
+        recipesNotice:
+          allOf:
+          - $ref: '#/components/schemas/Notice'
+          description: 'recipesNotice says why `recipeCount` is absent: the recipes
+            could not be read just now, the cluster has not reported them yet, or
+            its agent is too old to report them; absent when the count is known.'
         runtimes:
           description: 'runtimes are the training runtimes a `Container` run on this
             cluster can name in `source.training.container.runtime`: `astro-pytorch`,
@@ -7892,6 +8029,11 @@ components:
         endOfSupport:
           description: The date this version is retired, as YYYY-MM-DD.
           format: date
+          type: string
+        message:
+          description: Says what the version's support means and what to move to,
+            as a whole sentence; empty for the recommended version and for a supported
+            one with no end of support.
           type: string
         recommended:
           description: The version to move to. Empty when this is the recommended
@@ -8632,6 +8774,14 @@ components:
 
             only when no hour in the window was measured.'
           type: string
+        emptyNotice:
+          allOf:
+          - $ref: '#/components/schemas/Notice'
+          description: 'emptyMessage as a notice, with the step to take: install cost
+
+            visibility, check it while it installs, or check the agent. Set only
+
+            when no hour in the window was measured.'
         expectedWindows:
           type: integer
         gapWindows:
@@ -9195,10 +9345,13 @@ components:
       - Failed
       - ApprovalPending
       - Inactive
+      - Disconnected
       type: string
       x-enum-comments:
         ApprovalPending: The cluster is waiting for an owner's approval.
         Deleting: The cluster is being deleted.
+        Disconnected: AstroPulse can't reach or manage the cluster right now; its
+          connectivityNotice says why and what to do.
         Failed: The cluster's last operation failed.
         InProgress: The cluster is being created or registered.
         Inactive: The cluster was deleted or unregistered.
@@ -9212,6 +9365,8 @@ components:
       - The cluster's last operation failed.
       - The cluster is waiting for an owner's approval.
       - The cluster was deleted or unregistered.
+      - AstroPulse can't reach or manage the cluster right now; its connectivityNotice
+        says why and what to do.
       x-enum-labels:
       - Ready
       - In progress
@@ -9220,6 +9375,7 @@ components:
       - Failed
       - Pending approval
       - Inactive
+      - Disconnected
       x-enum-varnames:
       - Ready
       - InProgress
@@ -9228,6 +9384,7 @@ components:
       - Failed
       - ApprovalPending
       - Inactive
+      - Disconnected
     ClusterHealthCheck:
       properties:
         issues:
@@ -9523,7 +9680,9 @@ components:
           allOf:
           - $ref: '#/components/schemas/ManagedAddonVersionStatus'
           description: status is how the installed version stands against the versions
-            the provider lists.
+            the provider lists. It is also `UpdateAvailable` when the version is current
+            and an update changes a setting in the add-on's configuration, which `message`
+            names.
         updateEffect:
           description: updateEffect is what an update does to the running cluster.
           type: string
@@ -9938,6 +10097,13 @@ components:
         progressPercentage:
           description: How far through it is, 0 to 100.
           type: integer
+        providerStep:
+          allOf:
+          - $ref: '#/components/schemas/ProviderStep'
+          description: 'The long step the cloud provider runs now, as it reports it.
+            Present only while the operation
+
+            is in progress and such a step runs; check it again on each read.'
         recentEvents:
           description: The tail of the event stream, newest last.
           items:
@@ -11106,11 +11272,12 @@ components:
       type: string
       x-enum-comments:
         Existing: Cost reporting reads a Prometheus-compatible backend you already
-          run, at `prometheusEndpoint`.
+          run, at the endpoint you give.
         Managed: AstroPulse installs and runs the Prometheus cost reporting reads.
       x-enum-descriptions:
       - AstroPulse installs and runs the Prometheus cost reporting reads.
-      - Cost reporting reads a Prometheus-compatible backend you already run, at `prometheusEndpoint`.
+      - Cost reporting reads a Prometheus-compatible backend you already run, at the
+        endpoint you give.
       x-enum-labels:
       - Managed Prometheus
       - Your Prometheus
@@ -11226,13 +11393,13 @@ components:
       - PriceSheet
       type: string
       x-enum-comments:
-        PriceSheet: Usage is priced at the rates in `priceSheet`, used exactly as
-          entered.
+        PriceSheet: Usage is priced at the rates in your price sheet, used exactly
+          as entered.
         Published: Usage is priced at the cloud's published prices where they can
           be read.
       x-enum-descriptions:
       - Usage is priced at the cloud's published prices where they can be read.
-      - Usage is priced at the rates in `priceSheet`, used exactly as entered.
+      - Usage is priced at the rates in your price sheet, used exactly as entered.
       x-enum-labels:
       - Published prices
       - Your own rates
@@ -11375,7 +11542,6 @@ components:
             when
 
             `prometheusEndpoint` is set and `Managed` otherwise.'
-          x-default: Managed
           x-help: Where cost reporting reads usage. Left out, it is `Existing` when
             `prometheusEndpoint` is set and `Managed` otherwise.
         priceSheet:
@@ -11395,7 +11561,6 @@ components:
             is set
 
             and `Published` otherwise.'
-          x-default: Published
           x-help: How usage is priced. Left out, it is `PriceSheet` when `priceSheet`
             is set and `Published` otherwise.
         pricingRoleArn:
@@ -12715,6 +12880,7 @@ components:
       - AppDeleteBlocked
       - AppDeleteFailed
       - AppDeleteValidationError
+      - AppDeployInterrupted
       - AppDeploymentFailed
       - AppLifecycleOwnershipMismatch
       - AppNotConfigured
@@ -12782,6 +12948,8 @@ components:
       - IdentityProviderUnreachable
       - IdentityResolutionFailed
       - ImmutableConfiguration
+      - IntegrationCredentialRejected
+      - IntegrationEntityNotAllowed
       - InternalError
       - InvalidAddonDependencies
       - InvalidArgument
@@ -12970,6 +13138,7 @@ components:
         AppDeleteBlocked: Something still holds the application, so it was not deleted.
         AppDeleteFailed: Deleting the application failed.
         AppDeleteValidationError: The delete request is not valid.
+        AppDeployInterrupted: AstroPulse could not finish deploying the application.
         AppDeploymentFailed: The application's deployment failed.
         AppLifecycleOwnershipMismatch: An application cannot move between user-managed
           and AstroPulse-managed.
@@ -13060,6 +13229,10 @@ components:
         IdentityResolutionFailed: The identity could not be resolved.
         ImmutableConfiguration: A setting of the installed add-on cannot be changed
           after install.
+        IntegrationCredentialRejected: The integration's service did not accept the
+          API key or token.
+        IntegrationEntityNotAllowed: The API key's user cannot use the team or user
+          named.
         InternalError: AstroPulse failed to handle the request; try again, and quote
           the trace ID if it persists.
         InvalidAddonDependencies: The add-ons requested together depend on each other
@@ -13262,6 +13435,7 @@ components:
       - Something still holds the application, so it was not deleted.
       - Deleting the application failed.
       - The delete request is not valid.
+      - AstroPulse could not finish deploying the application.
       - The application's deployment failed.
       - An application cannot move between user-managed and AstroPulse-managed.
       - The application or its cluster is not set up for what the request asks.
@@ -13334,6 +13508,8 @@ components:
       - The access policy's identity provider could not be reached.
       - The identity could not be resolved.
       - A setting of the installed add-on cannot be changed after install.
+      - The integration's service did not accept the API key or token.
+      - The API key's user cannot use the team or user named.
       - AstroPulse failed to handle the request; try again, and quote the trace ID
         if it persists.
       - The add-ons requested together depend on each other in a way that cannot be
@@ -13513,6 +13689,7 @@ components:
       - Delete blocked
       - Delete failed
       - Delete refused
+      - Deploy interrupted
       - Deployment failed
       - Ownership cannot change
       - Not set up for this
@@ -13580,6 +13757,8 @@ components:
       - Identity provider unreachable
       - Identity unavailable
       - Setting cannot change
+      - Credential rejected
+      - Entity not allowed
       - Internal error
       - Invalid dependencies
       - Invalid request
@@ -13748,6 +13927,7 @@ components:
       - AppDeleteBlocked
       - AppDeleteFailed
       - AppDeleteValidationError
+      - AppDeployInterrupted
       - AppDeploymentFailed
       - AppLifecycleOwnershipMismatch
       - AppNotConfigured
@@ -13815,6 +13995,8 @@ components:
       - IdentityProviderUnreachable
       - IdentityResolutionFailed
       - ImmutableConfiguration
+      - IntegrationCredentialRejected
+      - IntegrationEntityNotAllowed
       - InternalError
       - InvalidAddonDependencies
       - InvalidArgument
@@ -13949,9 +14131,10 @@ components:
           example: NotFound
         details:
           description: 'Carries structured context for the code. For an Invalid request,
-            details.fields lists every refused field as {field, rule, reason}: its
-            path in the request body (such as dataPlane.nodeGroups[0].labels["team.example.com/owner"],
-            empty for the body as a whole), the rule it broke and what that rule requires.'
+            details.fields lists every refused field as {field, rule, reason, label}:
+            its path in the request body (such as dataPlane.nodeGroups[0].labels["team.example.com/owner"],
+            empty for the body as a whole), the rule it broke, what that rule requires,
+            and the name its form shows it under when a form shows it.'
           type: object
         message:
           description: What went wrong, in human-readable form. Do not match on it;
@@ -14128,7 +14311,6 @@ components:
             when `identity` is set, `Secret` when `secretRef` is set, and `None`
 
             otherwise.'
-          x-default: None
           x-help: How external-dns signs in to your DNS provider. Left out, it is
             `Identity` when `identity` is set, `Secret` when `secretRef` is set, and
             `None` otherwise.
@@ -14206,7 +14388,7 @@ components:
             digits, ''_'', ''-'', ''.'', ''('' or '')'', not ending in ''.''. Required
             when `cloudAccess` is `Identity` and the provider is `azure`; refused
             otherwise.'
-          x-when: cloudAccess:Identity
+          x-when: identity.cloud:azure|Other
         secretRef:
           description: 'The name of a Secret in the add-on''s namespace holding DNS
             provider
@@ -14230,7 +14412,7 @@ components:
           x-format: UUID
           x-help: The Azure subscription that holds your DNS zone. Left out, it is
             the cluster's subscription.
-          x-when: cloudAccess:Identity
+          x-when: identity.cloud:azure|Other
         txtOwnerId:
           description: 'The owner name written on this cluster''s DNS records, so
             clusters sharing a
@@ -14607,6 +14789,13 @@ components:
           x-help: 'The existing GCP VPC network name (optional). Format: 1-63 lowercase
             letters, digits, or hyphens. If omitted, the cluster joins the project''s
             default network on a subnet created for it.'
+        nodeAutoprovisioning:
+          allOf:
+          - $ref: '#/components/schemas/GKENodeAutoprovisioning'
+          description: 'What GKE node auto-provisioning may add across a Standard
+            cluster. Omitted: 1000 vCPUs, 4000 GB of memory and no GPU node.'
+          x-help: 'What GKE node auto-provisioning may add across a Standard cluster.
+            Omitted: 1000 vCPUs, 4000 GB of memory and no GPU node.'
         privateCluster:
           description: 'Gives the nodes internal IPs only (optional, default: false;
             requires credentials.type `Dynamic`).
@@ -14656,6 +14845,21 @@ components:
       required:
       - projectId
       type: object
+    GKEGPULimit:
+      properties:
+        max:
+          description: The most GPUs of this type its nodes carry across the cluster.
+          minimum: 1
+          type: integer
+          x-help: The most GPUs of this type its nodes carry across the cluster.
+        type:
+          description: The GPU type as GKE names it, such as nvidia-l4 or nvidia-h100-80gb.
+          type: string
+          x-help: The GPU type as GKE names it, such as nvidia-l4 or nvidia-h100-80gb.
+      required:
+      - max
+      - type
+      type: object
     GKEImageType:
       enum:
       - COSContainerd
@@ -14673,6 +14877,37 @@ components:
       x-enum-varnames:
       - COSContainerd
       - UbuntuContainerd
+    GKENodeAutoprovisioning:
+      properties:
+        gpus:
+          description: 'The GPU types it may launch, each with the most GPUs of that
+            type across the cluster. Omitted, it launches no
+
+            GPU node, so a GPU workload needs a node pool with that GPU; GPU nodes
+            it launches are billed while they run.'
+          items:
+            $ref: '#/components/schemas/GKEGPULimit'
+          maxItems: 20
+          type: array
+          x-help: The GPU types it may launch, each with the most GPUs of that type
+            across the cluster. Omitted, it launches no GPU node, so a GPU workload
+            needs a node pool with that GPU; GPU nodes it launches are billed while
+            they run.
+        maxCpu:
+          description: The most vCPUs its nodes run across the cluster; default 1000,
+            at least 10.
+          minimum: 1
+          type: integer
+          x-help: The most vCPUs its nodes run across the cluster; default 1000, at
+            least 10.
+        maxMemoryGb:
+          description: The most memory, in GB, its nodes run across the cluster; default
+            4000, at least 40.
+          minimum: 1
+          type: integer
+          x-help: The most memory, in GB, its nodes run across the cluster; default
+            4000, at least 40.
+      type: object
     GKEReleaseChannel:
       enum:
       - Stable
@@ -14764,6 +14999,13 @@ components:
             keeps it.
           x-help: The daily window GKE runs automatic maintenance in. Omitted keeps
             it.
+        nodeAutoprovisioning:
+          allOf:
+          - $ref: '#/components/schemas/GKENodeAutoprovisioning'
+          description: Replaces what node auto-provisioning may add on a Standard
+            cluster, whole. Omitted keeps it.
+          x-help: Replaces what node auto-provisioning may add on a Standard cluster,
+            whole. Omitted keeps it.
         releaseChannel:
           allOf:
           - $ref: '#/components/schemas/GKEReleaseChannel'
@@ -14957,6 +15199,7 @@ components:
           x-help: Adds and removes gateway proxy copies as load changes. Left out
             or off, one copy runs.
         enableNodePort:
+          default: false
           description: 'Serves the gateway on a port of every node instead of a cloud
             load balancer;
 
@@ -14974,6 +15217,7 @@ components:
             name none.'
           x-help: Who can reach the shared gateway, and the default for model endpoints
             that name none.
+          x-when: enableNodePort:false
       type: object
     GatewayAutoScalingConfig:
       properties:
@@ -15752,8 +15996,8 @@ components:
             when unknown. Admins only.
           type: string
         message:
-          description: message says what to do when the state needs action; omitted
-            otherwise.
+          description: message says what to do when the state needs action, or what
+            a connect stored without checking it; omitted otherwise.
           type: string
         state:
           allOf:
@@ -15781,17 +16025,28 @@ components:
     HuggingFaceIntegrationRequest:
       properties:
         token:
-          description: 'token is your Hugging Face user access token, from huggingface.co/settings/tokens.
-            It starts with hf_, and a
+          description: 'token is your Hugging Face user access token. It starts with
+            hf_, and a
 
             read-only token is all AstroPulse needs.'
-          example: hf_...
+          format: password
           type: string
-          x-help: Your Hugging Face user access token, from huggingface.co/settings/tokens.
-            It starts with hf_, and a read-only token is all AstroPulse needs.
+          writeOnly: true
+          x-help: Your Hugging Face user access token. It starts with hf_, and a read-only
+            token is all AstroPulse needs.
+          x-help-link:
+            label: Get a Hugging Face token
+            url: https://huggingface.co/settings/tokens
+          x-label: User access token
+          x-order: 1
       required:
       - token
       type: object
+      x-integration-description: 'Hugging Face hosts models and datasets: runs download
+        gated or private ones with this token.'
+      x-integration-homepage:
+        label: Hugging Face
+        url: https://huggingface.co
     HuggingFaceIntegrationResponse:
       properties:
         data:
@@ -15812,12 +16067,14 @@ components:
         port:
           default: 8080
           description: port is the container port the application listens on, from
-            1024 to 65535. Omitted is 8080.
+            1024 to 65535; a replica takes traffic, and reads ready, only once something
+            answers there. Omitted is 8080.
           maximum: 65535
           minimum: 1024
           type: integer
-          x-help: The container port the application listens on, from 1024 to 65535.
-            Omitted is 8080.
+          x-help: The container port the application listens on, from 1024 to 65535;
+            a replica takes traffic, and reads ready, only once something answers
+            there. Omitted is 8080.
         registry:
           description: registry is the registry host the image is pulled from, such
             as `ghcr.io`. Omitted pulls from Docker Hub.
@@ -16311,7 +16568,10 @@ components:
           description: 'The group of the fleet view the cluster belongs to, decided
             by its
 
-            state; a fleet''s counts are its clusters'' groups.'
+            state, and Disconnected for a ready or registered cluster whose
+
+            connectivityNotice asks for action; a fleet''s counts are its clusters''
+            groups.'
         kubeconfigAccess:
           allOf:
           - $ref: '#/components/schemas/KubeconfigAccess'
@@ -16417,7 +16677,11 @@ components:
         stateTone:
           allOf:
           - $ref: '#/components/schemas/StateTone'
-          description: How state reads at a glance.
+          description: 'How state reads at a glance. Warning on a ready or registered
+            cluster
+
+            whose connectivityNotice asks for action: AstroPulse cannot reach or manage
+            it.'
         statusNotice:
           allOf:
           - $ref: '#/components/schemas/Notice'
@@ -16971,6 +17235,29 @@ components:
           x-help: The most CPU cores one GPU node may have, from 1 to 1024. Left out,
             the smallest size that fits each workload and your quota is chosen.
           x-when: enableGpuNodePool:true
+        gpuNodeDiskGiB:
+          default: 100
+          description: 'The disk each GPU node gets, in GiB, from 20 (the node image''s
+            own size)
+
+            to 16384; model weights a replica downloads land on it. Left out, the
+            size
+
+            last set, or 100: room for a serving or training image plus the model
+
+            weights it downloads. Below 100 the dry run warns that a node may run
+            out
+
+            of disk. A change replaces the GPU nodes.'
+          maximum: 16384
+          minimum: 20
+          type: integer
+          x-help: 'The disk each GPU node gets, in GiB, from 20 (the node image''s
+            own size) to 16384; model weights a replica downloads land on it. Left
+            out, the size last set, or 100: room for a serving or training image plus
+            the model weights it downloads. Below 100 the dry run warns that a node
+            may run out of disk. A change replaces the GPU nodes.'
+          x-when: enableGpuNodePool:true
         gpuNodeDrainTimeout:
           description: 'How long a GPU node being removed waits for its pods to finish,
             up to 24h,
@@ -17024,6 +17311,44 @@ components:
           x-help: The most memory the default node pool may run in total, such as
             400Gi; the pool stops adding nodes at this or `cpuLimit`, whichever comes
             first.
+        nodeDiskGiB:
+          default: 100
+          description: 'The disk each node of the default pool gets, in GiB, from
+            20 (the node
+
+            image''s own size) to 16384; it holds the node''s images and container
+
+            storage. Left out, the size last set, or 100: room for a serving or
+
+            training image plus the model weights it downloads. Below 100 the dry
+            run
+
+            warns that a node may run out of disk. A change replaces the pool''s nodes.'
+          maximum: 16384
+          minimum: 20
+          type: integer
+          x-help: 'The disk each node of the default pool gets, in GiB, from 20 (the
+            node image''s own size) to 16384; it holds the node''s images and container
+            storage. Left out, the size last set, or 100: room for a serving or training
+            image plus the model weights it downloads. Below 100 the dry run warns
+            that a node may run out of disk. A change replaces the pool''s nodes.'
+        nodeDrainTimeout:
+          default: 1h
+          description: 'How long a node of the default pool being removed waits for
+            its pods to
+
+            finish, up to 24h, or `None` for no limit. Left out, the value last set,
+            or
+
+            1h, so an expired or drifted node holding a pod that cannot move is
+
+            replaced instead of billed forever.'
+          example: 1h
+          type: string
+          x-help: How long a node of the default pool being removed waits for its
+            pods to finish, up to 24h, or `None` for no limit. Left out, the value
+            last set, or 1h, so an expired or drifted node holding a pod that cannot
+            move is replaced instead of billed forever.
         serviceAccountName:
           description: 'The Kubernetes service account Node Autoscaling runs as. Left
             out,
@@ -17380,8 +17705,8 @@ components:
             when unknown. Admins only.
           type: string
         message:
-          description: message says what to do when the state needs action; omitted
-            otherwise.
+          description: message says what to do when the state needs action, or what
+            a connect stored without checking it; omitted otherwise.
           type: string
         state:
           allOf:
@@ -17410,11 +17735,14 @@ components:
           description: token is a token your tracking server accepts as a bearer token.
             Left empty, runs report without one, and a token stored before is removed,
             since connecting replaces the whole integration.
-          example: mlflow-token
+          format: password
           type: string
+          writeOnly: true
           x-help: A token your tracking server accepts as a bearer token. Left empty,
             runs report without one, and a token stored before is removed, since connecting
             replaces the whole integration.
+          x-label: Token
+          x-order: 2
         trackingUri:
           description: trackingUri is your MLflow tracking server's URL, as runs on
             your clusters reach it, with no credentials in it. It must be an https://
@@ -17424,9 +17752,15 @@ components:
           x-help: Your MLflow tracking server's URL, as runs on your clusters reach
             it, with no credentials in it. It must be an https:// URL when you give
             a token.
+          x-label: Tracking URI
+          x-order: 1
       required:
       - trackingUri
       type: object
+      x-integration-description: MLflow tracks experiments on your own MLflow server.
+      x-integration-homepage:
+        label: MLflow
+        url: https://mlflow.org
     MLflowIntegrationResponse:
       properties:
         data:
@@ -18243,17 +18577,36 @@ components:
         cpu:
           description: 'The CPU budget for one replica, as a Kubernetes quantity ("2",
 
-            "500m"). Left unset, a generative model on GPUs gets 3 per GPU and any
+            "500m"). Left unset, a generative model gets 3 per GPU on GPUs and 3 on
 
-            other model its serving runtime''s default, 1 for the predictive runtimes.
+            CPU, and any other model its serving runtime''s default, 1 for the
 
-            It matters most for CPU inference, where the runtime''s throughput is
-            the core count.'
+            predictive runtimes. It matters most for CPU inference, where the
+
+            runtime''s throughput is the core count.'
           type: string
           x-help: The CPU budget for one replica, as a Kubernetes quantity ("2", "500m").
-            Left unset, a generative model on GPUs gets 3 per GPU and any other model
-            its serving runtime's default, 1 for the predictive runtimes. It matters
-            most for CPU inference, where the runtime's throughput is the core count.
+            Left unset, a generative model gets 3 per GPU on GPUs and 3 on CPU, and
+            any other model its serving runtime's default, 1 for the predictive runtimes.
+            It matters most for CPU inference, where the runtime's throughput is the
+            core count.
+        instanceTypes:
+          description: 'The machine types a replica on CPU may run on, by the node.kubernetes.io/instance-type
+            label of their nodes, at most
+
+            16. Left unset, a generative model on CPU runs on machines whose CPU has
+            AVX-512, which vLLM''s full CPU kernels
+
+            need, and any other model wherever it fits. A GPU replica''s machines
+            follow its accelerator.'
+          items:
+            type: string
+          type: array
+          x-help: The machine types a replica on CPU may run on, by the node.kubernetes.io/instance-type
+            label of their nodes, at most 16. Left unset, a generative model on CPU
+            runs on machines whose CPU has AVX-512, which vLLM's full CPU kernels
+            need, and any other model wherever it fits. A GPU replica's machines follow
+            its accelerator.
         memory:
           description: 'The memory limit for one replica, as a Kubernetes quantity
 
@@ -18264,6 +18617,17 @@ components:
           x-help: The memory limit for one replica, as a Kubernetes quantity ("4Gi").
             Defaults to 4Gi for a generative model on CPU, 8Gi on a GPU, and 2Gi for
             a predictive model; raise it when a replica runs out of memory.
+        sharedMemory:
+          description: 'The replica''s /dev/shm, a memory-backed volume, as a Kubernetes
+            quantity ("8Gi"). Defaults to half the memory on a
+
+            replica with more than one GPU, whose GPUs share data through it, and
+            none otherwise. It counts against memory.'
+          type: string
+          x-help: The replica's /dev/shm, a memory-backed volume, as a Kubernetes
+            quantity ("8Gi"). Defaults to half the memory on a replica with more than
+            one GPU, whose GPUs share data through it, and none otherwise. It counts
+            against memory.
       type: object
     ModelRuntime:
       properties:
@@ -18318,7 +18682,7 @@ components:
             zero is not
 
             supported.'
-          minimum: 0
+          minimum: 1
           type: integer
           x-help: The fewest replicas the model runs, at least 1; scaling to zero
             is not supported.
@@ -18400,23 +18764,33 @@ components:
             OpenAI-compatible API and any other runtime its own prediction API.'
           x-help: The API the endpoint speaks. Omitted, a generative runtime serves
             its OpenAI-compatible API and any other runtime its own prediction API.
+        cpuThreads:
+          description: 'The inference threads of a replica on CPU on AstroPulse''s
+            generative runtime (OMP_NUM_THREADS). Defaults to the
+
+            replica''s whole CPU cores less the one vLLM keeps for its server, at
+            least one.'
+          maximum: 1024
+          minimum: 1
+          type: integer
+          x-help: The inference threads of a replica on CPU on AstroPulse's generative
+            runtime (OMP_NUM_THREADS). Defaults to the replica's whole CPU cores less
+            the one vLLM keeps for its server, at least one.
         kvCacheSize:
           description: 'The memory the generative runtime reserves for its KV cache,
 
             as a Kubernetes quantity ("2Gi"): out of resources.memory on CPU, device
 
-            memory per GPU on a GPU. Defaults to a quarter of resources.memory on
-            CPU
+            memory per GPU on a GPU. Left unset, the runtime works it out from
 
-            and to what the runtime works out from the device on a GPU; an embedding
+            resources.memory on CPU and from the device on a GPU; an embedding model
 
-            model ignores it.'
+            ignores it.'
           type: string
           x-help: 'The memory the generative runtime reserves for its KV cache, as
             a Kubernetes quantity ("2Gi"): out of resources.memory on CPU, device
-            memory per GPU on a GPU. Defaults to a quarter of resources.memory on
-            CPU and to what the runtime works out from the device on a GPU; an embedding
-            model ignores it.'
+            memory per GPU on a GPU. Left unset, the runtime works it out from resources.memory
+            on CPU and from the device on a GPU; an embedding model ignores it.'
         maxAdapterRank:
           description: 'maxAdapterRank is the highest LoRA rank the adapters are served
             with.
@@ -18449,10 +18823,17 @@ components:
             where scaling.metric.requestsWaiting counts them. Defaults to two per
             CPU core on CPU and to the runtime's own limit on a GPU.
         maxContextTokens:
-          description: Caps the context window the runtime allocates for.
+          description: 'Caps the context window the runtime allocates for. Left unset
+            on CPU,
+
+            the generative runtime takes the longest context its KV cache holds, up
+
+            to the model''s own.'
           minimum: 1
           type: integer
-          x-help: Caps the context window the runtime allocates for.
+          x-help: Caps the context window the runtime allocates for. Left unset on
+            CPU, the generative runtime takes the longest context its KV cache holds,
+            up to the model's own.
         multimodal:
           allOf:
           - $ref: '#/components/schemas/ModelMultimodal'
@@ -18554,7 +18935,6 @@ components:
             is `Identity` when
 
             `identity` is set, `Secret` when `secretRef` is set, and `None` otherwise.'
-          x-default: None
           x-help: How models sign in to private model storage. Left out, it is `Identity`
             when `identity` is set, `Secret` when `secretRef` is set, and `None` otherwise.
         identity:
@@ -18610,6 +18990,7 @@ components:
           type: string
           x-help: The cluster storage that holds the weights, by its binding name;
             required with `Storage` backing and refused with `Node` backing.
+          x-options-from: storageBindings
           x-when: backing:Storage
         nodeGroups:
           description: 'The node groups, CPU or GPU, and the GPU node pool, whose
@@ -18626,6 +19007,7 @@ components:
           x-help: The node groups, CPU or GPU, and the GPU node pool, whose nodes
             keep the weights; a cached model runs on one of them. Leave out the groups
             that run the cluster's own components.
+          x-options-from: nodeGroups
           x-when: backing:Node
         size:
           description: 'How much space the cache may use, such as 2Ti; required with
@@ -18718,6 +19100,15 @@ components:
             created, with no `identity` set, AstroPulse creates the identity runs
             read and publish as, allowed only these folders and `output`'s bucket.
           x-item-label: Bucket folder
+        cloudAccess:
+          allOf:
+          - $ref: '#/components/schemas/CloudAccessMode'
+          description: cloudAccess is how a run's bucket steps sign in to private
+            storage. Left out, it is `Identity` when `identity` is set, `Secret` when
+            `secretRef` is set, and `None` otherwise.
+          x-help: How a run's bucket steps sign in to private storage. Left out, it
+            is `Identity` when `identity` is set, `Secret` when `secretRef` is set,
+            and `None` otherwise.
         egress:
           allOf:
           - $ref: '#/components/schemas/ModelTrainingAddonEgress'
@@ -18753,9 +19144,13 @@ components:
           allOf:
           - $ref: '#/components/schemas/ModelTrainingAddonOutput'
           description: output is where a run's model goes once the run succeeds. Left
-            out, it stays on the run's workspace.
-          x-help: Where a run's model goes once the run succeeds. Left out, it stays
-            on the run's workspace.
+            out with no `identity` set, on a cluster AstroPulse created whose cloud
+            connection created a bucket for models, it goes to that bucket's `models`
+            folder; otherwise it stays on the run's workspace.
+          x-help: Where a run's model goes once the run succeeds. Left out with no
+            `identity` set, on a cluster AstroPulse created whose cloud connection
+            created a bucket for models, it goes to that bucket's `models` folder;
+            otherwise it stays on the run's workspace.
         packages:
           allOf:
           - $ref: '#/components/schemas/ModelTrainingAddonPackages'
@@ -18765,13 +19160,34 @@ components:
           x-help: Where a run's nodes install the Python packages its recipe or its
             tracker needs before its code starts. Left out, from the add-on's default
             index.
+        secretRef:
+          description: 'secretRef is the name of a Secret in the add-on''s namespace
+            holding `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, which a run''s
+            bucket steps sign in to `s3://` buckets with: the Secret the model-serving
+            add-on takes, whose `serving.kserve.io/s3-endpoint` annotation names an
+            S3-compatible service such as MinIO, Ceph or Cloudflare R2 in place of
+            Amazon S3. It can''t be combined with `identity`.'
+          type: string
+          x-format: DNSSubdomain
+          x-help: 'The name of a Secret in the add-on''s namespace holding `AWS_ACCESS_KEY_ID`
+            and `AWS_SECRET_ACCESS_KEY`, which a run''s bucket steps sign in to `s3://`
+            buckets with: the Secret the model-serving add-on takes, whose `serving.kserve.io/s3-endpoint`
+            annotation names an S3-compatible service such as MinIO, Ceph or Cloudflare
+            R2 in place of Amazon S3. It can''t be combined with `identity`.'
+          x-when: cloudAccess:Secret
         workspace:
           allOf:
           - $ref: '#/components/schemas/ModelTrainingAddonWorkspace'
-          description: workspace is where training runs keep their files. Required
-            before a training application can run on the cluster.
-          x-help: Where training runs keep their files. Required before a training
-            application can run on the cluster.
+          description: workspace is where training runs keep their files. Left out,
+            an update keeps the storage already chosen, and a first install uses the
+            cluster's one storage binding that outlives a node and can keep the models
+            (a Shared one when they stay on the workspace), preferring the default
+            storage class, or is refused, naming what to set.
+          x-help: Where training runs keep their files. Left out, an update keeps
+            the storage already chosen, and a first install uses the cluster's one
+            storage binding that outlives a node and can keep the models (a Shared
+            one when they stay on the workspace), preferring the default storage class,
+            or is refused, naming what to set.
       type: object
     ModelTrainingAddonEgress:
       properties:
@@ -18789,20 +19205,29 @@ components:
         hosts:
           description: hosts are the host names a run reaches on any port, such as
             `huggingface.co`, or `*.hf.co` for every name under `hf.co`. A run whose
-            inputs, code repository, tracker or the add-on's output reach a host not
-            listed here or in `cidrs`, where AstroPulse can tell, is refused on the
-            field that names it.
+            inputs, code repository or tracker reach a host not listed here or in
+            `cidrs`, where AstroPulse can tell, is refused on the field that names
+            it. The package index's hosts and `output`'s bucket are reached without
+            being listed.
           items:
             type: string
           type: array
           x-help: The host names a run reaches on any port, such as `huggingface.co`,
-            or `*.hf.co` for every name under `hf.co`. A run whose inputs, code repository,
-            tracker or the add-on's output reach a host not listed here or in `cidrs`,
-            where AstroPulse can tell, is refused on the field that names it.
+            or `*.hf.co` for every name under `hf.co`. A run whose inputs, code repository
+            or tracker reach a host not listed here or in `cidrs`, where AstroPulse
+            can tell, is refused on the field that names it. The package index's hosts
+            and `output`'s bucket are reached without being listed.
           x-max-items: '100'
       type: object
     ModelTrainingAddonExecution:
       properties:
+        stepResources:
+          allOf:
+          - $ref: '#/components/schemas/ModelTrainingStepResources'
+          description: stepResources is the CPU and memory each step before or after
+            the nodes gets. Left out, every setting's default.
+          x-help: The CPU and memory each step before or after the nodes gets. Left
+            out, every setting's default.
         stepRetries:
           default: 2
           description: stepRetries is how many times a failed step before the nodes,
@@ -18814,6 +19239,23 @@ components:
           x-help: How many times a failed step before the nodes, such as a download
             or the code checkout, is tried again before the run fails, from 0 to 10.
             Left out, 2.
+        stepTimeout:
+          default: 6h
+          description: 'stepTimeout is how long one try of a step before or after
+            the nodes, such as a download, the code checkout or the publish of the
+            model, may run before it is stopped and, within `stepRetries`, tried again,
+            such as 6h, from 10m to 24h. Left out, 6h: room to download or publish
+            a model of several hundred GiB from a slow source, while a step that hangs
+            gives back the run''s GPU nodes within hours instead of at the run''s
+            own deadline.'
+          type: string
+          x-format: Duration
+          x-help: 'How long one try of a step before or after the nodes, such as a
+            download, the code checkout or the publish of the model, may run before
+            it is stopped and, within `stepRetries`, tried again, such as 6h, from
+            10m to 24h. Left out, 6h: room to download or publish a model of several
+            hundred GiB from a slow source, while a step that hangs gives back the
+            run''s GPU nodes within hours instead of at the run''s own deadline.'
         terminationGracePeriod:
           default: 2m
           description: terminationGracePeriod is how long a run's node has to save
@@ -18838,10 +19280,16 @@ components:
           allOf:
           - $ref: '#/components/schemas/ModelTrainingAddonOutputType'
           description: type is where a run's model goes. Left out, it is `Bucket`
-            when `bucket` is set, and `Workspace` otherwise.
-          x-default: Workspace
+            when `bucket` is set. With neither set, on an EKS, GKE or AKS cluster
+            AstroPulse created whose cloud connection created a bucket for models,
+            a new install publishes to that bucket's `models` folder, shown in `bucket`;
+            otherwise it is `Workspace`, which only a `Shared` workspace storage can
+            serve.
           x-help: Where a run's model goes. Left out, it is `Bucket` when `bucket`
-            is set, and `Workspace` otherwise.
+            is set. With neither set, on an EKS, GKE or AKS cluster AstroPulse created
+            whose cloud connection created a bucket for models, a new install publishes
+            to that bucket's `models` folder, shown in `bucket`; otherwise it is `Workspace`,
+            which only a `Shared` workspace storage can serve.
       type: object
     ModelTrainingAddonOutputBucket:
       properties:
@@ -18915,6 +19363,43 @@ components:
           x-format: DNSLabel
           x-help: The cluster storage binding workspaces are created from, by its
             name. A run on more than one node needs `Shared` storage.
+          x-options-from: storageBindings
+      type: object
+    ModelTrainingStepResources:
+      properties:
+        cpu:
+          default: 250m
+          description: 'cpu is the CPU each step is given, as a Kubernetes quantity
+            such as 250m; a step may use more when the node has it idle. Left out,
+            250m: a download or a copy waits on the network, not the CPU.'
+          type: string
+          x-format: Quantity
+          x-help: 'The CPU each step is given, as a Kubernetes quantity such as 250m;
+            a step may use more when the node has it idle. Left out, 250m: a download
+            or a copy waits on the network, not the CPU.'
+        memory:
+          default: 512Mi
+          description: 'memory is the memory each step is given, as a Kubernetes quantity
+            such as 512Mi. Left out, 512Mi: what a download or a copy holds at once
+            with the platform''s parallel reads.'
+          type: string
+          x-format: Quantity
+          x-help: 'The memory each step is given, as a Kubernetes quantity such as
+            512Mi. Left out, 512Mi: what a download or a copy holds at once with the
+            platform''s parallel reads.'
+        memoryLimit:
+          default: 4Gi
+          description: 'memoryLimit is the most memory a step may use before it is
+            stopped, as a Kubernetes quantity such as 4Gi, at least `memory`. Left
+            out, 4Gi: room for a bucket copy of 8 files over 16 streams each, or a
+            Hugging Face download, with several times their usual peak to spare.'
+          example: 4Gi
+          type: string
+          x-format: Quantity
+          x-help: 'The most memory a step may use before it is stopped, as a Kubernetes
+            quantity such as 4Gi, at least `memory`. Left out, 4Gi: room for a bucket
+            copy of 8 files over 16 streams each, or a Hugging Face download, with
+            several times their usual peak to spare.'
       type: object
     ModelWeightLoading:
       enum:
@@ -18948,15 +19433,15 @@ components:
     NextStep:
       properties:
         field:
-          description: 'The field of the operation''s request spec that the step changes,
-            as a dotted path such as
+          description: 'The request field the step changes, as a dotted path in the
+            spec (source.training.resources.memory) or, for an
 
-            source.training.resources.memory, the way a refusal names a field. Omitted
-            when the step changes no single field.'
+            add-on, in its own settings (packages.fileHosts). Omitted when the step
+            changes no single field.'
           type: string
-          x-help: The field of the operation's request spec that the step changes,
-            as a dotted path such as source.training.resources.memory, the way a refusal
-            names a field. Omitted when the step changes no single field.
+          x-help: The request field the step changes, as a dotted path in the spec
+            (source.training.resources.memory) or, for an add-on, in its own settings
+            (packages.fileHosts). Omitted when the step changes no single field.
         label:
           description: Says the step in a few words, at most 40 characters.
           type: string
@@ -19022,6 +19507,7 @@ components:
           x-help: The TLS mode of an application that names none. Left out, it is
             `Wildcard` when the wildcard certificate is on and `Certificate` otherwise.
         enableNodePort:
+          default: false
           description: 'Serves the controller on a port of every node instead of a
             cloud load
 
@@ -19039,6 +19525,7 @@ components:
             serves.'
           x-help: Who can reach the controller's load balancer, and so every application
             it serves.
+          x-when: enableNodePort:false
         ingressClassName:
           default: nginx
           description: 'The ingress class applications use to choose this controller.
@@ -19156,20 +19643,21 @@ components:
 
             weight cache. Accepted range: 20 to 16384 on eks and selfHosted, 20 to
 
-            65536 on gke, 30 to 2048 on aks; omitted, the provider''s default applies
+            65536 on gke, 30 to 2048 on aks; omitted, 100 on every provider: room
+            for
 
-            (100 on eks and gke, 20 on selfHosted, the machine type''s own size on
+            a serving or training image plus the model weights it downloads.
 
-            aks). Changing it replaces the group''s nodes, and is refused on gke.'
+            Changing it replaces the group''s nodes, and is refused on gke.'
           minimum: 0
           type: integer
           x-help: 'The root disk of every node in this group, in whole gigabytes (optional).
             It holds the operating system, the images the node pulls and anything
             written to the node''s local disk, including the model weight cache. Accepted
             range: 20 to 16384 on eks and selfHosted, 20 to 65536 on gke, 30 to 2048
-            on aks; omitted, the provider''s default applies (100 on eks and gke,
-            20 on selfHosted, the machine type''s own size on aks). Changing it replaces
-            the group''s nodes, and is refused on gke.'
+            on aks; omitted, 100 on every provider: room for a serving or training
+            image plus the model weights it downloads. Changing it replaces the group''s
+            nodes, and is refused on gke.'
         instanceType:
           allOf:
           - $ref: '#/components/schemas/InstanceType'
@@ -19589,21 +20077,38 @@ components:
       - ModelKVCacheSize
       - ModelMultimodalLimitHigh
       - ModelContextAboveModel
+      - ModelContextAboveMemory
+      - ModelMachinesWithoutAVX512
+      - ModelContextShortened
       - ModelCacheBelowArtifact
       - TrainingRecipeResources
+      - TrainingWorkspaceUnchecked
+      - TrainingPrecision
+      - TrainingContainerResources
       - TrainingWorkspaceBelowNeed
       - TrainingResourcesBelowRecipe
       - TrainingOutputNotServable
+      - WorkloadNodeAdded
+      - WorkloadNodesUnchecked
+      - WorkloadNoNodeHolds
       - BucketReadUnchecked
+      - CloudRoleUnchecked
+      - PrometheusEndpointUnchecked
+      - PrometheusEndpointNotReady
+      - DatasetRowsUnchecked
+      - AddonBucketUnchecked
       - ImageArchitecturesUnverified
       - ImageArchitecturesNotOnNodes
       - ImageArchitecturesNotOnCluster
       - ImageArchitecturesOnSomeNodes
       - IntegrationNotConnected
       - CredentialUnreadable
+      - TrainingRunUntracked
       - RepositoryReadWithoutCredential
+      - RepositoryUnchecked
       - TrainingRecipeNotReported
       - TrainingRecipeAgentOutdated
+      - TrainingRecipesUnread
       - TrainingNoRecipes
       - TrainingNotReady
       - TrainingRecommendedConflict
@@ -19668,6 +20173,8 @@ components:
       - AddonNotRecorded
       - ClusterUpdateUnchanged
       - ClusterUpdateReapplies
+      - ClusterUpdateAddsMissingAddons
+      - ClusterAddonInstallFailed
       - AddonDeployInProgress
       - AddonConfigurationFailed
       - CostSpotGPUNotPriced
@@ -19693,11 +20200,13 @@ components:
       - TLSStagingCertificates
       - TLSSelfSignedCertificates
       - TLSIssuerTurnedOff
+      - TLSIssuerNotChosen
       - TLSLetsEncryptIssuersCreated
       - TLSDNSRoleRestart
       - LoadBalancerReplaced
       - LoadBalancerLeftRunning
       - EndpointRemoved
+      - PendingVersionReplaced
       - ScannerNotInstalled
       - NothingToScan
       - ImagesNotScannable
@@ -19706,6 +20215,8 @@ components:
       - ScanRegistryDenied
       - ScanTimedOut
       - ScanResultNotStored
+      - ScanFailed
+      - ScanOutOfMemory
       - ScanNoteUnreadable
       - ClusterDeleteApplicationsNotStarted
       - ClusterVersionUnconfirmed
@@ -19743,6 +20254,7 @@ components:
       - KarpenterGPUCostUnknown
       - KarpenterGPUIdleWait
       - KarpenterInterruptionQueueOn
+      - KarpenterNodeDiskBelowDefault
       - ClusterNodeGroupShrinks
       - ClusterUpdateReadinessNotAssessed
       - AcceleratorNoGPUNodes
@@ -19760,12 +20272,17 @@ components:
       - AgentNotReporting
       - AgentConnectionUnchecked
       - AgentNotConnectedYet
+      - AgentInstallFailed
+      - CostAddonInstalling
+      - CostNotReportedYet
+      - CostNoneInWindow
       - SelfHostedKeyMissing
       - SelfHostedKeyUnreadable
       - AddonFailed
       - AddonUnhealthy
       - AddonRollbackUnfinished
       - AddonReleaseUnavailable
+      - AddonVersionsUnread
       - AddonReleaseNotOffered
       - AddonQueueNamespacesStale
       - ApplicationDeployFailed
@@ -19810,18 +20327,50 @@ components:
         runtime reserves for it.
       - The context length asked for is longer than the one the model's own files
         declare, so the model won't start.
+      - The KV cache for the context asked for is larger than the replica's memory
+        leaves beside the weights on CPU, so the model won't start.
+      - A replica of the model on CPU may run on a machine whose CPU has no AVX-512,
+        where vLLM runs its AVX2 kernels, with fewer features and more slowly.
+      - The replica's memory on CPU leaves room for less than the model's own context,
+        so the runtime serves a shorter one.
       - The model cache size is smaller than the model's files, so the cache holds
         more than its size counts.
       - The hardware the run takes from its recipe's defaults, and why, when the run
         sets none of its own.
+      - The size of some of what the run downloads was not read, so the workspace
+        was not checked against it; the run's first step checks it before it trains.
+      - The number format the run's GPUs train in, bf16 or fp16, and why.
+      - The CPU and memory per node a container run takes by default for what its
+        resources leave out.
       - The workspace the application asks for is smaller than what its run downloads
         and writes, so the run may fail for lack of room before it trains.
       - The run sets its own resources, and some are below what its recipe gives a
         base model of its size, so the run may run out of memory before it trains.
       - The run keeps its model on its workspace, on storage one node mounts at a
         time, so no model application can serve it from there.
+      - No node the cluster's node groups run can hold one of a run's nodes or of
+        a model's or an image application's replicas, so Node Autoscaling adds a node
+        for each when it starts.
+      - Whether a node of the cluster can hold each of a run's nodes or of a model's
+        or an image application's replicas could not be checked, so if no machine
+        can hold one, that is found only when it starts.
+      - No node a registered cluster has now can hold one of a run's nodes or of a
+        model's or an image application's replicas, so each starts only if something
+        adds a node that can.
       - A model, base model or dataset in a bucket was not checked the way it is read,
         so a bucket that cannot be read fails the model or the run when it starts.
+      - Whether the cloud role an add-on names exists could not be checked, so a role
+        that does not exist fails the add-on when it starts.
+      - Whether the Prometheus an add-on names is a Service with running pods on the
+        cluster could not be checked, so an address nothing answers at shows only
+        when the add-on reads it.
+      - The Prometheus an add-on names is a Service on the cluster whose pods are
+        not ready yet, so the add-on gets no answer from it until one is.
+      - Whether a dataset in a bucket is in a format its recipe reads could not be
+        checked before the run, so a dataset the recipe cannot train on fails the
+        run when it starts.
+      - A folder an add-on's workloads read was not read as the identity they read
+        it as, so a folder that identity cannot read fails them when they start.
       - 'Whether an image runs on the cluster''s node architectures was not checked:
         which architectures the image or the cluster''s nodes have is not known.'
       - An image runs only on some node architectures, and none of the cluster's nodes
@@ -19834,12 +20383,18 @@ components:
         has not connected it.
       - A credential AstroPulse keeps can't be read; revoke it, then create or connect
         it again.
+      - The run's tracker was not connected or could not be read when the run started,
+        or the run could not sign in to it, so the run trains without tracking.
       - The application's Git repository is read without a credential, so it must
         be public.
+      - The repository the application deploys from could not be read before the deploy,
+        so a path, revision or version it lacks fails the deploy.
       - The cluster's agent has not reported the training recipes the cluster offers
         yet.
       - The cluster's agent is too old to report the training recipes the cluster
         offers, so none can be used until it is updated.
+      - AstroPulse could not read the training recipes the cluster reported just now,
+        and reading the add-on again shortly lists them.
       - The cluster's model-training add-on runs, but the cluster offers no training
         recipe.
       - The cluster's model-training add-on is installed, but its configuration lacks
@@ -19864,8 +20419,8 @@ components:
       - Whether the cluster has the GPU the model asks for could not be checked; the
         request goes ahead.
       - The model needs a GPU, and the cluster cannot place a replica asking for one.
-      - Whether the registry has the application's image could not be checked with
-        the image pull secrets its pods use; the request goes ahead.
+      - Whether the registry has the application's image could not be checked from
+        the cluster; the request goes ahead.
       - Another operation on the cluster must finish first.
       - The cluster is not in a state that accepts this request.
       - The kubeconfig's lifetime has ended, so it gets no more access tokens.
@@ -19933,6 +20488,9 @@ components:
       - The cluster already is as the update asks, so nothing was started.
       - The update applies node groups it does not change, as asked, to label their
         nodes and create what the cluster is missing.
+      - The cluster lacks add-ons it is created with, so the update installs them.
+      - An update could not install add-ons the cluster is created with, so an update
+        that changes nothing does not try again.
       - The add-on is already being deployed with the applied configuration.
       - This configuration's last deployment failed, so it was not started again.
       - Usage on Spot GPU nodes isn't priced because the price sheet has no Spot GPU
@@ -19973,6 +20531,7 @@ components:
         trust.
       - Endpoints get self-signed certificates, which clients must be told to trust.
       - The add-on creates no certificate issuer.
+      - No certificate issuer is set, so no certificate is issued.
       - The apply creates the Let's Encrypt issuers.
       - The apply connects the cluster's DNS role, which restarts cert-manager.
       - The deploy replaces the endpoint's load balancer, so its address changes and
@@ -19980,6 +20539,8 @@ components:
       - A deploy AstroPulse started on its own replaced the application's load balancer
         and left the earlier one running.
       - The apply takes away the endpoint the application has now.
+      - The apply replaces a version that has not finished deploying, so that version
+        stops deploying and can't be rolled back to.
       - The Vulnerability Scanning add-on is not installed on the cluster.
       - No workload runs in the namespaces the scanner covers.
       - No image on the cluster could be scanned.
@@ -19988,6 +20549,8 @@ components:
       - A registry refused the scanner some images.
       - Some scans did not finish within their time limit.
       - Some scans finished but their results could not be stored.
+      - Some scans stopped before they finished.
+      - Some scans ran out of memory.
       - The scanner could not scan some images, for a reason it did not name.
       - A cluster delete stopped because removing its applications could not start;
         nothing was removed.
@@ -20037,6 +20600,8 @@ components:
         meanwhile.
       - The interruption queue is always on for a cluster AstroPulse created, so the
         setting changes nothing.
+      - A node pool's disk is below the 100 GiB default, so a node may run out of
+        disk for a model or training image.
       - A node group gives up nodes or is removed, so the pods on those nodes move,
         and nothing checked that they fit.
       - The check read neither the cluster's nodes nor its workloads, so its report
@@ -20058,6 +20623,13 @@ components:
       - The agent reported before and has not since; it reconnects on its own.
       - AstroPulse could not check whether the agent is connected.
       - The agent has not connected for the first time yet; nothing needs doing.
+      - AstroPulse's automatic install of the agent on this cluster failed, so AstroPulse
+        can't reach or manage it; the astro-agent add-on says why and how to install
+        it.
+      - The cluster's cost visibility add-on is still being installed, so it has reported
+        no cost yet.
+      - The cluster has not reported cost yet; cost arrives after each full hour.
+      - The cluster reported no cost in the chosen window.
       - AstroPulse has no stored key for the self-hosted cluster, so it can't change
         the cluster.
       - The self-hosted cluster's stored key can't be read.
@@ -20066,6 +20638,8 @@ components:
       - The add-on's last rollback did not finish.
       - The add-on release asked for or recorded is not available; update the add-on
         to its recommended release.
+      - AstroPulse could not read which versions of the add-on can be installed, and
+        reading the catalog again shortly lists them.
       - The add-on keeps running on a release no longer offered, but it can't be resynced
         or rolled back until it is updated to its recommended release.
       - The workload-queueing add-on gives a queue to a namespace no queued application
@@ -20111,21 +20685,38 @@ components:
       - Check the KV cache size
       - Media limit reserves a lot of memory
       - Context is longer than the model's
+      - Context doesn't fit the memory
+      - CPU without AVX-512
+      - Context is shorter on CPU
       - Cache size is smaller than the model
       - Resources from the recipe
+      - Workspace size not checked
+      - Training precision
+      - Default CPU and memory
       - Workspace may be too small
       - Resources below the recipe's default
       - Run's model can't be served
+      - Node Autoscaling adds the nodes
+      - Nodes not checked against the cluster
+      - No node the cluster has now can hold it
       - Bucket not checked the way it is read
+      - Cloud role not checked
+      - Prometheus not checked
+      - Prometheus not ready
+      - Dataset format not checked
+      - Folder not checked as the add-on's identity
       - Image architectures not checked
       - No node runs the image's architecture
       - Image does not run on the cluster's nodes
       - Some nodes do not run the image
       - Integration not connected
       - Credential unreadable
+      - Run isn't tracked
       - Repository read without a credential
+      - Repository not checked
       - Recipes not reported yet
       - Agent too old to report recipes
+      - Recipes can't be read right now
       - No training recipe offered
       - Training can't run yet
       - Several recipes marked recommended
@@ -20190,6 +20781,8 @@ components:
       - Add-on has no deployment yet
       - Cluster unchanged
       - Unchanged node groups are applied again
+      - Missing add-ons are installed
+      - Missing add-ons could not be installed
       - Already being deployed
       - This configuration already failed
       - Spot GPU usage isn't priced
@@ -20215,11 +20808,13 @@ components:
       - Endpoints use Let's Encrypt staging
       - Endpoints use self-signed certificates
       - AstroPulse creates no certificate issuer
+      - Choose a certificate issuer
       - Let's Encrypt issuers will be created
       - cert-manager restarts to use the DNS role
       - Load balancer is replaced
       - An earlier load balancer is still running
       - Endpoint is removed
+      - Replaces a version still deploying
       - Vulnerability scanner isn't installed
       - Nothing to scan
       - No image could be scanned
@@ -20228,6 +20823,8 @@ components:
       - A registry refused the scanner
       - Scan timed out
       - Scan result wasn't stored
+      - Scan failed
+      - Scan ran out of memory
       - Some images couldn't be scanned
       - Applications could not be removed
       - Target version support is unconfirmed
@@ -20265,6 +20862,7 @@ components:
       - GPU pool cost unknown
       - Empty GPU nodes are billed until removed
       - The interruption queue is always on
+      - Nodes may run out of disk
       - Pods move off the nodes given up
       - Readiness not assessed
       - 'Nothing to check yet: no GPU nodes'
@@ -20282,12 +20880,17 @@ components:
       - The agent hasn't reported recently
       - Agent connection not checked
       - The agent hasn't connected yet
+      - The agent couldn't be installed
+      - Cost visibility is being installed
+      - No cost reported yet
+      - No cost in this window
       - No stored key for this cluster
       - The stored key can't be read
       - The add-on's last change failed
       - The add-on isn't healthy
       - The last rollback did not finish
       - This add-on release isn't available
+      - The add-on's versions can't be read right now
       - Update this add-on
       - The add-on gives a queue to namespaces nothing uses
       - Deployment failed
@@ -20321,21 +20924,38 @@ components:
       - ModelKVCacheSize
       - ModelMultimodalLimitHigh
       - ModelContextAboveModel
+      - ModelContextAboveMemory
+      - ModelMachinesWithoutAVX512
+      - ModelContextShortened
       - ModelCacheBelowArtifact
       - TrainingRecipeResources
+      - TrainingWorkspaceUnchecked
+      - TrainingPrecision
+      - TrainingContainerResources
       - TrainingWorkspaceBelowNeed
       - TrainingResourcesBelowRecipe
       - TrainingOutputNotServable
+      - WorkloadNodeAdded
+      - WorkloadNodesUnchecked
+      - WorkloadNoNodeHolds
       - BucketReadUnchecked
+      - CloudRoleUnchecked
+      - PrometheusEndpointUnchecked
+      - PrometheusEndpointNotReady
+      - DatasetRowsUnchecked
+      - AddonBucketUnchecked
       - ImageArchitecturesUnverified
       - ImageArchitecturesNotOnNodes
       - ImageArchitecturesNotOnCluster
       - ImageArchitecturesOnSomeNodes
       - IntegrationNotConnected
       - CredentialUnreadable
+      - TrainingRunUntracked
       - RepositoryReadWithoutCredential
+      - RepositoryUnchecked
       - TrainingRecipeNotReported
       - TrainingRecipeAgentOutdated
+      - TrainingRecipesUnread
       - TrainingNoRecipes
       - TrainingNotReady
       - TrainingRecommendedConflict
@@ -20400,6 +21020,8 @@ components:
       - AddonNotRecorded
       - ClusterUpdateUnchanged
       - ClusterUpdateReapplies
+      - ClusterUpdateAddsMissingAddons
+      - ClusterAddonInstallFailed
       - AddonDeployInProgress
       - AddonConfigurationFailed
       - CostSpotGPUNotPriced
@@ -20425,11 +21047,13 @@ components:
       - TLSStagingCertificates
       - TLSSelfSignedCertificates
       - TLSIssuerTurnedOff
+      - TLSIssuerNotChosen
       - TLSLetsEncryptIssuersCreated
       - TLSDNSRoleRestart
       - LoadBalancerReplaced
       - LoadBalancerLeftRunning
       - EndpointRemoved
+      - PendingVersionReplaced
       - ScannerNotInstalled
       - NothingToScan
       - ImagesNotScannable
@@ -20438,6 +21062,8 @@ components:
       - ScanRegistryDenied
       - ScanTimedOut
       - ScanResultNotStored
+      - ScanFailed
+      - ScanOutOfMemory
       - ScanNoteUnreadable
       - ClusterDeleteApplicationsNotStarted
       - ClusterVersionUnconfirmed
@@ -20475,6 +21101,7 @@ components:
       - KarpenterGPUCostUnknown
       - KarpenterGPUIdleWait
       - KarpenterInterruptionQueueOn
+      - KarpenterNodeDiskBelowDefault
       - ClusterNodeGroupShrinks
       - ClusterUpdateReadinessNotAssessed
       - AcceleratorNoGPUNodes
@@ -20492,12 +21119,17 @@ components:
       - AgentNotReporting
       - AgentConnectionUnchecked
       - AgentNotConnectedYet
+      - AgentInstallFailed
+      - CostAddonInstalling
+      - CostNotReportedYet
+      - CostNoneInWindow
       - SelfHostedKeyMissing
       - SelfHostedKeyUnreadable
       - AddonFailed
       - AddonUnhealthy
       - AddonRollbackUnfinished
       - AddonReleaseUnavailable
+      - AddonVersionsUnread
       - AddonReleaseNotOffered
       - AddonQueueNamespacesStale
       - ApplicationDeployFailed
@@ -20538,6 +21170,7 @@ components:
       - connectWandB
       - createAccessPolicyKey
       - createApiKey
+      - createApplicationProfile
       - createCluster
       - createClusterAccessToken
       - createGithubInstallationToken
@@ -20713,13 +21346,13 @@ components:
       - unbindDomainHostname
       - unregisterClusterAgent
       - unsubscribeNotifications
+      - updateApplicationProfile
       - updateCluster
       - updateClusterAddon
       - updateClusterExposure
       - updateClusterStorage
       - updateServiceAccount
       - upsertAccessPolicy
-      - upsertApplicationProfile
       - upsertNotificationIntegration
       - upsertNotificationSubscription
       - validateApiKey
@@ -20778,20 +21411,30 @@ components:
         to, and the token they authenticate with, so a run with tracking type MLflow
         reports there. Each connect replaces the whole integration, as the Hugging
         Face and W&B connects do: a token left out is not kept from before, so runs
-        then report without one. The token is never returned.'
+        then report without one. A public https:// server is asked first and a refusal
+        stores nothing; any other address is stored unchecked, and message says so.
+        The token is never returned.'
       - Checks AWS or GCP credentials for a self-hosted cluster against the account
         (identity, state bucket, required roles and APIs), stores them encrypted in
         AstroPulse only when every check passes, and records both steps on the cluster's
         setup. A failed check is refused with 400 naming the check, what to fix and
         the cloud provider's error.
-      - Stores the organization's W&B API key, and the entity runs report to when
-        their tracking names none, so a training run with tracking type WandB reports
-        to W&B. Replaces any key connected before; the key is never returned.
+      - 'Stores the organization''s W&B API key, the entity runs report to when their
+        tracking names none, and the W&B server they report to (W&B cloud unless baseUrl
+        names one), so a training run with tracking type WandB reports there. The
+        key is always checked with that server first and stored only if it accepts
+        the key and, when an entity is given, the key''s user can use that entity:
+        otherwise the connect is refused (400). When AstroPulse cannot reach the server
+        nothing is stored (503), so a server only your clusters reach cannot be connected.
+        Replaces any integration connected before; the key is never returned.'
       - Creates a caller API key for a policy whose keys AstroPulse keeps. The key
         is returned only in this response; endpoints on the policy accept it within
         a minute, with no redeploy.
       - Create an API key for an organization. The API key will be used to authenticate
         the requests to the AstroPulse API. Requires a signed-in user session.
+      - 'Creates an application profile: the cluster, resources and tier applications
+        in the organization deploy with. A name the organization already has is refused;
+        change an existing profile with PATCH.'
       - 'Deploys a new Kubernetes cluster from a K8sCluster specification, in the
         manifest envelope or the flat request shape. A dry run (?dryRun=true) and
         a create run the same checks: the spec, the region''s zones, node group bounds,
@@ -20867,16 +21510,21 @@ components:
       - 'Deletes the organization''s stored Hugging Face token. Within about ten minutes
         the token is withdrawn from your clusters: running model pods keep what they
         downloaded, and new or restarted model pods read gated models only through
-        a Secret the cluster''s model-serving add-on names, if one is set. The token
-        stays valid at Hugging Face until it is revoked there. Repeating the call
-        has no further effect.'
-      - Deletes the organization's stored MLflow integration. Within about ten minutes
-        it is withdrawn from your clusters' training runs; a run whose tracking names
-        MLflow then waits for it. The token stays valid at the tracking server until
-        it is revoked there. Repeating the call has no further effect.
-      - Deletes the organization's stored W&B integration. Within about ten minutes
-        the key is withdrawn from your clusters' training runs; a run whose tracking
-        names WandB then waits for it. The key stays valid at W&B until it is revoked
+        a Secret the cluster''s model-serving add-on names, if one is set. A training
+        run that reads with the token is stopped, at once or within about ten minutes,
+        and its run status says it failed as IntegrationDisconnected. The token stays
+        valid at Hugging Face until it is revoked there. Repeating the call has no
+        further effect.'
+      - Deletes the organization's stored MLflow integration. A training run whose
+        tracking names MLflow is stopped, at once or within about ten minutes, and
+        its run status says it failed as IntegrationDisconnected; within about ten
+        minutes the integration is withdrawn from your clusters. The token stays valid
+        at the tracking server until it is revoked there. Repeating the call has no
+        further effect.
+      - Deletes the organization's stored W&B integration. A training run whose tracking
+        names WandB is stopped, at once or within about ten minutes, and its run status
+        says it failed as IntegrationDisconnected; within about ten minutes the key
+        is withdrawn from your clusters. The key stays valid at W&B until it is revoked
         there. Repeating the call has no further effect.
       - Removes AstroPulse's record of a connection whose setup failed or never finished;
         nothing in the cloud account changes. A connected connection, or one whose
@@ -21062,9 +21710,10 @@ components:
         it powers, its version, who stored it, and when it was stored, rotated and
         last checked, with what that check found. The value is never returned. Organization
         admins only.'
-      - Reports whether the organization has connected W&B, when, its default entity
-        and the API key's last four characters. The key itself is never returned.
-        For a member who is not an organization admin, apiKeyFingerprint is omitted.
+      - Reports whether the organization has connected W&B, when, its default entity,
+        its W&B server when not W&B cloud, and the API key's last four characters.
+        The key itself is never returned. For a member who is not an organization
+        admin, apiKeyFingerprint is omitted.
       - Signs a new certificate for a cluster's AstroPulse agent from a certificate
         signing request for a key you made and keep, to write with that key to the
         agent's TLS Secret from a machine that can reach the cluster. The certificate
@@ -21289,6 +21938,9 @@ components:
         is kept.
       - Processes an unsubscribe link click, disabling the specified notification
         subscription for the organization associated with the unsubscribe token.
+      - Updates an application profile; fields left out keep their values. Cluster
+        targeting is immutable while the target cluster exists. With allowMissing,
+        a profile that does not exist is created, so one call applies a profile declaratively.
       - 'Updates a cluster''s Kubernetes version, node groups or tags; AstroPulse
         picks the update strategy from the provider and the change. Dry-run and report
         requests return 200 — read validationPassed and preflightChecks; checks that
@@ -21309,9 +21961,6 @@ components:
       - Revision must be zero to create, or the current revision to change it; the
         same policy applied again returns its current revision. A JWT policy's provider
         is checked first; an issuer alone fills jwksUri from discovery.
-      - 'Creates or updates an application profile: the deployment resources, tier
-        and environment settings applications in the organization deploy with. Cluster
-        targeting is immutable while the target cluster exists.'
       - Saves the delivery channel configuration (e.g., Slack webhook URL or email
         recipients) for the organization, replacing any existing settings for that
         channel type. Leaving the Slack webhook URL out, or sending back the masked
@@ -21352,6 +22001,7 @@ components:
       - Connect Weights & Biases
       - Create an API key for an access policy
       - Create API key for an organization
+      - Create application profile
       - Deploy a new Kubernetes cluster
       - Get a cluster access token
       - Generate installation token
@@ -21527,13 +22177,13 @@ components:
       - Unbind a domain hostname from an app
       - Unregister an agent from a cluster
       - Unsubscribe from notifications
+      - Update application profile
       - Update cluster configuration
       - Update a managed cluster add-on
       - Set a cluster's exposure settings
       - Set a cluster's storage bindings
       - Update service account
       - Create or revise an access policy
-      - Create or update application profile
       - Configure notification integration
       - Create or update notification subscription
       - Validate API key
@@ -21561,6 +22211,7 @@ components:
       - ConnectWandB
       - CreateAccessPolicyKey
       - CreateApiKey
+      - CreateApplicationProfile
       - CreateCluster
       - CreateClusterAccessToken
       - CreateGithubInstallationToken
@@ -21736,13 +22387,13 @@ components:
       - UnbindDomainHostname
       - UnregisterClusterAgent
       - UnsubscribeNotifications
+      - UpdateApplicationProfile
       - UpdateCluster
       - UpdateClusterAddon
       - UpdateClusterExposure
       - UpdateClusterStorage
       - UpdateServiceAccount
       - UpsertAccessPolicy
-      - UpsertApplicationProfile
       - UpsertNotificationIntegration
       - UpsertNotificationSubscription
       - ValidateApiKey
@@ -23215,6 +23866,10 @@ components:
           type: array
         id:
           type: string
+        label:
+          description: The category's heading, such as "Included in every plan"; left
+            out, the category's name is shown.
+          type: string
         name:
           type: string
       type: object
@@ -23524,6 +24179,21 @@ components:
           type: string
         status:
           description: 'The request''s outcome: success or error.'
+          type: string
+      type: object
+    ProviderStep:
+      properties:
+        activity:
+          description: What the provider is doing now, in its own words, such as ControlPlane
+            (AWS::EKS::Cluster) CREATE_IN_PROGRESS.
+          type: string
+        estimatedSeconds:
+          description: How many seconds the step usually takes, an estimate; it can
+            run longer. Omitted when not known.
+          type: integer
+        startedAt:
+          description: When the provider began the step. Omitted when not known.
+          format: date-time
           type: string
       type: object
     Provisioner:
@@ -24113,6 +24783,11 @@ components:
             it, which a Model source serving it needs serving.maxAdapterRank to hold;
             absent for a model, or when it could not be read.
           type: integer
+        sizeBytes:
+          description: sizeBytes is how much disk a model the run saved takes, in
+            bytes, as its publish step measured it; absent for an adapter, or when
+            the run did not report it.
+          type: integer
         type:
           allOf:
           - $ref: '#/components/schemas/RunArtifactType'
@@ -24228,6 +24903,7 @@ components:
       - WaitingForCapacity
       - Preempted
       - Initializing
+      - DownloadingInputs
       - Running
       - Restarting
       - NotAdmitted
@@ -24255,6 +24931,7 @@ components:
       - NotReported
       - RunRemoved
       - Canceled
+      - IntegrationDisconnected
       - VersionFailed
       type: string
       x-enum-comments:
@@ -24266,12 +24943,16 @@ components:
           the program its command runs.
         DeadlineExceeded: The run's code ran for its whole maxDuration, or the run
           ran past its own time limit, and it was stopped.
+        DownloadingInputs: The run is copying its base model, dataset or code onto
+          its workspace before its nodes start.
         Ended: The run ended, so it no longer holds its quota or runs.
         ExitedWithError: A container of the run exited with an error.
         Failed: The run stopped without finishing.
         ImagePullFailed: The cluster cannot pull the run's image.
         Initializing: The run's nodes are starting.
         InputUnreadable: The run could not read its dataset or base model.
+        IntegrationDisconnected: The organization disconnected an integration the
+          run read credentials from, so the run was stopped.
         NoOutput: The training code finished and saved neither a model nor an adapter
           to its output folder.
         NotAdmitted: The run cannot start until it is admitted.
@@ -24310,6 +24991,8 @@ components:
       - The run holds its quota and waits for nodes to run on.
       - Work of a higher priority took the run's quota; the run waits to run again.
       - The run's nodes are starting.
+      - The run is copying its base model, dataset or code onto its workspace before
+        its nodes start.
       - The run's code is running.
       - The run's nodes are starting again after a failure.
       - The run cannot start until it is admitted.
@@ -24345,6 +25028,8 @@ components:
         known.
       - The run was deleted from its cluster before it was seen to end.
       - The run was canceled.
+      - The organization disconnected an integration the run read credentials from,
+        so the run was stopped.
       - The run's version failed with no report of the run from its cluster.
       x-enum-labels:
       - Quota reserved
@@ -24352,6 +25037,7 @@ components:
       - Waiting for capacity
       - Preempted
       - Initializing
+      - Downloading inputs
       - Running
       - Restarting
       - Not admitted
@@ -24379,6 +25065,7 @@ components:
       - Not reported
       - Run removed
       - Canceled
+      - Integration disconnected
       - Version failed
       x-enum-varnames:
       - QuotaReserved
@@ -24386,6 +25073,7 @@ components:
       - WaitingForCapacity
       - Preempted
       - Initializing
+      - DownloadingInputs
       - Running
       - Restarting
       - NotAdmitted
@@ -24413,6 +25101,7 @@ components:
       - NotReported
       - RunRemoved
       - Canceled
+      - IntegrationDisconnected
       - VersionFailed
     RunConditionType:
       enum:
@@ -24460,6 +25149,15 @@ components:
             one AstroPulse resolved when the version was applied. Absent for an input
             read from elsewhere, and while neither is known.'
           type: string
+        label:
+          description: label is the field's label, as the source's form shows it,
+            such as `Base model`; absent when the form shows none.
+          type: string
+        value:
+          description: value is where the input is read from, as the spec writes it,
+            such as `hf://Qwen/Qwen3-0.6B` or `s3://acme-data/support/`, with any
+            credential in it masked.
+          type: string
       type: object
     RunMetric:
       properties:
@@ -24506,8 +25204,11 @@ components:
             the cluster reports it.
           type: integer
         message:
-          description: message is the restart in words, such as `Restarted at 42%;
-            continued from 40%.`, written by the platform.
+          description: 'message is the restart in words, written by the platform:
+            how far the run had come either side, then why the attempt before it ended
+            and whether that counts toward `maxRestarts`, such as `Restarted at 42%;
+            continued from 40%. The cluster took a node of the run away, which does
+            not count toward maxRestarts.` after a node was taken away.'
           type: string
         restartedAtPercent:
           description: restartedAtPercent is the last percent done the run's code
@@ -24655,8 +25356,8 @@ components:
           allOf:
           - $ref: '#/components/schemas/Notice'
           description: notice says why the images have no findings and what to do,
-            with code `ScanRegistryDenied`, `ScanTimedOut`, `ScanResultNotStored`
-            or `ScanNoteUnreadable`.
+            with code `ScanRegistryDenied`, `ScanTimedOut`, `ScanResultNotStored`,
+            `ScanFailed`, `ScanOutOfMemory` or `ScanNoteUnreadable`.
       type: object
     ScanScopeMode:
       enum:
@@ -24666,12 +25367,12 @@ components:
       type: string
       x-enum-comments:
         All: Scans every namespace except kube-system and the managed add-ons' own.
-        Exclude: Scans every namespace except those in `excludeNamespaces`.
-        Include: Scans only the namespaces in `includeNamespaces`.
+        Exclude: Scans every namespace except those you list.
+        Include: Scans only the namespaces you list.
       x-enum-descriptions:
       - Scans every namespace except kube-system and the managed add-ons' own.
-      - Scans only the namespaces in `includeNamespaces`.
-      - Scans every namespace except those in `excludeNamespaces`.
+      - Scans only the namespaces you list.
+      - Scans every namespace except those you list.
       x-enum-labels:
       - Your workloads
       - Only these namespaces
@@ -26347,24 +27048,25 @@ components:
             and a `Container` run takes 24h.
         maxRestarts:
           default: 3
-          description: maxRestarts is how many times the run may restart after its
-            code fails, such as when it exits with an error or runs out of memory,
-            before it is stopped and fails, as JobSet's failurePolicy.maxRestarts
-            counts them. A restart after the cluster took a node away (a drain, an
-            eviction, a Spot reclaim, a lost node) counts none when that node's failure
-            ended the attempt, but counts when another node's failure ended it first,
-            and one after a requeue counts none. From 0 up to the model-training add-on's
-            limit, which the dry run names; omitted, 3.
+          description: maxRestarts is how many times the run may restart after a failure,
+            such as its code exiting with an error or running out of memory, or its
+            node running low on memory, disk or process IDs and stopping a node pod,
+            before it is stopped and fails. A restart after the cluster took a node
+            away (a drain, a preemption, a Spot reclaim, a lost node) counts none
+            when that node's failure ended the attempt, but counts when another node's
+            failure ended it first, and one after a requeue counts none. From 0 up
+            to the model-training add-on's limit, which the dry run names; omitted,
+            3.
           minimum: 0
           type: integer
-          x-help: How many times the run may restart after its code fails, such as
-            when it exits with an error or runs out of memory, before it is stopped
-            and fails, as JobSet's failurePolicy.maxRestarts counts them. A restart
-            after the cluster took a node away (a drain, an eviction, a Spot reclaim,
-            a lost node) counts none when that node's failure ended the attempt, but
-            counts when another node's failure ended it first, and one after a requeue
-            counts none. From 0 up to the model-training add-on's limit, which the
-            dry run names; omitted, 3.
+          x-help: How many times the run may restart after a failure, such as its
+            code exiting with an error or running out of memory, or its node running
+            low on memory, disk or process IDs and stopping a node pod, before it
+            is stopped and fails. A restart after the cluster took a node away (a
+            drain, a preemption, a Spot reclaim, a lost node) counts none when that
+            node's failure ended the attempt, but counts when another node's failure
+            ended it first, and one after a requeue counts none. From 0 up to the
+            model-training add-on's limit, which the dry run names; omitted, 3.
         queue:
           allOf:
           - $ref: '#/components/schemas/WorkloadQueue'
@@ -26996,18 +27698,28 @@ components:
             no GPU.
         cpu:
           description: cpu is each node's CPU, as a Kubernetes quantity such as `8`
-            or `500m`. Omitted, the training runtime's own.
+            or `500m`. Omitted, a Recipe run's recipe default for its base model's
+            size, else 3 per GPU, else 2. A run without GPUs on a PyTorch runtime
+            starts one process per node, computing on as many threads as the node's
+            whole cores (`OMP_NUM_THREADS`, which `container.env` may set).
           type: string
           x-format: Quantity
           x-help: Each node's CPU, as a Kubernetes quantity such as `8` or `500m`.
-            Omitted, the training runtime's own.
+            Omitted, a Recipe run's recipe default for its base model's size, else
+            3 per GPU, else 2. A run without GPUs on a PyTorch runtime starts one
+            process per node, computing on as many threads as the node's whole cores
+            (`OMP_NUM_THREADS`, which `container.env` may set).
         memory:
           description: memory is each node's memory, as a Kubernetes quantity such
-            as `64Gi`. Omitted, the training runtime's own.
+            as `64Gi`; half of it is the node's `/dev/shm` unless `sharedMemory` is
+            set. Omitted, a Recipe run's recipe default for its base model's size,
+            else 8Gi per GPU, else 8Gi.
           type: string
           x-format: Quantity
-          x-help: Each node's memory, as a Kubernetes quantity such as `64Gi`. Omitted,
-            the training runtime's own.
+          x-help: Each node's memory, as a Kubernetes quantity such as `64Gi`; half
+            of it is the node's `/dev/shm` unless `sharedMemory` is set. Omitted,
+            a Recipe run's recipe default for its base model's size, else 8Gi per
+            GPU, else 8Gi.
         nodeCount:
           default: 1
           description: nodeCount is how many nodes the run spans, at least 1. Omitted,
@@ -27015,6 +27727,33 @@ components:
           minimum: 1
           type: integer
           x-help: How many nodes the run spans, at least 1. Omitted, 1.
+        processesPerNode:
+          description: 'processesPerNode is how many training processes each node
+            of a container run starts, at least 1, read by a PyTorch runtime such
+            as `astro-pytorch`; a JAX runtime starts one per node. Omitted, one per
+            GPU on a node with GPUs, as PyTorch''s distributed training runs, and
+            1 on a node without: that one process trains on every core the node is
+            given (`OMP_NUM_THREADS`), where one process per core would each load
+            the whole model. A recipe sets its own.'
+          minimum: 1
+          type: integer
+          x-help: 'How many training processes each node of a container run starts,
+            at least 1, read by a PyTorch runtime such as `astro-pytorch`; a JAX runtime
+            starts one per node. Omitted, one per GPU on a node with GPUs, as PyTorch''s
+            distributed training runs, and 1 on a node without: that one process trains
+            on every core the node is given (`OMP_NUM_THREADS`), where one process
+            per core would each load the whole model. A recipe sets its own.'
+        sharedMemory:
+          description: 'sharedMemory is each node''s /dev/shm, a memory-backed volume,
+            as a Kubernetes quantity such as `16Gi`. Omitted, half
+
+            of memory, for the data loader''s workers and the GPUs'' collectives;
+            it counts against memory.'
+          type: string
+          x-format: Quantity
+          x-help: Each node's /dev/shm, a memory-backed volume, as a Kubernetes quantity
+            such as `16Gi`. Omitted, half of memory, for the data loader's workers
+            and the GPUs' collectives; it counts against memory.
       type: object
     TrainingResumeFrom:
       properties:
@@ -27074,9 +27813,10 @@ components:
         resources:
           allOf:
           - $ref: '#/components/schemas/TrainingResources'
-          description: resources is how many nodes the run spans and the hardware
-            each node gets; `cpu`, `memory` and `accelerator` are absent when neither
-            the request nor its recipe sets them, so the training runtime's own.
+          description: 'resources is how many nodes the run spans and the hardware
+            each node gets: `cpu` and `memory` are the request''s, else its recipe''s,
+            else a container run''s default size; `accelerator` is absent for a run
+            on CPU.'
         workspace:
           allOf:
           - $ref: '#/components/schemas/TrainingWorkspace'
@@ -27410,10 +28150,14 @@ components:
             its own setting.
         reapply:
           description: 'Applies the named node groups even when they are unchanged,
-            which replaces their nodes on a self-hosted cluster. Default: false.'
+            which replaces their nodes on a self-hosted cluster,
+
+            and installs add-ons the cluster lacks even after an install of them failed.
+            Default: false.'
           type: boolean
           x-help: 'Applies the named node groups even when they are unchanged, which
-            replaces their nodes on a self-hosted cluster. Default: false.'
+            replaces their nodes on a self-hosted cluster, and installs add-ons the
+            cluster lacks even after an install of them failed. Default: false.'
         replaceRunning:
           description: 'Cancels the update that is running on the cluster and starts
             this one once it has stopped.
@@ -27428,10 +28172,10 @@ components:
       properties:
         all:
           description: all updates every installed add-on that has an update (`updatesTo`
-            is set).
+            is set, or `status` is `UpdateAvailable`).
           type: boolean
           x-help: Updates every installed add-on that has an update (`updatesTo` is
-            set).
+            set, or `status` is `UpdateAvailable`).
         names:
           description: names lists the add-ons to update, by name. Omitted or empty
             with `all` set updates every add-on that has an update.
@@ -27481,14 +28225,14 @@ components:
         diskSizeGB:
           description: 'The desired root disk for the group''s nodes, in whole
 
-            gigabytes. Omitted, the group keeps the size it has; changing it
+            gigabytes. Omitted, the group keeps the size it has, and a new group gets
 
-            replaces the group''s nodes, and is refused on gke.'
+            100; changing it replaces the group''s nodes, and is refused on gke.'
           minimum: 0
           type: integer
           x-help: The desired root disk for the group's nodes, in whole gigabytes.
-            Omitted, the group keeps the size it has; changing it replaces the group's
-            nodes, and is refused on gke.
+            Omitted, the group keeps the size it has, and a new group gets 100; changing
+            it replaces the group's nodes, and is refused on gke.
         instanceType:
           allOf:
           - $ref: '#/components/schemas/InstanceType'
@@ -27608,8 +28352,8 @@ components:
           description: The current Kubernetes version
           type: string
         managedAddons:
-          description: The cloud-managed add-ons the update moves, each from and to
-            its version. Present when the update names `managedAddons`.
+          description: The cloud-managed add-ons the update moves or reconfigures,
+            each from and to its version. Present when the update names `managedAddons`.
           items:
             $ref: '#/components/schemas/UpgradePlanManagedAddon'
           type: array
@@ -27666,7 +28410,8 @@ components:
           description: name is the add-on's name.
           type: string
         toVersion:
-          description: toVersion is the version it moves to.
+          description: toVersion is the version it moves to; the same as `fromVersion`
+            when the update changes only its configuration.
           type: string
       type: object
     UpgradePlanNodePool:
@@ -28523,18 +29268,19 @@ components:
         scanScope:
           allOf:
           - $ref: '#/components/schemas/VulnerabilityScanningScanScope'
-          description: 'Which namespaces are scanned. Left out, every namespace is
-            scanned except
+          description: 'Limits scanning to the namespaces you choose. Left out, every
+            namespace is
 
-            kube-system and the managed add-ons'' own.'
-          x-help: Which namespaces are scanned. Left out, every namespace is scanned
-            except kube-system and the managed add-ons' own.
+            scanned except kube-system and the managed add-ons'' own.'
+          x-help: Limits scanning to the namespaces you choose. Left out, every namespace
+            is scanned except kube-system and the managed add-ons' own.
       type: object
     VulnerabilityScanningScanResources:
       properties:
         limitsCpu:
           description: The most CPU one scan may use.
           type: string
+          x-default: 1000m
           x-format: Quantity
           x-help: The most CPU one scan may use.
         limitsMemory:
@@ -28544,17 +29290,20 @@ components:
             nothing, so raise it rather than lower it.'
           example: 512Mi
           type: string
+          x-default: 2Gi
           x-help: The most memory one scan may use; a scan stopped for exceeding it
             reports nothing, so raise it rather than lower it.
         requestsCpu:
           description: The CPU set aside for each scan.
           type: string
+          x-default: 100m
           x-format: Quantity
           x-help: The CPU set aside for each scan.
         requestsMemory:
           description: The memory set aside for each scan.
           example: 512Mi
           type: string
+          x-default: 512Mi
           x-help: The memory set aside for each scan.
       type: object
     VulnerabilityScanningScanScope:
@@ -28587,7 +29336,6 @@ components:
             and
 
             `All` otherwise.'
-          x-default: All
           x-help: Which namespaces are scanned. Left out, it is `Include` when `includeNamespaces`
             is set, `Exclude` when `excludeNamespaces` is set, and `All` otherwise.
       type: object
@@ -28630,6 +29378,9 @@ components:
             API key; omitted when not connected and for callers who are not organization
             admins.
           type: string
+        baseUrl:
+          description: baseUrl is the W&B server runs report to; omitted for W&B cloud.
+          type: string
         connected:
           description: connected is true exactly when state is `Connected`.
           type: boolean
@@ -28646,8 +29397,8 @@ components:
             names none; omitted when not set.
           type: string
         message:
-          description: message says what to do when the state needs action; omitted
-            otherwise.
+          description: message says what to do when the state needs action, or what
+            a connect stored without checking it; omitted otherwise.
           type: string
         state:
           allOf:
@@ -28664,20 +29415,42 @@ components:
     WandBIntegrationRequest:
       properties:
         apiKey:
-          description: apiKey is your W&B API key, from wandb.ai/authorize.
-          example: 0123456789abcdef0123456789abcdef01234567
+          description: apiKey is your W&B API key.
+          format: password
           type: string
-          x-help: Your W&B API key, from wandb.ai/authorize.
+          writeOnly: true
+          x-help: Your W&B API key.
+          x-help-link:
+            label: Get a W&B API key
+            url: https://forge.coreweave.com/wandb/authorize
+          x-label: API key
+          x-order: 1
+        baseUrl:
+          description: baseUrl is your W&B server's https:// URL, for W&B Dedicated
+            Cloud or a self-hosted server. Left empty, W&B cloud.
+          example: https://wandb.example.com
+          type: string
+          x-help: Your W&B server's https:// URL, for W&B Dedicated Cloud or a self-hosted
+            server. Left empty, W&B cloud.
+          x-label: W&B server
+          x-order: 3
         entity:
           description: entity is the W&B team or user runs report to when a run names
             none. Left empty, the API key's own user.
-          example: acme-ml
+          example: my-team
           type: string
           x-help: The W&B team or user runs report to when a run names none. Left
             empty, the API key's own user.
+          x-label: Entity
+          x-order: 2
       required:
       - apiKey
       type: object
+      x-integration-description: 'Weights & Biases tracks experiments: training runs
+        that name it report their metrics there.'
+      x-integration-homepage:
+        label: Weights & Biases
+        url: https://forge.coreweave.com/wandb
     WandBIntegrationResponse:
       properties:
         data:
@@ -28702,12 +29475,14 @@ components:
           allOf:
           - $ref: '#/components/schemas/AutoscalingMetricsSource'
           description: 'Where scaling reads a workload''s own metrics, such as its
-            request rate. Left
+            request rate. Left out, it reads the Prometheus that
 
-            out, a workload that would scale on such a metric scales on CPU instead.'
+            Cost Visibility installs; with neither, a workload that would scale on
+            such a metric scales on CPU instead.'
           x-help: Where scaling reads a workload's own metrics, such as its request
-            rate. Left out, a workload that would scale on such a metric scales on
-            CPU instead.
+            rate. Left out, it reads the Prometheus that Cost Visibility installs;
+            with neither, a workload that would scale on such a metric scales on CPU
+            instead.
       type: object
     WorkloadCapacityType:
       enum:
@@ -28772,14 +29547,14 @@ components:
       - Other
       type: string
       x-enum-comments:
-        Aws: An IAM role, set in `awsRoleArn`.
-        Azure: A managed identity, set in `azureClientId`.
-        Gcp: A Google service account, set in `gcpServiceAccount`.
+        Aws: An IAM role, named by its ARN.
+        Azure: A managed identity, named by its client ID.
+        Gcp: A Google service account, named by its email address.
         Other: Annotations and labels you write yourself.
       x-enum-descriptions:
-      - An IAM role, set in `awsRoleArn`.
-      - A Google service account, set in `gcpServiceAccount`.
-      - A managed identity, set in `azureClientId`.
+      - An IAM role, named by its ARN.
+      - A Google service account, named by its email address.
+      - A managed identity, named by its client ID.
       - Annotations and labels you write yourself.
       x-enum-labels:
       - Amazon Web Services
@@ -29024,9 +29799,13 @@ components:
     WorkloadQueueingGangScheduling:
       properties:
         enabled:
-          description: Turns all-or-nothing starts on.
+          description: 'Turns all-or-nothing starts on. Left out, off: a training
+            run''s steps start one after another, so its pods are never all ready
+            at once and every run would be stopped and queued again at each timeout.'
           type: boolean
-          x-help: Turns all-or-nothing starts on.
+          x-help: 'Turns all-or-nothing starts on. Left out, off: a training run''s
+            steps start one after another, so its pods are never all ready at once
+            and every run would be stopped and queued again at each timeout.'
         timeout:
           default: 10m
           description: 'How long all pods of a started workload have to become ready,
@@ -29248,6 +30027,14 @@ info:
     Resources are organized by their role in the platform. Each operation defines
     its own parameters, request and response schemas, authentication requirements,
     and failure conditions.
+
+
+    ## Text in responses
+
+    The sentences a response carries, such as a notice''s `message`, a `statusReason`
+    or an add-on''s `findingsPolicy`, are written to be shown as they are. Text between
+    backticks, such as `includeKernelHeaderFindings`, is inline code: a setting, value
+    or command, shown as written in a code font, without the backticks.
 
 
     ## Authentication
@@ -29502,7 +30289,7 @@ info:
     tools, and authorized automation.'
   termsOfService: https://astropulse.io/terms
   title: AstroPulse Platform API
-  version: v1.0.7
+  version: v1.0.8
   x-scalar-sdk-installation:
   - description: '```sh
 
@@ -31474,12 +32261,12 @@ paths:
 
           const { data } = await sdk.applicationProfiles.listApplicationProfiles();'
     post:
-      description: 'Creates or updates an application profile: the deployment resources,
-        tier and environment settings applications in the organization deploy with.
-        Cluster targeting is immutable while the target cluster exists.'
-      operationId: upsertApplicationProfile
+      description: 'Creates an application profile: the cluster, resources and tier
+        applications in the organization deploy with. A name the organization already
+        has is refused; change an existing profile with PATCH.'
+      operationId: createApplicationProfile
       parameters:
-      - description: When true, runs every check an apply runs and changes nothing
+      - description: When true, runs every check a create runs and changes nothing
         in: query
         name: dryRun
         schema:
@@ -31498,7 +32285,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ApplyDryRunResultResponse'
-          description: 'Dry run: the profile would be applied as submitted'
+          description: 'Dry run: the profile would be created as submitted'
         '201':
           content:
             application/json:
@@ -31534,8 +32321,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-          description: Cluster targeting cannot be changed while the profile is attached
-            to an existing cluster
+          description: A profile with that name already exists
         '422':
           content:
             application/json:
@@ -31557,7 +32343,7 @@ paths:
       security:
       - ApiKeyAuth: []
       - BearerAuth: []
-      summary: Create or update application profile
+      summary: Create application profile
       tags:
       - Application Profiles
       x-codeSamples:
@@ -31568,7 +32354,7 @@ paths:
 
           client = Client()
 
-          result = client.application_profiles.upsert_application_profile(application_profile_manifest)'
+          result = client.application_profiles.create_application_profile(application_profile_manifest)'
       - label: astropulse-sdk
         lang: javascript
         source: 'import { AstroPulseSDK } from ''astropulse-sdk'';
@@ -31576,7 +32362,7 @@ paths:
 
           const sdk = new AstroPulseSDK(process.env.ASTROPULSE_API_KEY!);
 
-          const { data } = await sdk.applicationProfiles.upsertApplicationProfile({
+          const { data } = await sdk.applicationProfiles.createApplicationProfile({
           applicationProfileManifest });'
       x-scalar-examples:
       - label: astropulse
@@ -31586,7 +32372,7 @@ paths:
 
           client = Client()
 
-          result = client.application_profiles.upsert_application_profile(application_profile_manifest)'
+          result = client.application_profiles.create_application_profile(application_profile_manifest)'
       - label: astropulse-sdk
         lang: javascript
         source: 'import { AstroPulseSDK } from ''astropulse-sdk'';
@@ -31594,7 +32380,7 @@ paths:
 
           const sdk = new AstroPulseSDK(process.env.ASTROPULSE_API_KEY!);
 
-          const { data } = await sdk.applicationProfiles.upsertApplicationProfile({
+          const { data } = await sdk.applicationProfiles.createApplicationProfile({
           applicationProfileManifest });'
   /api/v1/applications/profiles/bulk-delete:
     post:
@@ -31896,6 +32682,133 @@ paths:
 
           const { data } = await sdk.applicationProfiles.getApplicationProfile({ profileId
           });'
+    patch:
+      description: Updates an application profile; fields left out keep their values.
+        Cluster targeting is immutable while the target cluster exists. With allowMissing,
+        a profile that does not exist is created, so one call applies a profile declaratively.
+      operationId: updateApplicationProfile
+      parameters:
+      - description: Profile name
+        in: path
+        name: profileId
+        required: true
+        schema:
+          type: string
+      - description: When true, runs every check an update runs, saves nothing, and
+          returns the profile as it would be saved
+        in: query
+        name: dryRun
+        schema:
+          type: boolean
+      - description: When true, a profile that does not exist is created
+        in: query
+        name: allowMissing
+        schema:
+          type: boolean
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplicationProfileManifest'
+        description: Application profile configuration
+        required: true
+        x-originalParamName: profile
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationProfileResponse'
+          description: The profile as saved, updated or created with allowMissing;
+            with dryRun=true, as it would be saved, and message says whether it would
+            be created or updated
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Invalid profile configuration
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Missing or invalid API key
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: User does not have permission to change application profiles
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Application profile not found, and allowMissing is not set
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Cluster targeting cannot be changed while the profile is attached
+            to an existing cluster
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Rate limit exceeded
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Internal server error
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      summary: Update application profile
+      tags:
+      - Application Profiles
+      x-codeSamples:
+      - label: astropulse
+        lang: python
+        source: 'from astropulse import Client
+
+
+          client = Client()
+
+          result = client.application_profiles.update_application_profile(profile_id,
+          application_profile_manifest)'
+      - label: astropulse-sdk
+        lang: javascript
+        source: 'import { AstroPulseSDK } from ''astropulse-sdk'';
+
+
+          const sdk = new AstroPulseSDK(process.env.ASTROPULSE_API_KEY!);
+
+          const { data } = await sdk.applicationProfiles.updateApplicationProfile({
+          profileId, applicationProfileManifest });'
+      x-scalar-examples:
+      - label: astropulse
+        lang: python
+        source: 'from astropulse import Client
+
+
+          client = Client()
+
+          result = client.application_profiles.update_application_profile(profile_id,
+          application_profile_manifest)'
+      - label: astropulse-sdk
+        lang: javascript
+        source: 'import { AstroPulseSDK } from ''astropulse-sdk'';
+
+
+          const sdk = new AstroPulseSDK(process.env.ASTROPULSE_API_KEY!);
+
+          const { data } = await sdk.applicationProfiles.updateApplicationProfile({
+          profileId, applicationProfileManifest });'
   /api/v1/applications/{appName}:
     delete:
       description: Permanently removes the application and its associated resources.
@@ -45020,8 +45933,10 @@ paths:
         about ten minutes the token is withdrawn from your clusters: running model
         pods keep what they downloaded, and new or restarted model pods read gated
         models only through a Secret the cluster''s model-serving add-on names, if
-        one is set. The token stays valid at Hugging Face until it is revoked there.
-        Repeating the call has no further effect.'
+        one is set. A training run that reads with the token is stopped, at once or
+        within about ten minutes, and its run status says it failed as IntegrationDisconnected.
+        The token stays valid at Hugging Face until it is revoked there. Repeating
+        the call has no further effect.'
       operationId: disconnectHuggingface
       parameters:
       - description: Organization to act in with a bearer token; defaults to the user's
@@ -45317,10 +46232,12 @@ paths:
           });'
   /api/v1/integrations/mlflow:
     delete:
-      description: Deletes the organization's stored MLflow integration. Within about
-        ten minutes it is withdrawn from your clusters' training runs; a run whose
-        tracking names MLflow then waits for it. The token stays valid at the tracking
-        server until it is revoked there. Repeating the call has no further effect.
+      description: Deletes the organization's stored MLflow integration. A training
+        run whose tracking names MLflow is stopped, at once or within about ten minutes,
+        and its run status says it failed as IntegrationDisconnected; within about
+        ten minutes the integration is withdrawn from your clusters. The token stays
+        valid at the tracking server until it is revoked there. Repeating the call
+        has no further effect.
       operationId: disconnectMLflow
       parameters:
       - description: Organization to act in with a bearer token; defaults to the user's
@@ -45503,7 +46420,9 @@ paths:
         runs report to, and the token they authenticate with, so a run with tracking
         type MLflow reports there. Each connect replaces the whole integration, as
         the Hugging Face and W&B connects do: a token left out is not kept from before,
-        so runs then report without one. The token is never returned.'
+        so runs then report without one. A public https:// server is asked first and
+        a refusal stores nothing; any other address is stored unchecked, and message
+        says so. The token is never returned.'
       operationId: connectMLflow
       parameters:
       - description: Organization to act in with a bearer token; defaults to the user's
@@ -45615,10 +46534,11 @@ paths:
           });'
   /api/v1/integrations/wandb:
     delete:
-      description: Deletes the organization's stored W&B integration. Within about
-        ten minutes the key is withdrawn from your clusters' training runs; a run
-        whose tracking names WandB then waits for it. The key stays valid at W&B until
-        it is revoked there. Repeating the call has no further effect.
+      description: Deletes the organization's stored W&B integration. A training run
+        whose tracking names WandB is stopped, at once or within about ten minutes,
+        and its run status says it failed as IntegrationDisconnected; within about
+        ten minutes the key is withdrawn from your clusters. The key stays valid at
+        W&B until it is revoked there. Repeating the call has no further effect.
       operationId: disconnectWandB
       parameters:
       - description: Organization to act in with a bearer token; defaults to the user's
@@ -45707,8 +46627,9 @@ paths:
           const { data } = await sdk.integrations.disconnectWandB();'
     get:
       description: Reports whether the organization has connected W&B, when, its default
-        entity and the API key's last four characters. The key itself is never returned.
-        For a member who is not an organization admin, apiKeyFingerprint is omitted.
+        entity, its W&B server when not W&B cloud, and the API key's last four characters.
+        The key itself is never returned. For a member who is not an organization
+        admin, apiKeyFingerprint is omitted.
       operationId: getWandBIntegration
       parameters:
       - description: Organization to act in with a bearer token; defaults to the user's
@@ -45796,9 +46717,15 @@ paths:
 
           const { data } = await sdk.integrations.getWandBIntegration();'
     put:
-      description: Stores the organization's W&B API key, and the entity runs report
-        to when their tracking names none, so a training run with tracking type WandB
-        reports to W&B. Replaces any key connected before; the key is never returned.
+      description: 'Stores the organization''s W&B API key, the entity runs report
+        to when their tracking names none, and the W&B server they report to (W&B
+        cloud unless baseUrl names one), so a training run with tracking type WandB
+        reports there. The key is always checked with that server first and stored
+        only if it accepts the key and, when an entity is given, the key''s user can
+        use that entity: otherwise the connect is refused (400). When AstroPulse cannot
+        reach the server nothing is stored (503), so a server only your clusters reach
+        cannot be connected. Replaces any integration connected before; the key is
+        never returned.'
       operationId: connectWandB
       parameters:
       - description: Organization to act in with a bearer token; defaults to the user's
@@ -45827,7 +46754,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-          description: A field is missing or invalid
+          description: A field is missing or invalid, W&B did not accept the API key
+            (reason IntegrationCredentialRejected), or the key's user cannot use the
+            entity (reason IntegrationEntityNotAllowed)
         '401':
           content:
             application/json:
@@ -45865,7 +46794,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-          description: Credential storage is not configured
+          description: Credential storage is not configured, or AstroPulse could not
+            reach the W&B server to check the key
       security:
       - ApiKeyAuth: []
       - BearerAuth: []

@@ -18,6 +18,7 @@ from astropulse._generated.models.cluster_operation_step import ClusterOperation
 from astropulse._generated.models.operation_status import OperationStatus
 from astropulse._generated.models.operation_type import OperationType
 from astropulse._generated.models.progress_event import ProgressEvent
+from astropulse._generated.models.provider_step import ProviderStep
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -37,12 +38,13 @@ class ClusterProgress(BaseModel):
     operation_type: Optional[OperationType] = Field(default=None, description="What the operation does.", alias="operationType")
     organization_id: Optional[StrictStr] = Field(default=None, description="Owns the cluster.", alias="organizationId")
     progress_percentage: Optional[StrictInt] = Field(default=None, description="How far through it is, 0 to 100.", alias="progressPercentage")
+    provider_step: Optional[ProviderStep] = Field(default=None, description="The long step the cloud provider runs now, as it reports it. Present only while the operation is in progress and such a step runs; check it again on each read.", alias="providerStep")
     recent_events: Optional[List[ProgressEvent]] = Field(default=None, description="The tail of the event stream, newest last.", alias="recentEvents")
     started_at: Optional[datetime] = Field(default=None, description="When the operation began.", alias="startedAt")
     status: Optional[OperationStatus] = Field(default=None, description="Where it has got to.")
     superseded_by: Optional[StrictStr] = Field(default=None, description="Set in the operation history on a failed create, delete or add-on apply once a later one of the same kind has completed, and holds that operation's ID.", alias="supersededBy")
     user_id: Optional[StrictStr] = Field(default=None, description="Who asked for the operation.", alias="userId")
-    __properties: ClassVar[List[str]] = ["clusterId", "clusterName", "completedAt", "currentPhase", "lastUpdate", "message", "metadata", "operationId", "operationType", "organizationId", "progressPercentage", "recentEvents", "startedAt", "status", "supersededBy", "userId"]
+    __properties: ClassVar[List[str]] = ["clusterId", "clusterName", "completedAt", "currentPhase", "lastUpdate", "message", "metadata", "operationId", "operationType", "organizationId", "progressPercentage", "providerStep", "recentEvents", "startedAt", "status", "supersededBy", "userId"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,6 +85,9 @@ class ClusterProgress(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of provider_step
+        if self.provider_step:
+            _dict['providerStep'] = self.provider_step.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in recent_events (list)
         _items = []
         if self.recent_events:
@@ -113,6 +118,7 @@ class ClusterProgress(BaseModel):
             "operationType": obj.get("operationType"),
             "organizationId": obj.get("organizationId"),
             "progressPercentage": obj.get("progressPercentage"),
+            "providerStep": ProviderStep.from_dict(obj["providerStep"]) if obj.get("providerStep") is not None else None,
             "recentEvents": [ProgressEvent.from_dict(_item) for _item in obj["recentEvents"]] if obj.get("recentEvents") is not None else None,
             "startedAt": obj.get("startedAt"),
             "status": obj.get("status"),

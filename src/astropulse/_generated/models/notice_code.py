@@ -34,21 +34,38 @@ class NoticeCode(str, Enum):
     ModelKVCacheSize = 'ModelKVCacheSize'
     ModelMultimodalLimitHigh = 'ModelMultimodalLimitHigh'
     ModelContextAboveModel = 'ModelContextAboveModel'
+    ModelContextAboveMemory = 'ModelContextAboveMemory'
+    ModelMachinesWithoutAVX512 = 'ModelMachinesWithoutAVX512'
+    ModelContextShortened = 'ModelContextShortened'
     ModelCacheBelowArtifact = 'ModelCacheBelowArtifact'
     TrainingRecipeResources = 'TrainingRecipeResources'
+    TrainingWorkspaceUnchecked = 'TrainingWorkspaceUnchecked'
+    TrainingPrecision = 'TrainingPrecision'
+    TrainingContainerResources = 'TrainingContainerResources'
     TrainingWorkspaceBelowNeed = 'TrainingWorkspaceBelowNeed'
     TrainingResourcesBelowRecipe = 'TrainingResourcesBelowRecipe'
     TrainingOutputNotServable = 'TrainingOutputNotServable'
+    WorkloadNodeAdded = 'WorkloadNodeAdded'
+    WorkloadNodesUnchecked = 'WorkloadNodesUnchecked'
+    WorkloadNoNodeHolds = 'WorkloadNoNodeHolds'
     BucketReadUnchecked = 'BucketReadUnchecked'
+    CloudRoleUnchecked = 'CloudRoleUnchecked'
+    PrometheusEndpointUnchecked = 'PrometheusEndpointUnchecked'
+    PrometheusEndpointNotReady = 'PrometheusEndpointNotReady'
+    DatasetRowsUnchecked = 'DatasetRowsUnchecked'
+    AddonBucketUnchecked = 'AddonBucketUnchecked'
     ImageArchitecturesUnverified = 'ImageArchitecturesUnverified'
     ImageArchitecturesNotOnNodes = 'ImageArchitecturesNotOnNodes'
     ImageArchitecturesNotOnCluster = 'ImageArchitecturesNotOnCluster'
     ImageArchitecturesOnSomeNodes = 'ImageArchitecturesOnSomeNodes'
     IntegrationNotConnected = 'IntegrationNotConnected'
     CredentialUnreadable = 'CredentialUnreadable'
+    TrainingRunUntracked = 'TrainingRunUntracked'
     RepositoryReadWithoutCredential = 'RepositoryReadWithoutCredential'
+    RepositoryUnchecked = 'RepositoryUnchecked'
     TrainingRecipeNotReported = 'TrainingRecipeNotReported'
     TrainingRecipeAgentOutdated = 'TrainingRecipeAgentOutdated'
+    TrainingRecipesUnread = 'TrainingRecipesUnread'
     TrainingNoRecipes = 'TrainingNoRecipes'
     TrainingNotReady = 'TrainingNotReady'
     TrainingRecommendedConflict = 'TrainingRecommendedConflict'
@@ -113,6 +130,8 @@ class NoticeCode(str, Enum):
     AddonNotRecorded = 'AddonNotRecorded'
     ClusterUpdateUnchanged = 'ClusterUpdateUnchanged'
     ClusterUpdateReapplies = 'ClusterUpdateReapplies'
+    ClusterUpdateAddsMissingAddons = 'ClusterUpdateAddsMissingAddons'
+    ClusterAddonInstallFailed = 'ClusterAddonInstallFailed'
     AddonDeployInProgress = 'AddonDeployInProgress'
     AddonConfigurationFailed = 'AddonConfigurationFailed'
     CostSpotGPUNotPriced = 'CostSpotGPUNotPriced'
@@ -138,11 +157,13 @@ class NoticeCode(str, Enum):
     TLSStagingCertificates = 'TLSStagingCertificates'
     TLSSelfSignedCertificates = 'TLSSelfSignedCertificates'
     TLSIssuerTurnedOff = 'TLSIssuerTurnedOff'
+    TLSIssuerNotChosen = 'TLSIssuerNotChosen'
     TLSLetsEncryptIssuersCreated = 'TLSLetsEncryptIssuersCreated'
     TLSDNSRoleRestart = 'TLSDNSRoleRestart'
     LoadBalancerReplaced = 'LoadBalancerReplaced'
     LoadBalancerLeftRunning = 'LoadBalancerLeftRunning'
     EndpointRemoved = 'EndpointRemoved'
+    PendingVersionReplaced = 'PendingVersionReplaced'
     ScannerNotInstalled = 'ScannerNotInstalled'
     NothingToScan = 'NothingToScan'
     ImagesNotScannable = 'ImagesNotScannable'
@@ -151,6 +172,8 @@ class NoticeCode(str, Enum):
     ScanRegistryDenied = 'ScanRegistryDenied'
     ScanTimedOut = 'ScanTimedOut'
     ScanResultNotStored = 'ScanResultNotStored'
+    ScanFailed = 'ScanFailed'
+    ScanOutOfMemory = 'ScanOutOfMemory'
     ScanNoteUnreadable = 'ScanNoteUnreadable'
     ClusterDeleteApplicationsNotStarted = 'ClusterDeleteApplicationsNotStarted'
     ClusterVersionUnconfirmed = 'ClusterVersionUnconfirmed'
@@ -188,6 +211,7 @@ class NoticeCode(str, Enum):
     KarpenterGPUCostUnknown = 'KarpenterGPUCostUnknown'
     KarpenterGPUIdleWait = 'KarpenterGPUIdleWait'
     KarpenterInterruptionQueueOn = 'KarpenterInterruptionQueueOn'
+    KarpenterNodeDiskBelowDefault = 'KarpenterNodeDiskBelowDefault'
     ClusterNodeGroupShrinks = 'ClusterNodeGroupShrinks'
     ClusterUpdateReadinessNotAssessed = 'ClusterUpdateReadinessNotAssessed'
     AcceleratorNoGPUNodes = 'AcceleratorNoGPUNodes'
@@ -205,12 +229,17 @@ class NoticeCode(str, Enum):
     AgentNotReporting = 'AgentNotReporting'
     AgentConnectionUnchecked = 'AgentConnectionUnchecked'
     AgentNotConnectedYet = 'AgentNotConnectedYet'
+    AgentInstallFailed = 'AgentInstallFailed'
+    CostAddonInstalling = 'CostAddonInstalling'
+    CostNotReportedYet = 'CostNotReportedYet'
+    CostNoneInWindow = 'CostNoneInWindow'
     SelfHostedKeyMissing = 'SelfHostedKeyMissing'
     SelfHostedKeyUnreadable = 'SelfHostedKeyUnreadable'
     AddonFailed = 'AddonFailed'
     AddonUnhealthy = 'AddonUnhealthy'
     AddonRollbackUnfinished = 'AddonRollbackUnfinished'
     AddonReleaseUnavailable = 'AddonReleaseUnavailable'
+    AddonVersionsUnread = 'AddonVersionsUnread'
     AddonReleaseNotOffered = 'AddonReleaseNotOffered'
     AddonQueueNamespacesStale = 'AddonQueueNamespacesStale'
     ApplicationDeployFailed = 'ApplicationDeployFailed'
@@ -297,21 +326,38 @@ _LABELS: dict[str, str] = dict(zip(
         "Check the KV cache size",
         "Media limit reserves a lot of memory",
         "Context is longer than the model's",
+        "Context doesn't fit the memory",
+        "CPU without AVX-512",
+        "Context is shorter on CPU",
         "Cache size is smaller than the model",
         "Resources from the recipe",
+        "Workspace size not checked",
+        "Training precision",
+        "Default CPU and memory",
         "Workspace may be too small",
         "Resources below the recipe's default",
         "Run's model can't be served",
+        "Node Autoscaling adds the nodes",
+        "Nodes not checked against the cluster",
+        "No node the cluster has now can hold it",
         "Bucket not checked the way it is read",
+        "Cloud role not checked",
+        "Prometheus not checked",
+        "Prometheus not ready",
+        "Dataset format not checked",
+        "Folder not checked as the add-on's identity",
         "Image architectures not checked",
         "No node runs the image's architecture",
         "Image does not run on the cluster's nodes",
         "Some nodes do not run the image",
         "Integration not connected",
         "Credential unreadable",
+        "Run isn't tracked",
         "Repository read without a credential",
+        "Repository not checked",
         "Recipes not reported yet",
         "Agent too old to report recipes",
+        "Recipes can't be read right now",
         "No training recipe offered",
         "Training can't run yet",
         "Several recipes marked recommended",
@@ -376,6 +422,8 @@ _LABELS: dict[str, str] = dict(zip(
         "Add-on has no deployment yet",
         "Cluster unchanged",
         "Unchanged node groups are applied again",
+        "Missing add-ons are installed",
+        "Missing add-ons could not be installed",
         "Already being deployed",
         "This configuration already failed",
         "Spot GPU usage isn't priced",
@@ -401,11 +449,13 @@ _LABELS: dict[str, str] = dict(zip(
         "Endpoints use Let's Encrypt staging",
         "Endpoints use self-signed certificates",
         "AstroPulse creates no certificate issuer",
+        "Choose a certificate issuer",
         "Let's Encrypt issuers will be created",
         "cert-manager restarts to use the DNS role",
         "Load balancer is replaced",
         "An earlier load balancer is still running",
         "Endpoint is removed",
+        "Replaces a version still deploying",
         "Vulnerability scanner isn't installed",
         "Nothing to scan",
         "No image could be scanned",
@@ -414,6 +464,8 @@ _LABELS: dict[str, str] = dict(zip(
         "A registry refused the scanner",
         "Scan timed out",
         "Scan result wasn't stored",
+        "Scan failed",
+        "Scan ran out of memory",
         "Some images couldn't be scanned",
         "Applications could not be removed",
         "Target version support is unconfirmed",
@@ -451,6 +503,7 @@ _LABELS: dict[str, str] = dict(zip(
         "GPU pool cost unknown",
         "Empty GPU nodes are billed until removed",
         "The interruption queue is always on",
+        "Nodes may run out of disk",
         "Pods move off the nodes given up",
         "Readiness not assessed",
         "Nothing to check yet: no GPU nodes",
@@ -468,12 +521,17 @@ _LABELS: dict[str, str] = dict(zip(
         "The agent hasn't reported recently",
         "Agent connection not checked",
         "The agent hasn't connected yet",
+        "The agent couldn't be installed",
+        "Cost visibility is being installed",
+        "No cost reported yet",
+        "No cost in this window",
         "No stored key for this cluster",
         "The stored key can't be read",
         "The add-on's last change failed",
         "The add-on isn't healthy",
         "The last rollback did not finish",
         "This add-on release isn't available",
+        "The add-on's versions can't be read right now",
         "Update this add-on",
         "The add-on gives a queue to namespaces nothing uses",
         "Deployment failed",
@@ -511,21 +569,38 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The KV cache size has no effect on the model's runtime, or cannot be checked against its GPU.",
         "A media limit is high enough that a replica's memory may not hold what the runtime reserves for it.",
         "The context length asked for is longer than the one the model's own files declare, so the model won't start.",
+        "The KV cache for the context asked for is larger than the replica's memory leaves beside the weights on CPU, so the model won't start.",
+        "A replica of the model on CPU may run on a machine whose CPU has no AVX-512, where vLLM runs its AVX2 kernels, with fewer features and more slowly.",
+        "The replica's memory on CPU leaves room for less than the model's own context, so the runtime serves a shorter one.",
         "The model cache size is smaller than the model's files, so the cache holds more than its size counts.",
         "The hardware the run takes from its recipe's defaults, and why, when the run sets none of its own.",
+        "The size of some of what the run downloads was not read, so the workspace was not checked against it; the run's first step checks it before it trains.",
+        "The number format the run's GPUs train in, bf16 or fp16, and why.",
+        "The CPU and memory per node a container run takes by default for what its resources leave out.",
         "The workspace the application asks for is smaller than what its run downloads and writes, so the run may fail for lack of room before it trains.",
         "The run sets its own resources, and some are below what its recipe gives a base model of its size, so the run may run out of memory before it trains.",
         "The run keeps its model on its workspace, on storage one node mounts at a time, so no model application can serve it from there.",
+        "No node the cluster's node groups run can hold one of a run's nodes or of a model's or an image application's replicas, so Node Autoscaling adds a node for each when it starts.",
+        "Whether a node of the cluster can hold each of a run's nodes or of a model's or an image application's replicas could not be checked, so if no machine can hold one, that is found only when it starts.",
+        "No node a registered cluster has now can hold one of a run's nodes or of a model's or an image application's replicas, so each starts only if something adds a node that can.",
         "A model, base model or dataset in a bucket was not checked the way it is read, so a bucket that cannot be read fails the model or the run when it starts.",
+        "Whether the cloud role an add-on names exists could not be checked, so a role that does not exist fails the add-on when it starts.",
+        "Whether the Prometheus an add-on names is a Service with running pods on the cluster could not be checked, so an address nothing answers at shows only when the add-on reads it.",
+        "The Prometheus an add-on names is a Service on the cluster whose pods are not ready yet, so the add-on gets no answer from it until one is.",
+        "Whether a dataset in a bucket is in a format its recipe reads could not be checked before the run, so a dataset the recipe cannot train on fails the run when it starts.",
+        "A folder an add-on's workloads read was not read as the identity they read it as, so a folder that identity cannot read fails them when they start.",
         "Whether an image runs on the cluster's node architectures was not checked: which architectures the image or the cluster's nodes have is not known.",
         "An image runs only on some node architectures, and none of the cluster's nodes runs one of them now, so what runs it waits until such a node joins.",
         "An image runs only on some node architectures, and the cluster's nodes can have none of them, so what needs it does not run there.",
         "An image runs only on some node architectures, and some of the cluster's nodes run others, so a pod placed on one of those does not start.",
         "The application names one of the organization's integrations, and the organization has not connected it.",
         "A credential AstroPulse keeps can't be read; revoke it, then create or connect it again.",
+        "The run's tracker was not connected or could not be read when the run started, or the run could not sign in to it, so the run trains without tracking.",
         "The application's Git repository is read without a credential, so it must be public.",
+        "The repository the application deploys from could not be read before the deploy, so a path, revision or version it lacks fails the deploy.",
         "The cluster's agent has not reported the training recipes the cluster offers yet.",
         "The cluster's agent is too old to report the training recipes the cluster offers, so none can be used until it is updated.",
+        "AstroPulse could not read the training recipes the cluster reported just now, and reading the add-on again shortly lists them.",
         "The cluster's model-training add-on runs, but the cluster offers no training recipe.",
         "The cluster's model-training add-on is installed, but its configuration lacks what a training run needs.",
         "Several of the cluster's training recipes each claim to be the one to start with, so the cluster names none.",
@@ -540,7 +615,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "A GPU node group runs, but the quota cannot launch another of its nodes.",
         "Whether the cluster has the GPU the model asks for could not be checked; the request goes ahead.",
         "The model needs a GPU, and the cluster cannot place a replica asking for one.",
-        "Whether the registry has the application's image could not be checked with the image pull secrets its pods use; the request goes ahead.",
+        "Whether the registry has the application's image could not be checked from the cluster; the request goes ahead.",
         "Another operation on the cluster must finish first.",
         "The cluster is not in a state that accepts this request.",
         "The kubeconfig's lifetime has ended, so it gets no more access tokens.",
@@ -590,6 +665,8 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The add-on is listed on the cluster but has no deployment yet, so there is nothing to stream.",
         "The cluster already is as the update asks, so nothing was started.",
         "The update applies node groups it does not change, as asked, to label their nodes and create what the cluster is missing.",
+        "The cluster lacks add-ons it is created with, so the update installs them.",
+        "An update could not install add-ons the cluster is created with, so an update that changes nothing does not try again.",
         "The add-on is already being deployed with the applied configuration.",
         "This configuration's last deployment failed, so it was not started again.",
         "Usage on Spot GPU nodes isn't priced because the price sheet has no Spot GPU rate.",
@@ -615,11 +692,13 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "Endpoints get certificates from Let's Encrypt staging, which browsers do not trust.",
         "Endpoints get self-signed certificates, which clients must be told to trust.",
         "The add-on creates no certificate issuer.",
+        "No certificate issuer is set, so no certificate is issued.",
         "The apply creates the Let's Encrypt issuers.",
         "The apply connects the cluster's DNS role, which restarts cert-manager.",
         "The deploy replaces the endpoint's load balancer, so its address changes and DNS follows.",
         "A deploy AstroPulse started on its own replaced the application's load balancer and left the earlier one running.",
         "The apply takes away the endpoint the application has now.",
+        "The apply replaces a version that has not finished deploying, so that version stops deploying and can't be rolled back to.",
         "The Vulnerability Scanning add-on is not installed on the cluster.",
         "No workload runs in the namespaces the scanner covers.",
         "No image on the cluster could be scanned.",
@@ -628,6 +707,8 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "A registry refused the scanner some images.",
         "Some scans did not finish within their time limit.",
         "Some scans finished but their results could not be stored.",
+        "Some scans stopped before they finished.",
+        "Some scans ran out of memory.",
         "The scanner could not scan some images, for a reason it did not name.",
         "A cluster delete stopped because removing its applications could not start; nothing was removed.",
         "The supported Kubernetes versions could not be read, so the target version was checked against the upgrade rules alone.",
@@ -665,6 +746,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The GPU pool's cost at its limit could not be worked out.",
         "How long an empty GPU node is kept before it is removed, and what it bills meanwhile.",
         "The interruption queue is always on for a cluster AstroPulse created, so the setting changes nothing.",
+        "A node pool's disk is below the 100 GiB default, so a node may run out of disk for a model or training image.",
         "A node group gives up nodes or is removed, so the pods on those nodes move, and nothing checked that they fit.",
         "The check read neither the cluster's nodes nor its workloads, so its report has no readiness score.",
         "The cluster runs no GPU node yet, so accelerator metrics have nothing to measure.",
@@ -682,12 +764,17 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The agent reported before and has not since; it reconnects on its own.",
         "AstroPulse could not check whether the agent is connected.",
         "The agent has not connected for the first time yet; nothing needs doing.",
+        "AstroPulse's automatic install of the agent on this cluster failed, so AstroPulse can't reach or manage it; the astro-agent add-on says why and how to install it.",
+        "The cluster's cost visibility add-on is still being installed, so it has reported no cost yet.",
+        "The cluster has not reported cost yet; cost arrives after each full hour.",
+        "The cluster reported no cost in the chosen window.",
         "AstroPulse has no stored key for the self-hosted cluster, so it can't change the cluster.",
         "The self-hosted cluster's stored key can't be read.",
         "The add-on's last change failed.",
         "The add-on is installed, but a health check fails.",
         "The add-on's last rollback did not finish.",
         "The add-on release asked for or recorded is not available; update the add-on to its recommended release.",
+        "AstroPulse could not read which versions of the add-on can be installed, and reading the catalog again shortly lists them.",
         "The add-on keeps running on a release no longer offered, but it can't be resynced or rolled back until it is updated to its recommended release.",
         "The workload-queueing add-on gives a queue to a namespace no queued application uses.",
         "The application did not reach a running state.",

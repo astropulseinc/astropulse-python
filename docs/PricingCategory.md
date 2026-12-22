@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **features** | [**List[PricingFeature]**](PricingFeature.md) |  | [optional] 
 **id** | **str** |  | [optional] 
+**label** | **str** | The category&#39;s heading, such as \&quot;Included in every plan\&quot;; left out, the category&#39;s name is shown. | [optional] 
 **name** | **str** |  | [optional] 
 
 ## Example

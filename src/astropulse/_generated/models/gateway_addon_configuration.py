@@ -24,7 +24,7 @@ class GatewayAddonConfiguration(BaseModel):
     GatewayAddonConfiguration
     """ # noqa: E501
     auto_scaling: Optional[GatewayAutoScalingConfig] = Field(default=None, description="Adds and removes gateway proxy copies as load changes. Left out or off, one copy runs.", alias="autoScaling")
-    enable_node_port: Optional[StrictBool] = Field(default=None, description="Serves the gateway on a port of every node instead of a cloud load balancer; turn it on for a cluster that cannot create one.", alias="enableNodePort")
+    enable_node_port: Optional[StrictBool] = Field(default=False, description="Serves the gateway on a port of every node instead of a cloud load balancer; turn it on for a cluster that cannot create one.", alias="enableNodePort")
     exposure: Optional[EndpointExposure] = Field(default=None, description="Who can reach the shared gateway, and the default for model endpoints that name none.")
     __properties: ClassVar[List[str]] = ["autoScaling", "enableNodePort", "exposure"]
 
@@ -83,7 +83,7 @@ class GatewayAddonConfiguration(BaseModel):
 
         _obj = cls.model_validate({
             "autoScaling": GatewayAutoScalingConfig.from_dict(obj["autoScaling"]) if obj.get("autoScaling") is not None else None,
-            "enableNodePort": obj.get("enableNodePort"),
+            "enableNodePort": obj.get("enableNodePort") if obj.get("enableNodePort") is not None else False,
             "exposure": obj.get("exposure")
         })
         return _obj

@@ -333,6 +333,325 @@ class ApplicationProfilesApi:
 
 
     @validate_call
+    def create_application_profile(
+        self,
+        application_profile_manifest: Annotated[ApplicationProfileManifest, Field(description="Application profile configuration")],
+        dry_run: Annotated[Optional[StrictBool], Field(description="When true, runs every check a create runs and changes nothing")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApplyDryRunResultResponse:
+        """Create application profile
+
+        Creates an application profile: the cluster, resources and tier applications in the organization deploy with. A name the organization already has is refused; change an existing profile with PATCH.
+
+        :param application_profile_manifest: Application profile configuration (required)
+        :type application_profile_manifest: ApplicationProfileManifest
+        :param dry_run: When true, runs every check a create runs and changes nothing
+        :type dry_run: bool
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_application_profile_serialize(
+            application_profile_manifest=application_profile_manifest,
+            dry_run=dry_run,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ApplyDryRunResultResponse",
+            '201': "ApplicationProfileResponse",
+            '400': "ErrorResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
+            '422': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def create_application_profile_with_http_info(
+        self,
+        application_profile_manifest: Annotated[ApplicationProfileManifest, Field(description="Application profile configuration")],
+        dry_run: Annotated[Optional[StrictBool], Field(description="When true, runs every check a create runs and changes nothing")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ApplyDryRunResultResponse]:
+        """Create application profile
+
+        Creates an application profile: the cluster, resources and tier applications in the organization deploy with. A name the organization already has is refused; change an existing profile with PATCH.
+
+        :param application_profile_manifest: Application profile configuration (required)
+        :type application_profile_manifest: ApplicationProfileManifest
+        :param dry_run: When true, runs every check a create runs and changes nothing
+        :type dry_run: bool
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_application_profile_serialize(
+            application_profile_manifest=application_profile_manifest,
+            dry_run=dry_run,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ApplyDryRunResultResponse",
+            '201': "ApplicationProfileResponse",
+            '400': "ErrorResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
+            '422': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def create_application_profile_without_preload_content(
+        self,
+        application_profile_manifest: Annotated[ApplicationProfileManifest, Field(description="Application profile configuration")],
+        dry_run: Annotated[Optional[StrictBool], Field(description="When true, runs every check a create runs and changes nothing")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Create application profile
+
+        Creates an application profile: the cluster, resources and tier applications in the organization deploy with. A name the organization already has is refused; change an existing profile with PATCH.
+
+        :param application_profile_manifest: Application profile configuration (required)
+        :type application_profile_manifest: ApplicationProfileManifest
+        :param dry_run: When true, runs every check a create runs and changes nothing
+        :type dry_run: bool
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_application_profile_serialize(
+            application_profile_manifest=application_profile_manifest,
+            dry_run=dry_run,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ApplyDryRunResultResponse",
+            '201': "ApplicationProfileResponse",
+            '400': "ErrorResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
+            '422': "ErrorResponse",
+            '429': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _create_application_profile_serialize(
+        self,
+        application_profile_manifest,
+        dry_run,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if dry_run is not None:
+            
+            _query_params.append(('dryRun', dry_run))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if application_profile_manifest is not None:
+            _body_params = application_profile_manifest
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth', 
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/api/v1/applications/profiles',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def delete_application_profile(
         self,
         profile_id: Annotated[StrictStr, Field(description="Profile ID")],
@@ -1161,10 +1480,12 @@ class ApplicationProfilesApi:
 
 
     @validate_call
-    def upsert_application_profile(
+    def update_application_profile(
         self,
+        profile_id: Annotated[StrictStr, Field(description="Profile name")],
         application_profile_manifest: Annotated[ApplicationProfileManifest, Field(description="Application profile configuration")],
-        dry_run: Annotated[Optional[StrictBool], Field(description="When true, runs every check an apply runs and changes nothing")] = None,
+        dry_run: Annotated[Optional[StrictBool], Field(description="When true, runs every check an update runs, saves nothing, and returns the profile as it would be saved")] = None,
+        allow_missing: Annotated[Optional[StrictBool], Field(description="When true, a profile that does not exist is created")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1177,15 +1498,19 @@ class ApplicationProfilesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApplyDryRunResultResponse:
-        """Create or update application profile
+    ) -> ApplicationProfileResponse:
+        """Update application profile
 
-        Creates or updates an application profile: the deployment resources, tier and environment settings applications in the organization deploy with. Cluster targeting is immutable while the target cluster exists.
+        Updates an application profile; fields left out keep their values. Cluster targeting is immutable while the target cluster exists. With allowMissing, a profile that does not exist is created, so one call applies a profile declaratively.
 
+        :param profile_id: Profile name (required)
+        :type profile_id: str
         :param application_profile_manifest: Application profile configuration (required)
         :type application_profile_manifest: ApplicationProfileManifest
-        :param dry_run: When true, runs every check an apply runs and changes nothing
+        :param dry_run: When true, runs every check an update runs, saves nothing, and returns the profile as it would be saved
         :type dry_run: bool
+        :param allow_missing: When true, a profile that does not exist is created
+        :type allow_missing: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1208,9 +1533,11 @@ class ApplicationProfilesApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._upsert_application_profile_serialize(
+        _param = self._update_application_profile_serialize(
+            profile_id=profile_id,
             application_profile_manifest=application_profile_manifest,
             dry_run=dry_run,
+            allow_missing=allow_missing,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1218,14 +1545,12 @@ class ApplicationProfilesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApplyDryRunResultResponse",
-            '201': "ApplicationProfileResponse",
+            '200': "ApplicationProfileResponse",
             '400': "ErrorResponse",
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
             '409': "ErrorResponse",
-            '422': "ErrorResponse",
             '429': "ErrorResponse",
             '500': "ErrorResponse",
         }
@@ -1241,10 +1566,12 @@ class ApplicationProfilesApi:
 
 
     @validate_call
-    def upsert_application_profile_with_http_info(
+    def update_application_profile_with_http_info(
         self,
+        profile_id: Annotated[StrictStr, Field(description="Profile name")],
         application_profile_manifest: Annotated[ApplicationProfileManifest, Field(description="Application profile configuration")],
-        dry_run: Annotated[Optional[StrictBool], Field(description="When true, runs every check an apply runs and changes nothing")] = None,
+        dry_run: Annotated[Optional[StrictBool], Field(description="When true, runs every check an update runs, saves nothing, and returns the profile as it would be saved")] = None,
+        allow_missing: Annotated[Optional[StrictBool], Field(description="When true, a profile that does not exist is created")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1257,15 +1584,19 @@ class ApplicationProfilesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[ApplyDryRunResultResponse]:
-        """Create or update application profile
+    ) -> ApiResponse[ApplicationProfileResponse]:
+        """Update application profile
 
-        Creates or updates an application profile: the deployment resources, tier and environment settings applications in the organization deploy with. Cluster targeting is immutable while the target cluster exists.
+        Updates an application profile; fields left out keep their values. Cluster targeting is immutable while the target cluster exists. With allowMissing, a profile that does not exist is created, so one call applies a profile declaratively.
 
+        :param profile_id: Profile name (required)
+        :type profile_id: str
         :param application_profile_manifest: Application profile configuration (required)
         :type application_profile_manifest: ApplicationProfileManifest
-        :param dry_run: When true, runs every check an apply runs and changes nothing
+        :param dry_run: When true, runs every check an update runs, saves nothing, and returns the profile as it would be saved
         :type dry_run: bool
+        :param allow_missing: When true, a profile that does not exist is created
+        :type allow_missing: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1288,9 +1619,11 @@ class ApplicationProfilesApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._upsert_application_profile_serialize(
+        _param = self._update_application_profile_serialize(
+            profile_id=profile_id,
             application_profile_manifest=application_profile_manifest,
             dry_run=dry_run,
+            allow_missing=allow_missing,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1298,14 +1631,12 @@ class ApplicationProfilesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApplyDryRunResultResponse",
-            '201': "ApplicationProfileResponse",
+            '200': "ApplicationProfileResponse",
             '400': "ErrorResponse",
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
             '409': "ErrorResponse",
-            '422': "ErrorResponse",
             '429': "ErrorResponse",
             '500': "ErrorResponse",
         }
@@ -1321,10 +1652,12 @@ class ApplicationProfilesApi:
 
 
     @validate_call
-    def upsert_application_profile_without_preload_content(
+    def update_application_profile_without_preload_content(
         self,
+        profile_id: Annotated[StrictStr, Field(description="Profile name")],
         application_profile_manifest: Annotated[ApplicationProfileManifest, Field(description="Application profile configuration")],
-        dry_run: Annotated[Optional[StrictBool], Field(description="When true, runs every check an apply runs and changes nothing")] = None,
+        dry_run: Annotated[Optional[StrictBool], Field(description="When true, runs every check an update runs, saves nothing, and returns the profile as it would be saved")] = None,
+        allow_missing: Annotated[Optional[StrictBool], Field(description="When true, a profile that does not exist is created")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1338,14 +1671,18 @@ class ApplicationProfilesApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Create or update application profile
+        """Update application profile
 
-        Creates or updates an application profile: the deployment resources, tier and environment settings applications in the organization deploy with. Cluster targeting is immutable while the target cluster exists.
+        Updates an application profile; fields left out keep their values. Cluster targeting is immutable while the target cluster exists. With allowMissing, a profile that does not exist is created, so one call applies a profile declaratively.
 
+        :param profile_id: Profile name (required)
+        :type profile_id: str
         :param application_profile_manifest: Application profile configuration (required)
         :type application_profile_manifest: ApplicationProfileManifest
-        :param dry_run: When true, runs every check an apply runs and changes nothing
+        :param dry_run: When true, runs every check an update runs, saves nothing, and returns the profile as it would be saved
         :type dry_run: bool
+        :param allow_missing: When true, a profile that does not exist is created
+        :type allow_missing: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1368,9 +1705,11 @@ class ApplicationProfilesApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._upsert_application_profile_serialize(
+        _param = self._update_application_profile_serialize(
+            profile_id=profile_id,
             application_profile_manifest=application_profile_manifest,
             dry_run=dry_run,
+            allow_missing=allow_missing,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1378,14 +1717,12 @@ class ApplicationProfilesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApplyDryRunResultResponse",
-            '201': "ApplicationProfileResponse",
+            '200': "ApplicationProfileResponse",
             '400': "ErrorResponse",
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
             '409': "ErrorResponse",
-            '422': "ErrorResponse",
             '429': "ErrorResponse",
             '500': "ErrorResponse",
         }
@@ -1396,10 +1733,12 @@ class ApplicationProfilesApi:
         return response_data.response
 
 
-    def _upsert_application_profile_serialize(
+    def _update_application_profile_serialize(
         self,
+        profile_id,
         application_profile_manifest,
         dry_run,
+        allow_missing,
         _request_auth,
         _content_type,
         _headers,
@@ -1421,10 +1760,16 @@ class ApplicationProfilesApi:
         _body_params: Optional[bytes] = None
 
         # process the path parameters
+        if profile_id is not None:
+            _path_params['profileId'] = profile_id
         # process the query parameters
         if dry_run is not None:
             
             _query_params.append(('dryRun', dry_run))
+            
+        if allow_missing is not None:
+            
+            _query_params.append(('allowMissing', allow_missing))
             
         # process the header parameters
         # process the form parameters
@@ -1462,8 +1807,8 @@ class ApplicationProfilesApi:
         ]
 
         return self.api_client.param_serialize(
-            method='POST',
-            resource_path='/api/v1/applications/profiles',
+            method='PATCH',
+            resource_path='/api/v1/applications/profiles/{profileId}',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

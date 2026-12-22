@@ -64,6 +64,7 @@ class ErrorReason(str, Enum):
     AppDeleteBlocked = 'AppDeleteBlocked'
     AppDeleteFailed = 'AppDeleteFailed'
     AppDeleteValidationError = 'AppDeleteValidationError'
+    AppDeployInterrupted = 'AppDeployInterrupted'
     AppDeploymentFailed = 'AppDeploymentFailed'
     AppLifecycleOwnershipMismatch = 'AppLifecycleOwnershipMismatch'
     AppNotConfigured = 'AppNotConfigured'
@@ -131,6 +132,8 @@ class ErrorReason(str, Enum):
     IdentityProviderUnreachable = 'IdentityProviderUnreachable'
     IdentityResolutionFailed = 'IdentityResolutionFailed'
     ImmutableConfiguration = 'ImmutableConfiguration'
+    IntegrationCredentialRejected = 'IntegrationCredentialRejected'
+    IntegrationEntityNotAllowed = 'IntegrationEntityNotAllowed'
     InternalError = 'InternalError'
     InvalidAddonDependencies = 'InvalidAddonDependencies'
     InvalidArgument = 'InvalidArgument'
@@ -352,6 +355,7 @@ _LABELS: dict[str, str] = dict(zip(
         "Delete blocked",
         "Delete failed",
         "Delete refused",
+        "Deploy interrupted",
         "Deployment failed",
         "Ownership cannot change",
         "Not set up for this",
@@ -419,6 +423,8 @@ _LABELS: dict[str, str] = dict(zip(
         "Identity provider unreachable",
         "Identity unavailable",
         "Setting cannot change",
+        "Credential rejected",
+        "Entity not allowed",
         "Internal error",
         "Invalid dependencies",
         "Invalid request",
@@ -591,6 +597,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "Something still holds the application, so it was not deleted.",
         "Deleting the application failed.",
         "The delete request is not valid.",
+        "AstroPulse could not finish deploying the application.",
         "The application's deployment failed.",
         "An application cannot move between user-managed and AstroPulse-managed.",
         "The application or its cluster is not set up for what the request asks.",
@@ -658,6 +665,8 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The access policy's identity provider could not be reached.",
         "The identity could not be resolved.",
         "A setting of the installed add-on cannot be changed after install.",
+        "The integration's service did not accept the API key or token.",
+        "The API key's user cannot use the team or user named.",
         "AstroPulse failed to handle the request; try again, and quote the trace ID if it persists.",
         "The add-ons requested together depend on each other in a way that cannot be installed.",
         "A field of the request is missing or not valid; `details.fields` lists each one.",

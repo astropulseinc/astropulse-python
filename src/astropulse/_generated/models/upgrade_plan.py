@@ -29,7 +29,7 @@ class UpgradePlan(BaseModel):
     """ # noqa: E501
     cluster_name: Optional[StrictStr] = Field(default=None, description="The name of the cluster being upgraded", alias="clusterName")
     current_version: Optional[StrictStr] = Field(default=None, description="The current Kubernetes version", alias="currentVersion")
-    managed_addons: Optional[List[UpgradePlanManagedAddon]] = Field(default=None, description="The cloud-managed add-ons the update moves, each from and to its version. Present when the update names `managedAddons`.", alias="managedAddons")
+    managed_addons: Optional[List[UpgradePlanManagedAddon]] = Field(default=None, description="The cloud-managed add-ons the update moves or reconfigures, each from and to its version. Present when the update names `managedAddons`.", alias="managedAddons")
     phases: Optional[List[UpgradePlanPhase]] = Field(default=None, description="Lists the upgrade phases in execution order")
     preflight_checks: Optional[List[PreflightCheck]] = Field(default=None, description="Contains automated validation checks run before the upgrade", alias="preflightChecks")
     provider: Optional[Provider] = Field(default=None, description="The cloud the cluster runs in.")

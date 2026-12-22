@@ -84,7 +84,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
     [member._value_ for member in CostMetricsSource],
     [
         "AstroPulse installs and runs the Prometheus cost reporting reads.",
-        "Cost reporting reads a Prometheus-compatible backend you already run, at `prometheusEndpoint`.",
+        "Cost reporting reads a Prometheus-compatible backend you already run, at the endpoint you give.",
     ],
 ))
 
