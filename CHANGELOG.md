@@ -9,6 +9,11 @@ against the same API, is released as 1.0.5.post1. For what changed in the API it
 
 Generated from API v1.0.8.
 
+**Breaking:** `upsert_application_profile` is replaced by
+`create_application_profile`, which refuses a name that already exists, and
+`update_application_profile`. To create or update in one call, use
+`update_application_profile` with `allow_missing=True`.
+
 ## 1.0.7
 
 Generated from API v1.0.7.
