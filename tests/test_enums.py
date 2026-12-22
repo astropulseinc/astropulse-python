@@ -13,17 +13,17 @@ from __future__ import annotations
 
 import json
 from enum import Enum
+from pathlib import Path
 from typing import Any
 
 import pytest
+import yaml
 
 from astropulse import models
 from astropulse.models import (
     AgentCapabilityStatus,
-    AKSNetworkPlugin,
     Application,
     ApplicationStatus,
-    ModelAPIFormat,
     NotificationChannelType,
     NotificationSubscription,
 )
@@ -123,18 +123,48 @@ ENUMS: list[Any] = [
     if isinstance(item, type) and issubclass(item, Enum)
 ]
 
+# The expected members come from the document the package was generated from,
+# so a value the API adds or drops changes both sides of each comparison.
+SPEC = Path(__file__).resolve().parent.parent / "spec" / "openapi.yaml"
+DOCUMENTED: dict[str, dict[str, Any]] = {
+    name: schema
+    for name, schema in yaml.safe_load(SPEC.read_text())["components"]["schemas"].items()
+    if "enum" in schema
+}
 
-def test_a_member_carries_the_label_and_description_from_the_document() -> None:
-    assert AKSNetworkPlugin.Azure.label == "Azure CNI"
-    assert AKSNetworkPlugin.Azure.description == (
-        "Pods get addresses from Azure's container networking."
-    )
-    assert AKSNetworkPlugin.None_.label == "None"
-    assert ApplicationStatus.DeleteFailed.label == "Delete failed"
+
+def test_every_enum_in_the_document_is_a_class_and_no_other() -> None:
+    assert DOCUMENTED
+    assert sorted(enum.__name__ for enum in ENUMS) == sorted(DOCUMENTED)
+
+
+@pytest.mark.parametrize("name", sorted(DOCUMENTED))
+def test_the_label_tables_add_no_members(name: str) -> None:
+    schema = DOCUMENTED[name]
+    enum = getattr(models, name)
+
+    assert [member.value for member in enum] == schema["enum"]
+    # The generator names members from x-enum-varnames when the document gives them.
+    if "x-enum-varnames" in schema:
+        assert [member.name for member in enum] == schema["x-enum-varnames"]
+
+
+@pytest.mark.parametrize("name", sorted(DOCUMENTED))
+def test_a_member_carries_the_label_and_description_from_the_document(name: str) -> None:
+    schema = DOCUMENTED[name]
+    enum = getattr(models, name)
+
+    for member, label, description in zip(
+        enum, schema["x-enum-labels"], schema["x-enum-descriptions"], strict=True
+    ):
+        assert member.label == label
+        assert member.description == description
+        assert enum.label_for(member.value) == label
+        assert enum.description_for(member.value) == description
 
 
 def test_a_label_is_looked_up_by_value() -> None:
-    assert ApplicationStatus.label_for("DeleteFailed") == "Delete failed"
+    assert ApplicationStatus.label_for("Running") == ApplicationStatus.Running.label
     assert ApplicationStatus.description_for("Running") == ApplicationStatus.Running.description
     assert ApplicationStatus.label_for(UNKNOWN) is None
     assert ApplicationStatus.description_for(UNKNOWN) is None
@@ -148,15 +178,17 @@ def test_a_value_it_does_not_list_has_no_label_or_description() -> None:
     assert status.value == UNKNOWN
 
 
-def test_the_label_tables_add_no_members() -> None:
-    assert [member.name for member in AKSNetworkPlugin] == ["Azure", "Kubenet", "None_"]
-
-
 def test_a_text_with_quotes_and_braces_survives_generation() -> None:
-    assert ModelAPIFormat.V2.description is not None
-    assert "`/v2/models/{name}/infer`" in ModelAPIFormat.V2.description
-    assert AKSNetworkPlugin.Azure.description is not None
-    assert "Azure's" in AKSNetworkPlugin.Azure.description
+    texts = [
+        (getattr(models, name), value, text)
+        for name, schema in DOCUMENTED.items()
+        for value, text in zip(schema["enum"], schema["x-enum-descriptions"], strict=True)
+        if any(mark in text for mark in "'\"{}`\\")
+    ]
+
+    assert texts, "the document no longer has a text that tests the escaping"
+    for enum, value, text in texts:
+        assert enum.description_for(value) == text
 
 
 def test_every_listed_member_has_a_label_and_a_description() -> None:
