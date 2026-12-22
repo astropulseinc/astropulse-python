@@ -24,7 +24,7 @@ class ModelTrainingAddonOutput(BaseModel):
     ModelTrainingAddonOutput
     """ # noqa: E501
     bucket: Optional[ModelTrainingAddonOutputBucket] = Field(default=None, description="bucket is the bucket folder runs copy their models to.")
-    type: Optional[ModelTrainingAddonOutputType] = Field(default=None, description="type is where a run's model goes. Left out, it is `Bucket` when `bucket` is set, and `Workspace` otherwise.")
+    type: Optional[ModelTrainingAddonOutputType] = Field(default=None, description="type is where a run's model goes. Left out, it is `Bucket` when `bucket` is set. With neither set, on an EKS, GKE or AKS cluster AstroPulse created whose cloud connection created a bucket for models, a new install publishes to that bucket's `models` folder, shown in `bucket`; otherwise it is `Workspace`, which only a `Shared` workspace storage can serve.")
     __properties: ClassVar[List[str]] = ["bucket", "type"]
 
     model_config = ConfigDict(

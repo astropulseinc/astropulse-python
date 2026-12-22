@@ -22,7 +22,7 @@ class ModelTrainingAddonEgress(BaseModel):
     ModelTrainingAddonEgress
     """ # noqa: E501
     cidrs: Optional[List[StrictStr]] = Field(default=None, description="cidrs are the address ranges a run reaches directly on every TCP and UDP port but 3129, such as `10.0.0.0/16`. Together they cannot hold every IPv4 or every IPv6 address.")
-    hosts: Optional[List[StrictStr]] = Field(default=None, description="hosts are the host names a run reaches on any port, such as `huggingface.co`, or `*.hf.co` for every name under `hf.co`. A run whose inputs, code repository, tracker or the add-on's output reach a host not listed here or in `cidrs`, where AstroPulse can tell, is refused on the field that names it.")
+    hosts: Optional[List[StrictStr]] = Field(default=None, description="hosts are the host names a run reaches on any port, such as `huggingface.co`, or `*.hf.co` for every name under `hf.co`. A run whose inputs, code repository or tracker reach a host not listed here or in `cidrs`, where AstroPulse can tell, is refused on the field that names it. The package index's hosts and `output`'s bucket are reached without being listed.")
     __properties: ClassVar[List[str]] = ["cidrs", "hosts"]
 
     model_config = ConfigDict(

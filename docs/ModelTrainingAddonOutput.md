@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **bucket** | [**ModelTrainingAddonOutputBucket**](ModelTrainingAddonOutputBucket.md) | bucket is the bucket folder runs copy their models to. | [optional] 
-**type** | [**ModelTrainingAddonOutputType**](ModelTrainingAddonOutputType.md) | type is where a run&#39;s model goes. Left out, it is &#x60;Bucket&#x60; when &#x60;bucket&#x60; is set, and &#x60;Workspace&#x60; otherwise. | [optional] 
+**type** | [**ModelTrainingAddonOutputType**](ModelTrainingAddonOutputType.md) | type is where a run&#39;s model goes. Left out, it is &#x60;Bucket&#x60; when &#x60;bucket&#x60; is set. With neither set, on an EKS, GKE or AKS cluster AstroPulse created whose cloud connection created a bucket for models, a new install publishes to that bucket&#39;s &#x60;models&#x60; folder, shown in &#x60;bucket&#x60;; otherwise it is &#x60;Workspace&#x60;, which only a &#x60;Shared&#x60; workspace storage can serve. | [optional] 
 
 ## Example
 

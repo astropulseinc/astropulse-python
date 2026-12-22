@@ -7,7 +7,7 @@ Standard error response format for API errors
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **code** | [**ErrorCode**](ErrorCode.md) | The kind of failure, one of a few values shared by every route. Match on it. | [optional] 
-**details** | **object** | Carries structured context for the code. For an Invalid request, details.fields lists every refused field as {field, rule, reason}: its path in the request body (such as dataPlane.nodeGroups[0].labels[\&quot;team.example.com/owner\&quot;], empty for the body as a whole), the rule it broke and what that rule requires. | [optional] 
+**details** | **object** | Carries structured context for the code. For an Invalid request, details.fields lists every refused field as {field, rule, reason, label}: its path in the request body (such as dataPlane.nodeGroups[0].labels[\&quot;team.example.com/owner\&quot;], empty for the body as a whole), the rule it broke, what that rule requires, and the name its form shows it under when a form shows it. | [optional] 
 **message** | **str** | What went wrong, in human-readable form. Do not match on it; match on code. | [optional] 
 **next_step** | [**NextStep**](NextStep.md) | The one thing to do about the error, when there is one. | [optional] 
 **reason** | **str** | Which failure it was, such as ClusterNotFound: an error reason, or on an error that says what to do next, its notice code. | [optional] 

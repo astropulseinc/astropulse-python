@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **cidrs** | **List[str]** | cidrs are the address ranges a run reaches directly on every TCP and UDP port but 3129, such as &#x60;10.0.0.0/16&#x60;. Together they cannot hold every IPv4 or every IPv6 address. | [optional] 
-**hosts** | **List[str]** | hosts are the host names a run reaches on any port, such as &#x60;huggingface.co&#x60;, or &#x60;*.hf.co&#x60; for every name under &#x60;hf.co&#x60;. A run whose inputs, code repository, tracker or the add-on&#39;s output reach a host not listed here or in &#x60;cidrs&#x60;, where AstroPulse can tell, is refused on the field that names it. | [optional] 
+**hosts** | **List[str]** | hosts are the host names a run reaches on any port, such as &#x60;huggingface.co&#x60;, or &#x60;*.hf.co&#x60; for every name under &#x60;hf.co&#x60;. A run whose inputs, code repository or tracker reach a host not listed here or in &#x60;cidrs&#x60;, where AstroPulse can tell, is refused on the field that names it. The package index&#39;s hosts and &#x60;output&#x60;&#39;s bucket are reached without being listed. | [optional] 
 
 ## Example
 

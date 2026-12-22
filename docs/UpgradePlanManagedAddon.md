@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **effect** | **str** | effect is what the update does to the running cluster. | [optional] 
 **from_version** | **str** | fromVersion is the version it runs now. | [optional] 
 **name** | **str** | name is the add-on&#39;s name. | [optional] 
-**to_version** | **str** | toVersion is the version it moves to. | [optional] 
+**to_version** | **str** | toVersion is the version it moves to; the same as &#x60;fromVersion&#x60; when the update changes only its configuration. | [optional] 
 
 ## Example
 

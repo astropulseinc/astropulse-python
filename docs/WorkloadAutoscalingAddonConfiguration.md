@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**metrics_source** | [**AutoscalingMetricsSource**](AutoscalingMetricsSource.md) | Where scaling reads a workload&#39;s own metrics, such as its request rate. Left out, a workload that would scale on such a metric scales on CPU instead. | [optional] 
+**metrics_source** | [**AutoscalingMetricsSource**](AutoscalingMetricsSource.md) | Where scaling reads a workload&#39;s own metrics, such as its request rate. Left out, it reads the Prometheus that Cost Visibility installs; with neither, a workload that would scale on such a metric scales on CPU instead. | [optional] 
 
 ## Example
 

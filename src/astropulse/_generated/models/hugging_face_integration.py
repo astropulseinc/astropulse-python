@@ -26,7 +26,7 @@ class HuggingFaceIntegration(BaseModel):
     connected: Optional[StrictBool] = Field(default=None, description="connected is true exactly when state is `Connected`.")
     connected_by: Optional[StrictStr] = Field(default=None, description="connectedBy is the user who connected the current credential. Admins only.", alias="connectedBy")
     connected_by_display: Optional[StrictStr] = Field(default=None, description="connectedByDisplay names that user, by name and email; omitted when unknown. Admins only.", alias="connectedByDisplay")
-    message: Optional[StrictStr] = Field(default=None, description="message says what to do when the state needs action; omitted otherwise.")
+    message: Optional[StrictStr] = Field(default=None, description="message says what to do when the state needs action, or what a connect stored without checking it; omitted otherwise.")
     state: Optional[IntegrationState] = Field(default=None, description="state is how the organization's integration stands. An integration that can't be read is used by nothing until it is revoked and connected again.")
     token_fingerprint: Optional[StrictStr] = Field(default=None, description="The last four characters of the stored token; omitted when not connected and for callers who are not organization admins.", alias="tokenFingerprint")
     updated_at: Optional[datetime] = Field(default=None, description="updatedAt is when the integration was last connected or its credential replaced (RFC 3339); omitted when not connected.", alias="updatedAt")

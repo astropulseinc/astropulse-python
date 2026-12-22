@@ -24,14 +24,15 @@ class WandBIntegration(BaseModel):
     WandBIntegration
     """ # noqa: E501
     api_key_fingerprint: Optional[StrictStr] = Field(default=None, description="apiKeyFingerprint is the last four characters of the stored API key; omitted when not connected and for callers who are not organization admins.", alias="apiKeyFingerprint")
+    base_url: Optional[StrictStr] = Field(default=None, description="baseUrl is the W&B server runs report to; omitted for W&B cloud.", alias="baseUrl")
     connected: Optional[StrictBool] = Field(default=None, description="connected is true exactly when state is `Connected`.")
     connected_by: Optional[StrictStr] = Field(default=None, description="connectedBy is the user who connected the current credential. Admins only.", alias="connectedBy")
     connected_by_display: Optional[StrictStr] = Field(default=None, description="connectedByDisplay names that user, by name and email; omitted when unknown. Admins only.", alias="connectedByDisplay")
     entity: Optional[StrictStr] = Field(default=None, description="entity is the W&B team or user runs report to when their tracking names none; omitted when not set.")
-    message: Optional[StrictStr] = Field(default=None, description="message says what to do when the state needs action; omitted otherwise.")
+    message: Optional[StrictStr] = Field(default=None, description="message says what to do when the state needs action, or what a connect stored without checking it; omitted otherwise.")
     state: Optional[IntegrationState] = Field(default=None, description="state is how the organization's integration stands. An integration that can't be read is used by nothing until it is revoked and connected again.")
     updated_at: Optional[datetime] = Field(default=None, description="updatedAt is when the integration was last connected or its credential replaced (RFC 3339); omitted when not connected.", alias="updatedAt")
-    __properties: ClassVar[List[str]] = ["apiKeyFingerprint", "connected", "connectedBy", "connectedByDisplay", "entity", "message", "state", "updatedAt"]
+    __properties: ClassVar[List[str]] = ["apiKeyFingerprint", "baseUrl", "connected", "connectedBy", "connectedByDisplay", "entity", "message", "state", "updatedAt"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -85,6 +86,7 @@ class WandBIntegration(BaseModel):
 
         _obj = cls.model_validate({
             "apiKeyFingerprint": obj.get("apiKeyFingerprint"),
+            "baseUrl": obj.get("baseUrl"),
             "connected": obj.get("connected"),
             "connectedBy": obj.get("connectedBy"),
             "connectedByDisplay": obj.get("connectedByDisplay"),

@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **continued_from_percent** | **int** | continuedFromPercent is the first percent done above 0 the run&#39;s code reported after the restart, where it went on from; absent until the cluster reports it. | [optional] 
-**message** | **str** | message is the restart in words, such as &#x60;Restarted at 42%; continued from 40%.&#x60;, written by the platform. | [optional] 
+**message** | **str** | message is the restart in words, written by the platform: how far the run had come either side, then why the attempt before it ended and whether that counts toward &#x60;maxRestarts&#x60;, such as &#x60;Restarted at 42%; continued from 40%. The cluster took a node of the run away, which does not count toward maxRestarts.&#x60; after a node was taken away. | [optional] 
 **restarted_at_percent** | **int** | restartedAtPercent is the last percent done the run&#39;s code reported before the restart; absent when it reported none. | [optional] 
 **started_at** | **datetime** | startedAt is when the restarted run&#39;s nodes had all started, the attempt&#39;s own start; the run&#39;s first admission is &#x60;admittedAt&#x60;. | [optional] 
 

@@ -23,7 +23,7 @@ class AcceleratorMetricsSummary(BaseModel):
     AcceleratorMetricsSummary
     """ # noqa: E501
     devices: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="devices is the mean number of devices the application held over the range.")
-    hardware_slowdown_fraction: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="hardwareSlowdownFraction is the mean fraction (0..1) of the range the hardware slowed a device, for a power brake or a fault.", alias="hardwareSlowdownFraction")
+    hardware_slowdown_fraction: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="hardwareSlowdownFraction is the mean fraction (0..1) of the range the hardware slowed a device for an external power brake.", alias="hardwareSlowdownFraction")
     measured_seconds: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="measuredSeconds is how much of the requested range had stored windows behind it.", alias="measuredSeconds")
     memory_total_bytes: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="memoryTotalBytes is the devices' total memory, summed across them.", alias="memoryTotalBytes")
     memory_used_bytes: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="memoryUsedBytes is the mean device memory held, summed across the devices.", alias="memoryUsedBytes")
@@ -34,7 +34,7 @@ class AcceleratorMetricsSummary(BaseModel):
     temperature_celsius: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="temperatureCelsius is the mean device temperature, averaged across them.", alias="temperatureCelsius")
     thermal_fraction: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="thermalFraction is the mean fraction (0..1) of the range a device was slowed because it ran too hot.", alias="thermalFraction")
     throttle_cause: Optional[StrictStr] = Field(default=None, description="throttleCause says in a few words what slowed the devices: \"Power limit\", which is normal under sustained full load, \"Too hot\" or \"Hardware slowdown\". Empty when nothing did or the cause is unknown.", alias="throttleCause")
-    throttled_fraction: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="throttledFraction is the mean fraction (0..1) of the range a device ran slower for any reason.", alias="throttledFraction")
+    throttled_fraction: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="throttledFraction is at least this fraction (0..1) of the range a device ran slower for a power cap, a thermal limit or a hardware power brake.", alias="throttledFraction")
     utilization: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="utilization is the mean fraction (0..1) of the range the devices were executing any kernel.")
     vendor: Optional[AcceleratorVendor] = Field(default=None, description="vendor is the maker of the accelerators these numbers came from; absent when the catalog does not define it.")
     xid_errors: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="xidErrors is how many XID faults the devices reported across the range, in total.", alias="xidErrors")

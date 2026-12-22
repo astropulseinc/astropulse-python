@@ -22,7 +22,7 @@ class WorkloadAutoscalingAddonConfiguration(BaseModel):
     """
     WorkloadAutoscalingAddonConfiguration
     """ # noqa: E501
-    metrics_source: Optional[AutoscalingMetricsSource] = Field(default=None, description="Where scaling reads a workload's own metrics, such as its request rate. Left out, a workload that would scale on such a metric scales on CPU instead.", alias="metricsSource")
+    metrics_source: Optional[AutoscalingMetricsSource] = Field(default=None, description="Where scaling reads a workload's own metrics, such as its request rate. Left out, it reads the Prometheus that Cost Visibility installs; with neither, a workload that would scale on such a metric scales on CPU instead.", alias="metricsSource")
     __properties: ClassVar[List[str]] = ["metricsSource"]
 
     model_config = ConfigDict(

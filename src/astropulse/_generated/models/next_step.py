@@ -23,7 +23,7 @@ class NextStep(BaseModel):
     """
     NextStep
     """ # noqa: E501
-    var_field: Optional[StrictStr] = Field(default=None, description="The field of the operation's request spec that the step changes, as a dotted path such as source.training.resources.memory, the way a refusal names a field. Omitted when the step changes no single field.", alias="field")
+    var_field: Optional[StrictStr] = Field(default=None, description="The request field the step changes, as a dotted path in the spec (source.training.resources.memory) or, for an add-on, in its own settings (packages.fileHosts). Omitted when the step changes no single field.", alias="field")
     label: Optional[StrictStr] = Field(default=None, description="Says the step in a few words, at most 40 characters.")
     operation: Optional[NoticeOperation] = Field(default=None, description="The operationId of the API operation that takes the step; absent when the step is not an API call.")
     params: Optional[Dict[str, StrictStr]] = Field(default=None, description="The operation's path and query parameters, by name.")

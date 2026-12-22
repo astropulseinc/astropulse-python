@@ -23,7 +23,7 @@ class RunRestart(BaseModel):
     RunRestart
     """ # noqa: E501
     continued_from_percent: Optional[StrictInt] = Field(default=None, description="continuedFromPercent is the first percent done above 0 the run's code reported after the restart, where it went on from; absent until the cluster reports it.", alias="continuedFromPercent")
-    message: Optional[StrictStr] = Field(default=None, description="message is the restart in words, such as `Restarted at 42%; continued from 40%.`, written by the platform.")
+    message: Optional[StrictStr] = Field(default=None, description="message is the restart in words, written by the platform: how far the run had come either side, then why the attempt before it ended and whether that counts toward `maxRestarts`, such as `Restarted at 42%; continued from 40%. The cluster took a node of the run away, which does not count toward maxRestarts.` after a node was taken away.")
     restarted_at_percent: Optional[StrictInt] = Field(default=None, description="restartedAtPercent is the last percent done the run's code reported before the restart; absent when it reported none.", alias="restartedAtPercent")
     started_at: Optional[datetime] = Field(default=None, description="startedAt is when the restarted run's nodes had all started, the attempt's own start; the run's first admission is `admittedAt`.", alias="startedAt")
     __properties: ClassVar[List[str]] = ["continuedFromPercent", "message", "restartedAtPercent", "startedAt"]

@@ -21,7 +21,7 @@ class UpdateManagedAddons(BaseModel):
     """
     UpdateManagedAddons
     """ # noqa: E501
-    all: Optional[StrictBool] = Field(default=None, description="all updates every installed add-on that has an update (`updatesTo` is set).")
+    all: Optional[StrictBool] = Field(default=None, description="all updates every installed add-on that has an update (`updatesTo` is set, or `status` is `UpdateAvailable`).")
     names: Optional[List[StrictStr]] = Field(default=None, description="names lists the add-ons to update, by name. Omitted or empty with `all` set updates every add-on that has an update.")
     __properties: ClassVar[List[str]] = ["all", "names"]
 

@@ -40,6 +40,7 @@ class NoticeOperation(str, Enum):
     ConnectWandB = 'connectWandB'
     CreateAccessPolicyKey = 'createAccessPolicyKey'
     CreateApiKey = 'createApiKey'
+    CreateApplicationProfile = 'createApplicationProfile'
     CreateCluster = 'createCluster'
     CreateClusterAccessToken = 'createClusterAccessToken'
     CreateGithubInstallationToken = 'createGithubInstallationToken'
@@ -215,13 +216,13 @@ class NoticeOperation(str, Enum):
     UnbindDomainHostname = 'unbindDomainHostname'
     UnregisterClusterAgent = 'unregisterClusterAgent'
     UnsubscribeNotifications = 'unsubscribeNotifications'
+    UpdateApplicationProfile = 'updateApplicationProfile'
     UpdateCluster = 'updateCluster'
     UpdateClusterAddon = 'updateClusterAddon'
     UpdateClusterExposure = 'updateClusterExposure'
     UpdateClusterStorage = 'updateClusterStorage'
     UpdateServiceAccount = 'updateServiceAccount'
     UpsertAccessPolicy = 'upsertAccessPolicy'
-    UpsertApplicationProfile = 'upsertApplicationProfile'
     UpsertNotificationIntegration = 'upsertNotificationIntegration'
     UpsertNotificationSubscription = 'upsertNotificationSubscription'
     ValidateApiKey = 'validateApiKey'
@@ -302,6 +303,7 @@ _LABELS: dict[str, str] = dict(zip(
         "Connect Weights & Biases",
         "Create an API key for an access policy",
         "Create API key for an organization",
+        "Create application profile",
         "Deploy a new Kubernetes cluster",
         "Get a cluster access token",
         "Generate installation token",
@@ -477,13 +479,13 @@ _LABELS: dict[str, str] = dict(zip(
         "Unbind a domain hostname from an app",
         "Unregister an agent from a cluster",
         "Unsubscribe from notifications",
+        "Update application profile",
         "Update cluster configuration",
         "Update a managed cluster add-on",
         "Set a cluster's exposure settings",
         "Set a cluster's storage bindings",
         "Update service account",
         "Create or revise an access policy",
-        "Create or update application profile",
         "Configure notification integration",
         "Create or update notification subscription",
         "Validate API key",
@@ -510,11 +512,12 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "Connect your Azure subscription so AstroPulse can provision AKS clusters via Workload Identity Federation.",
         "Connect your GCP project so AstroPulse can provision GKE clusters. Sets up Workload Identity Federation.",
         "Stores a read-only Hugging Face token for the organization so gated hf:// models deploy without a per-application Secret. The token is always checked with Hugging Face first and stored only if Hugging Face accepts it: a rejected token is refused (400), and when Hugging Face cannot be reached nothing is stored (503). Replaces any previously connected token; the token is never returned.",
-        "Stores the MLflow tracking server the organization's training runs report to, and the token they authenticate with, so a run with tracking type MLflow reports there. Each connect replaces the whole integration, as the Hugging Face and W&B connects do: a token left out is not kept from before, so runs then report without one. The token is never returned.",
+        "Stores the MLflow tracking server the organization's training runs report to, and the token they authenticate with, so a run with tracking type MLflow reports there. Each connect replaces the whole integration, as the Hugging Face and W&B connects do: a token left out is not kept from before, so runs then report without one. A public https:// server is asked first and a refusal stores nothing; any other address is stored unchecked, and message says so. The token is never returned.",
         "Checks AWS or GCP credentials for a self-hosted cluster against the account (identity, state bucket, required roles and APIs), stores them encrypted in AstroPulse only when every check passes, and records both steps on the cluster's setup. A failed check is refused with 400 naming the check, what to fix and the cloud provider's error.",
-        "Stores the organization's W&B API key, and the entity runs report to when their tracking names none, so a training run with tracking type WandB reports to W&B. Replaces any key connected before; the key is never returned.",
+        "Stores the organization's W&B API key, the entity runs report to when their tracking names none, and the W&B server they report to (W&B cloud unless baseUrl names one), so a training run with tracking type WandB reports there. The key is always checked with that server first and stored only if it accepts the key and, when an entity is given, the key's user can use that entity: otherwise the connect is refused (400). When AstroPulse cannot reach the server nothing is stored (503), so a server only your clusters reach cannot be connected. Replaces any integration connected before; the key is never returned.",
         "Creates a caller API key for a policy whose keys AstroPulse keeps. The key is returned only in this response; endpoints on the policy accept it within a minute, with no redeploy.",
         "Create an API key for an organization. The API key will be used to authenticate the requests to the AstroPulse API. Requires a signed-in user session.",
+        "Creates an application profile: the cluster, resources and tier applications in the organization deploy with. A name the organization already has is refused; change an existing profile with PATCH.",
         "Deploys a new Kubernetes cluster from a K8sCluster specification, in the manifest envelope or the flat request shape. A dry run (?dryRun=true) and a create run the same checks: the spec, the region's zones, node group bounds, the cloud account connection (connected, setup template current) and the provider preflight. The account connection is the first check. A dry run answers 200 with the checklist whether or not the checks pass: read data.valid and data.checks; data.complete is false when some checks did not finish, named in data.unfinishedChecks. A create whose checks fail answers 400 with reason PreflightFailed and the same checks in details.checks; nothing is created. The body is decoded strictly: a field the request type does not have is refused with 400, naming it in details.field.",
         "Returns a short-lived access token for the cluster's API, for as long as the kubeconfig you generated is valid. The kubeconfig from `astroctl infra k8s generate-kubeconfig` or `set-context` requests one automatically and renews it before it expires.",
         "Returns a short-lived GitHub App installation access token scoped to the given installation. Use this token to make authenticated GitHub API calls on behalf of the installation.",
@@ -538,9 +541,9 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "Validates the requested configuration and deploys the managed add-on. Applying the configuration the add-on already runs changes nothing. A configuration whose last deployment failed is refused with 409; fix the cause, then resync the add-on to retry it.",
         "Returns the organization's GitHub App installations with their status on GitHub, as linked; available is always empty. With refresh=true, also re-creates their deployment credentials.",
         "Stops AstroPulse using the connections made for a cluster name to one cloud account and returns nextStep, which removes what their setup left in the account. Refused with 409 and reason CloudConnectionInUse while a cluster uses the connection, in any state but deleted, or while its setup is running.",
-        "Deletes the organization's stored Hugging Face token. Within about ten minutes the token is withdrawn from your clusters: running model pods keep what they downloaded, and new or restarted model pods read gated models only through a Secret the cluster's model-serving add-on names, if one is set. The token stays valid at Hugging Face until it is revoked there. Repeating the call has no further effect.",
-        "Deletes the organization's stored MLflow integration. Within about ten minutes it is withdrawn from your clusters' training runs; a run whose tracking names MLflow then waits for it. The token stays valid at the tracking server until it is revoked there. Repeating the call has no further effect.",
-        "Deletes the organization's stored W&B integration. Within about ten minutes the key is withdrawn from your clusters' training runs; a run whose tracking names WandB then waits for it. The key stays valid at W&B until it is revoked there. Repeating the call has no further effect.",
+        "Deletes the organization's stored Hugging Face token. Within about ten minutes the token is withdrawn from your clusters: running model pods keep what they downloaded, and new or restarted model pods read gated models only through a Secret the cluster's model-serving add-on names, if one is set. A training run that reads with the token is stopped, at once or within about ten minutes, and its run status says it failed as IntegrationDisconnected. The token stays valid at Hugging Face until it is revoked there. Repeating the call has no further effect.",
+        "Deletes the organization's stored MLflow integration. A training run whose tracking names MLflow is stopped, at once or within about ten minutes, and its run status says it failed as IntegrationDisconnected; within about ten minutes the integration is withdrawn from your clusters. The token stays valid at the tracking server until it is revoked there. Repeating the call has no further effect.",
+        "Deletes the organization's stored W&B integration. A training run whose tracking names WandB is stopped, at once or within about ten minutes, and its run status says it failed as IntegrationDisconnected; within about ten minutes the key is withdrawn from your clusters. The key stays valid at W&B until it is revoked there. Repeating the call has no further effect.",
         "Removes AstroPulse's record of a connection whose setup failed or never finished; nothing in the cloud account changes. A connected connection, or one whose setup is still running, is refused with 409.",
         "The charges outside a new cluster's nodes, as getClusterInfrastructureEstimate returns them, with the control plane priced at your price sheet's clusterManagementHour. Every other charge keeps its published price. Changes nothing.",
         "Downloads every matching event as a file, CSV or JSON: the body is the file itself, not the usual envelope. To read them as data, list them instead. Enterprise plan. Organization admins and owners export every event; other members only their own. Each event names the actor who performed it. At most 50000 events are exported; when more match, the newest 50000 are returned and X-Audit-Export-Truncated is true.",
@@ -611,7 +614,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "Requires a user with admin or owner permissions in the organization.",
         "Returns the authenticated user's profile, organization memberships, roles, and active organization context.",
         "Returns one of your organization's credentials as a lease: what it is, what it powers, its version, who stored it, and when it was stored, rotated and last checked, with what that check found. The value is never returned. Organization admins only.",
-        "Reports whether the organization has connected W&B, when, its default entity and the API key's last four characters. The key itself is never returned. For a member who is not an organization admin, apiKeyFingerprint is omitted.",
+        "Reports whether the organization has connected W&B, when, its default entity, its W&B server when not W&B cloud, and the API key's last four characters. The key itself is never returned. For a member who is not an organization admin, apiKeyFingerprint is omitted.",
         "Signs a new certificate for a cluster's AstroPulse agent from a certificate signing request for a key you made and keep, to write with that key to the agent's TLS Secret from a machine that can reach the cluster. The certificate carries the cluster's own identity, and once the agent connects with it the agent's previous certificate is no longer accepted. A registered cluster's agent can be issued one while the cluster is being registered or once it is registered; a provisioned cluster's once it is ready.",
         "The organization's access policies: what each accepts, its revision, and the applications attached.",
         "The API keys of a policy whose keys AstroPulse keeps: ID, label, creation and expiry. Key values are never returned.",
@@ -690,13 +693,13 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "Releases a hostname from its application. The application keeps running on its internal address.",
         "Removes the agent from a registered cluster and the cluster from AstroPulse. With agent-only=true, only the agent is disconnected and the cluster's record is kept.",
         "Processes an unsubscribe link click, disabling the specified notification subscription for the organization associated with the unsubscribe token.",
+        "Updates an application profile; fields left out keep their values. Cluster targeting is immutable while the target cluster exists. With allowMissing, a profile that does not exist is created, so one call applies a profile declaratively.",
         "Updates a cluster's Kubernetes version, node groups or tags; AstroPulse picks the update strategy from the provider and the change. Dry-run and report requests return 200 — read validationPassed and preflightChecks; checks that did not finish are named in upgradePlan.unfinishedChecks. The body is decoded strictly: a field the request type does not have is refused with 400, naming it in details.field.",
         "Updates the managed add-on's version or configuration. Applying the configuration the add-on already runs changes nothing. A configuration whose last deployment failed is refused with 409; fix the cause, then resync the add-on to retry it.",
         "Names the ClusterIssuer exposed applications' certificates come from when cert-manager runs outside AstroPulse. An empty name clears it; the resolved exposure is returned.",
         "Replaces every storage binding on the cluster; bindings not listed are removed. Each binding names a storage class the cluster has. Storage classes cannot be created here.",
         "Requires a user with admin or owner permissions in the organization.",
         "Revision must be zero to create, or the current revision to change it; the same policy applied again returns its current revision. A JWT policy's provider is checked first; an issuer alone fills jwksUri from discovery.",
-        "Creates or updates an application profile: the deployment resources, tier and environment settings applications in the organization deploy with. Cluster targeting is immutable while the target cluster exists.",
         "Saves the delivery channel configuration (e.g., Slack webhook URL or email recipients) for the organization, replacing any existing settings for that channel type. Leaving the Slack webhook URL out, or sending back the masked one, keeps the saved URL. Slack notifications are delivered through an incoming webhook only; a Slack app installation is refused.",
         "Saves the notification subscription for the given topic, replacing any existing configuration. At least one delivery channel is required.",
         "Returns the current status of the API key (active, expired, or revoked) along with its expiry timestamp and associated organization. For a service account key it also returns the account's id, name and role.",

@@ -13,6 +13,8 @@
 
 * `Initializing` (value: `'Initializing'`)
 
+* `DownloadingInputs` (value: `'DownloadingInputs'`)
+
 * `Running` (value: `'Running'`)
 
 * `Restarting` (value: `'Restarting'`)
@@ -66,6 +68,8 @@
 * `RunRemoved` (value: `'RunRemoved'`)
 
 * `Canceled` (value: `'Canceled'`)
+
+* `IntegrationDisconnected` (value: `'IntegrationDisconnected'`)
 
 * `VersionFailed` (value: `'VersionFailed'`)
 

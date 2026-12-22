@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **devices** | **float** | devices is the mean number of devices attributed to the application&#39;s pods. Fractional means its replica count changed mid-window, not that a device was shared. | [optional] 
-**hardware_slowdown_fraction** | **float** | hardwareSlowdownFraction is the mean fraction (0..1) of the window the hardware slowed a device, for a power brake or a fault. | [optional] 
+**hardware_slowdown_fraction** | **float** | hardwareSlowdownFraction is the mean fraction (0..1) of the window the hardware slowed a device for an external power brake. | [optional] 
 **memory_total_bytes** | **float** | memoryTotalBytes is the devices&#39; total memory, summed across them. | [optional] 
 **memory_used_bytes** | **float** | memoryUsedBytes is the device memory the application held, summed across the devices. | [optional] 
 **power_cap_fraction** | **float** | powerCapFraction is the mean fraction (0..1) of the window a device was slowed to stay under its power limit. | [optional] 
@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **temperature_celsius** | **float** | temperatureCelsius is the mean device temperature, averaged across them. | [optional] 
 **thermal_fraction** | **float** | thermalFraction is the mean fraction (0..1) of the window a device was slowed because it ran too hot. | [optional] 
 **throttle_cause** | **str** | throttleCause says in a few words what slowed the devices: \&quot;Power limit\&quot;, which is normal under sustained full load, \&quot;Too hot\&quot; or \&quot;Hardware slowdown\&quot;. Empty when nothing did or the cause is unknown. | [optional] 
-**throttled_fraction** | **float** | throttledFraction is the mean fraction (0..1) of the window a device ran slower because of a power cap, a thermal limit or a hardware slowdown. | [optional] 
+**throttled_fraction** | **float** | throttledFraction is at least this fraction (0..1) of the window a device ran slower because of a power cap, a thermal limit or a hardware power brake: the largest of the three fractions below, since they can overlap. | [optional] 
 **utilization** | **float** | utilization is the mean fraction (0..1) of the window the devices were executing any kernel; smOccupancy says how much of a device was in use. | [optional] 
 **vendor** | [**AcceleratorVendor**](AcceleratorVendor.md) | vendor is the maker of the accelerators these numbers came from; absent when the catalog does not define it. | [optional] 
 **xid_errors** | **float** | xidErrors is how many XID faults the devices reported during the window; above zero means a hardware or driver fault. | [optional] 

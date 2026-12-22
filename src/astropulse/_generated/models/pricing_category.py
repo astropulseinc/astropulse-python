@@ -11,7 +11,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from astropulse._generated.models.pricing_feature import PricingFeature
 from typing import Optional, Set
@@ -24,8 +24,9 @@ class PricingCategory(BaseModel):
     """ # noqa: E501
     features: Optional[List[PricingFeature]] = None
     id: Optional[StrictStr] = None
+    label: Optional[StrictStr] = Field(default=None, description="The category's heading, such as \"Included in every plan\"; left out, the category's name is shown.")
     name: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["features", "id", "name"]
+    __properties: ClassVar[List[str]] = ["features", "id", "label", "name"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -87,6 +88,7 @@ class PricingCategory(BaseModel):
         _obj = cls.model_validate({
             "features": [PricingFeature.from_dict(_item) for _item in obj["features"]] if obj.get("features") is not None else None,
             "id": obj.get("id"),
+            "label": obj.get("label"),
             "name": obj.get("name")
         })
         return _obj

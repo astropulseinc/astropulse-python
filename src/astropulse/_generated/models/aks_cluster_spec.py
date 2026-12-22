@@ -17,6 +17,7 @@ from typing_extensions import Annotated
 from astropulse._generated.models.aks_auto_upgrade_channel import AKSAutoUpgradeChannel
 from astropulse._generated.models.aks_network_plugin import AKSNetworkPlugin
 from astropulse._generated.models.aks_network_plugin_mode import AKSNetworkPluginMode
+from astropulse._generated.models.aks_network_policy import AKSNetworkPolicy
 from astropulse._generated.models.aks_node_os_upgrade_channel import AKSNodeOSUpgradeChannel
 from astropulse._generated.models.credentials import Credentials
 from typing import Optional, Set
@@ -35,14 +36,15 @@ class AKSClusterSpec(BaseModel):
     enable_workload_identity: Optional[StrictBool] = Field(default=None, description="Enables workload identity federation for pod authentication to Azure services (optional, default: true)", alias="enableWorkloadIdentity")
     kubernetes_version: Optional[StrictStr] = Field(default=None, description="The Kubernetes version to create the cluster at (optional): \"1.30\" or \"1.30.14\". \"1.30\" selects the newest supported patch of that minor; if omitted, the default version is used.", alias="kubernetesVersion")
     network_plugin: Optional[AKSNetworkPlugin] = Field(default=None, description="The network plugin the cluster's pods get their addresses from. Defaults to `Azure`.", alias="networkPlugin")
-    network_plugin_mode: Optional[AKSNetworkPluginMode] = Field(default=None, description="How the Azure CNI plugin assigns pod addresses. Defaults to `Overlay` when networkPlugin is `Azure`.", alias="networkPluginMode")
+    network_plugin_mode: Optional[AKSNetworkPluginMode] = Field(default=None, description="How the Azure CNI plugin assigns pod addresses; only with networkPlugin `Azure`. Left out, it is `Overlay` with `Azure` and not set with any other plugin.", alias="networkPluginMode")
+    network_policy: Optional[AKSNetworkPolicy] = Field(default=None, description="The engine that enforces Kubernetes network policies; set only when the cluster is created. Defaults to `Cilium` (Azure CNI powered by Cilium) when networkPlugin is `Azure`, and `None` when it is `None`.", alias="networkPolicy")
     node_os_upgrade_channel: Optional[AKSNodeOSUpgradeChannel] = Field(default=None, description="How the cluster updates its nodes' operating system. When both channels are omitted, AstroPulse sets this to `NodeImage` and `autoUpgradeChannel` to `Stable`; when only this one is omitted, AKS's own default applies.", alias="nodeOsUpgradeChannel")
     private_cluster: Optional[StrictBool] = Field(default=None, description="Enables private API access (optional, default: false). Currently unsupported for managed AKS provisioning.", alias="privateCluster")
     resource_group: StrictStr = Field(description="The Azure resource group name (required). Format: 1-90 characters, alphanumeric, underscores, hyphens, and periods.", alias="resourceGroup")
     subscription_id: StrictStr = Field(description="The Azure subscription ID (required, UUID format)", alias="subscriptionId")
     tags: Optional[Dict[str, StrictStr]] = Field(default=None, description="Azure tags applied to the cluster (optional, at most 47). Names are 1-512 characters without < > % & \\ ? or /; values are at most 256 characters.")
     vnet_subnet_id: Optional[StrictStr] = Field(default=None, description="The full Azure subnet resource ID for BYOVPC (optional). Format: /subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Network/virtualNetworks/{vnet}/subnets/{subnet}", alias="vnetSubnetId")
-    __properties: ClassVar[List[str]] = ["acrResourceIds", "authorizedIPRanges", "autoUpgradeChannel", "credentials", "enableOidcIssuer", "enableWorkloadIdentity", "kubernetesVersion", "networkPlugin", "networkPluginMode", "nodeOsUpgradeChannel", "privateCluster", "resourceGroup", "subscriptionId", "tags", "vnetSubnetId"]
+    __properties: ClassVar[List[str]] = ["acrResourceIds", "authorizedIPRanges", "autoUpgradeChannel", "credentials", "enableOidcIssuer", "enableWorkloadIdentity", "kubernetesVersion", "networkPlugin", "networkPluginMode", "networkPolicy", "nodeOsUpgradeChannel", "privateCluster", "resourceGroup", "subscriptionId", "tags", "vnetSubnetId"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -107,6 +109,7 @@ class AKSClusterSpec(BaseModel):
             "kubernetesVersion": obj.get("kubernetesVersion"),
             "networkPlugin": obj.get("networkPlugin"),
             "networkPluginMode": obj.get("networkPluginMode"),
+            "networkPolicy": obj.get("networkPolicy"),
             "nodeOsUpgradeChannel": obj.get("nodeOsUpgradeChannel"),
             "privateCluster": obj.get("privateCluster"),
             "resourceGroup": obj.get("resourceGroup"),

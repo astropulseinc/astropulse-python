@@ -41,12 +41,15 @@ class KarpenterAddonConfiguration(BaseModel):
     gpu_limit: Optional[Annotated[int, Field(le=4294967295, strict=True, ge=1)]] = Field(default=10, description="The most GPUs the GPU node pool may run in total, at least 1.", alias="gpuLimit")
     gpu_max_memory_gi_b_per_node: Optional[Annotated[int, Field(le=32768, strict=True, ge=1)]] = Field(default=None, description="The most memory one GPU node may have, in GiB, from 1 to 32768.", alias="gpuMaxMemoryGiBPerNode")
     gpu_max_vcpu_per_node: Optional[Annotated[int, Field(le=1024, strict=True, ge=1)]] = Field(default=None, description="The most CPU cores one GPU node may have, from 1 to 1024. Left out, the smallest size that fits each workload and your quota is chosen.", alias="gpuMaxVcpuPerNode")
+    gpu_node_disk_gi_b: Optional[Annotated[int, Field(le=16384, strict=True, ge=20)]] = Field(default=100, description="The disk each GPU node gets, in GiB, from 20 (the node image's own size) to 16384; model weights a replica downloads land on it. Left out, the size last set, or 100: room for a serving or training image plus the model weights it downloads. Below 100 the dry run warns that a node may run out of disk. A change replaces the GPU nodes.", alias="gpuNodeDiskGiB")
     gpu_node_drain_timeout: Optional[StrictStr] = Field(default=None, description="How long a GPU node being removed waits for its pods to finish, up to 24h, or `None` for no limit. Left out, a new pool uses 1h and an existing one keeps its current value.", alias="gpuNodeDrainTimeout", json_schema_extra={"examples": ["1h"]})
     gpu_node_expiry: Optional[StrictStr] = Field(default=None, description="How long a GPU node runs before it is replaced, even while busy: `Never`, or days or hours such as 30d or 12h. Left out, a new pool uses `Never` and an existing one keeps its current value.", alias="gpuNodeExpiry", json_schema_extra={"examples": ["Never"]})
     interruption_queue: Optional[StrictBool] = Field(default=None, description="Turn on when your registered cluster has Node Autoscaling's interruption queue, from the prerequisites stack AstroPulse generates: Spot nodes are then drained before they are reclaimed, and Spot may be bought. Clusters AstroPulse created always have it.", alias="interruptionQueue")
     memory_limit: Optional[StrictStr] = Field(default='400Gi', description="The most memory the default node pool may run in total, such as 400Gi; the pool stops adding nodes at this or `cpuLimit`, whichever comes first.", alias="memoryLimit", json_schema_extra={"examples": ["400Gi"]})
+    node_disk_gi_b: Optional[Annotated[int, Field(le=16384, strict=True, ge=20)]] = Field(default=100, description="The disk each node of the default pool gets, in GiB, from 20 (the node image's own size) to 16384; it holds the node's images and container storage. Left out, the size last set, or 100: room for a serving or training image plus the model weights it downloads. Below 100 the dry run warns that a node may run out of disk. A change replaces the pool's nodes.", alias="nodeDiskGiB")
+    node_drain_timeout: Optional[StrictStr] = Field(default='1h', description="How long a node of the default pool being removed waits for its pods to finish, up to 24h, or `None` for no limit. Left out, the value last set, or 1h, so an expired or drifted node holding a pod that cannot move is replaced instead of billed forever.", alias="nodeDrainTimeout", json_schema_extra={"examples": ["1h"]})
     service_account_name: Optional[StrictStr] = Field(default=None, description="The Kubernetes service account Node Autoscaling runs as. Left out, AstroPulse's default applies.", alias="serviceAccountName")
-    __properties: ClassVar[List[str]] = ["allowedAccelerators", "amiAlias", "aws", "cpuCapacityTypes", "cpuLimit", "disruption", "enableGpuNodePool", "gpuCapacityReservations", "gpuCapacityTypes", "gpuDisruption", "gpuInstanceFamilies", "gpuInstanceSizes", "gpuLimit", "gpuMaxMemoryGiBPerNode", "gpuMaxVcpuPerNode", "gpuNodeDrainTimeout", "gpuNodeExpiry", "interruptionQueue", "memoryLimit", "serviceAccountName"]
+    __properties: ClassVar[List[str]] = ["allowedAccelerators", "amiAlias", "aws", "cpuCapacityTypes", "cpuLimit", "disruption", "enableGpuNodePool", "gpuCapacityReservations", "gpuCapacityTypes", "gpuDisruption", "gpuInstanceFamilies", "gpuInstanceSizes", "gpuLimit", "gpuMaxMemoryGiBPerNode", "gpuMaxVcpuPerNode", "gpuNodeDiskGiB", "gpuNodeDrainTimeout", "gpuNodeExpiry", "interruptionQueue", "memoryLimit", "nodeDiskGiB", "nodeDrainTimeout", "serviceAccountName"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -126,10 +129,13 @@ class KarpenterAddonConfiguration(BaseModel):
             "gpuLimit": obj.get("gpuLimit") if obj.get("gpuLimit") is not None else 10,
             "gpuMaxMemoryGiBPerNode": obj.get("gpuMaxMemoryGiBPerNode"),
             "gpuMaxVcpuPerNode": obj.get("gpuMaxVcpuPerNode"),
+            "gpuNodeDiskGiB": obj.get("gpuNodeDiskGiB") if obj.get("gpuNodeDiskGiB") is not None else 100,
             "gpuNodeDrainTimeout": obj.get("gpuNodeDrainTimeout"),
             "gpuNodeExpiry": obj.get("gpuNodeExpiry"),
             "interruptionQueue": obj.get("interruptionQueue"),
             "memoryLimit": obj.get("memoryLimit") if obj.get("memoryLimit") is not None else '400Gi',
+            "nodeDiskGiB": obj.get("nodeDiskGiB") if obj.get("nodeDiskGiB") is not None else 100,
+            "nodeDrainTimeout": obj.get("nodeDrainTimeout") if obj.get("nodeDrainTimeout") is not None else '1h',
             "serviceAccountName": obj.get("serviceAccountName")
         })
         return _obj

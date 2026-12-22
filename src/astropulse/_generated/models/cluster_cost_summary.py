@@ -32,6 +32,7 @@ class ClusterCostSummary(BaseModel):
     coverage_percent: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="MeasuredWindows divided by ExpectedWindows.", alias="coveragePercent")
     dimensions: Optional[CostDimensions] = None
     empty_message: Optional[StrictStr] = Field(default=None, description="Says why the window has no cost and what to do next. Set only when no hour in the window was measured.", alias="emptyMessage")
+    empty_notice: Optional[Notice] = Field(default=None, description="emptyMessage as a notice, with the step to take: install cost visibility, check it while it installs, or check the agent. Set only when no hour in the window was measured.", alias="emptyNotice")
     expected_windows: Optional[StrictInt] = Field(default=None, alias="expectedWindows")
     gap_windows: Optional[StrictInt] = Field(default=None, alias="gapWindows")
     last_received_at: Optional[StrictStr] = Field(default=None, alias="lastReceivedAt")
@@ -43,7 +44,7 @@ class ClusterCostSummary(BaseModel):
     reported_windows: Optional[StrictInt] = Field(default=None, alias="reportedWindows")
     unpriced_windows: Optional[StrictInt] = Field(default=None, description="The number of measured hours with no price: their usage is in the dimensions and not in the costs.", alias="unpricedWindows")
     window: Optional[CostWindow] = None
-    __properties: ClassVar[List[str]] = ["clusterId", "clusterName", "complete", "costs", "coveragePercent", "dimensions", "emptyMessage", "expectedWindows", "gapWindows", "lastReceivedAt", "measuredWindows", "missingWindows", "pricedFrom", "pricedWindows", "pricingNotes", "reportedWindows", "unpricedWindows", "window"]
+    __properties: ClassVar[List[str]] = ["clusterId", "clusterName", "complete", "costs", "coveragePercent", "dimensions", "emptyMessage", "emptyNotice", "expectedWindows", "gapWindows", "lastReceivedAt", "measuredWindows", "missingWindows", "pricedFrom", "pricedWindows", "pricingNotes", "reportedWindows", "unpricedWindows", "window"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -94,6 +95,9 @@ class ClusterCostSummary(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of dimensions
         if self.dimensions:
             _dict['dimensions'] = self.dimensions.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of empty_notice
+        if self.empty_notice:
+            _dict['emptyNotice'] = self.empty_notice.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in pricing_notes (list)
         _items = []
         if self.pricing_notes:
@@ -123,6 +127,7 @@ class ClusterCostSummary(BaseModel):
             "coveragePercent": obj.get("coveragePercent"),
             "dimensions": CostDimensions.from_dict(obj["dimensions"]) if obj.get("dimensions") is not None else None,
             "emptyMessage": obj.get("emptyMessage"),
+            "emptyNotice": Notice.from_dict(obj["emptyNotice"]) if obj.get("emptyNotice") is not None else None,
             "expectedWindows": obj.get("expectedWindows"),
             "gapWindows": obj.get("gapWindows"),
             "lastReceivedAt": obj.get("lastReceivedAt"),

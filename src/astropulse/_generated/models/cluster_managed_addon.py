@@ -28,7 +28,7 @@ class ClusterManagedAddon(BaseModel):
     latest_version: Optional[StrictStr] = Field(default=None, description="latestVersion is the newest version the provider lists for the cluster's Kubernetes version.", alias="latestVersion")
     message: Optional[StrictStr] = Field(default=None, description="message is what to do about the version, or why it could not be read.")
     name: Optional[StrictStr] = Field(default=None, description="name is the add-on's name as the cloud provider names it, such as `vpc-cni`.")
-    status: Optional[ManagedAddonVersionStatus] = Field(default=None, description="status is how the installed version stands against the versions the provider lists.")
+    status: Optional[ManagedAddonVersionStatus] = Field(default=None, description="status is how the installed version stands against the versions the provider lists. It is also `UpdateAvailable` when the version is current and an update changes a setting in the add-on's configuration, which `message` names.")
     update_effect: Optional[StrictStr] = Field(default=None, description="updateEffect is what an update does to the running cluster.", alias="updateEffect")
     updates_to: Optional[StrictStr] = Field(default=None, description="updatesTo is the version an update moves the add-on to. Omitted when an update would not move it.", alias="updatesTo")
     __properties: ClassVar[List[str]] = ["defaultVersion", "health", "installedVersion", "latestVersion", "message", "name", "status", "updateEffect", "updatesTo"]

@@ -24,7 +24,9 @@ class RunInputDownload(BaseModel):
     var_field: Optional[StrictStr] = Field(default=None, description="field is the spec field that names the input, such as `source.training.dataset.uri`.", alias="field")
     fingerprint: Optional[StrictStr] = Field(default=None, description="fingerprint identifies the bucket files the run copied, `sha256:` and the digest of their sorted listing (path, size, and MD5 or modification time); absent for a Hugging Face input, and until the cluster reports it.")
     git_commit_sha: Optional[StrictStr] = Field(default=None, description="gitCommitSha is the commit of the Hugging Face repository the run downloads, in full hex: the one the cluster reported, else the one AstroPulse resolved when the version was applied. Absent for an input read from elsewhere, and while neither is known.", alias="gitCommitSha")
-    __properties: ClassVar[List[str]] = ["field", "fingerprint", "gitCommitSha"]
+    label: Optional[StrictStr] = Field(default=None, description="label is the field's label, as the source's form shows it, such as `Base model`; absent when the form shows none.")
+    value: Optional[StrictStr] = Field(default=None, description="value is where the input is read from, as the spec writes it, such as `hf://Qwen/Qwen3-0.6B` or `s3://acme-data/support/`, with any credential in it masked.")
+    __properties: ClassVar[List[str]] = ["field", "fingerprint", "gitCommitSha", "label", "value"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -79,7 +81,9 @@ class RunInputDownload(BaseModel):
         _obj = cls.model_validate({
             "field": obj.get("field"),
             "fingerprint": obj.get("fingerprint"),
-            "gitCommitSha": obj.get("gitCommitSha")
+            "gitCommitSha": obj.get("gitCommitSha"),
+            "label": obj.get("label"),
+            "value": obj.get("value")
         })
         return _obj
 

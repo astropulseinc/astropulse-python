@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**token** | **str** | token is your Hugging Face user access token, from huggingface.co/settings/tokens. It starts with hf_, and a read-only token is all AstroPulse needs. | 
+**token** | **str** | token is your Hugging Face user access token. It starts with hf_, and a read-only token is all AstroPulse needs. | 
 
 ## Example
 

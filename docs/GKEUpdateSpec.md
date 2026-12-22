@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **credentials** | [**Credentials**](Credentials.md) | Replaces the cluster&#39;s stored static credentials when it carries data; omitted, or with the type and no data, it keeps them. | [optional] 
 **image_type** | [**GKEImageType**](GKEImageType.md) | The operating system image of the node pools. Omitted keeps it; changing it replaces the nodes. | [optional] 
 **maintenance_window** | [**MaintenanceWindow**](MaintenanceWindow.md) | The daily window GKE runs automatic maintenance in. Omitted keeps it. | [optional] 
+**node_autoprovisioning** | [**GKENodeAutoprovisioning**](GKENodeAutoprovisioning.md) | Replaces what node auto-provisioning may add on a Standard cluster, whole. Omitted keeps it. | [optional] 
 **release_channel** | [**GKEReleaseChannel**](GKEReleaseChannel.md) | The release channel the cluster takes its Kubernetes versions from. Omitted keeps it. | [optional] 
 
 ## Example

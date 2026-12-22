@@ -25,7 +25,7 @@ class ErrorResponse(BaseModel):
     Standard error response format for API errors
     """ # noqa: E501
     code: Optional[ErrorCode] = Field(default=None, description="The kind of failure, one of a few values shared by every route. Match on it.")
-    details: Optional[Dict[str, Any]] = Field(default=None, description="Carries structured context for the code. For an Invalid request, details.fields lists every refused field as {field, rule, reason}: its path in the request body (such as dataPlane.nodeGroups[0].labels[\"team.example.com/owner\"], empty for the body as a whole), the rule it broke and what that rule requires.")
+    details: Optional[Dict[str, Any]] = Field(default=None, description="Carries structured context for the code. For an Invalid request, details.fields lists every refused field as {field, rule, reason, label}: its path in the request body (such as dataPlane.nodeGroups[0].labels[\"team.example.com/owner\"], empty for the body as a whole), the rule it broke, what that rule requires, and the name its form shows it under when a form shows it.")
     message: Optional[StrictStr] = Field(default=None, description="What went wrong, in human-readable form. Do not match on it; match on code.", json_schema_extra={"examples": ["Cluster 'prod-eu' not found"]})
     next_step: Optional[NextStep] = Field(default=None, description="The one thing to do about the error, when there is one.", alias="nextStep")
     reason: Optional[StrictStr] = Field(default=None, description="Which failure it was, such as ClusterNotFound: an error reason, or on an error that says what to do next, its notice code.", json_schema_extra={"examples": ["ClusterNotFound"]})

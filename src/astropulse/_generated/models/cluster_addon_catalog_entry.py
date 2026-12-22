@@ -15,7 +15,9 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from astropulse._generated.models.addon_cloud_access import AddonCloudAccess
 from astropulse._generated.models.addon_configuration_field import AddonConfigurationField
+from astropulse._generated.models.addon_field_options import AddonFieldOptions
 from astropulse._generated.models.cluster_addon_type import ClusterAddonType
+from astropulse._generated.models.notice import Notice
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -34,12 +36,15 @@ class ClusterAddonCatalogEntry(BaseModel):
     description: Optional[StrictStr] = Field(default=None, description="Says what installing it gives the cluster.")
     display_name: Optional[StrictStr] = Field(default=None, description="The add-on's name in front of a person.", alias="displayName")
     docs_url: Optional[StrictStr] = Field(default=None, description="Where this add-on is documented, as a path relative to the documentation site.", alias="docsUrl")
+    field_options: Optional[List[AddonFieldOptions]] = Field(default=None, description="Values this cluster has for settings that name one of its own things, such as a storage binding or a node group, read when the catalog is read. Suggestions only: any value can still be typed, and Review judges it.", alias="fieldOptions")
     incompatibility_reason: Optional[StrictStr] = Field(default=None, description="Says why it cannot be installed now: what rules it out when Compatible is false, or why no installable version is listed.", alias="incompatibilityReason")
+    installable_version_labels: Optional[Dict[str, StrictStr]] = Field(default=None, description="How a person reads an installable version that is not a published release, keyed by the version: \"custom build\" and a short form of what identifies it, as the installed add-on reads. A release reads as itself and has no entry.", alias="installableVersionLabels")
     installable_versions: Optional[List[StrictStr]] = Field(default=None, description="The versions of this add-on that can be installed on this cluster, oldest first. Empty when none can.", alias="installableVersions")
+    installable_versions_notice: Optional[Notice] = Field(default=None, description="Says that a compatible add-on lists no version only for now, with the step that reads the catalog again; absent otherwise.", alias="installableVersionsNotice")
     shared_configuration: Optional[List[AddonConfigurationField]] = Field(default=None, description="What every add-on accepts, flattened to dotted paths and written directly under configuration, beside the add-on's own block.", alias="sharedConfiguration")
     type: Optional[ClusterAddonType] = Field(default=None, description="The add-on's public name, and what every add-on command takes.")
     unlocks: Optional[List[StrictStr]] = Field(default=None, description="Says what installing this add-on makes usable, such as \"model scaling on queue depth\".")
-    __properties: ClassVar[List[str]] = ["category", "cloudAccess", "clusterManaged", "compatible", "configuration", "configurationProperty", "dependencies", "description", "displayName", "docsUrl", "incompatibilityReason", "installableVersions", "sharedConfiguration", "type", "unlocks"]
+    __properties: ClassVar[List[str]] = ["category", "cloudAccess", "clusterManaged", "compatible", "configuration", "configurationProperty", "dependencies", "description", "displayName", "docsUrl", "fieldOptions", "incompatibilityReason", "installableVersionLabels", "installableVersions", "installableVersionsNotice", "sharedConfiguration", "type", "unlocks"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -90,6 +95,16 @@ class ClusterAddonCatalogEntry(BaseModel):
                 if _item_configuration:
                     _items.append(_item_configuration.to_dict())
             _dict['configuration'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in field_options (list)
+        _items = []
+        if self.field_options:
+            for _item_field_options in self.field_options:
+                if _item_field_options:
+                    _items.append(_item_field_options.to_dict())
+            _dict['fieldOptions'] = _items
+        # override the default output from pydantic by calling `to_dict()` of installable_versions_notice
+        if self.installable_versions_notice:
+            _dict['installableVersionsNotice'] = self.installable_versions_notice.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in shared_configuration (list)
         _items = []
         if self.shared_configuration:
@@ -119,8 +134,11 @@ class ClusterAddonCatalogEntry(BaseModel):
             "description": obj.get("description"),
             "displayName": obj.get("displayName"),
             "docsUrl": obj.get("docsUrl"),
+            "fieldOptions": [AddonFieldOptions.from_dict(_item) for _item in obj["fieldOptions"]] if obj.get("fieldOptions") is not None else None,
             "incompatibilityReason": obj.get("incompatibilityReason"),
+            "installableVersionLabels": obj.get("installableVersionLabels"),
             "installableVersions": obj.get("installableVersions"),
+            "installableVersionsNotice": Notice.from_dict(obj["installableVersionsNotice"]) if obj.get("installableVersionsNotice") is not None else None,
             "sharedConfiguration": [AddonConfigurationField.from_dict(_item) for _item in obj["sharedConfiguration"]] if obj.get("sharedConfiguration") is not None else None,
             "type": obj.get("type"),
             "unlocks": obj.get("unlocks")

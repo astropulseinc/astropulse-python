@@ -87,9 +87,9 @@ _LABELS: dict[str, str] = dict(zip(
 _DESCRIPTIONS: dict[str, str] = dict(zip(
     [member._value_ for member in WorkloadIdentityCloud],
     [
-        "An IAM role, set in `awsRoleArn`.",
-        "A Google service account, set in `gcpServiceAccount`.",
-        "A managed identity, set in `azureClientId`.",
+        "An IAM role, named by its ARN.",
+        "A Google service account, named by its email address.",
+        "A managed identity, named by its client ID.",
         "Annotations and labels you write yourself.",
     ],
 ))

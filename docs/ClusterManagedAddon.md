@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **latest_version** | **str** | latestVersion is the newest version the provider lists for the cluster&#39;s Kubernetes version. | [optional] 
 **message** | **str** | message is what to do about the version, or why it could not be read. | [optional] 
 **name** | **str** | name is the add-on&#39;s name as the cloud provider names it, such as &#x60;vpc-cni&#x60;. | [optional] 
-**status** | [**ManagedAddonVersionStatus**](ManagedAddonVersionStatus.md) | status is how the installed version stands against the versions the provider lists. | [optional] 
+**status** | [**ManagedAddonVersionStatus**](ManagedAddonVersionStatus.md) | status is how the installed version stands against the versions the provider lists. It is also &#x60;UpdateAvailable&#x60; when the version is current and an update changes a setting in the add-on&#39;s configuration, which &#x60;message&#x60; names. | [optional] 
 **update_effect** | **str** | updateEffect is what an update does to the running cluster. | [optional] 
 **updates_to** | **str** | updatesTo is the version an update moves the add-on to. Omitted when an update would not move it. | [optional] 
 

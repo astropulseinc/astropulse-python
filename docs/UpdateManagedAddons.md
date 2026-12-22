@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**all** | **bool** | all updates every installed add-on that has an update (&#x60;updatesTo&#x60; is set). | [optional] 
+**all** | **bool** | all updates every installed add-on that has an update (&#x60;updatesTo&#x60; is set, or &#x60;status&#x60; is &#x60;UpdateAvailable&#x60;). | [optional] 
 **names** | **List[str]** | names lists the add-ons to update, by name. Omitted or empty with &#x60;all&#x60; set updates every add-on that has an update. | [optional] 
 
 ## Example

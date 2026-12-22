@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **coverage_percent** | **float** | MeasuredWindows divided by ExpectedWindows. | [optional] 
 **dimensions** | [**CostDimensions**](CostDimensions.md) |  | [optional] 
 **empty_message** | **str** | Says why the window has no cost and what to do next. Set only when no hour in the window was measured. | [optional] 
+**empty_notice** | [**Notice**](Notice.md) | emptyMessage as a notice, with the step to take: install cost visibility, check it while it installs, or check the agent. Set only when no hour in the window was measured. | [optional] 
 **expected_windows** | **int** |  | [optional] 
 **gap_windows** | **int** |  | [optional] 
 **last_received_at** | **str** |  | [optional] 

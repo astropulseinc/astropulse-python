@@ -25,7 +25,7 @@ class CertManagerAddonConfiguration(BaseModel):
     CertManagerAddonConfiguration
     """ # noqa: E501
     dns_solver: Optional[CertManagerDNSSolver] = Field(default=None, description="Proves domain ownership to Let's Encrypt through your DNS zone, for applications behind an Ingress or the gateway; without it, Ingress certificates are proven over HTTP. Needs a Let's Encrypt issuer, and on an EKS cluster AstroPulse created defaults to the cluster's Route 53 zones.", alias="dnsSolver")
-    email: Optional[StrictStr] = Field(default=None, description="The address Let's Encrypt registers your account under and sends expiry notices to. Required for the Let's Encrypt issuers.")
+    email: Optional[StrictStr] = Field(default=None, description="Optional. Used only as the contact on the Let's Encrypt account.")
     enable_cluster_issuer: Optional[StrictBool] = Field(default=True, description="Creates AstroPulse's certificate issuers; turn it off to install cert-manager without issuing anything.", alias="enableClusterIssuer")
     identity: Optional[AddonWorkloadIdentity] = Field(default=None, description="The cloud identity cert-manager runs as to answer ownership checks in your DNS zone. Required with `dnsSolver`, except on an EKS cluster AstroPulse created, where it defaults to the role made for it.")
     install_crds: Optional[StrictBool] = Field(default=True, description="Installs cert-manager's resource definitions with the add-on; turn it off only if you manage them yourself.", alias="installCRDs")

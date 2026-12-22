@@ -26,7 +26,7 @@ class UpgradePlanManagedAddon(BaseModel):
     effect: Optional[StrictStr] = Field(default=None, description="effect is what the update does to the running cluster.")
     from_version: Optional[StrictStr] = Field(default=None, description="fromVersion is the version it runs now.", alias="fromVersion")
     name: Optional[StrictStr] = Field(default=None, description="name is the add-on's name.")
-    to_version: Optional[StrictStr] = Field(default=None, description="toVersion is the version it moves to.", alias="toVersion")
+    to_version: Optional[StrictStr] = Field(default=None, description="toVersion is the version it moves to; the same as `fromVersion` when the update changes only its configuration.", alias="toVersion")
     __properties: ClassVar[List[str]] = ["conflictResolution", "effect", "fromVersion", "name", "toVersion"]
 
     model_config = ConfigDict(

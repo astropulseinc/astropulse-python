@@ -14,6 +14,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from astropulse._generated.models.model_training_step_resources import ModelTrainingStepResources
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -22,9 +23,11 @@ class ModelTrainingAddonExecution(BaseModel):
     """
     ModelTrainingAddonExecution
     """ # noqa: E501
+    step_resources: Optional[ModelTrainingStepResources] = Field(default=None, description="stepResources is the CPU and memory each step before or after the nodes gets. Left out, every setting's default.", alias="stepResources")
     step_retries: Optional[Annotated[int, Field(le=10, strict=True, ge=0)]] = Field(default=2, description="stepRetries is how many times a failed step before the nodes, such as a download or the code checkout, is tried again before the run fails, from 0 to 10. Left out, 2.", alias="stepRetries")
+    step_timeout: Optional[StrictStr] = Field(default='6h', description="stepTimeout is how long one try of a step before or after the nodes, such as a download, the code checkout or the publish of the model, may run before it is stopped and, within `stepRetries`, tried again, such as 6h, from 10m to 24h. Left out, 6h: room to download or publish a model of several hundred GiB from a slow source, while a step that hangs gives back the run's GPU nodes within hours instead of at the run's own deadline.", alias="stepTimeout")
     termination_grace_period: Optional[StrictStr] = Field(default='2m', description="terminationGracePeriod is how long a run's node has to save a checkpoint once it is told to stop, by a preemption, a reclaimed node or a restart, before it is killed, such as 2m, from 1s to 1h. Left out, 2m.", alias="terminationGracePeriod")
-    __properties: ClassVar[List[str]] = ["stepRetries", "terminationGracePeriod"]
+    __properties: ClassVar[List[str]] = ["stepResources", "stepRetries", "stepTimeout", "terminationGracePeriod"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -65,6 +68,9 @@ class ModelTrainingAddonExecution(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of step_resources
+        if self.step_resources:
+            _dict['stepResources'] = self.step_resources.to_dict()
         return _dict
 
     @classmethod
@@ -77,7 +83,9 @@ class ModelTrainingAddonExecution(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "stepResources": ModelTrainingStepResources.from_dict(obj["stepResources"]) if obj.get("stepResources") is not None else None,
             "stepRetries": obj.get("stepRetries") if obj.get("stepRetries") is not None else 2,
+            "stepTimeout": obj.get("stepTimeout") if obj.get("stepTimeout") is not None else '6h',
             "terminationGracePeriod": obj.get("terminationGracePeriod") if obj.get("terminationGracePeriod") is not None else '2m'
         })
         return _obj

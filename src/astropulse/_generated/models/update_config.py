@@ -27,7 +27,7 @@ class UpdateConfig(BaseModel):
     generate_report: Optional[StrictBool] = Field(default=None, description="Produces a comprehensive readiness report including the execution plan, strategy selection rationale, risk assessment, and provider-specific recommendations. Default: false.", alias="generateReport")
     max_surge: Optional[StrictStr] = Field(default=None, description="How many extra nodes may be added above the desired count during the update, as a count (\"1\") or a percentage (\"25%\"). When omitted, each node group keeps its own setting.", alias="maxSurge")
     max_unavailable: Optional[StrictStr] = Field(default=None, description="How many nodes may be unavailable at once during the update, as a count (\"2\") or a percentage (\"25%\"). When omitted, each node group keeps its own setting.", alias="maxUnavailable")
-    reapply: Optional[StrictBool] = Field(default=None, description="Applies the named node groups even when they are unchanged, which replaces their nodes on a self-hosted cluster. Default: false.")
+    reapply: Optional[StrictBool] = Field(default=None, description="Applies the named node groups even when they are unchanged, which replaces their nodes on a self-hosted cluster, and installs add-ons the cluster lacks even after an install of them failed. Default: false.")
     replace_running: Optional[StrictBool] = Field(default=None, description="Cancels the update that is running on the cluster and starts this one once it has stopped. Without it, an update sent while another runs is refused. Default: false.", alias="replaceRunning")
     __properties: ClassVar[List[str]] = ["allowDowngrade", "allowUnsupportedAddons", "dryRun", "generateReport", "maxSurge", "maxUnavailable", "reapply", "replaceRunning"]
 

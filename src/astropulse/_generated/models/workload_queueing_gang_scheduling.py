@@ -21,7 +21,7 @@ class WorkloadQueueingGangScheduling(BaseModel):
     """
     WorkloadQueueingGangScheduling
     """ # noqa: E501
-    enabled: Optional[StrictBool] = Field(default=None, description="Turns all-or-nothing starts on.")
+    enabled: Optional[StrictBool] = Field(default=None, description="Turns all-or-nothing starts on. Left out, off: a training run's steps start one after another, so its pods are never all ready at once and every run would be stopped and queued again at each timeout.")
     timeout: Optional[StrictStr] = Field(default='10m', description="How long all pods of a started workload have to become ready, such as 10m. Left out, it is 10m.")
     __properties: ClassVar[List[str]] = ["enabled", "timeout"]
 

@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **idle** | **bool** | True when the check passes because there is nothing for it to check yet. An idle check always has a message saying what is missing. | [optional] 
+**label** | **str** | The check&#39;s name to show a person, such as \&quot;Queue metrics\&quot;. | [optional] 
 **message** | **str** | Says what was found, when passing alone does not explain it. | [optional] 
 **name** | **str** | What was checked. | [optional] 
 **next_step** | [**NextStep**](NextStep.md) | The one thing to do about a check that failed, when there is one. | [optional] 

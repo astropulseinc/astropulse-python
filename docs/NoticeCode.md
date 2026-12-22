@@ -31,9 +31,21 @@
 
 * `ModelContextAboveModel` (value: `'ModelContextAboveModel'`)
 
+* `ModelContextAboveMemory` (value: `'ModelContextAboveMemory'`)
+
+* `ModelMachinesWithoutAVX512` (value: `'ModelMachinesWithoutAVX512'`)
+
+* `ModelContextShortened` (value: `'ModelContextShortened'`)
+
 * `ModelCacheBelowArtifact` (value: `'ModelCacheBelowArtifact'`)
 
 * `TrainingRecipeResources` (value: `'TrainingRecipeResources'`)
+
+* `TrainingWorkspaceUnchecked` (value: `'TrainingWorkspaceUnchecked'`)
+
+* `TrainingPrecision` (value: `'TrainingPrecision'`)
+
+* `TrainingContainerResources` (value: `'TrainingContainerResources'`)
 
 * `TrainingWorkspaceBelowNeed` (value: `'TrainingWorkspaceBelowNeed'`)
 
@@ -41,7 +53,23 @@
 
 * `TrainingOutputNotServable` (value: `'TrainingOutputNotServable'`)
 
+* `WorkloadNodeAdded` (value: `'WorkloadNodeAdded'`)
+
+* `WorkloadNodesUnchecked` (value: `'WorkloadNodesUnchecked'`)
+
+* `WorkloadNoNodeHolds` (value: `'WorkloadNoNodeHolds'`)
+
 * `BucketReadUnchecked` (value: `'BucketReadUnchecked'`)
+
+* `CloudRoleUnchecked` (value: `'CloudRoleUnchecked'`)
+
+* `PrometheusEndpointUnchecked` (value: `'PrometheusEndpointUnchecked'`)
+
+* `PrometheusEndpointNotReady` (value: `'PrometheusEndpointNotReady'`)
+
+* `DatasetRowsUnchecked` (value: `'DatasetRowsUnchecked'`)
+
+* `AddonBucketUnchecked` (value: `'AddonBucketUnchecked'`)
 
 * `ImageArchitecturesUnverified` (value: `'ImageArchitecturesUnverified'`)
 
@@ -55,11 +83,17 @@
 
 * `CredentialUnreadable` (value: `'CredentialUnreadable'`)
 
+* `TrainingRunUntracked` (value: `'TrainingRunUntracked'`)
+
 * `RepositoryReadWithoutCredential` (value: `'RepositoryReadWithoutCredential'`)
+
+* `RepositoryUnchecked` (value: `'RepositoryUnchecked'`)
 
 * `TrainingRecipeNotReported` (value: `'TrainingRecipeNotReported'`)
 
 * `TrainingRecipeAgentOutdated` (value: `'TrainingRecipeAgentOutdated'`)
+
+* `TrainingRecipesUnread` (value: `'TrainingRecipesUnread'`)
 
 * `TrainingNoRecipes` (value: `'TrainingNoRecipes'`)
 
@@ -189,6 +223,10 @@
 
 * `ClusterUpdateReapplies` (value: `'ClusterUpdateReapplies'`)
 
+* `ClusterUpdateAddsMissingAddons` (value: `'ClusterUpdateAddsMissingAddons'`)
+
+* `ClusterAddonInstallFailed` (value: `'ClusterAddonInstallFailed'`)
+
 * `AddonDeployInProgress` (value: `'AddonDeployInProgress'`)
 
 * `AddonConfigurationFailed` (value: `'AddonConfigurationFailed'`)
@@ -239,6 +277,8 @@
 
 * `TLSIssuerTurnedOff` (value: `'TLSIssuerTurnedOff'`)
 
+* `TLSIssuerNotChosen` (value: `'TLSIssuerNotChosen'`)
+
 * `TLSLetsEncryptIssuersCreated` (value: `'TLSLetsEncryptIssuersCreated'`)
 
 * `TLSDNSRoleRestart` (value: `'TLSDNSRoleRestart'`)
@@ -248,6 +288,8 @@
 * `LoadBalancerLeftRunning` (value: `'LoadBalancerLeftRunning'`)
 
 * `EndpointRemoved` (value: `'EndpointRemoved'`)
+
+* `PendingVersionReplaced` (value: `'PendingVersionReplaced'`)
 
 * `ScannerNotInstalled` (value: `'ScannerNotInstalled'`)
 
@@ -264,6 +306,10 @@
 * `ScanTimedOut` (value: `'ScanTimedOut'`)
 
 * `ScanResultNotStored` (value: `'ScanResultNotStored'`)
+
+* `ScanFailed` (value: `'ScanFailed'`)
+
+* `ScanOutOfMemory` (value: `'ScanOutOfMemory'`)
 
 * `ScanNoteUnreadable` (value: `'ScanNoteUnreadable'`)
 
@@ -339,6 +385,8 @@
 
 * `KarpenterInterruptionQueueOn` (value: `'KarpenterInterruptionQueueOn'`)
 
+* `KarpenterNodeDiskBelowDefault` (value: `'KarpenterNodeDiskBelowDefault'`)
+
 * `ClusterNodeGroupShrinks` (value: `'ClusterNodeGroupShrinks'`)
 
 * `ClusterUpdateReadinessNotAssessed` (value: `'ClusterUpdateReadinessNotAssessed'`)
@@ -373,6 +421,14 @@
 
 * `AgentNotConnectedYet` (value: `'AgentNotConnectedYet'`)
 
+* `AgentInstallFailed` (value: `'AgentInstallFailed'`)
+
+* `CostAddonInstalling` (value: `'CostAddonInstalling'`)
+
+* `CostNotReportedYet` (value: `'CostNotReportedYet'`)
+
+* `CostNoneInWindow` (value: `'CostNoneInWindow'`)
+
 * `SelfHostedKeyMissing` (value: `'SelfHostedKeyMissing'`)
 
 * `SelfHostedKeyUnreadable` (value: `'SelfHostedKeyUnreadable'`)
@@ -384,6 +440,8 @@
 * `AddonRollbackUnfinished` (value: `'AddonRollbackUnfinished'`)
 
 * `AddonReleaseUnavailable` (value: `'AddonReleaseUnavailable'`)
+
+* `AddonVersionsUnread` (value: `'AddonVersionsUnread'`)
 
 * `AddonReleaseNotOffered` (value: `'AddonReleaseNotOffered'`)
 

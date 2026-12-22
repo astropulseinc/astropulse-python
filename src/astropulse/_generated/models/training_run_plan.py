@@ -27,7 +27,7 @@ class TrainingRunPlan(BaseModel):
     accelerator: Optional[StrictStr] = Field(default=None, description="accelerator names the accelerators the run would hold, in words, such as `8 H100 per node` or `2 nodes, 8 H100 per node`; absent for a run without one.")
     cost: Optional[TrainingRunCost] = Field(default=None, description="cost estimates what the run's nodes cost at the cloud's list price, for an hour and for the code's time limit, maxDuration.")
     max_duration: Optional[StrictStr] = Field(default=None, description="maxDuration is how long the run's code may run, summed across its restarts, before the run is stopped and fails, such as 24h; reading its inputs and publishing its model do not count.", alias="maxDuration")
-    resources: Optional[TrainingResources] = Field(default=None, description="resources is how many nodes the run spans and the hardware each node gets; `cpu`, `memory` and `accelerator` are absent when neither the request nor its recipe sets them, so the training runtime's own.")
+    resources: Optional[TrainingResources] = Field(default=None, description="resources is how many nodes the run spans and the hardware each node gets: `cpu` and `memory` are the request's, else its recipe's, else a container run's default size; `accelerator` is absent for a run on CPU.")
     workspace: Optional[TrainingWorkspace] = Field(default=None, description="workspace is the volume the run keeps its inputs, checkpoints and output on.")
     __properties: ClassVar[List[str]] = ["accelerator", "cost", "maxDuration", "resources", "workspace"]
 

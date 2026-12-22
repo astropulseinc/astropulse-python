@@ -5,10 +5,11 @@ All URIs are relative to *https://api.astropulse.io*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**bulk_delete_application_profiles**](ApplicationProfilesApi.md#bulk_delete_application_profiles) | **POST** /api/v1/applications/profiles/bulk-delete | Bulk delete application profiles
+[**create_application_profile**](ApplicationProfilesApi.md#create_application_profile) | **POST** /api/v1/applications/profiles | Create application profile
 [**delete_application_profile**](ApplicationProfilesApi.md#delete_application_profile) | **DELETE** /api/v1/applications/profiles/{profileId} | Delete application profile
 [**get_application_profile**](ApplicationProfilesApi.md#get_application_profile) | **GET** /api/v1/applications/profiles/{profileId} | Get application profile
 [**list_application_profiles**](ApplicationProfilesApi.md#list_application_profiles) | **GET** /api/v1/applications/profiles | List application profiles
-[**upsert_application_profile**](ApplicationProfilesApi.md#upsert_application_profile) | **POST** /api/v1/applications/profiles | Create or update application profile
+[**update_application_profile**](ApplicationProfilesApi.md#update_application_profile) | **PATCH** /api/v1/applications/profiles/{profileId} | Update application profile
 
 
 # **bulk_delete_application_profiles**
@@ -96,6 +97,103 @@ void (empty response body)
 **403** | User does not have permission to delete application profiles |  -  |
 **404** | One or more application profiles not found |  -  |
 **409** | One or more profiles are in use by deployed applications |  -  |
+**429** | Rate limit exceeded |  -  |
+**500** | Internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **create_application_profile**
+> ApplyDryRunResultResponse create_application_profile(application_profile_manifest, dry_run=dry_run)
+
+Create application profile
+
+Creates an application profile: the cluster, resources and tier applications in the organization deploy with. A name the organization already has is refused; change an existing profile with PATCH.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import astropulse._generated
+from astropulse._generated.models.application_profile_manifest import ApplicationProfileManifest
+from astropulse._generated.models.apply_dry_run_result_response import ApplyDryRunResultResponse
+from astropulse._generated.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.astropulse.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = astropulse._generated.Configuration(
+    host = "https://api.astropulse.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = astropulse._generated.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with astropulse._generated.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = astropulse._generated.ApplicationProfilesApi(api_client)
+    application_profile_manifest = astropulse._generated.ApplicationProfileManifest() # ApplicationProfileManifest | Application profile configuration
+    dry_run = True # bool | When true, runs every check a create runs and changes nothing (optional)
+
+    try:
+        # Create application profile
+        api_response = api_instance.create_application_profile(application_profile_manifest, dry_run=dry_run)
+        print("The response of ApplicationProfilesApi->create_application_profile:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApplicationProfilesApi->create_application_profile: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **application_profile_manifest** | [**ApplicationProfileManifest**](ApplicationProfileManifest.md)| Application profile configuration | 
+ **dry_run** | **bool**| When true, runs every check a create runs and changes nothing | [optional] 
+
+### Return type
+
+[**ApplyDryRunResultResponse**](ApplyDryRunResultResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Dry run: the profile would be created as submitted |  -  |
+**201** | Application profile created successfully |  -  |
+**400** | Invalid profile configuration |  -  |
+**401** | Missing or invalid API key |  -  |
+**403** | User does not have permission to create application profiles |  -  |
+**404** | Organization not found |  -  |
+**409** | A profile with that name already exists |  -  |
+**422** | Invalid profile parameters |  -  |
 **429** | Rate limit exceeded |  -  |
 **500** | Internal server error |  -  |
 
@@ -371,12 +469,12 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **upsert_application_profile**
-> ApplyDryRunResultResponse upsert_application_profile(application_profile_manifest, dry_run=dry_run)
+# **update_application_profile**
+> ApplicationProfileResponse update_application_profile(profile_id, application_profile_manifest, dry_run=dry_run, allow_missing=allow_missing)
 
-Create or update application profile
+Update application profile
 
-Creates or updates an application profile: the deployment resources, tier and environment settings applications in the organization deploy with. Cluster targeting is immutable while the target cluster exists.
+Updates an application profile; fields left out keep their values. Cluster targeting is immutable while the target cluster exists. With allowMissing, a profile that does not exist is created, so one call applies a profile declaratively.
 
 ### Example
 
@@ -386,7 +484,7 @@ Creates or updates an application profile: the deployment resources, tier and en
 ```python
 import astropulse._generated
 from astropulse._generated.models.application_profile_manifest import ApplicationProfileManifest
-from astropulse._generated.models.apply_dry_run_result_response import ApplyDryRunResultResponse
+from astropulse._generated.models.application_profile_response import ApplicationProfileResponse
 from astropulse._generated.rest import ApiException
 from pprint import pprint
 
@@ -416,16 +514,18 @@ configuration = astropulse._generated.Configuration(
 with astropulse._generated.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = astropulse._generated.ApplicationProfilesApi(api_client)
+    profile_id = 'profile_id_example' # str | Profile name
     application_profile_manifest = astropulse._generated.ApplicationProfileManifest() # ApplicationProfileManifest | Application profile configuration
-    dry_run = True # bool | When true, runs every check an apply runs and changes nothing (optional)
+    dry_run = True # bool | When true, runs every check an update runs, saves nothing, and returns the profile as it would be saved (optional)
+    allow_missing = True # bool | When true, a profile that does not exist is created (optional)
 
     try:
-        # Create or update application profile
-        api_response = api_instance.upsert_application_profile(application_profile_manifest, dry_run=dry_run)
-        print("The response of ApplicationProfilesApi->upsert_application_profile:\n")
+        # Update application profile
+        api_response = api_instance.update_application_profile(profile_id, application_profile_manifest, dry_run=dry_run, allow_missing=allow_missing)
+        print("The response of ApplicationProfilesApi->update_application_profile:\n")
         pprint(api_response)
     except Exception as e:
-        print("Exception when calling ApplicationProfilesApi->upsert_application_profile: %s\n" % e)
+        print("Exception when calling ApplicationProfilesApi->update_application_profile: %s\n" % e)
 ```
 
 
@@ -435,12 +535,14 @@ with astropulse._generated.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **profile_id** | **str**| Profile name | 
  **application_profile_manifest** | [**ApplicationProfileManifest**](ApplicationProfileManifest.md)| Application profile configuration | 
- **dry_run** | **bool**| When true, runs every check an apply runs and changes nothing | [optional] 
+ **dry_run** | **bool**| When true, runs every check an update runs, saves nothing, and returns the profile as it would be saved | [optional] 
+ **allow_missing** | **bool**| When true, a profile that does not exist is created | [optional] 
 
 ### Return type
 
-[**ApplyDryRunResultResponse**](ApplyDryRunResultResponse.md)
+[**ApplicationProfileResponse**](ApplicationProfileResponse.md)
 
 ### Authorization
 
@@ -455,14 +557,12 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Dry run: the profile would be applied as submitted |  -  |
-**201** | Application profile created successfully |  -  |
+**200** | The profile as saved, updated or created with allowMissing; with dryRun&#x3D;true, as it would be saved, and message says whether it would be created or updated |  -  |
 **400** | Invalid profile configuration |  -  |
 **401** | Missing or invalid API key |  -  |
-**403** | User does not have permission to create application profiles |  -  |
-**404** | Organization not found |  -  |
+**403** | User does not have permission to change application profiles |  -  |
+**404** | Application profile not found, and allowMissing is not set |  -  |
 **409** | Cluster targeting cannot be changed while the profile is attached to an existing cluster |  -  |
-**422** | Invalid profile parameters |  -  |
 **429** | Rate limit exceeded |  -  |
 **500** | Internal server error |  -  |
 

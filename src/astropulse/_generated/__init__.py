@@ -43,6 +43,7 @@ __all__ = [
     "AKSClusterSpec",
     "AKSNetworkPlugin",
     "AKSNetworkPluginMode",
+    "AKSNetworkPolicy",
     "AKSNodeOSUpgradeChannel",
     "AKSUpdateSpec",
     "AMIFamiliesForVersion",
@@ -115,6 +116,8 @@ __all__ = [
     "AddonConfigurationField",
     "AddonConfigurationFormat",
     "AddonFieldCondition",
+    "AddonFieldOption",
+    "AddonFieldOptions",
     "AddonFieldType",
     "AddonNoneChoice",
     "AddonResourceRequirements",
@@ -480,7 +483,9 @@ __all__ = [
     "GCPTemporaryCredential",
     "GCPTemporaryCredentialResponse",
     "GKEClusterSpec",
+    "GKEGPULimit",
     "GKEImageType",
+    "GKENodeAutoprovisioning",
     "GKEReleaseChannel",
     "GKESubnetConfig",
     "GKEUpdateSpec",
@@ -621,6 +626,7 @@ __all__ = [
     "ModelTrainingAddonOutputType",
     "ModelTrainingAddonPackages",
     "ModelTrainingAddonWorkspace",
+    "ModelTrainingStepResources",
     "ModelWeightLoading",
     "NetworkTraffic",
     "NextStep",
@@ -715,6 +721,7 @@ __all__ = [
     "ProviderListResponse",
     "ProviderProvisioners",
     "ProviderProvisionersListResponse",
+    "ProviderStep",
     "Provisioner",
     "ProvisionerInfo",
     "ProvisionerType",
@@ -947,6 +954,7 @@ from astropulse._generated.models.aks_auto_upgrade_channel import AKSAutoUpgrade
 from astropulse._generated.models.aks_cluster_spec import AKSClusterSpec as AKSClusterSpec
 from astropulse._generated.models.aks_network_plugin import AKSNetworkPlugin as AKSNetworkPlugin
 from astropulse._generated.models.aks_network_plugin_mode import AKSNetworkPluginMode as AKSNetworkPluginMode
+from astropulse._generated.models.aks_network_policy import AKSNetworkPolicy as AKSNetworkPolicy
 from astropulse._generated.models.aks_node_os_upgrade_channel import AKSNodeOSUpgradeChannel as AKSNodeOSUpgradeChannel
 from astropulse._generated.models.aks_update_spec import AKSUpdateSpec as AKSUpdateSpec
 from astropulse._generated.models.ami_families_for_version import AMIFamiliesForVersion as AMIFamiliesForVersion
@@ -1019,6 +1027,8 @@ from astropulse._generated.models.addon_component_sizing import AddonComponentSi
 from astropulse._generated.models.addon_configuration_field import AddonConfigurationField as AddonConfigurationField
 from astropulse._generated.models.addon_configuration_format import AddonConfigurationFormat as AddonConfigurationFormat
 from astropulse._generated.models.addon_field_condition import AddonFieldCondition as AddonFieldCondition
+from astropulse._generated.models.addon_field_option import AddonFieldOption as AddonFieldOption
+from astropulse._generated.models.addon_field_options import AddonFieldOptions as AddonFieldOptions
 from astropulse._generated.models.addon_field_type import AddonFieldType as AddonFieldType
 from astropulse._generated.models.addon_none_choice import AddonNoneChoice as AddonNoneChoice
 from astropulse._generated.models.addon_resource_requirements import AddonResourceRequirements as AddonResourceRequirements
@@ -1384,7 +1394,9 @@ from astropulse._generated.models.gcp_credentials_request import GCPCredentialsR
 from astropulse._generated.models.gcp_temporary_credential import GCPTemporaryCredential as GCPTemporaryCredential
 from astropulse._generated.models.gcp_temporary_credential_response import GCPTemporaryCredentialResponse as GCPTemporaryCredentialResponse
 from astropulse._generated.models.gke_cluster_spec import GKEClusterSpec as GKEClusterSpec
+from astropulse._generated.models.gkegpu_limit import GKEGPULimit as GKEGPULimit
 from astropulse._generated.models.gke_image_type import GKEImageType as GKEImageType
+from astropulse._generated.models.gke_node_autoprovisioning import GKENodeAutoprovisioning as GKENodeAutoprovisioning
 from astropulse._generated.models.gke_release_channel import GKEReleaseChannel as GKEReleaseChannel
 from astropulse._generated.models.gke_subnet_config import GKESubnetConfig as GKESubnetConfig
 from astropulse._generated.models.gke_update_spec import GKEUpdateSpec as GKEUpdateSpec
@@ -1525,6 +1537,7 @@ from astropulse._generated.models.model_training_addon_output_bucket import Mode
 from astropulse._generated.models.model_training_addon_output_type import ModelTrainingAddonOutputType as ModelTrainingAddonOutputType
 from astropulse._generated.models.model_training_addon_packages import ModelTrainingAddonPackages as ModelTrainingAddonPackages
 from astropulse._generated.models.model_training_addon_workspace import ModelTrainingAddonWorkspace as ModelTrainingAddonWorkspace
+from astropulse._generated.models.model_training_step_resources import ModelTrainingStepResources as ModelTrainingStepResources
 from astropulse._generated.models.model_weight_loading import ModelWeightLoading as ModelWeightLoading
 from astropulse._generated.models.network_traffic import NetworkTraffic as NetworkTraffic
 from astropulse._generated.models.next_step import NextStep as NextStep
@@ -1619,6 +1632,7 @@ from astropulse._generated.models.provider import Provider as Provider
 from astropulse._generated.models.provider_list_response import ProviderListResponse as ProviderListResponse
 from astropulse._generated.models.provider_provisioners import ProviderProvisioners as ProviderProvisioners
 from astropulse._generated.models.provider_provisioners_list_response import ProviderProvisionersListResponse as ProviderProvisionersListResponse
+from astropulse._generated.models.provider_step import ProviderStep as ProviderStep
 from astropulse._generated.models.provisioner import Provisioner as Provisioner
 from astropulse._generated.models.provisioner_info import ProvisionerInfo as ProvisionerInfo
 from astropulse._generated.models.provisioner_type import ProvisionerType as ProvisionerType

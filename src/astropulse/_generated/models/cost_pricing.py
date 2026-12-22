@@ -84,7 +84,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
     [member._value_ for member in CostPricing],
     [
         "Usage is priced at the cloud's published prices where they can be read.",
-        "Usage is priced at the rates in `priceSheet`, used exactly as entered.",
+        "Usage is priced at the rates in your price sheet, used exactly as entered.",
     ],
 ))
 

@@ -24,7 +24,7 @@ class ScanFindingsUnscannedImages(BaseModel):
     """ # noqa: E501
     count: Optional[StrictInt] = Field(default=None, description="count is how many images could not be scanned for this reason; 0 when not known.")
     images: Optional[List[StrictStr]] = Field(default=None, description="images are up to three of the images; `count` includes the rest.")
-    notice: Optional[Notice] = Field(default=None, description="notice says why the images have no findings and what to do, with code `ScanRegistryDenied`, `ScanTimedOut`, `ScanResultNotStored` or `ScanNoteUnreadable`.")
+    notice: Optional[Notice] = Field(default=None, description="notice says why the images have no findings and what to do, with code `ScanRegistryDenied`, `ScanTimedOut`, `ScanResultNotStored`, `ScanFailed`, `ScanOutOfMemory` or `ScanNoteUnreadable`.")
     __properties: ClassVar[List[str]] = ["count", "images", "notice"]
 
     model_config = ConfigDict(
