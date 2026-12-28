@@ -83,7 +83,7 @@ _LABELS: dict[str, str] = dict(zip(
         "Not connected",
         "Pending",
         "Connected",
-        "Outdated template",
+        "Update needed",
         "Failed",
         "Unknown",
     ],

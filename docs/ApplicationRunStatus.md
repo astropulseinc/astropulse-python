@@ -19,13 +19,18 @@ Name | Type | Description | Notes
 **inputs** | [**List[RunInputDownload]**](RunInputDownload.md) | inputs are the base model and dataset the run downloads, each with what it downloads of it; absent for a run that names neither. | [optional] 
 **max_duration_seconds** | **int** | maxDurationSeconds is how long the run&#39;s code may run, summed across its restarts, as applied, the default included; absent when the version kept no spec. | [optional] 
 **max_restarts** | **int** | maxRestarts is how many counted restarts this run may take; one more stops it and it fails. It is the version&#39;s &#x60;source.training.maxRestarts&#x60;, the default included; absent when the version kept no spec. | [optional] 
+**nodes** | [**List[ObservedNodeSet]**](ObservedNodeSet.md) | nodes are the machines the run&#39;s nodes ran on in its latest attempt, one entry for each kind, with its machine type, how many and the GPUs each has; absent until one is placed, or when the cluster&#39;s agent is too old to report them. | [optional] 
+**precision** | [**RunPrecision**](RunPrecision.md) | precision is the number format the run&#39;s GPUs train in; absent for a run with no GPU or a recipe without the setting, and while a run that picks it on its GPUs has none AstroPulse knows. | [optional] 
 **progress** | [**RunProgress**](RunProgress.md) | progress is what the run&#39;s code reported about itself; absent until it first reports. | [optional] 
 **rerun_eligible** | **bool** | rerunEligible is whether the run can be started again now. | [optional] 
 **rerun_unavailable_reason** | **str** | rerunUnavailableReason says why the run cannot be started again; set whenever rerunEligible is false. | [optional] 
 **restart_count** | **int** | restartCount is how many times the run started again, for any cause: after its code failed, the cluster took a node away, or it was preempted or requeued. It counts every restart, including those &#x60;restarts&#x60; lists as one. | [optional] 
 **restarts** | [**List[RunRestart]**](RunRestart.md) | restarts are the times the platform saw the run start again, oldest first, at most 32, each with how far the run had come before it and where it continued from; absent when it saw none. Restarts close together can be one entry, so the list can be shorter than &#x60;restartCount&#x60;. | [optional] 
+**resumed_from_version** | **str** | resumedFromVersion is the earlier run of the application whose latest complete checkpoint this run continues from, such as &#x60;v2&#x60;; absent for a run that starts from its first step. | [optional] 
 **serve_eligible** | **bool** | serveEligible is whether a Model source can serve the run&#39;s artifact now. | [optional] 
 **serve_unavailable_reason** | **str** | serveUnavailableReason says why a Model source cannot serve the run&#39;s artifact; set whenever serveEligible is false. | [optional] 
+**status_reason** | **str** | statusReason is the run in one sentence, written by the platform: where it is and why, such as &#x60;Run v1 is restarting: The cluster took a node of the run away.&#x60; It is the application&#39;s &#x60;statusReason&#x60; while the run decides that. | [optional] 
+**total_steps** | **int** | totalSteps is how many steps the run trains for, as its code reports it when it starts; absent when it does not. | [optional] 
 **version** | **str** | version is the application version the run is, such as &#x60;v3&#x60;. | [optional] 
 
 ## Example

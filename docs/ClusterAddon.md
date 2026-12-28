@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **available_upgrades** | **List[str]** | The versions it can move to, ordered oldest to newest: the last one is the newest release on offer. | [optional] 
 **configurable** | **bool** | Reports whether this add-on accepts a configuration. False means it installs with no settings of its own. | [optional] 
 **configuration** | [**ClusterAddonConfiguration**](ClusterAddonConfiguration.md) | The settings it is running with, as they were applied. | [optional] 
+**current_operation** | [**ApplicationOperation**](ApplicationOperation.md) | The operation running on the add-on until it serves, failed for good or is gone: kind is Delete for a delete and Deploy for any other, a rollback and a resync included, with no operationId or startedAt. Absent when none runs. | [optional] 
 **current_version** | **str** | The Astro chart version installed -- what &#x60;apply --version&#x60; and rollback take. See UpstreamVersion for the release inside. | [optional] 
 **deployed_at** | **str** | When the add-on was first installed, RFC 3339. | [optional] 
 **display_name** | **str** | The add-on&#39;s name in front of a person. | [optional] 

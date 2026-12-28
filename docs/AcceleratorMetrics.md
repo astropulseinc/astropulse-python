@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**device_count** | **int** | deviceCount is how many devices the application held, a whole number to show: devices rounded up, so one held for part of the window counts as one. | [optional] 
 **devices** | **float** | devices is the mean number of devices attributed to the application&#39;s pods. Fractional means its replica count changed mid-window, not that a device was shared. | [optional] 
 **hardware_slowdown_fraction** | **float** | hardwareSlowdownFraction is the mean fraction (0..1) of the window the hardware slowed a device for an external power brake. | [optional] 
 **memory_total_bytes** | **float** | memoryTotalBytes is the devices&#39; total memory, summed across them. | [optional] 

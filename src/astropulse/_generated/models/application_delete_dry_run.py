@@ -23,7 +23,7 @@ class ApplicationDeleteDryRun(BaseModel):
     ApplicationDeleteDryRun
     """ # noqa: E501
     application_name: Optional[StrictStr] = Field(default=None, description="applicationName is the application the delete was asked for.", alias="applicationName")
-    kept: Optional[List[ApplicationKeptResource]] = Field(default=None, description="kept is what the delete would leave on the cluster, each with why, such as a namespace you named; empty when nothing is listed.")
+    kept: Optional[List[ApplicationKeptResource]] = Field(default=None, description="kept is what the delete would leave on the cluster, each with why, such as a namespace you named or a custom resource definition the application's source includes; empty when nothing is listed.")
     __properties: ClassVar[List[str]] = ["applicationName", "kept"]
 
     model_config = ConfigDict(

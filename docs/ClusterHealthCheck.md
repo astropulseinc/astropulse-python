@@ -8,7 +8,6 @@ Name | Type | Description | Notes
 **issues** | **List[str]** |  | [optional] 
 **nodes_not_ready** | **int** |  | [optional] 
 **nodes_ready** | **int** |  | [optional] 
-**system_pods_health** | **str** |  | [optional] 
 
 ## Example
 

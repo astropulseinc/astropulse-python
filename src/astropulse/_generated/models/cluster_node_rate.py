@@ -13,21 +13,23 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from astropulse._generated.models.cluster_infrastructure_unpriced import ClusterInfrastructureUnpriced
+from astropulse._generated.models.cluster_price_source import ClusterPriceSource
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class AzureTemporaryCredential(BaseModel):
+class ClusterNodeRate(BaseModel):
     """
-    AzureTemporaryCredential
+    ClusterNodeRate
     """ # noqa: E501
-    access_token: Optional[StrictStr] = Field(default=None, description="The Azure access token for cluster API authentication", alias="accessToken")
-    aks_api_audience: Optional[StrictStr] = Field(default=None, description="The token audience scoped to the AKS cluster API", alias="aksApiAudience")
-    client_id: Optional[StrictStr] = Field(default=None, description="The Azure application client ID", alias="clientId")
-    expiration: Optional[StrictStr] = Field(default=None, description="The expiration time for the credentials")
-    resource_group: Optional[StrictStr] = Field(default=None, description="The Azure resource group", alias="resourceGroup")
-    subscription_id: Optional[StrictStr] = Field(default=None, description="The Azure subscription ID", alias="subscriptionId")
-    __properties: ClassVar[List[str]] = ["accessToken", "aksApiAudience", "clientId", "expiration", "resourceGroup", "subscriptionId"]
+    currency: Optional[StrictStr] = Field(default=None, description="The ISO 4217 code `hourlyRate` and `monthlyRate` are in.")
+    hourly_rate: Optional[StrictStr] = Field(default=None, description="One node for an hour: its vCPUs at `cpuCoreHour`, its memory in gigabytes of 2^30 bytes at `ramGbHour` and its GPUs at `gpuHour`, as Cost Visibility prices the same node, a decimal in `currency`; absent when the sheet cannot price it.", alias="hourlyRate")
+    machine_type: Optional[StrictStr] = Field(default=None, description="The machine type.", alias="machineType")
+    monthly_rate: Optional[StrictStr] = Field(default=None, description="One node for a month, a decimal in `currency`, at 730 hours a month; absent when the sheet cannot price it.", alias="monthlyRate")
+    source: Optional[ClusterPriceSource] = Field(default=None, description="Where `hourlyRate` comes from: always `PriceSheet`.")
+    unpriced: Optional[ClusterInfrastructureUnpriced] = Field(default=None, description="Why the node has no `hourlyRate`: the sheet has no rate for its GPUs or other accelerators, or the machine carries a share of a GPU.")
+    __properties: ClassVar[List[str]] = ["currency", "hourlyRate", "machineType", "monthlyRate", "source", "unpriced"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -47,7 +49,7 @@ class AzureTemporaryCredential(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of AzureTemporaryCredential from a JSON string"""
+        """Create an instance of ClusterNodeRate from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -72,7 +74,7 @@ class AzureTemporaryCredential(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of AzureTemporaryCredential from a dict"""
+        """Create an instance of ClusterNodeRate from a dict"""
         if obj is None:
             return None
 
@@ -80,12 +82,12 @@ class AzureTemporaryCredential(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "accessToken": obj.get("accessToken"),
-            "aksApiAudience": obj.get("aksApiAudience"),
-            "clientId": obj.get("clientId"),
-            "expiration": obj.get("expiration"),
-            "resourceGroup": obj.get("resourceGroup"),
-            "subscriptionId": obj.get("subscriptionId")
+            "currency": obj.get("currency"),
+            "hourlyRate": obj.get("hourlyRate"),
+            "machineType": obj.get("machineType"),
+            "monthlyRate": obj.get("monthlyRate"),
+            "source": obj.get("source"),
+            "unpriced": obj.get("unpriced")
         })
         return _obj
 

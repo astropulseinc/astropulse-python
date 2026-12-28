@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **cluster_name** | **str** | The name of the cluster | 
 **duration** | **str** | The duration for which the credentials are valid | [optional] 
 **force_update** | **bool** | Bypasses cluster existence checks and forces reconfiguration | [optional] 
-**resource_group** | **str** | The target Azure resource group | [optional] 
+**resource_group** | **str** | The Azure resource group the setup creates for this connection. Name a group that does not exist yet: the setup refuses one that already exists and that it did not make for this connection. | [optional] 
 **subscription_id** | **str** | The target Azure subscription ID | [optional] 
 **target_region** | **str** | The Azure region where resources should be created | [optional] 
 

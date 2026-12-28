@@ -28,12 +28,12 @@ class CostPriceSheet(BaseModel):
     gpu_hour: Optional[Annotated[str, Field(strict=True, max_length=26)]] = Field(default=None, description="The price of one GPU for an hour.", alias="gpuHour")
     gpu_node_label: Optional[Annotated[str, Field(strict=True, max_length=253)]] = Field(default=None, description="The node label that marks GPU nodes, for a cluster whose GPU nodes can't be told apart otherwise.", alias="gpuNodeLabel")
     gpu_node_label_value: Optional[Annotated[str, Field(strict=True, max_length=253)]] = Field(default=None, description="The value `gpuNodeLabel` must have for a node to count as a GPU node.", alias="gpuNodeLabelValue")
-    ram_gb_hour: Optional[Annotated[str, Field(strict=True, max_length=26)]] = Field(default=None, description="The price of one gigabyte of memory for an hour.", alias="ramGbHour")
+    ram_gb_hour: Optional[Annotated[str, Field(strict=True, max_length=26)]] = Field(default=None, description="The price of one gigabyte of memory for an hour, a gigabyte being 2^30 bytes (GiB).", alias="ramGbHour")
     spot_cpu_core_hour: Optional[Annotated[str, Field(strict=True, max_length=26)]] = Field(default=None, description="The price of one CPU core for an hour on a Spot node, one carrying `spotNodeLabel`.", alias="spotCpuCoreHour")
     spot_gpu_hour: Optional[Annotated[str, Field(strict=True, max_length=26)]] = Field(default=None, description="The price of one GPU for an hour on a Spot node.", alias="spotGpuHour")
     spot_node_label: Optional[Annotated[str, Field(strict=True, max_length=253)]] = Field(default=None, description="The node label that marks Spot nodes on your cloud, such as `eks.amazonaws.com/capacityType=SPOT`. Required when Spot prices are set.", alias="spotNodeLabel")
     spot_node_label_value: Optional[Annotated[str, Field(strict=True, max_length=253)]] = Field(default=None, description="The value `spotNodeLabel` must have for a node to count as Spot.", alias="spotNodeLabelValue")
-    spot_ram_gb_hour: Optional[Annotated[str, Field(strict=True, max_length=26)]] = Field(default=None, description="The price of one gigabyte of memory for an hour on a Spot node; set it with `spotCpuCoreHour`.", alias="spotRamGbHour")
+    spot_ram_gb_hour: Optional[Annotated[str, Field(strict=True, max_length=26)]] = Field(default=None, description="The price of one gigabyte (2^30 bytes) of memory for an hour on a Spot node; set it with `spotCpuCoreHour`.", alias="spotRamGbHour")
     storage_gb_hour: Optional[Annotated[str, Field(strict=True, max_length=26)]] = Field(default=None, description="The price of one gigabyte of storage for an hour.", alias="storageGbHour")
     __properties: ClassVar[List[str]] = ["clusterManagementHour", "cpuCoreHour", "currency", "gpuHour", "gpuNodeLabel", "gpuNodeLabelValue", "ramGbHour", "spotCpuCoreHour", "spotGpuHour", "spotNodeLabel", "spotNodeLabelValue", "spotRamGbHour", "storageGbHour"]
 

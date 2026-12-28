@@ -55,7 +55,7 @@ class DomainsApi:
     ) -> DomainBindingResponse:
         """Bind a domain hostname to an app
 
-        Binds a hostname to an application. The binding starts pending; the application's endpoint reports when it is live.
+        Binds a hostname to an application. The binding stays Pending until the hostname serves the application.
 
         :param domain_id: Domain ID (required)
         :type domain_id: str
@@ -132,7 +132,7 @@ class DomainsApi:
     ) -> ApiResponse[DomainBindingResponse]:
         """Bind a domain hostname to an app
 
-        Binds a hostname to an application. The binding starts pending; the application's endpoint reports when it is live.
+        Binds a hostname to an application. The binding stays Pending until the hostname serves the application.
 
         :param domain_id: Domain ID (required)
         :type domain_id: str
@@ -209,7 +209,7 @@ class DomainsApi:
     ) -> RESTResponseType:
         """Bind a domain hostname to an app
 
-        Binds a hostname to an application. The binding starts pending; the application's endpoint reports when it is live.
+        Binds a hostname to an application. The binding stays Pending until the hostname serves the application.
 
         :param domain_id: Domain ID (required)
         :type domain_id: str

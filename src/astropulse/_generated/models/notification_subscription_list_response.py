@@ -13,6 +13,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from astropulse._generated.models.notification_default_topic import NotificationDefaultTopic
 from astropulse._generated.models.notification_subscription import NotificationSubscription
 from typing import Optional, Set
 from typing_extensions import Self
@@ -23,10 +24,11 @@ class NotificationSubscriptionListResponse(BaseModel):
     NotificationSubscriptionListResponse
     """ # noqa: E501
     data: Optional[List[NotificationSubscription]] = None
+    default_on: Optional[List[NotificationDefaultTopic]] = Field(default=None, description="defaultOn is the topics on for the organization by default because it stores no subscription to them, with the channels they are delivered through; a topic leaves it once a subscription to it is stored, on or off.", alias="defaultOn")
     id: Optional[StrictStr] = Field(default=None, description="Reserved; always omitted.")
     message: Optional[StrictStr] = Field(default=None, description="A short note on the result, for a person to read, when the route has one. Do not match on it.")
     status: Optional[StrictStr] = Field(default=None, description="The request's outcome: success or error.")
-    __properties: ClassVar[List[str]] = ["data", "id", "message", "status"]
+    __properties: ClassVar[List[str]] = ["data", "defaultOn", "id", "message", "status"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -74,6 +76,13 @@ class NotificationSubscriptionListResponse(BaseModel):
                 if _item_data:
                     _items.append(_item_data.to_dict())
             _dict['data'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in default_on (list)
+        _items = []
+        if self.default_on:
+            for _item_default_on in self.default_on:
+                if _item_default_on:
+                    _items.append(_item_default_on.to_dict())
+            _dict['defaultOn'] = _items
         return _dict
 
     @classmethod
@@ -87,6 +96,7 @@ class NotificationSubscriptionListResponse(BaseModel):
 
         _obj = cls.model_validate({
             "data": [NotificationSubscription.from_dict(_item) for _item in obj["data"]] if obj.get("data") is not None else None,
+            "defaultOn": [NotificationDefaultTopic.from_dict(_item) for _item in obj["defaultOn"]] if obj.get("defaultOn") is not None else None,
             "id": obj.get("id"),
             "message": obj.get("message"),
             "status": obj.get("status")

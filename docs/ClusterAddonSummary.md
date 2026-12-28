@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**current_operation** | [**ApplicationOperation**](ApplicationOperation.md) | The operation running on the add-on, as the add-on itself reports it; absent when none runs. | [optional] 
 **healthy** | **bool** | Whether the add-on&#39;s own workload is working; an add-on can be &#x60;Deployed&#x60; and still not healthy. Absent when its health was not read. | [optional] 
 **message** | **str** | Explains the status in one sentence. | [optional] 
 **next_step** | [**NextStep**](NextStep.md) | The one thing to do when the add-on has failed or is not healthy, the same step as notice.nextStep when there is a notice; absent otherwise. | [optional] 

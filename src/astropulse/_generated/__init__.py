@@ -149,6 +149,7 @@ __all__ = [
     "ApplicationDeletionResponse",
     "ApplicationDeployment",
     "ApplicationDeploymentResponse",
+    "ApplicationGitSourceStatus",
     "ApplicationHistory",
     "ApplicationHistoryResponse",
     "ApplicationKeptResource",
@@ -159,6 +160,7 @@ __all__ = [
     "ApplicationMetricsSeriesResponse",
     "ApplicationModelStatus",
     "ApplicationOperation",
+    "ApplicationOperationKind",
     "ApplicationOperationResponse",
     "ApplicationProfile",
     "ApplicationProfileBulkDeleteRequest",
@@ -222,8 +224,6 @@ __all__ = [
     "AzureConnectRequest",
     "AzureConnectStatus",
     "AzureConnectStatusResponse",
-    "AzureTemporaryCredential",
-    "AzureTemporaryCredentialResponse",
     "BooleanResponse",
     "CPUArchitecture",
     "CPUResources",
@@ -367,6 +367,7 @@ __all__ = [
     "ClusterMetricsSortField",
     "ClusterMetricsSummary",
     "ClusterMetricsSummaryResponse",
+    "ClusterNodeRate",
     "ClusterObservedNodes",
     "ClusterOperation",
     "ClusterOperationKind",
@@ -650,6 +651,7 @@ __all__ = [
     "NotificationChannelAvailabilityListResponse",
     "NotificationChannelType",
     "NotificationChannelTypeListResponse",
+    "NotificationDefaultTopic",
     "NotificationIntegration",
     "NotificationIntegrationConfig",
     "NotificationIntegrationConfigRequest",
@@ -753,6 +755,7 @@ __all__ = [
     "RunConditionType",
     "RunInputDownload",
     "RunMetric",
+    "RunPrecision",
     "RunProgress",
     "RunRestart",
     "ScanFindingOwner",
@@ -1060,6 +1063,7 @@ from astropulse._generated.models.application_deletion import ApplicationDeletio
 from astropulse._generated.models.application_deletion_response import ApplicationDeletionResponse as ApplicationDeletionResponse
 from astropulse._generated.models.application_deployment import ApplicationDeployment as ApplicationDeployment
 from astropulse._generated.models.application_deployment_response import ApplicationDeploymentResponse as ApplicationDeploymentResponse
+from astropulse._generated.models.application_git_source_status import ApplicationGitSourceStatus as ApplicationGitSourceStatus
 from astropulse._generated.models.application_history import ApplicationHistory as ApplicationHistory
 from astropulse._generated.models.application_history_response import ApplicationHistoryResponse as ApplicationHistoryResponse
 from astropulse._generated.models.application_kept_resource import ApplicationKeptResource as ApplicationKeptResource
@@ -1070,6 +1074,7 @@ from astropulse._generated.models.application_metrics_series import ApplicationM
 from astropulse._generated.models.application_metrics_series_response import ApplicationMetricsSeriesResponse as ApplicationMetricsSeriesResponse
 from astropulse._generated.models.application_model_status import ApplicationModelStatus as ApplicationModelStatus
 from astropulse._generated.models.application_operation import ApplicationOperation as ApplicationOperation
+from astropulse._generated.models.application_operation_kind import ApplicationOperationKind as ApplicationOperationKind
 from astropulse._generated.models.application_operation_response import ApplicationOperationResponse as ApplicationOperationResponse
 from astropulse._generated.models.application_profile import ApplicationProfile as ApplicationProfile
 from astropulse._generated.models.application_profile_bulk_delete_request import ApplicationProfileBulkDeleteRequest as ApplicationProfileBulkDeleteRequest
@@ -1133,8 +1138,6 @@ from astropulse._generated.models.availability_tier import AvailabilityTier as A
 from astropulse._generated.models.azure_connect_request import AzureConnectRequest as AzureConnectRequest
 from astropulse._generated.models.azure_connect_status import AzureConnectStatus as AzureConnectStatus
 from astropulse._generated.models.azure_connect_status_response import AzureConnectStatusResponse as AzureConnectStatusResponse
-from astropulse._generated.models.azure_temporary_credential import AzureTemporaryCredential as AzureTemporaryCredential
-from astropulse._generated.models.azure_temporary_credential_response import AzureTemporaryCredentialResponse as AzureTemporaryCredentialResponse
 from astropulse._generated.models.boolean_response import BooleanResponse as BooleanResponse
 from astropulse._generated.models.cpu_architecture import CPUArchitecture as CPUArchitecture
 from astropulse._generated.models.cpu_resources import CPUResources as CPUResources
@@ -1278,6 +1281,7 @@ from astropulse._generated.models.cluster_metrics_allocation_response import Clu
 from astropulse._generated.models.cluster_metrics_sort_field import ClusterMetricsSortField as ClusterMetricsSortField
 from astropulse._generated.models.cluster_metrics_summary import ClusterMetricsSummary as ClusterMetricsSummary
 from astropulse._generated.models.cluster_metrics_summary_response import ClusterMetricsSummaryResponse as ClusterMetricsSummaryResponse
+from astropulse._generated.models.cluster_node_rate import ClusterNodeRate as ClusterNodeRate
 from astropulse._generated.models.cluster_observed_nodes import ClusterObservedNodes as ClusterObservedNodes
 from astropulse._generated.models.cluster_operation import ClusterOperation as ClusterOperation
 from astropulse._generated.models.cluster_operation_kind import ClusterOperationKind as ClusterOperationKind
@@ -1561,6 +1565,7 @@ from astropulse._generated.models.notification_channel_availability import Notif
 from astropulse._generated.models.notification_channel_availability_list_response import NotificationChannelAvailabilityListResponse as NotificationChannelAvailabilityListResponse
 from astropulse._generated.models.notification_channel_type import NotificationChannelType as NotificationChannelType
 from astropulse._generated.models.notification_channel_type_list_response import NotificationChannelTypeListResponse as NotificationChannelTypeListResponse
+from astropulse._generated.models.notification_default_topic import NotificationDefaultTopic as NotificationDefaultTopic
 from astropulse._generated.models.notification_integration import NotificationIntegration as NotificationIntegration
 from astropulse._generated.models.notification_integration_config import NotificationIntegrationConfig as NotificationIntegrationConfig
 from astropulse._generated.models.notification_integration_config_request import NotificationIntegrationConfigRequest as NotificationIntegrationConfigRequest
@@ -1664,6 +1669,7 @@ from astropulse._generated.models.run_condition_reason import RunConditionReason
 from astropulse._generated.models.run_condition_type import RunConditionType as RunConditionType
 from astropulse._generated.models.run_input_download import RunInputDownload as RunInputDownload
 from astropulse._generated.models.run_metric import RunMetric as RunMetric
+from astropulse._generated.models.run_precision import RunPrecision as RunPrecision
 from astropulse._generated.models.run_progress import RunProgress as RunProgress
 from astropulse._generated.models.run_restart import RunRestart as RunRestart
 from astropulse._generated.models.scan_finding_owner import ScanFindingOwner as ScanFindingOwner

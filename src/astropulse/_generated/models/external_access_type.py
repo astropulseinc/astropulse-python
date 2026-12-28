@@ -77,7 +77,7 @@ class ExternalAccessType(str, Enum):
 _LABELS: dict[str, str] = dict(zip(
     [member._value_ for member in ExternalAccessType],
     [
-        "Ingress",
+        "At its hostname",
         "Load balancer",
         "None",
     ],
@@ -85,7 +85,7 @@ _LABELS: dict[str, str] = dict(zip(
 _DESCRIPTIONS: dict[str, str] = dict(zip(
     [member._value_ for member in ExternalAccessType],
     [
-        "Reachable through the cluster's ingress controller.",
+        "Served at its own hostname, through the cluster's ingress controller or gateway.",
         "Reachable through a cloud load balancer of its own.",
         "Reachable only from inside the cluster.",
     ],

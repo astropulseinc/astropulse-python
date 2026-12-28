@@ -24,7 +24,7 @@ class ClusterAddonModelTrainingReadiness(BaseModel):
     ClusterAddonModelTrainingReadiness
     """ # noqa: E501
     notices: Optional[List[Notice]] = Field(default=None, description="notices say why training cannot run yet, each with the one step that resolves it; absent when `ready` is true or not known.")
-    ready: Optional[StrictBool] = Field(default=None, description="ready is whether training applications can run on the cluster now: the add-on's health checks pass and its configuration names what a run needs. Absent when the add-on's health is not reported, so it is not known.")
+    ready: Optional[StrictBool] = Field(default=None, description="ready is whether training applications can run on the cluster now: the add-on's health checks pass and its configuration names what a run needs. Absent when it is not known: the add-on is still being installed, or its health is not reported.")
     recipe_count: Optional[StrictInt] = Field(default=None, description="recipeCount is how many training recipes the cluster offers that run on its nodes; absent when the cluster has not reported them, so the number is not known.", alias="recipeCount")
     recipe_errors: Optional[List[TrainingRecipeError]] = Field(default=None, description="recipeErrors are the cluster's recipes that are not offered or whose image runs on none of its nodes' architectures, each with why; absent when there are none.", alias="recipeErrors")
     recipes_notice: Optional[Notice] = Field(default=None, description="recipesNotice says why `recipeCount` is absent: the recipes could not be read just now, the cluster has not reported them yet, or its agent is too old to report them; absent when the count is known.", alias="recipesNotice")

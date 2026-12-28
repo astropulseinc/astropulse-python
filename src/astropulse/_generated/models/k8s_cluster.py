@@ -12,7 +12,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from astropulse._generated.models.agent_capability_status import AgentCapabilityStatus
 from astropulse._generated.models.agent_certificate_status import AgentCertificateStatus
@@ -57,7 +57,7 @@ class K8sCluster(BaseModel):
     agent_certificate: Optional[AgentCertificateStatus] = Field(default=None, description="When the AstroPulse agent's certificate on this cluster expires and whether it needs attention; omitted when not known.", alias="agentCertificate")
     agent_namespace: Optional[StrictStr] = Field(default=None, description="Where the registered-cluster agent is installed.", alias="agentNamespace")
     agent_version: Optional[StrictStr] = Field(default=None, description="The version of the agent running on the cluster (registered clusters only).", alias="agentVersion")
-    application: Optional[List[ClusterApplication]] = Field(default=None, description="Represents the applications deployed on the cluster")
+    application: Optional[List[ClusterApplication]] = Field(default=None, description="The applications deployed on the cluster; absent when there are none or they could not be read")
     approval_token: Optional[StrictStr] = Field(default=None, description="A single-use token for approving or rejecting this cluster request. Present only to the organization owner, while the state is ApprovalPending; it is used with the approval API.", alias="approvalToken")
     architecture: Optional[CPUArchitecture] = Field(default=None, description="The CPU architecture the cluster's nodes run.")
     capabilities: Optional[List[ClusterCapability]] = Field(default=None, description="The operations the cluster accepts in its current state: a registered cluster accepts fewer than one AstroPulse created, and a deleted or unregistered cluster can only be read. An operation already running on the cluster can still hold a new one back.")
@@ -94,6 +94,8 @@ class K8sCluster(BaseModel):
     release_channel: Optional[GKEReleaseChannel] = Field(default=None, description="The GKE release channel the cluster is enrolled in. Empty for non-GKE clusters.", alias="releaseChannel")
     resource_group: Optional[StrictStr] = Field(default=None, description="The Azure resource group for AKS clusters. Used to generate cleanup commands after cluster deletion.", alias="resourceGroup")
     rollback_status: Optional[AttemptStatusInfo] = Field(default=None, description="The status of the last/current rollback attempt.", alias="rollbackStatus")
+    running_nodes: Optional[StrictInt] = Field(default=None, description="How many nodes are Ready to run your workloads now, as the cluster reports them: its node groups' nodes and the ones an autoscaler added, without a self-hosted cluster's control plane. Absent while the cluster is not reporting, or when its agent does not say whether each node is Ready.", alias="runningNodes")
+    running_nodes_label: Optional[StrictStr] = Field(default=None, description="RunningNodes in words, such as \"5 nodes running\"; absent when it is.", alias="runningNodesLabel", json_schema_extra={"examples": ["5 nodes running"]})
     state: Optional[ClusterStatus] = Field(default=None, description="Represents the current state of the cluster.")
     state_tone: Optional[StateTone] = Field(default=None, description="How state reads at a glance. Warning on a ready or registered cluster whose connectivityNotice asks for action: AstroPulse cannot reach or manage it.", alias="stateTone")
     status_notice: Optional[Notice] = Field(default=None, description="Says what a failed state means and the one step that resolves it; absent when the state is not a failure.", alias="statusNotice")
@@ -105,7 +107,7 @@ class K8sCluster(BaseModel):
     version_support: Optional[ClusterVersionSupport] = Field(default=None, description="Reports whether AstroPulse can still manage this cluster at its current Kubernetes version. Present on a single-cluster read.", alias="versionSupport")
     worker_nodes: Optional[List[NodeGroup]] = Field(default=None, description="Represents the worker node configurations. Each node group includes the availability zones where it is deployed.", alias="workerNodes")
     workload_identity: Optional[WorkloadIdentityStatus] = Field(default=None, description="Whether workloads on this cluster can sign in to its cloud as an identity of their own. UserManaged on a registered cluster; omitted where it isn't known.", alias="workloadIdentity")
-    __properties: ClassVar[List[str]] = ["accountId", "addons", "agentCapabilities", "agentCapabilityStatuses", "agentCertificate", "agentNamespace", "agentVersion", "application", "approvalToken", "architecture", "capabilities", "capacityLabel", "cloudIdentity", "clusterFQDN", "clusterId", "clusterName", "computeMode", "connectivity", "connectivityNotice", "connectivityReason", "controlPlaneNode", "createdTimestamp", "currentOperation", "exists", "exposure", "group", "kubeconfigAccess", "kubernetesVersion", "labels", "lastCancellation", "lastSeen", "lastUpdatedTimestamp", "latestAgentVersion", "managedAddons", "observedNodes", "observedNodesUnavailable", "observedNodesUnavailableMessage", "provider", "provisionerType", "region", "registryAccess", "releaseChannel", "resourceGroup", "rollbackStatus", "state", "stateTone", "statusNotice", "statusReason", "totalMonthlyCost", "updateAvailable", "upgrade", "upgradeStatus", "versionSupport", "workerNodes", "workloadIdentity"]
+    __properties: ClassVar[List[str]] = ["accountId", "addons", "agentCapabilities", "agentCapabilityStatuses", "agentCertificate", "agentNamespace", "agentVersion", "application", "approvalToken", "architecture", "capabilities", "capacityLabel", "cloudIdentity", "clusterFQDN", "clusterId", "clusterName", "computeMode", "connectivity", "connectivityNotice", "connectivityReason", "controlPlaneNode", "createdTimestamp", "currentOperation", "exists", "exposure", "group", "kubeconfigAccess", "kubernetesVersion", "labels", "lastCancellation", "lastSeen", "lastUpdatedTimestamp", "latestAgentVersion", "managedAddons", "observedNodes", "observedNodesUnavailable", "observedNodesUnavailableMessage", "provider", "provisionerType", "region", "registryAccess", "releaseChannel", "resourceGroup", "rollbackStatus", "runningNodes", "runningNodesLabel", "state", "stateTone", "statusNotice", "statusReason", "totalMonthlyCost", "updateAvailable", "upgrade", "upgradeStatus", "versionSupport", "workerNodes", "workloadIdentity"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -275,6 +277,8 @@ class K8sCluster(BaseModel):
             "releaseChannel": obj.get("releaseChannel"),
             "resourceGroup": obj.get("resourceGroup"),
             "rollbackStatus": AttemptStatusInfo.from_dict(obj["rollbackStatus"]) if obj.get("rollbackStatus") is not None else None,
+            "runningNodes": obj.get("runningNodes"),
+            "runningNodesLabel": obj.get("runningNodesLabel"),
             "state": obj.get("state"),
             "stateTone": obj.get("stateTone"),
             "statusNotice": Notice.from_dict(obj["statusNotice"]) if obj.get("statusNotice") is not None else None,

@@ -25,7 +25,7 @@ class StreamMessage(BaseModel):
     """ # noqa: E501
     data: Optional[Any] = Field(default=None, description="The message's content, whose shape depends on the type.")
     error: Optional[StreamError] = Field(default=None, description="The error, on a message whose type is error; data carries the same.")
-    metadata: Optional[Dict[str, Any]] = Field(default=None, description="The envelope's version and the message's request ID.")
+    metadata: Optional[Dict[str, Any]] = Field(default=None, description="The envelope's version and the message's request ID. An application status stream adds status, statusTone, displayStatus, statusReason, statusNotice, notices and run, each the application's own field of that name, and notServing, why a running application does not serve; it sends no currentOperation.")
     notice: Optional[StreamError] = Field(default=None, description="The notice, on a message whose type is notice; data carries the same.")
     timestamp: Optional[StrictStr] = Field(default=None, description="When the server sent the message, in UTC.")
     type: Optional[StreamMessageType] = Field(default=None, description="What the message is; it says what the data holds.")

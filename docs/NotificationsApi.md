@@ -404,7 +404,7 @@ Name | Type | Description  | Notes
 
 Get specific notification subscription
 
-Returns the notification subscription configuration for the specified event topic, including its enabled channels.
+Returns the notification subscription stored for the specified event topic, including its enabled channels. A topic on by default with no stored subscription is not found here; the list of subscriptions shows it in defaultOn.
 
 ### Example
 
@@ -849,7 +849,7 @@ Name | Type | Description  | Notes
 
 List notification subscriptions
 
-Returns all configured notification subscriptions for the organization, including topics and delivery channels.
+Returns the organization's stored notification subscriptions, with their topics and delivery channels, and in defaultOn the topics on by default that it stores no subscription to. Storing a subscription to a topic, on or off, takes it out of defaultOn.
 
 ### Example
 

@@ -117,6 +117,7 @@ from astropulse._generated.models.application_deletion import ApplicationDeletio
 from astropulse._generated.models.application_deletion_response import ApplicationDeletionResponse
 from astropulse._generated.models.application_deployment import ApplicationDeployment
 from astropulse._generated.models.application_deployment_response import ApplicationDeploymentResponse
+from astropulse._generated.models.application_git_source_status import ApplicationGitSourceStatus
 from astropulse._generated.models.application_history import ApplicationHistory
 from astropulse._generated.models.application_history_response import ApplicationHistoryResponse
 from astropulse._generated.models.application_kept_resource import ApplicationKeptResource
@@ -127,6 +128,7 @@ from astropulse._generated.models.application_metrics_series import ApplicationM
 from astropulse._generated.models.application_metrics_series_response import ApplicationMetricsSeriesResponse
 from astropulse._generated.models.application_model_status import ApplicationModelStatus
 from astropulse._generated.models.application_operation import ApplicationOperation
+from astropulse._generated.models.application_operation_kind import ApplicationOperationKind
 from astropulse._generated.models.application_operation_response import ApplicationOperationResponse
 from astropulse._generated.models.application_profile import ApplicationProfile
 from astropulse._generated.models.application_profile_bulk_delete_request import ApplicationProfileBulkDeleteRequest
@@ -190,8 +192,6 @@ from astropulse._generated.models.availability_tier import AvailabilityTier
 from astropulse._generated.models.azure_connect_request import AzureConnectRequest
 from astropulse._generated.models.azure_connect_status import AzureConnectStatus
 from astropulse._generated.models.azure_connect_status_response import AzureConnectStatusResponse
-from astropulse._generated.models.azure_temporary_credential import AzureTemporaryCredential
-from astropulse._generated.models.azure_temporary_credential_response import AzureTemporaryCredentialResponse
 from astropulse._generated.models.boolean_response import BooleanResponse
 from astropulse._generated.models.cpu_architecture import CPUArchitecture
 from astropulse._generated.models.cpu_resources import CPUResources
@@ -335,6 +335,7 @@ from astropulse._generated.models.cluster_metrics_allocation_response import Clu
 from astropulse._generated.models.cluster_metrics_sort_field import ClusterMetricsSortField
 from astropulse._generated.models.cluster_metrics_summary import ClusterMetricsSummary
 from astropulse._generated.models.cluster_metrics_summary_response import ClusterMetricsSummaryResponse
+from astropulse._generated.models.cluster_node_rate import ClusterNodeRate
 from astropulse._generated.models.cluster_observed_nodes import ClusterObservedNodes
 from astropulse._generated.models.cluster_operation import ClusterOperation
 from astropulse._generated.models.cluster_operation_kind import ClusterOperationKind
@@ -618,6 +619,7 @@ from astropulse._generated.models.notification_channel_availability import Notif
 from astropulse._generated.models.notification_channel_availability_list_response import NotificationChannelAvailabilityListResponse
 from astropulse._generated.models.notification_channel_type import NotificationChannelType
 from astropulse._generated.models.notification_channel_type_list_response import NotificationChannelTypeListResponse
+from astropulse._generated.models.notification_default_topic import NotificationDefaultTopic
 from astropulse._generated.models.notification_integration import NotificationIntegration
 from astropulse._generated.models.notification_integration_config import NotificationIntegrationConfig
 from astropulse._generated.models.notification_integration_config_request import NotificationIntegrationConfigRequest
@@ -721,6 +723,7 @@ from astropulse._generated.models.run_condition_reason import RunConditionReason
 from astropulse._generated.models.run_condition_type import RunConditionType
 from astropulse._generated.models.run_input_download import RunInputDownload
 from astropulse._generated.models.run_metric import RunMetric
+from astropulse._generated.models.run_precision import RunPrecision
 from astropulse._generated.models.run_progress import RunProgress
 from astropulse._generated.models.run_restart import RunRestart
 from astropulse._generated.models.scan_finding_owner import ScanFindingOwner

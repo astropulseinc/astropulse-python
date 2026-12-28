@@ -1011,7 +1011,7 @@ class ClustersApi:
         cluster_name: Annotated[StrictStr, Field(description="Cluster name")],
         record_only: Annotated[Optional[StrictBool], Field(description="Remove only AstroPulse's record of a self-hosted cluster whose stored key is gone, leaving your cloud account as it is")] = None,
         dry_run: Annotated[Optional[StrictBool], Field(description="List what the delete would leave in your cloud account, and delete nothing")] = None,
-        show_all: Annotated[Optional[StrictStr], Field(description="On a dry run, a comma-separated list of group kinds (Applications, Addons, Volumes, CloudResources, AccessPolicies) to return uncapped instead of the first page")] = None,
+        show_all: Annotated[Optional[StrictStr], Field(description="On a dry run, a comma-separated list of group kinds (Applications, Addons, Volumes, CloudResources, AccessPolicies, Profiles, Records) to return uncapped instead of the first page")] = None,
         credentials: Annotated[Optional[Credentials], Field(description="Optional credentials for cluster deletion")] = None,
         _request_timeout: Union[
             None,
@@ -1036,7 +1036,7 @@ class ClustersApi:
         :type record_only: bool
         :param dry_run: List what the delete would leave in your cloud account, and delete nothing
         :type dry_run: bool
-        :param show_all: On a dry run, a comma-separated list of group kinds (Applications, Addons, Volumes, CloudResources, AccessPolicies) to return uncapped instead of the first page
+        :param show_all: On a dry run, a comma-separated list of group kinds (Applications, Addons, Volumes, CloudResources, AccessPolicies, Profiles, Records) to return uncapped instead of the first page
         :type show_all: str
         :param credentials: Optional credentials for cluster deletion
         :type credentials: Credentials
@@ -1103,7 +1103,7 @@ class ClustersApi:
         cluster_name: Annotated[StrictStr, Field(description="Cluster name")],
         record_only: Annotated[Optional[StrictBool], Field(description="Remove only AstroPulse's record of a self-hosted cluster whose stored key is gone, leaving your cloud account as it is")] = None,
         dry_run: Annotated[Optional[StrictBool], Field(description="List what the delete would leave in your cloud account, and delete nothing")] = None,
-        show_all: Annotated[Optional[StrictStr], Field(description="On a dry run, a comma-separated list of group kinds (Applications, Addons, Volumes, CloudResources, AccessPolicies) to return uncapped instead of the first page")] = None,
+        show_all: Annotated[Optional[StrictStr], Field(description="On a dry run, a comma-separated list of group kinds (Applications, Addons, Volumes, CloudResources, AccessPolicies, Profiles, Records) to return uncapped instead of the first page")] = None,
         credentials: Annotated[Optional[Credentials], Field(description="Optional credentials for cluster deletion")] = None,
         _request_timeout: Union[
             None,
@@ -1128,7 +1128,7 @@ class ClustersApi:
         :type record_only: bool
         :param dry_run: List what the delete would leave in your cloud account, and delete nothing
         :type dry_run: bool
-        :param show_all: On a dry run, a comma-separated list of group kinds (Applications, Addons, Volumes, CloudResources, AccessPolicies) to return uncapped instead of the first page
+        :param show_all: On a dry run, a comma-separated list of group kinds (Applications, Addons, Volumes, CloudResources, AccessPolicies, Profiles, Records) to return uncapped instead of the first page
         :type show_all: str
         :param credentials: Optional credentials for cluster deletion
         :type credentials: Credentials
@@ -1195,7 +1195,7 @@ class ClustersApi:
         cluster_name: Annotated[StrictStr, Field(description="Cluster name")],
         record_only: Annotated[Optional[StrictBool], Field(description="Remove only AstroPulse's record of a self-hosted cluster whose stored key is gone, leaving your cloud account as it is")] = None,
         dry_run: Annotated[Optional[StrictBool], Field(description="List what the delete would leave in your cloud account, and delete nothing")] = None,
-        show_all: Annotated[Optional[StrictStr], Field(description="On a dry run, a comma-separated list of group kinds (Applications, Addons, Volumes, CloudResources, AccessPolicies) to return uncapped instead of the first page")] = None,
+        show_all: Annotated[Optional[StrictStr], Field(description="On a dry run, a comma-separated list of group kinds (Applications, Addons, Volumes, CloudResources, AccessPolicies, Profiles, Records) to return uncapped instead of the first page")] = None,
         credentials: Annotated[Optional[Credentials], Field(description="Optional credentials for cluster deletion")] = None,
         _request_timeout: Union[
             None,
@@ -1220,7 +1220,7 @@ class ClustersApi:
         :type record_only: bool
         :param dry_run: List what the delete would leave in your cloud account, and delete nothing
         :type dry_run: bool
-        :param show_all: On a dry run, a comma-separated list of group kinds (Applications, Addons, Volumes, CloudResources, AccessPolicies) to return uncapped instead of the first page
+        :param show_all: On a dry run, a comma-separated list of group kinds (Applications, Addons, Volumes, CloudResources, AccessPolicies, Profiles, Records) to return uncapped instead of the first page
         :type show_all: str
         :param credentials: Optional credentials for cluster deletion
         :type credentials: Credentials

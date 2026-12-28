@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **application_name** | **str** | applicationName is the application the delete was asked for. | [optional] 
-**kept** | [**List[ApplicationKeptResource]**](ApplicationKeptResource.md) | kept is what the delete would leave on the cluster, each with why, such as a namespace you named; empty when nothing is listed. | [optional] 
+**kept** | [**List[ApplicationKeptResource]**](ApplicationKeptResource.md) | kept is what the delete would leave on the cluster, each with why, such as a namespace you named or a custom resource definition the application&#39;s source includes; empty when nothing is listed. | [optional] 
 
 ## Example
 

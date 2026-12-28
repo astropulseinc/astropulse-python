@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**effect** | [**TaintEffect**](TaintEffect.md) | The taint effect (optional). One of: NoSchedule, PreferNoSchedule, NoExecute. NoSchedule: pods won&#39;t be scheduled. PreferNoSchedule: best-effort avoidance. NoExecute: evicts existing pods. | [optional] 
+**effect** | [**TaintEffect**](TaintEffect.md) | The taint effect, which every taint needs. One of: NoSchedule, PreferNoSchedule, NoExecute. NoSchedule: pods won&#39;t be scheduled. PreferNoSchedule: best-effort avoidance. NoExecute: evicts existing pods. | [optional] 
 **key** | **str** | The taint key that the toleration applies to (required, minimum 1 character) | 
-**operator** | [**Operator**](Operator.md) | The key&#39;s relationship to the value (optional, default Equal). One of: Equal, Exists, NotExist, NotEqual. | [optional] 
-**value** | **str** | The taint value: required when Operator is Equal, NotEqual or omitted, and empty when it is Exists or NotExist. | [optional] 
+**operator** | [**Operator**](Operator.md) | Equal for a taint with a value, Exists for one without (optional, default Equal). | [optional] 
+**value** | **str** | The taint value: required when operator is Equal or omitted, and empty when it is Exists. | [optional] 
 
 ## Example
 

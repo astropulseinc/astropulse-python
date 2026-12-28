@@ -24,7 +24,7 @@ class ObservedNodePool(BaseModel):
     """
     ObservedNodePool
     """ # noqa: E501
-    change: Optional[ObservedNodePoolChange] = Field(default=None, description="Says what is happening to the pool's nodes right now, from what the cluster reports: nodes being reclaimed, removed or replaced, cordoned nodes, or more nodes than the group's maximum. Absent when nothing is.")
+    change: Optional[ObservedNodePoolChange] = Field(default=None, description="Says what is happening to the pool's nodes right now, from what the cluster reports: nodes a startup taint holds, nodes being reclaimed, removed or replaced, cordoned nodes, or more nodes than the group's maximum. Absent when nothing is.")
     kind: Optional[ObservedNodePoolKind] = Field(default=None, description="Why the pool's nodes exist.")
     label: Optional[StrictStr] = Field(default=None, description="Names the pool for a person: what its nodes are for and how they come and go, for example \"GPU pool (autoscaled)\" or \"Node group platform\".")
     name: Optional[StrictStr] = Field(default=None, description="The pool's name on the cluster: the node group's, or the autoscaling node pool's.")

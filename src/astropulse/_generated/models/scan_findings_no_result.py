@@ -26,7 +26,7 @@ class ScanFindingsNoResult(BaseModel):
     """ # noqa: E501
     label: Optional[StrictStr] = Field(default=None, description="label is a short name for the reason.")
     message: Optional[StrictStr] = Field(default=None, description="message is one or two sentences on why there is no result and what to change.")
-    notice: Optional[Notice] = Field(default=None, description="notice is the step that gets the result, with code `ScanOverdue`; present only when the result is overdue.")
+    notice: Optional[Notice] = Field(default=None, description="notice is the step that gets the result, with code `ScanOverdue` or `ScanResultNotStored`; present only when the result is overdue or could not be stored.")
     owner: Optional[ScanFindingOwner] = Field(default=None, description="owner is the application or add-on with no result.")
     reason: Optional[ScanFindingsNoResultReason] = Field(default=None, description="reason is why there is no result.")
     __properties: ClassVar[List[str]] = ["label", "message", "notice", "owner", "reason"]

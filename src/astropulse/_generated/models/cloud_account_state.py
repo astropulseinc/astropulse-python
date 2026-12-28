@@ -24,6 +24,7 @@ class CloudAccountState(str, Enum):
     NotConnected = 'NotConnected'
     Failed = 'Failed'
     InProgress = 'InProgress'
+    OutdatedTemplate = 'OutdatedTemplate'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:
@@ -82,6 +83,7 @@ _LABELS: dict[str, str] = dict(zip(
         "Not connected",
         "Failed",
         "In progress",
+        "Update needed",
     ],
 ))
 _DESCRIPTIONS: dict[str, str] = dict(zip(
@@ -91,6 +93,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "Clusters run in the account, but no connection to it was set up.",
         "The account's connections failed their setup or were refused by the account.",
         "A connection to the account is being set up.",
+        "The account is reachable, but the setup stack of a connection to it must be updated.",
     ],
 ))
 

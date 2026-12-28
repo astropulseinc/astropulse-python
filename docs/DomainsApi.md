@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Bind a domain hostname to an app
 
-Binds a hostname to an application. The binding starts pending; the application's endpoint reports when it is live.
+Binds a hostname to an application. The binding stays Pending until the hostname serves the application.
 
 ### Example
 

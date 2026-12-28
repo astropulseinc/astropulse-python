@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**cluster_name** | **str** | The cluster name (required, 1-50 characters, valid DNS name). Format: lowercase alphanumeric and hyphens, must start with a letter. | 
+**cluster_name** | **str** | The cluster name (required, 1-50 characters, valid DNS name). Format: lowercase alphanumeric and hyphens, must start with a letter. On gke it is at most 40 characters and ends with a letter or digit. | 
 **cluster_spec** | [**K8sClusterSpec**](K8sClusterSpec.md) | The cluster specification containing control plane and data plane configuration (required) | 
 **provider** | [**Provider**](Provider.md) | The cloud provider (required). One of: aws, azure, gcp. | 
 **provisioner** | [**Provisioner**](Provisioner.md) | The provisioner configuration specifying which cloud provider and settings to use (required) | 

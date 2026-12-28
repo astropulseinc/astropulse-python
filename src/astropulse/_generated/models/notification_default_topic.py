@@ -11,22 +11,21 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
-from astropulse._generated.models.azure_temporary_credential import AzureTemporaryCredential
+from astropulse._generated.models.notification_channel_type import NotificationChannelType
+from astropulse._generated.models.notification_topic import NotificationTopic
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class AzureTemporaryCredentialResponse(BaseModel):
+class NotificationDefaultTopic(BaseModel):
     """
-    AzureTemporaryCredentialResponse
+    NotificationDefaultTopic
     """ # noqa: E501
-    data: Optional[AzureTemporaryCredential] = None
-    id: Optional[StrictStr] = Field(default=None, description="Reserved; always omitted.")
-    message: Optional[StrictStr] = Field(default=None, description="A short note on the result, for a person to read, when the route has one. Do not match on it.")
-    status: Optional[StrictStr] = Field(default=None, description="The request's outcome: success or error.")
-    __properties: ClassVar[List[str]] = ["data", "id", "message", "status"]
+    channels: Optional[List[NotificationChannelType]] = Field(default=None, description="channels is the channels notifications on the topic are delivered through.")
+    topic: Optional[NotificationTopic] = Field(default=None, description="topic is the notification topic.")
+    __properties: ClassVar[List[str]] = ["channels", "topic"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -46,7 +45,7 @@ class AzureTemporaryCredentialResponse(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of AzureTemporaryCredentialResponse from a JSON string"""
+        """Create an instance of NotificationDefaultTopic from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -67,14 +66,11 @@ class AzureTemporaryCredentialResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of data
-        if self.data:
-            _dict['data'] = self.data.to_dict()
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of AzureTemporaryCredentialResponse from a dict"""
+        """Create an instance of NotificationDefaultTopic from a dict"""
         if obj is None:
             return None
 
@@ -82,10 +78,8 @@ class AzureTemporaryCredentialResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "data": AzureTemporaryCredential.from_dict(obj["data"]) if obj.get("data") is not None else None,
-            "id": obj.get("id"),
-            "message": obj.get("message"),
-            "status": obj.get("status")
+            "channels": obj.get("channels"),
+            "topic": obj.get("topic")
         })
         return _obj
 

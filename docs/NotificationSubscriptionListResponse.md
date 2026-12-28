@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **data** | [**List[NotificationSubscription]**](NotificationSubscription.md) |  | [optional] 
+**default_on** | [**List[NotificationDefaultTopic]**](NotificationDefaultTopic.md) | defaultOn is the topics on for the organization by default because it stores no subscription to them, with the channels they are delivered through; a topic leaves it once a subscription to it is stored, on or off. | [optional] 
 **id** | **str** | Reserved; always omitted. | [optional] 
 **message** | **str** | A short note on the result, for a person to read, when the route has one. Do not match on it. | [optional] 
 **status** | **str** | The request&#39;s outcome: success or error. | [optional] 

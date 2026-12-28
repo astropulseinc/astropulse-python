@@ -25,7 +25,7 @@ class KubeconfigRequest(BaseModel):
     """ # noqa: E501
     cluster_name: Annotated[str, Field(min_length=1, strict=True, max_length=50)] = Field(description="The cluster name (required, 1-50 characters, valid DNS name)", alias="clusterName")
     credentials: Optional[Credentials] = Field(default=None, description="The cloud provider authentication credentials (optional).")
-    duration: Optional[StrictStr] = Field(default=None, description="How long the kubeconfig is valid, as a duration such as 1h; one of the cluster's kubeconfigAccess.lifetimes, defaulting to its defaultLifetime.", json_schema_extra={"examples": ["1h"]})
+    duration: Optional[StrictStr] = Field(default=None, description="How long the kubeconfig is valid, as a duration such as 1h; one of the cluster's kubeconfigAccess.lifetimes, defaulting to its defaultLifetime when left out.", json_schema_extra={"examples": ["1h"]})
     native: Optional[StrictBool] = Field(default=None, description="When true, returns a kubeconfig that signs in with your own cloud identity through your cloud provider's command-line tool instead of astroctl; it carries no AstroPulse credential and the response's message says what it needs.")
     __properties: ClassVar[List[str]] = ["clusterName", "credentials", "duration", "native"]
 

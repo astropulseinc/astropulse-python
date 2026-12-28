@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **notices** | [**List[Notice]**](Notice.md) | notices say why training cannot run yet, each with the one step that resolves it; absent when &#x60;ready&#x60; is true or not known. | [optional] 
-**ready** | **bool** | ready is whether training applications can run on the cluster now: the add-on&#39;s health checks pass and its configuration names what a run needs. Absent when the add-on&#39;s health is not reported, so it is not known. | [optional] 
+**ready** | **bool** | ready is whether training applications can run on the cluster now: the add-on&#39;s health checks pass and its configuration names what a run needs. Absent when it is not known: the add-on is still being installed, or its health is not reported. | [optional] 
 **recipe_count** | **int** | recipeCount is how many training recipes the cluster offers that run on its nodes; absent when the cluster has not reported them, so the number is not known. | [optional] 
 **recipe_errors** | [**List[TrainingRecipeError]**](TrainingRecipeError.md) | recipeErrors are the cluster&#39;s recipes that are not offered or whose image runs on none of its nodes&#39; architectures, each with why; absent when there are none. | [optional] 
 **recipes_notice** | [**Notice**](Notice.md) | recipesNotice says why &#x60;recipeCount&#x60; is absent: the recipes could not be read just now, the cluster has not reported them yet, or its agent is too old to report them; absent when the count is known. | [optional] 

@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **first_updated_at** | **datetime** | firstUpdatedAt is when the run first reported progress; minus &#x60;admittedAt&#x60;, it is how long the run took to start. Absent until the run reports progress. | [optional] 
 **metrics** | [**List[RunMetric]**](RunMetric.md) | metrics are the latest values the code reports, by the names it gives them, such as &#x60;loss&#x60;; at most 16. | [optional] 
 **percent** | **int** | percent is how much of the run is done, from 0 to 100; absent when the code does not say. | [optional] 
+**step** | **int** | step is the training step the run is at, of &#x60;totalSteps&#x60;; after a restart the last one before it, until the run trains again. Absent when the code reports none or more than &#x60;totalSteps&#x60;, and once it reports 100 percent. | [optional] 
 **updated_at** | **datetime** | updatedAt is when the code last reported; absent when the latest report of the run carries no progress. | [optional] 
 
 ## Example

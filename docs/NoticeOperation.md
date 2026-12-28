@@ -141,8 +141,6 @@
 
 * `GetAzureConnectionStatus` (value: `'getAzureConnectionStatus'`)
 
-* `GetAzureCredentials` (value: `'getAzureCredentials'`)
-
 * `GetCloudConnection` (value: `'getCloudConnection'`)
 
 * `GetCluster` (value: `'getCluster'`)

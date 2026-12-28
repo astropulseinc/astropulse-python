@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **cohort** | **str** | A group name for queues that lend each other unused capacity. Left out, the queue keeps its capacity to itself. | [optional] 
 **name** | **str** | The queue&#39;s name, which a model application sets in &#x60;model.queue.name&#x60;. | [optional] 
-**preemption** | [**WorkloadQueuePreemption**](WorkloadQueuePreemption.md) | What happens when the queue is full and new work arrives. Left out, it is &#x60;LowerPriority&#x60;. | [optional] 
+**preemption** | [**WorkloadQueuePreemption**](WorkloadQueuePreemption.md) | What happens when the queue is full and new work arrives. Left out, it is &#x60;LowerPriority&#x60;. It acts within the queue only: capacity lent to another queue of the cohort is not taken back while the work there runs. | [optional] 
 **quota** | [**WorkloadQueueQuota**](WorkloadQueueQuota.md) | How much CPU, memory and GPU the queue may use at once. | [optional] 
 
 ## Example

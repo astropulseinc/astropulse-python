@@ -25,7 +25,7 @@ class AzureConnectRequest(BaseModel):
     cluster_name: Annotated[str, Field(min_length=1, strict=True, max_length=50)] = Field(description="The name of the cluster", alias="clusterName")
     duration: Optional[StrictStr] = Field(default=None, description="The duration for which the credentials are valid", json_schema_extra={"examples": ["1h"]})
     force_update: Optional[StrictBool] = Field(default=None, description="Bypasses cluster existence checks and forces reconfiguration", alias="forceUpdate")
-    resource_group: Optional[StrictStr] = Field(default=None, description="The target Azure resource group", alias="resourceGroup")
+    resource_group: Optional[StrictStr] = Field(default=None, description="The Azure resource group the setup creates for this connection. Name a group that does not exist yet: the setup refuses one that already exists and that it did not make for this connection.", alias="resourceGroup")
     subscription_id: Optional[StrictStr] = Field(default=None, description="The target Azure subscription ID", alias="subscriptionId")
     target_region: Optional[StrictStr] = Field(default=None, description="The Azure region where resources should be created", alias="targetRegion")
     __properties: ClassVar[List[str]] = ["clusterName", "duration", "forceUpdate", "resourceGroup", "subscriptionId", "targetRegion"]

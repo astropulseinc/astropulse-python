@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **data** | **object** | The message&#39;s content, whose shape depends on the type. | [optional] 
 **error** | [**StreamError**](StreamError.md) | The error, on a message whose type is error; data carries the same. | [optional] 
-**metadata** | **Dict[str, object]** | The envelope&#39;s version and the message&#39;s request ID. | [optional] 
+**metadata** | **Dict[str, object]** | The envelope&#39;s version and the message&#39;s request ID. An application status stream adds status, statusTone, displayStatus, statusReason, statusNotice, notices and run, each the application&#39;s own field of that name, and notServing, why a running application does not serve; it sends no currentOperation. | [optional] 
 **notice** | [**StreamError**](StreamError.md) | The notice, on a message whose type is notice; data carries the same. | [optional] 
 **timestamp** | **str** | When the server sent the message, in UTC. | [optional] 
 **type** | [**StreamMessageType**](StreamMessageType.md) | What the message is; it says what the data holds. | [optional] 

@@ -15,7 +15,9 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from astropulse._generated.models.application_container_termination import ApplicationContainerTermination
+from astropulse._generated.models.application_git_source_status import ApplicationGitSourceStatus
 from astropulse._generated.models.application_model_status import ApplicationModelStatus
+from astropulse._generated.models.application_operation import ApplicationOperation
 from astropulse._generated.models.application_run_status import ApplicationRunStatus
 from astropulse._generated.models.application_status import ApplicationStatus
 from astropulse._generated.models.application_version_entry import ApplicationVersionEntry
@@ -23,6 +25,7 @@ from astropulse._generated.models.endpoint_dns_observation import EndpointDNSObs
 from astropulse._generated.models.endpoint_exposure_status import EndpointExposureStatus
 from astropulse._generated.models.notice import Notice
 from astropulse._generated.models.source_type import SourceType
+from astropulse._generated.models.state_tone import StateTone
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -36,6 +39,7 @@ class Application(BaseModel):
     applied_version: Optional[StrictStr] = Field(default=None, description="The version created by the most recent apply or rollback, such as \"v7\". Present only on a single-application read, and absent when no version is recorded.", alias="appliedVersion")
     cluster_name: Optional[StrictStr] = Field(default=None, description="The name of the cluster where the application is deployed.", alias="clusterName")
     created_timestamp: Optional[datetime] = Field(default=None, description="When the application was created.", alias="createdTimestamp")
+    current_operation: Optional[ApplicationOperation] = Field(default=None, description="The operation running on the application, until its version serves with every replica replaced, its run ended, it failed for good or the application is gone. A list can leave one out, such as a resume or a last replica still to replace; the single-application read decides. Compare kind, operationId and startedAt to tell two apart. The status stream sends none: when it says the status changed, read the application again to see whether this ended.", alias="currentOperation")
     current_version: Optional[StrictStr] = Field(default=None, description="The version last confirmed running, as listed in the application's history. It differs from appliedVersion while a newer version deploys or after it failed, and is absent until a version has run or when appliedVersion is absent.", alias="currentVersion")
     desired_replicas: Optional[StrictInt] = Field(default=None, description="How many replicas the application's Deployments want, present whenever readyReplicas is.", alias="desiredReplicas")
     display_status: Optional[StrictStr] = Field(default=None, description="The short text to show for this application in a list when its notice changes what to show; absent otherwise, when its status's display name applies.", alias="displayStatus")
@@ -43,6 +47,7 @@ class Application(BaseModel):
     endpoint: Optional[StrictStr] = Field(default=None, description="The endpoint of the application.")
     endpoint_dns: Optional[EndpointDNSObservation] = Field(default=None, description="What AstroPulse observed of the exposed hostname's DNS: whether it resolves, to what, and whether that is the address the cluster's gateway or ingress publishes. Present only on a single-application read of an exposed application.", alias="endpointDns")
     exposure: Optional[EndpointExposureStatus] = Field(default=None, description="Who can reach the application's endpoint and whether the application or the cluster chose it. Present only on a single-application read of an exposed application.")
+    git_source: Optional[ApplicationGitSourceStatus] = Field(default=None, description="What an application read from a Git repository runs and whether its automated sync is paused, for a Repository or YAML source; absent for every other source type.", alias="gitSource")
     id: Optional[StrictStr] = Field(default=None, description="The unique identifier of the application.")
     last_termination: Optional[ApplicationContainerTermination] = Field(default=None, description="How the application's container last exited: its exit code, reason and restart count. Present only on a single-application read of an application that is not healthy and has a recorded exit.", alias="lastTermination")
     last_updated_timestamp: Optional[datetime] = Field(default=None, description="When the application was last changed.", alias="lastUpdatedTimestamp")
@@ -61,8 +66,9 @@ class Application(BaseModel):
     status_notice: Optional[Notice] = Field(default=None, description="Says what a failed, waiting or held-back status, or a run that was canceled, means and the one step that resolves it; absent when there is nothing to do.", alias="statusNotice")
     status_reason: Optional[StrictStr] = Field(default=None, description="Names the resource holding the application back and what it reported, when status alone does not explain it -- \"the image cannot be pulled\", not \"Provisioning\". On a Running application it names instead the custom resources AstroPulse could not health-assess, when there are any: those were confirmed applied, not confirmed serving. Empty when the application is healthy and every resource was judged, or when nothing unhealthy carried a message. Safe to display verbatim.", alias="statusReason")
     status_stale_since_time: Optional[datetime] = Field(default=None, description="Since when the status is the last one observed rather than a current reading: when the application's cluster was first reported unobservable, never before the application's last completed deployment. Present only while the cluster cannot be observed and the time is known.", alias="statusStaleSinceTime")
+    status_tone: Optional[StateTone] = Field(default=None, description="How the application reads at a glance, from its status and its statusNotice: `Success` while it serves or once it completed, `Progress` while it deploys or is deleted, `Warning` or `Error` for a problem, and `Neutral` once it was canceled.", alias="statusTone")
     target_namespace: Optional[StrictStr] = Field(default=None, description="The target namespace where the application is deployed.", alias="targetNamespace")
-    __properties: ClassVar[List[str]] = ["appName", "appProfileName", "appliedVersion", "clusterName", "createdTimestamp", "currentVersion", "desiredReplicas", "displayStatus", "effectiveSpec", "endpoint", "endpointDns", "exposure", "id", "lastTermination", "lastUpdatedTimestamp", "model", "namespace", "notices", "orgId", "pendingVersion", "phase", "readyReplicas", "run", "servingNote", "slug", "sourceType", "status", "statusNotice", "statusReason", "statusStaleSinceTime", "targetNamespace"]
+    __properties: ClassVar[List[str]] = ["appName", "appProfileName", "appliedVersion", "clusterName", "createdTimestamp", "currentOperation", "currentVersion", "desiredReplicas", "displayStatus", "effectiveSpec", "endpoint", "endpointDns", "exposure", "gitSource", "id", "lastTermination", "lastUpdatedTimestamp", "model", "namespace", "notices", "orgId", "pendingVersion", "phase", "readyReplicas", "run", "servingNote", "slug", "sourceType", "status", "statusNotice", "statusReason", "statusStaleSinceTime", "statusTone", "targetNamespace"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -103,12 +109,18 @@ class Application(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of current_operation
+        if self.current_operation:
+            _dict['currentOperation'] = self.current_operation.to_dict()
         # override the default output from pydantic by calling `to_dict()` of endpoint_dns
         if self.endpoint_dns:
             _dict['endpointDns'] = self.endpoint_dns.to_dict()
         # override the default output from pydantic by calling `to_dict()` of exposure
         if self.exposure:
             _dict['exposure'] = self.exposure.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of git_source
+        if self.git_source:
+            _dict['gitSource'] = self.git_source.to_dict()
         # override the default output from pydantic by calling `to_dict()` of last_termination
         if self.last_termination:
             _dict['lastTermination'] = self.last_termination.to_dict()
@@ -148,6 +160,7 @@ class Application(BaseModel):
             "appliedVersion": obj.get("appliedVersion"),
             "clusterName": obj.get("clusterName"),
             "createdTimestamp": obj.get("createdTimestamp"),
+            "currentOperation": ApplicationOperation.from_dict(obj["currentOperation"]) if obj.get("currentOperation") is not None else None,
             "currentVersion": obj.get("currentVersion"),
             "desiredReplicas": obj.get("desiredReplicas"),
             "displayStatus": obj.get("displayStatus"),
@@ -155,6 +168,7 @@ class Application(BaseModel):
             "endpoint": obj.get("endpoint"),
             "endpointDns": EndpointDNSObservation.from_dict(obj["endpointDns"]) if obj.get("endpointDns") is not None else None,
             "exposure": EndpointExposureStatus.from_dict(obj["exposure"]) if obj.get("exposure") is not None else None,
+            "gitSource": ApplicationGitSourceStatus.from_dict(obj["gitSource"]) if obj.get("gitSource") is not None else None,
             "id": obj.get("id"),
             "lastTermination": ApplicationContainerTermination.from_dict(obj["lastTermination"]) if obj.get("lastTermination") is not None else None,
             "lastUpdatedTimestamp": obj.get("lastUpdatedTimestamp"),
@@ -173,6 +187,7 @@ class Application(BaseModel):
             "statusNotice": Notice.from_dict(obj["statusNotice"]) if obj.get("statusNotice") is not None else None,
             "statusReason": obj.get("statusReason"),
             "statusStaleSinceTime": obj.get("statusStaleSinceTime"),
+            "statusTone": obj.get("statusTone"),
             "targetNamespace": obj.get("targetNamespace")
         })
         return _obj

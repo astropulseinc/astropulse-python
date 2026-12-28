@@ -25,7 +25,9 @@ class CloudConnectFailureReason(str, Enum):
     IdentityPoolDisabled = 'IdentityPoolDisabled'
     IdentityPoolDeleted = 'IdentityPoolDeleted'
     ServiceAccountNotFound = 'ServiceAccountNotFound'
-    ApplicationNotInTenant = 'ApplicationNotInTenant'
+    IdentityNotReported = 'IdentityNotReported'
+    IdentityNotTrusted = 'IdentityNotTrusted'
+    GroupNotTheConnections = 'GroupNotTheConnections'
     SignInRefused = 'SignInRefused'
     AccessNotGranted = 'AccessNotGranted'
     TargetNotFound = 'TargetNotFound'
@@ -90,7 +92,9 @@ _LABELS: dict[str, str] = dict(zip(
         "Identity pool disabled",
         "Identity pool deleted",
         "Service account not found",
-        "Application not in tenant",
+        "Identity not reported",
+        "Identity not trusted",
+        "Group not the connection's",
         "Sign-in refused",
         "Access not granted",
         "Target not found",
@@ -106,7 +110,9 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The workload identity pool or provider for AstroPulse is disabled.",
         "The workload identity pool or provider for AstroPulse was deleted.",
         "The service account the setup creates is not in the project.",
-        "The AstroPulse application is not in your Microsoft Entra tenant.",
+        "The Azure setup has not told AstroPulse which identity it made.",
+        "Azure does not let this organization sign in as the identity the setup made.",
+        "The resource group is not the one the setup made for this connection.",
         "Your cloud refused AstroPulse's sign-in.",
         "AstroPulse signed in, but the access the setup grants is missing or still taking effect.",
         "The subscription or resource group named for the connection does not exist.",

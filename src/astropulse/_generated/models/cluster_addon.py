@@ -13,6 +13,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from astropulse._generated.models.application_operation import ApplicationOperation
 from astropulse._generated.models.application_status import ApplicationStatus
 from astropulse._generated.models.cluster_addon_accelerator_readiness import ClusterAddonAcceleratorReadiness
 from astropulse._generated.models.cluster_addon_configuration import ClusterAddonConfiguration
@@ -45,6 +46,7 @@ class ClusterAddon(BaseModel):
     available_upgrades: Optional[List[StrictStr]] = Field(default=None, description="The versions it can move to, ordered oldest to newest: the last one is the newest release on offer.", alias="availableUpgrades")
     configurable: Optional[StrictBool] = Field(default=None, description="Reports whether this add-on accepts a configuration. False means it installs with no settings of its own.")
     configuration: Optional[ClusterAddonConfiguration] = Field(default=None, description="The settings it is running with, as they were applied.")
+    current_operation: Optional[ApplicationOperation] = Field(default=None, description="The operation running on the add-on until it serves, failed for good or is gone: kind is Delete for a delete and Deploy for any other, a rollback and a resync included, with no operationId or startedAt. Absent when none runs.", alias="currentOperation")
     current_version: Optional[StrictStr] = Field(default=None, description="The Astro chart version installed -- what `apply --version` and rollback take. See UpstreamVersion for the release inside.", alias="currentVersion")
     deployed_at: Optional[StrictStr] = Field(default=None, description="When the add-on was first installed, RFC 3339.", alias="deployedAt")
     display_name: Optional[StrictStr] = Field(default=None, description="The add-on's name in front of a person.", alias="displayName")
@@ -73,7 +75,7 @@ class ClusterAddon(BaseModel):
     tls: Optional[ClusterAddonTLSReadiness] = Field(default=None, description="Reported for the cert-manager add-on only: what its configuration can mint on this cluster. See ClusterAddonTLSReadiness.")
     type: Optional[ClusterAddonType] = Field(default=None, description="The add-on's public name, and what every add-on command takes.")
     upstream_version: Optional[StrictStr] = Field(default=None, description="The third-party release the installed version runs, such as \"cert-manager v1.21.2\" or \"KServe v0.20.0\". Empty when there is none.", alias="upstreamVersion")
-    __properties: ClassVar[List[str]] = ["accelerator", "actions", "availableUpgrades", "configurable", "configuration", "currentVersion", "deployedAt", "displayName", "displayStatus", "displayVersion", "endpointAuthentication", "exposure", "findingsPolicy", "health", "ingressTls", "lastUpdatedAt", "modelCache", "modelServing", "modelTraining", "name", "phase", "pricing", "queueNamespaces", "resilience", "status", "statusNotice", "statusReason", "statusTone", "support", "syncing", "tls", "type", "upstreamVersion"]
+    __properties: ClassVar[List[str]] = ["accelerator", "actions", "availableUpgrades", "configurable", "configuration", "currentOperation", "currentVersion", "deployedAt", "displayName", "displayStatus", "displayVersion", "endpointAuthentication", "exposure", "findingsPolicy", "health", "ingressTls", "lastUpdatedAt", "modelCache", "modelServing", "modelTraining", "name", "phase", "pricing", "queueNamespaces", "resilience", "status", "statusNotice", "statusReason", "statusTone", "support", "syncing", "tls", "type", "upstreamVersion"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -127,6 +129,9 @@ class ClusterAddon(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of configuration
         if self.configuration:
             _dict['configuration'] = self.configuration.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of current_operation
+        if self.current_operation:
+            _dict['currentOperation'] = self.current_operation.to_dict()
         # override the default output from pydantic by calling `to_dict()` of exposure
         if self.exposure:
             _dict['exposure'] = self.exposure.to_dict()
@@ -180,6 +185,7 @@ class ClusterAddon(BaseModel):
             "availableUpgrades": obj.get("availableUpgrades"),
             "configurable": obj.get("configurable"),
             "configuration": ClusterAddonConfiguration.from_dict(obj["configuration"]) if obj.get("configuration") is not None else None,
+            "currentOperation": ApplicationOperation.from_dict(obj["currentOperation"]) if obj.get("currentOperation") is not None else None,
             "currentVersion": obj.get("currentVersion"),
             "deployedAt": obj.get("deployedAt"),
             "displayName": obj.get("displayName"),

@@ -27,6 +27,7 @@ class ObservedNodePoolChangeReason(str, Enum):
     Removing = 'Removing'
     Cordoned = 'Cordoned'
     AboveMaximum = 'AboveMaximum'
+    StartupTaintHeld = 'StartupTaintHeld'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:
@@ -88,6 +89,7 @@ _LABELS: dict[str, str] = dict(zip(
         "Removing",
         "Cordoned",
         "Above maximum",
+        "Startup taint held",
     ],
 ))
 _DESCRIPTIONS: dict[str, str] = dict(zip(
@@ -100,6 +102,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "Nodes are being deleted.",
         "Nodes take no new workloads.",
         "The group runs more nodes than its maximum.",
+        "A node takes no workloads while a startup taint stays on it, and is billed meanwhile.",
     ],
 ))
 
