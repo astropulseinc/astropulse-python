@@ -378,7 +378,7 @@ with astropulse._generated.ApiClient(configuration) as api_client:
     cluster_name = 'cluster_name_example' # str | Cluster name
     record_only = False # bool | Remove only AstroPulse's record of a self-hosted cluster whose stored key is gone, leaving your cloud account as it is (optional) (default to False)
     dry_run = False # bool | List what the delete would leave in your cloud account, and delete nothing (optional) (default to False)
-    show_all = 'show_all_example' # str | On a dry run, a comma-separated list of group kinds (Applications, Addons, Volumes, CloudResources, AccessPolicies) to return uncapped instead of the first page (optional)
+    show_all = 'show_all_example' # str | On a dry run, a comma-separated list of group kinds (Applications, Addons, Volumes, CloudResources, AccessPolicies, Profiles, Records) to return uncapped instead of the first page (optional)
     credentials = astropulse._generated.Credentials() # Credentials | Optional credentials for cluster deletion (optional)
 
     try:
@@ -400,7 +400,7 @@ Name | Type | Description  | Notes
  **cluster_name** | **str**| Cluster name | 
  **record_only** | **bool**| Remove only AstroPulse&#39;s record of a self-hosted cluster whose stored key is gone, leaving your cloud account as it is | [optional] [default to False]
  **dry_run** | **bool**| List what the delete would leave in your cloud account, and delete nothing | [optional] [default to False]
- **show_all** | **str**| On a dry run, a comma-separated list of group kinds (Applications, Addons, Volumes, CloudResources, AccessPolicies) to return uncapped instead of the first page | [optional] 
+ **show_all** | **str**| On a dry run, a comma-separated list of group kinds (Applications, Addons, Volumes, CloudResources, AccessPolicies, Profiles, Records) to return uncapped instead of the first page | [optional] 
  **credentials** | [**Credentials**](Credentials.md)| Optional credentials for cluster deletion | [optional] 
 
 ### Return type

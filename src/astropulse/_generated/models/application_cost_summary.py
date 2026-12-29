@@ -33,6 +33,7 @@ class ApplicationCostSummary(BaseModel):
     coverage_percent: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="coveragePercent")
     dimensions: Optional[CostDimensions] = None
     empty_message: Optional[StrictStr] = Field(default=None, description="Says why the window has no cost and what to do next. Set only when reporting is false.", alias="emptyMessage")
+    empty_notice: Optional[Notice] = Field(default=None, description="The same as a notice, with the one step to take when there is one; absent when reporting is true.", alias="emptyNotice")
     expected_windows: Optional[StrictInt] = Field(default=None, alias="expectedWindows")
     gap_windows: Optional[StrictInt] = Field(default=None, alias="gapWindows")
     measured_windows: Optional[StrictInt] = Field(default=None, alias="measuredWindows")
@@ -44,7 +45,7 @@ class ApplicationCostSummary(BaseModel):
     reporting: Optional[StrictBool] = None
     unpriced_windows: Optional[StrictInt] = Field(default=None, description="The number of measured hours with no price: their usage is in the dimensions and not in the costs.", alias="unpricedWindows")
     window: Optional[CostWindow] = None
-    __properties: ClassVar[List[str]] = ["applicationName", "clusterId", "clusterName", "complete", "costs", "coveragePercent", "dimensions", "emptyMessage", "expectedWindows", "gapWindows", "measuredWindows", "missingWindows", "pricedFrom", "pricedWindows", "pricingNotes", "reportedWindows", "reporting", "unpricedWindows", "window"]
+    __properties: ClassVar[List[str]] = ["applicationName", "clusterId", "clusterName", "complete", "costs", "coveragePercent", "dimensions", "emptyMessage", "emptyNotice", "expectedWindows", "gapWindows", "measuredWindows", "missingWindows", "pricedFrom", "pricedWindows", "pricingNotes", "reportedWindows", "reporting", "unpricedWindows", "window"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -95,6 +96,9 @@ class ApplicationCostSummary(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of dimensions
         if self.dimensions:
             _dict['dimensions'] = self.dimensions.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of empty_notice
+        if self.empty_notice:
+            _dict['emptyNotice'] = self.empty_notice.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in pricing_notes (list)
         _items = []
         if self.pricing_notes:
@@ -125,6 +129,7 @@ class ApplicationCostSummary(BaseModel):
             "coveragePercent": obj.get("coveragePercent"),
             "dimensions": CostDimensions.from_dict(obj["dimensions"]) if obj.get("dimensions") is not None else None,
             "emptyMessage": obj.get("emptyMessage"),
+            "emptyNotice": Notice.from_dict(obj["emptyNotice"]) if obj.get("emptyNotice") is not None else None,
             "expectedWindows": obj.get("expectedWindows"),
             "gapWindows": obj.get("gapWindows"),
             "measuredWindows": obj.get("measuredWindows"),

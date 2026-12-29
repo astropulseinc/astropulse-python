@@ -23,6 +23,7 @@ class NoticeCode(str, Enum):
     HostnameTaken = 'HostnameTaken'
     ScalingUnconfirmed = 'ScalingUnconfirmed'
     NoIngressController = 'NoIngressController'
+    HostnameGetsNoDNSRecord = 'HostnameGetsNoDNSRecord'
     EndpointTLSMode = 'EndpointTLSMode'
     AddonRequirement = 'AddonRequirement'
     AddonRequirementUnverified = 'AddonRequirementUnverified'
@@ -30,6 +31,7 @@ class NoticeCode(str, Enum):
     ScalingCPUOnGPU = 'ScalingCPUOnGPU'
     ScalingQueueKept = 'ScalingQueueKept'
     ScalingQueueChosen = 'ScalingQueueChosen'
+    ModelOffline = 'ModelOffline'
     ModelMemoryBelowDefault = 'ModelMemoryBelowDefault'
     ModelKVCacheSize = 'ModelKVCacheSize'
     ModelMultimodalLimitHigh = 'ModelMultimodalLimitHigh'
@@ -41,10 +43,13 @@ class NoticeCode(str, Enum):
     TrainingRecipeResources = 'TrainingRecipeResources'
     TrainingWorkspaceUnchecked = 'TrainingWorkspaceUnchecked'
     TrainingPrecision = 'TrainingPrecision'
+    TrainingPrecisionNotUsed = 'TrainingPrecisionNotUsed'
+    ModelAdapterBucketUnlisted = 'ModelAdapterBucketUnlisted'
     TrainingContainerResources = 'TrainingContainerResources'
     TrainingWorkspaceBelowNeed = 'TrainingWorkspaceBelowNeed'
     TrainingResourcesBelowRecipe = 'TrainingResourcesBelowRecipe'
     TrainingOutputNotServable = 'TrainingOutputNotServable'
+    TrainingRestartsFromZero = 'TrainingRestartsFromZero'
     WorkloadNodeAdded = 'WorkloadNodeAdded'
     WorkloadNodesUnchecked = 'WorkloadNodesUnchecked'
     WorkloadNoNodeHolds = 'WorkloadNoNodeHolds'
@@ -93,6 +98,7 @@ class NoticeCode(str, Enum):
     ClusterDeleteAgentOutdated = 'ClusterDeleteAgentOutdated'
     ClusterRegistrationUnfinished = 'ClusterRegistrationUnfinished'
     ClusterUpdateFailed = 'ClusterUpdateFailed'
+    ClusterUpdateCancelled = 'ClusterUpdateCancelled'
     ClusterOperationNotCancellable = 'ClusterOperationNotCancellable'
     ClusterCancelAccepted = 'ClusterCancelAccepted'
     ClusterCancelPreview = 'ClusterCancelPreview'
@@ -107,6 +113,8 @@ class NoticeCode(str, Enum):
     AmiFamiliesUnverified = 'AmiFamiliesUnverified'
     EndpointChanged = 'EndpointChanged'
     EndpointNoAPIKeys = 'EndpointNoAPIKeys'
+    ModelAnswersInsideCluster = 'ModelAnswersInsideCluster'
+    ModelCallNeedsCredential = 'ModelCallNeedsCredential'
     TokenIssuerMismatch = 'TokenIssuerMismatch'
     TokenClaimTypeMismatch = 'TokenClaimTypeMismatch'
     CloudAccountConnected = 'CloudAccountConnected'
@@ -164,6 +172,7 @@ class NoticeCode(str, Enum):
     LoadBalancerLeftRunning = 'LoadBalancerLeftRunning'
     EndpointRemoved = 'EndpointRemoved'
     PendingVersionReplaced = 'PendingVersionReplaced'
+    ContainerSizeRestart = 'ContainerSizeRestart'
     ScannerNotInstalled = 'ScannerNotInstalled'
     NothingToScan = 'NothingToScan'
     ImagesNotScannable = 'ImagesNotScannable'
@@ -180,6 +189,7 @@ class NoticeCode(str, Enum):
     ClusterMajorUpgrade = 'ClusterMajorUpgrade'
     ClusterUpgradePathNote = 'ClusterUpgradePathNote'
     ClusterNodeGroupRecreated = 'ClusterNodeGroupRecreated'
+    ClusterNodePoolsUpgraded = 'ClusterNodePoolsUpgraded'
     ClusterNodeGroupTaintsChange = 'ClusterNodeGroupTaintsChange'
     ClusterAmiFamilyChange = 'ClusterAmiFamilyChange'
     ClusterImageTypeChange = 'ClusterImageTypeChange'
@@ -217,6 +227,8 @@ class NoticeCode(str, Enum):
     AcceleratorNoGPUNodes = 'AcceleratorNoGPUNodes'
     WorkloadQueueJobsBlocked = 'WorkloadQueueJobsBlocked'
     ClusterSystemPodsOnSpot = 'ClusterSystemPodsOnSpot'
+    ClusterSpotPoolsInterruptibleOnly = 'ClusterSpotPoolsInterruptibleOnly'
+    ClusterOnlySystemPoolForApps = 'ClusterOnlySystemPoolForApps'
     ResourceNotFound = 'ResourceNotFound'
     ClusterCreateFailed = 'ClusterCreateFailed'
     ClusterOperationFailed = 'ClusterOperationFailed'
@@ -231,6 +243,7 @@ class NoticeCode(str, Enum):
     AgentNotConnectedYet = 'AgentNotConnectedYet'
     AgentInstallFailed = 'AgentInstallFailed'
     CostAddonInstalling = 'CostAddonInstalling'
+    CostAddonNotInstalled = 'CostAddonNotInstalled'
     CostNotReportedYet = 'CostNotReportedYet'
     CostNoneInWindow = 'CostNoneInWindow'
     SelfHostedKeyMissing = 'SelfHostedKeyMissing'
@@ -315,6 +328,7 @@ _LABELS: dict[str, str] = dict(zip(
         "Hostname already taken",
         "Scaling signal may not be collected",
         "Nothing may serve this hostname",
+        "Nothing publishes this hostname",
         "Where your app will be served",
         "What this application needs",
         "Needed add-on not checked",
@@ -322,7 +336,8 @@ _LABELS: dict[str, str] = dict(zip(
         "CPU scaling doesn't follow GPU load",
         "Model keeps scaling on waiting requests",
         "Model moves to scaling on waiting requests",
-        "Memory is below the default",
+        "Model goes offline during this change",
+        "Memory may be too little",
         "Check the KV cache size",
         "Media limit reserves a lot of memory",
         "Context is longer than the model's",
@@ -333,10 +348,13 @@ _LABELS: dict[str, str] = dict(zip(
         "Resources from the recipe",
         "Workspace size not checked",
         "Training precision",
+        "Precision isn't used",
+        "Adapter's bucket isn't listed",
         "Default CPU and memory",
         "Workspace may be too small",
         "Resources below the recipe's default",
         "Run's model can't be served",
+        "Run starts over after a lost node",
         "Node Autoscaling adds the nodes",
         "Nodes not checked against the cluster",
         "No node the cluster has now can hold it",
@@ -385,6 +403,7 @@ _LABELS: dict[str, str] = dict(zip(
         "The cluster's agent needs an update",
         "Registration did not finish",
         "Last update failed",
+        "Last update cancelled",
         "This operation can't be cancelled",
         "Cancelling the running update",
         "Cancelling would stop the running update",
@@ -399,6 +418,8 @@ _LABELS: dict[str, str] = dict(zip(
         "AMI families not checked",
         "The endpoint changed meanwhile",
         "The access policy has no API keys",
+        "Answers only inside the cluster",
+        "Callers need a key or token",
         "Token from another issuer",
         "Claim is not the type the policy reads",
         "Cloud account connected",
@@ -456,6 +477,7 @@ _LABELS: dict[str, str] = dict(zip(
         "An earlier load balancer is still running",
         "Endpoint is removed",
         "Replaces a version still deploying",
+        "Replicas restart once",
         "Vulnerability scanner isn't installed",
         "Nothing to scan",
         "No image could be scanned",
@@ -472,6 +494,7 @@ _LABELS: dict[str, str] = dict(zip(
         "Major Kubernetes version upgrade",
         "Note on this upgrade path",
         "A node group is recreated",
+        "Node pools move to the cluster's version",
         "Node group taints change",
         "Nodes are replaced for the AMI family",
         "Nodes are recreated for the image type",
@@ -509,6 +532,8 @@ _LABELS: dict[str, str] = dict(zip(
         "Nothing to check yet: no GPU nodes",
         "Jobs can't be admitted",
         "System pods run only on Spot nodes",
+        "Spot node groups run only work that accepts interruption",
+        "Other applications have only the system node group",
         "Not found in this organization",
         "Creating the cluster failed",
         "The last cluster operation failed",
@@ -523,6 +548,7 @@ _LABELS: dict[str, str] = dict(zip(
         "The agent hasn't connected yet",
         "The agent couldn't be installed",
         "Cost visibility is being installed",
+        "Cost visibility isn't installed",
         "No cost reported yet",
         "No cost in this window",
         "No stored key for this cluster",
@@ -558,6 +584,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The application's name is taken under the domain, so the application is served at its generated name.",
         "The cluster's metrics may not collect the signal the model scales on.",
         "The application is exposed through Ingress on a cluster with no Ingress add-on, so nothing may serve its hostname.",
+        "Nothing on the cluster publishes a DNS record for the model's hostname, so it does not resolve until the record is published or created.",
         "Where an application exposed through Ingress will be served, and which certificate it presents.",
         "Where the add-on the application's source type needs is on the cluster.",
         "The cluster's agent did not report whether the add-on the application's source type needs is there, so the apply goes ahead unchecked.",
@@ -565,7 +592,8 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "A GPU model scales on CPU, which does not follow the load on its GPU.",
         "A running model narrowed to one replica count keeps scaling on waiting requests.",
         "A running model that leaves a fixed replica count without naming a signal scales on waiting requests from now on.",
-        "The model's memory is below the default for its runtime, so a larger model may run out of it.",
+        "The change replaces the model's replicas with no second replica to answer, so requests can fail until a new one is ready.",
+        "The model's memory is below the default for its runtime, or below what the model is estimated to need, so it may run out of it.",
         "The KV cache size has no effect on the model's runtime, or cannot be checked against its GPU.",
         "A media limit is high enough that a replica's memory may not hold what the runtime reserves for it.",
         "The context length asked for is longer than the one the model's own files declare, so the model won't start.",
@@ -575,11 +603,14 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The model cache size is smaller than the model's files, so the cache holds more than its size counts.",
         "The hardware the run takes from its recipe's defaults, and why, when the run sets none of its own.",
         "The size of some of what the run downloads was not read, so the workspace was not checked against it; the run's first step checks it before it trains.",
-        "The number format the run's GPUs train in, bf16 or fp16, and why.",
+        "The number format the run trains in, and why.",
+        "The run sets a number format its hardware is not trained in, so it trains in another.",
+        "An adapter is in a bucket folder that is not on the Model Serving add-on's list, so the model may not be let read it.",
         "The CPU and memory per node a container run takes by default for what its resources leave out.",
         "The workspace the application asks for is smaller than what its run downloads and writes, so the run may fail for lack of room before it trains.",
         "The run sets its own resources, and some are below what its recipe gives a base model of its size, so the run may run out of memory before it trains.",
         "The run keeps its model on its workspace, on storage one node mounts at a time, so no model application can serve it from there.",
+        "The container run may last more than a week and does not resume from a checkpoint, so a node that is replaced or lost starts it again from its first step.",
         "No node the cluster's node groups run can hold one of a run's nodes or of a model's or an image application's replicas, so Node Autoscaling adds a node for each when it starts.",
         "Whether a node of the cluster can hold each of a run's nodes or of a model's or an image application's replicas could not be checked, so if no machine can hold one, that is found only when it starts.",
         "No node a registered cluster has now can hold one of a run's nodes or of a model's or an image application's replicas, so each starts only if something adds a node that can.",
@@ -601,8 +632,8 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The cluster's agent has not reported the training recipes the cluster offers yet.",
         "The cluster's agent is too old to report the training recipes the cluster offers, so none can be used until it is updated.",
         "AstroPulse could not read the training recipes the cluster reported just now, and reading the add-on again shortly lists them.",
-        "The cluster's model-training add-on runs, but the cluster offers no training recipe.",
-        "The cluster's model-training add-on is installed, but its configuration lacks what a training run needs.",
+        "The cluster's Model Training add-on runs, but the cluster offers no training recipe.",
+        "The cluster's Model Training add-on is installed, but its configuration lacks what a training run needs.",
         "Several of the cluster's training recipes each claim to be the one to start with, so the cluster names none.",
         "The branch or tag a base model or dataset names on Hugging Face now points at another commit than the one the application's last run downloaded.",
         "What a model's or an adapter's folder holds could not be checked before deploy, so a folder the runtime cannot load shows only when the model starts.",
@@ -628,6 +659,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "A cluster delete stopped because the cluster's agent is too old to report what the delete waits for.",
         "A create names a registered cluster whose registration did not finish.",
         "A create names a cluster whose last update failed.",
+        "The cluster's last update, upgrade or rollback was cancelled before it finished; nothing failed.",
         "A create, a delete or a registration runs to its end once started.",
         "The running operation was asked to stop and cleans up on its way out.",
         "What cancelling the running update would do, before it is sent.",
@@ -642,6 +674,8 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The AMI families each Kubernetes version offers are listed once a cloud account is chosen.",
         "Another change to the endpoint happened first, so closing or reopening it did not.",
         "The endpoint is not serving because its access policy holds no API keys.",
+        "The model's address works only for workloads on its cluster, because the application is not exposed.",
+        "The model's endpoint answers only callers its access policy accepts.",
         "A token was issued by another provider than the one the access policy accepts.",
         "A required claim in a token is a list where the access policy reads a string, or the reverse.",
         "The cloud account is connected, and clusters can be created in it.",
@@ -699,6 +733,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "A deploy AstroPulse started on its own replaced the application's load balancer and left the earlier one running.",
         "The apply takes away the endpoint the application has now.",
         "The apply replaces a version that has not finished deploying, so that version stops deploying and can't be rolled back to.",
+        "The apply writes the application's CPU and memory on its container, which restarts its replicas once.",
         "The Vulnerability Scanning add-on is not installed on the cluster.",
         "No workload runs in the namespaces the scanner covers.",
         "No image on the cluster could be scanned.",
@@ -715,6 +750,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The update moves the cluster to a new major Kubernetes version.",
         "Something to know about upgrading between these Kubernetes versions.",
         "A node group is recreated for the change, which disrupts its workloads for a while.",
+        "A node group change also moves the node pools on an older Kubernetes version to the control plane's, which replaces their nodes.",
         "A node group's taints change, which may change where pods are scheduled.",
         "Changing the AMI family replaces the nodes one by one.",
         "Changing the image type recreates the nodes.",
@@ -752,6 +788,8 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The cluster runs no GPU node yet, so accelerator metrics have nothing to measure.",
         "The workload queue is not running, so Jobs are refused.",
         "Only Spot node groups can run the cluster's system pods, so the cloud can reclaim all of them at once.",
+        "This cloud taints every Spot node, so only models and training runs with capacityType Spot or Any, and applications on the Basic tier, run on Spot node groups.",
+        "Besides Spot node groups the cluster has only its system node group, so every application that does not run on Spot, and every add-on, shares it.",
         "The request names a resource the organization does not have.",
         "The cluster's create stopped before the cluster was ready.",
         "The last operation on the cluster failed.",
@@ -764,8 +802,9 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The agent reported before and has not since; it reconnects on its own.",
         "AstroPulse could not check whether the agent is connected.",
         "The agent has not connected for the first time yet; nothing needs doing.",
-        "AstroPulse's automatic install of the agent on this cluster failed, so AstroPulse can't reach or manage it; the astro-agent add-on says why and how to install it.",
+        "AstroPulse's automatic install of the agent on this cluster failed, so AstroPulse can't reach or manage it; the Astro Agent add-on says why and how to install it.",
         "The cluster's cost visibility add-on is still being installed, so it has reported no cost yet.",
+        "The cluster has no Cost Visibility add-on, so it reports no cost.",
         "The cluster has not reported cost yet; cost arrives after each full hour.",
         "The cluster reported no cost in the chosen window.",
         "AstroPulse has no stored key for the self-hosted cluster, so it can't change the cluster.",
@@ -776,7 +815,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The add-on release asked for or recorded is not available; update the add-on to its recommended release.",
         "AstroPulse could not read which versions of the add-on can be installed, and reading the catalog again shortly lists them.",
         "The add-on keeps running on a release no longer offered, but it can't be resynced or rolled back until it is updated to its recommended release.",
-        "The workload-queueing add-on gives a queue to a namespace no queued application uses.",
+        "The Workload Queueing add-on gives a queue to a namespace no queued application uses.",
         "The application did not reach a running state.",
         "The application serves its previous version because its last update failed.",
         "The application is held back while it deploys, or one of its resources is not healthy.",

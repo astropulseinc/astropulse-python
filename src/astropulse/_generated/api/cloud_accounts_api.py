@@ -19,7 +19,6 @@ from astropulse._generated.models.aws_credentials_request import AWSCredentialsR
 from astropulse._generated.models.aws_temporary_credential_response import AWSTemporaryCredentialResponse
 from astropulse._generated.models.azure_connect_request import AzureConnectRequest
 from astropulse._generated.models.azure_connect_status_response import AzureConnectStatusResponse
-from astropulse._generated.models.azure_temporary_credential_response import AzureTemporaryCredentialResponse
 from astropulse._generated.models.capacity_reservation_list_response import CapacityReservationListResponse
 from astropulse._generated.models.cloud_account_list_response import CloudAccountListResponse
 from astropulse._generated.models.cloud_connection_disconnect_request import CloudConnectionDisconnectRequest
@@ -1835,9 +1834,9 @@ class CloudAccountsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> CloudConnectionResponse:
-        """Dismiss a failed or unfinished cloud connection
+        """Dismiss a failed cloud connection
 
-        Removes AstroPulse's record of a connection whose setup failed or never finished; nothing in the cloud account changes. A connected connection, or one whose setup is still running, is refused with 409.
+        Removes AstroPulse's record of a failed connection that no cluster uses; nothing in the cloud account changes. A connection that is connected, that a cluster uses, or whose setup is still running is refused with 409.
 
         :param connection_id: Connection ID the connect endpoint returned (required)
         :type connection_id: UUID
@@ -1910,9 +1909,9 @@ class CloudAccountsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[CloudConnectionResponse]:
-        """Dismiss a failed or unfinished cloud connection
+        """Dismiss a failed cloud connection
 
-        Removes AstroPulse's record of a connection whose setup failed or never finished; nothing in the cloud account changes. A connected connection, or one whose setup is still running, is refused with 409.
+        Removes AstroPulse's record of a failed connection that no cluster uses; nothing in the cloud account changes. A connection that is connected, that a cluster uses, or whose setup is still running is refused with 409.
 
         :param connection_id: Connection ID the connect endpoint returned (required)
         :type connection_id: UUID
@@ -1985,9 +1984,9 @@ class CloudAccountsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Dismiss a failed or unfinished cloud connection
+        """Dismiss a failed cloud connection
 
-        Removes AstroPulse's record of a connection whose setup failed or never finished; nothing in the cloud account changes. A connected connection, or one whose setup is still running, is refused with 409.
+        Removes AstroPulse's record of a failed connection that no cluster uses; nothing in the cloud account changes. A connection that is connected, that a cluster uses, or whose setup is still running is refused with 409.
 
         :param connection_id: Connection ID the connect endpoint returned (required)
         :type connection_id: UUID
@@ -2423,7 +2422,7 @@ class CloudAccountsApi:
     ) -> AWSConnectStatusResponse:
         """Get AWS cloud account connection status
 
-        Polls an AWS account connection started by POST /api/v1/cloud/aws/connect. Returns nextStep once setup is ready: the CloudFormation console link that creates the role in your account, pre-filled, with what to do. Once ready, if the account's stack is at an older template, nextStep is its update link and command. Then reports a terminal status when setup completes or fails. While a check of the account fails, lastError says why and how long AstroPulse has been retrying.
+        Polls an AWS account connection started by POST /api/v1/cloud/aws/connect. Returns nextStep once setup is ready: the CloudFormation console link that creates the role in your account, pre-filled, with what to do. Once ready, if the account's stack is at an older template, nextStep is its update link and command. A stack that already exists never gets a create link: until its update link is ready, the notice is CloudConnectPreparing. Then reports a terminal status when setup completes or fails. While a check of the account fails, lastError says why and how long AstroPulse has been retrying.
 
         :param id: Cloud connection ID returned by the connect endpoint (required)
         :type id: str
@@ -2497,7 +2496,7 @@ class CloudAccountsApi:
     ) -> ApiResponse[AWSConnectStatusResponse]:
         """Get AWS cloud account connection status
 
-        Polls an AWS account connection started by POST /api/v1/cloud/aws/connect. Returns nextStep once setup is ready: the CloudFormation console link that creates the role in your account, pre-filled, with what to do. Once ready, if the account's stack is at an older template, nextStep is its update link and command. Then reports a terminal status when setup completes or fails. While a check of the account fails, lastError says why and how long AstroPulse has been retrying.
+        Polls an AWS account connection started by POST /api/v1/cloud/aws/connect. Returns nextStep once setup is ready: the CloudFormation console link that creates the role in your account, pre-filled, with what to do. Once ready, if the account's stack is at an older template, nextStep is its update link and command. A stack that already exists never gets a create link: until its update link is ready, the notice is CloudConnectPreparing. Then reports a terminal status when setup completes or fails. While a check of the account fails, lastError says why and how long AstroPulse has been retrying.
 
         :param id: Cloud connection ID returned by the connect endpoint (required)
         :type id: str
@@ -2571,7 +2570,7 @@ class CloudAccountsApi:
     ) -> RESTResponseType:
         """Get AWS cloud account connection status
 
-        Polls an AWS account connection started by POST /api/v1/cloud/aws/connect. Returns nextStep once setup is ready: the CloudFormation console link that creates the role in your account, pre-filled, with what to do. Once ready, if the account's stack is at an older template, nextStep is its update link and command. Then reports a terminal status when setup completes or fails. While a check of the account fails, lastError says why and how long AstroPulse has been retrying.
+        Polls an AWS account connection started by POST /api/v1/cloud/aws/connect. Returns nextStep once setup is ready: the CloudFormation console link that creates the role in your account, pre-filled, with what to do. Once ready, if the account's stack is at an older template, nextStep is its update link and command. A stack that already exists never gets a create link: until its update link is ready, the notice is CloudConnectPreparing. Then reports a terminal status when setup completes or fails. While a check of the account fails, lastError says why and how long AstroPulse has been retrying.
 
         :param id: Cloud connection ID returned by the connect endpoint (required)
         :type id: str
@@ -3264,356 +3263,6 @@ class CloudAccountsApi:
 
 
     @validate_call
-    def get_azure_credentials(
-        self,
-        cluster_name: Annotated[StrictStr, Field(description="Cluster name")],
-        subscription_id: Annotated[Optional[StrictStr], Field(description="Azure subscription ID")] = None,
-        resource_group: Annotated[Optional[StrictStr], Field(description="Azure resource group")] = None,
-        target_region: Annotated[Optional[StrictStr], Field(description="Azure region")] = None,
-        duration: Annotated[Optional[StrictStr], Field(description="Credential duration")] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> AzureTemporaryCredentialResponse:
-        """Get Azure temporary credentials
-
-        Get temporary Azure credentials for cluster operations
-
-        :param cluster_name: Cluster name (required)
-        :type cluster_name: str
-        :param subscription_id: Azure subscription ID
-        :type subscription_id: str
-        :param resource_group: Azure resource group
-        :type resource_group: str
-        :param target_region: Azure region
-        :type target_region: str
-        :param duration: Credential duration
-        :type duration: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._get_azure_credentials_serialize(
-            cluster_name=cluster_name,
-            subscription_id=subscription_id,
-            resource_group=resource_group,
-            target_region=target_region,
-            duration=duration,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "AzureTemporaryCredentialResponse",
-            '400': "ErrorResponse",
-            '401': "ErrorResponse",
-            '403': "ErrorResponse",
-            '429': "ErrorResponse",
-            '500': "ErrorResponse",
-            '503': "ErrorResponse",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def get_azure_credentials_with_http_info(
-        self,
-        cluster_name: Annotated[StrictStr, Field(description="Cluster name")],
-        subscription_id: Annotated[Optional[StrictStr], Field(description="Azure subscription ID")] = None,
-        resource_group: Annotated[Optional[StrictStr], Field(description="Azure resource group")] = None,
-        target_region: Annotated[Optional[StrictStr], Field(description="Azure region")] = None,
-        duration: Annotated[Optional[StrictStr], Field(description="Credential duration")] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[AzureTemporaryCredentialResponse]:
-        """Get Azure temporary credentials
-
-        Get temporary Azure credentials for cluster operations
-
-        :param cluster_name: Cluster name (required)
-        :type cluster_name: str
-        :param subscription_id: Azure subscription ID
-        :type subscription_id: str
-        :param resource_group: Azure resource group
-        :type resource_group: str
-        :param target_region: Azure region
-        :type target_region: str
-        :param duration: Credential duration
-        :type duration: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._get_azure_credentials_serialize(
-            cluster_name=cluster_name,
-            subscription_id=subscription_id,
-            resource_group=resource_group,
-            target_region=target_region,
-            duration=duration,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "AzureTemporaryCredentialResponse",
-            '400': "ErrorResponse",
-            '401': "ErrorResponse",
-            '403': "ErrorResponse",
-            '429': "ErrorResponse",
-            '500': "ErrorResponse",
-            '503': "ErrorResponse",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def get_azure_credentials_without_preload_content(
-        self,
-        cluster_name: Annotated[StrictStr, Field(description="Cluster name")],
-        subscription_id: Annotated[Optional[StrictStr], Field(description="Azure subscription ID")] = None,
-        resource_group: Annotated[Optional[StrictStr], Field(description="Azure resource group")] = None,
-        target_region: Annotated[Optional[StrictStr], Field(description="Azure region")] = None,
-        duration: Annotated[Optional[StrictStr], Field(description="Credential duration")] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Get Azure temporary credentials
-
-        Get temporary Azure credentials for cluster operations
-
-        :param cluster_name: Cluster name (required)
-        :type cluster_name: str
-        :param subscription_id: Azure subscription ID
-        :type subscription_id: str
-        :param resource_group: Azure resource group
-        :type resource_group: str
-        :param target_region: Azure region
-        :type target_region: str
-        :param duration: Credential duration
-        :type duration: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._get_azure_credentials_serialize(
-            cluster_name=cluster_name,
-            subscription_id=subscription_id,
-            resource_group=resource_group,
-            target_region=target_region,
-            duration=duration,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "AzureTemporaryCredentialResponse",
-            '400': "ErrorResponse",
-            '401': "ErrorResponse",
-            '403': "ErrorResponse",
-            '429': "ErrorResponse",
-            '500': "ErrorResponse",
-            '503': "ErrorResponse",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _get_azure_credentials_serialize(
-        self,
-        cluster_name,
-        subscription_id,
-        resource_group,
-        target_region,
-        duration,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        # process the query parameters
-        if cluster_name is not None:
-            
-            _query_params.append(('clusterName', cluster_name))
-            
-        if subscription_id is not None:
-            
-            _query_params.append(('subscriptionId', subscription_id))
-            
-        if resource_group is not None:
-            
-            _query_params.append(('resourceGroup', resource_group))
-            
-        if target_region is not None:
-            
-            _query_params.append(('targetRegion', target_region))
-            
-        if duration is not None:
-            
-            _query_params.append(('duration', duration))
-            
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-
-        # authentication setting
-        _auth_settings: List[str] = [
-            'ApiKeyAuth', 
-            'BearerAuth'
-        ]
-
-        return self.api_client.param_serialize(
-            method='GET',
-            resource_path='/api/v1/cloud/azure/credentials',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
     def get_cloud_connection(
         self,
         provider: Annotated[Provider, Field(description="The cloud the connection is to")],
@@ -4266,7 +3915,7 @@ class CloudAccountsApi:
     ) -> GCPTemporaryCredentialResponse:
         """Get GCP temporary credentials
 
-        Get temporary GCP credentials for cluster operations
+        Get temporary GCP credentials that confirm AstroPulse can sign in to the cluster's GCP project. The token can only identify itself; Google Cloud refuses it for everything else.
 
         :param gcp_credentials_request: GCP credential request (required)
         :type gcp_credentials_request: GCPCredentialsRequest
@@ -4339,7 +3988,7 @@ class CloudAccountsApi:
     ) -> ApiResponse[GCPTemporaryCredentialResponse]:
         """Get GCP temporary credentials
 
-        Get temporary GCP credentials for cluster operations
+        Get temporary GCP credentials that confirm AstroPulse can sign in to the cluster's GCP project. The token can only identify itself; Google Cloud refuses it for everything else.
 
         :param gcp_credentials_request: GCP credential request (required)
         :type gcp_credentials_request: GCPCredentialsRequest
@@ -4412,7 +4061,7 @@ class CloudAccountsApi:
     ) -> RESTResponseType:
         """Get GCP temporary credentials
 
-        Get temporary GCP credentials for cluster operations
+        Get temporary GCP credentials that confirm AstroPulse can sign in to the cluster's GCP project. The token can only identify itself; Google Cloud refuses it for everything else.
 
         :param gcp_credentials_request: GCP credential request (required)
         :type gcp_credentials_request: GCPCredentialsRequest
@@ -6068,7 +5717,7 @@ class CloudAccountsApi:
     ) -> CloudAccountListResponse:
         """List the organization's cloud accounts
 
-        One entry per cloud account (and Azure resource group) the organization connected or runs clusters in, with its state, the clusters in it and the connections whose clusters are not in AstroPulse. Connections not checked in the last five minutes are checked again when the list is read; verifiedAt is when a check last got an answer from the account.
+        One entry per cloud account (and Azure resource group) the organization connected or runs clusters in, with its state, the clusters in it and the connections whose clusters are not in AstroPulse. Connections not checked in the last five minutes are checked again when the list is read; verifiedAt is when a check last got an answer from the account. An OutdatedTemplate connection carries nextStep, on its pendingConnections entry or, when its cluster is in AstroPulse, on the account: connecting the account again; that connection's status then carries the stack's update link.
 
         :param include_failed: Also count failed or unfinished setups older than three days
         :type include_failed: bool
@@ -6141,7 +5790,7 @@ class CloudAccountsApi:
     ) -> ApiResponse[CloudAccountListResponse]:
         """List the organization's cloud accounts
 
-        One entry per cloud account (and Azure resource group) the organization connected or runs clusters in, with its state, the clusters in it and the connections whose clusters are not in AstroPulse. Connections not checked in the last five minutes are checked again when the list is read; verifiedAt is when a check last got an answer from the account.
+        One entry per cloud account (and Azure resource group) the organization connected or runs clusters in, with its state, the clusters in it and the connections whose clusters are not in AstroPulse. Connections not checked in the last five minutes are checked again when the list is read; verifiedAt is when a check last got an answer from the account. An OutdatedTemplate connection carries nextStep, on its pendingConnections entry or, when its cluster is in AstroPulse, on the account: connecting the account again; that connection's status then carries the stack's update link.
 
         :param include_failed: Also count failed or unfinished setups older than three days
         :type include_failed: bool
@@ -6214,7 +5863,7 @@ class CloudAccountsApi:
     ) -> RESTResponseType:
         """List the organization's cloud accounts
 
-        One entry per cloud account (and Azure resource group) the organization connected or runs clusters in, with its state, the clusters in it and the connections whose clusters are not in AstroPulse. Connections not checked in the last five minutes are checked again when the list is read; verifiedAt is when a check last got an answer from the account.
+        One entry per cloud account (and Azure resource group) the organization connected or runs clusters in, with its state, the clusters in it and the connections whose clusters are not in AstroPulse. Connections not checked in the last five minutes are checked again when the list is read; verifiedAt is when a check last got an answer from the account. An OutdatedTemplate connection carries nextStep, on its pendingConnections entry or, when its cluster is in AstroPulse, on the account: connecting the account again; that connection's status then carries the stack's update link.
 
         :param include_failed: Also count failed or unfinished setups older than three days
         :type include_failed: bool
@@ -6350,7 +5999,7 @@ class CloudAccountsApi:
     ) -> CloudConnectionListResponse:
         """List the organization's cloud connections
 
-        Every cloud account connection the organization has set up, newest first, as AstroPulse last recorded it. Failed or unfinished setups older than three days are left out unless includeFailed is true. Connections not checked in the last five minutes are checked again when the list is read; no credentials are returned. For a member who is not an organization admin each connection omits accountId, region, resourceGroup, connectionId, the template versions and createdAt.
+        Every cloud account connection the organization has set up, newest first, as AstroPulse last recorded it. Failed or unfinished setups older than three days are left out unless includeFailed is true. Connections not checked in the last five minutes are checked again when the list is read; no credentials are returned. An OutdatedTemplate connection carries nextStep: connecting the account again; that connection's status then carries the stack's update link. For a member who is not an organization admin each connection omits accountId, region, resourceGroup, connectionId, the template versions and createdAt.
 
         :param include_failed: Also list failed or unfinished setups older than three days
         :type include_failed: bool
@@ -6423,7 +6072,7 @@ class CloudAccountsApi:
     ) -> ApiResponse[CloudConnectionListResponse]:
         """List the organization's cloud connections
 
-        Every cloud account connection the organization has set up, newest first, as AstroPulse last recorded it. Failed or unfinished setups older than three days are left out unless includeFailed is true. Connections not checked in the last five minutes are checked again when the list is read; no credentials are returned. For a member who is not an organization admin each connection omits accountId, region, resourceGroup, connectionId, the template versions and createdAt.
+        Every cloud account connection the organization has set up, newest first, as AstroPulse last recorded it. Failed or unfinished setups older than three days are left out unless includeFailed is true. Connections not checked in the last five minutes are checked again when the list is read; no credentials are returned. An OutdatedTemplate connection carries nextStep: connecting the account again; that connection's status then carries the stack's update link. For a member who is not an organization admin each connection omits accountId, region, resourceGroup, connectionId, the template versions and createdAt.
 
         :param include_failed: Also list failed or unfinished setups older than three days
         :type include_failed: bool
@@ -6496,7 +6145,7 @@ class CloudAccountsApi:
     ) -> RESTResponseType:
         """List the organization's cloud connections
 
-        Every cloud account connection the organization has set up, newest first, as AstroPulse last recorded it. Failed or unfinished setups older than three days are left out unless includeFailed is true. Connections not checked in the last five minutes are checked again when the list is read; no credentials are returned. For a member who is not an organization admin each connection omits accountId, region, resourceGroup, connectionId, the template versions and createdAt.
+        Every cloud account connection the organization has set up, newest first, as AstroPulse last recorded it. Failed or unfinished setups older than three days are left out unless includeFailed is true. Connections not checked in the last five minutes are checked again when the list is read; no credentials are returned. An OutdatedTemplate connection carries nextStep: connecting the account again; that connection's status then carries the stack's update link. For a member who is not an organization admin each connection omits accountId, region, resourceGroup, connectionId, the template versions and createdAt.
 
         :param include_failed: Also list failed or unfinished setups older than three days
         :type include_failed: bool

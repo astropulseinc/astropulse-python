@@ -1095,6 +1095,11 @@ components:
       - Accelerator
     AcceleratorMetrics:
       properties:
+        deviceCount:
+          description: 'deviceCount is how many devices the application held, a whole
+            number to show: devices rounded up, so one held for part of the window
+            counts as one.'
+          type: integer
         devices:
           description: 'devices is the mean number of devices attributed to the application''s
 
@@ -1168,6 +1173,10 @@ components:
       type: object
     AcceleratorMetricsSummary:
       properties:
+        deviceCount:
+          description: deviceCount is the most devices the application held in any
+            window of the range, a whole number to show.
+          type: integer
         devices:
           description: devices is the mean number of devices the application held
             over the range.
@@ -2948,6 +2957,20 @@ components:
           description: When the application was created.
           format: date-time
           type: string
+        currentOperation:
+          allOf:
+          - $ref: '#/components/schemas/ApplicationOperation'
+          description: 'The operation running on the application, until its version
+            serves with every replica replaced, its run ended, it
+
+            failed for good or the application is gone. A list can leave one out,
+            such as a resume or a last replica still to
+
+            replace; the single-application read decides. Compare kind, operationId
+            and startedAt to tell two apart.
+
+            The status stream sends none: when it says the status changed, read the
+            application again to see whether this ended.'
         currentVersion:
           description: 'The version last confirmed running, as listed in the
 
@@ -2994,6 +3017,13 @@ components:
           description: Who can reach the application's endpoint and whether the application
             or the cluster chose it. Present only on a single-application read of
             an exposed application.
+        gitSource:
+          allOf:
+          - $ref: '#/components/schemas/ApplicationGitSourceStatus'
+          description: 'What an application read from a Git repository runs and whether
+            its automated sync is paused, for a
+
+            Repository or YAML source; absent for every other source type.'
         id:
           description: The unique identifier of the application.
           type: string
@@ -3107,6 +3137,13 @@ components:
             Present only while the cluster cannot be observed and the time is known.'
           format: date-time
           type: string
+        statusTone:
+          allOf:
+          - $ref: '#/components/schemas/StateTone'
+          description: 'How the application reads at a glance, from its status and
+            its statusNotice: `Success` while it serves or once it completed, `Progress`
+            while it deploys or is deleted, `Warning` or `Error` for a problem, and
+            `Neutral` once it was canceled.'
         targetNamespace:
           description: The target namespace where the application is deployed.
           type: string
@@ -3174,6 +3211,11 @@ components:
 
             only when reporting is false.'
           type: string
+        emptyNotice:
+          allOf:
+          - $ref: '#/components/schemas/Notice'
+          description: The same as a notice, with the one step to take when there
+            is one; absent when reporting is true.
         expectedWindows:
           type: integer
         gapWindows:
@@ -3231,7 +3273,8 @@ components:
           type: string
         kept:
           description: kept is what the delete would leave on the cluster, each with
-            why, such as a namespace you named; empty when nothing is listed.
+            why, such as a namespace you named or a custom resource definition the
+            application's source includes; empty when nothing is listed.
           items:
             $ref: '#/components/schemas/ApplicationKeptResource'
           type: array
@@ -3301,6 +3344,39 @@ components:
           type: string
         status:
           description: 'The request''s outcome: success or error.'
+          type: string
+      type: object
+    ApplicationGitSourceStatus:
+      properties:
+        configuredRef:
+          description: The branch, tag or commit the source names, as it was applied.
+          type: string
+        gitCommitSha:
+          description: The commit AstroPulse last deployed from the repository; absent
+            until one was deployed, or when it could not be read.
+          type: string
+        notAppliedCommit:
+          description: 'The branch''s newer commit AstroPulse deployed on its own
+            and that does not run yet: its last try did not go
+
+            through, and AstroPulse tries it again by itself. Absent while paused,
+            or when a later deploy replaced the try.'
+          type: string
+        paused:
+          description: 'Whether AstroPulse holds the application''s automated sync
+            because its organization may not read the repository
+
+            now: new commits are not deployed until it may again, and the application
+            keeps running what it last deployed.'
+          type: boolean
+        pausedAt:
+          description: When the automated sync was paused; present only while paused,
+            and when it is known.
+          format: date-time
+          type: string
+        pausedReason:
+          description: Why the automated sync is paused, in AstroPulse's words; present
+            only while paused.
           type: string
       type: object
     ApplicationHistory:
@@ -3504,6 +3580,14 @@ components:
           description: The access policy that guards the model's endpoint; absent
             when it has none.
           type: string
+        callNotice:
+          allOf:
+          - $ref: '#/components/schemas/Notice'
+          description: 'What to know before calling the model, with the step it needs:
+            that it answers only inside its cluster, or where
+
+            a caller''s key or token comes from. Present only on a single-application
+            read, and absent when any caller can call it.'
         endpointPhase:
           allOf:
           - $ref: '#/components/schemas/EndpointPhase'
@@ -3526,7 +3610,9 @@ components:
 
             cluster, over plain http. Always present, because a workload on this
 
-            cluster should call it here rather than leaving and coming back.'
+            cluster should call it here rather than leaving and coming back.
+
+            It does not answer from anywhere else.'
           type: string
         scaling:
           allOf:
@@ -3534,9 +3620,13 @@ components:
           description: How the model's replicas scale, as last deployed; absent until
             then.
         servedModelName:
-          description: 'The model id to put in a request''s `model` field;
+          description: 'The model id to put in a request''s `model` field: for a model
+            serving the adapter a training run saved, the
 
-            responses name the model by its generated name.'
+            adapter''s name once the running model serves it, and absent from a list.
+            Responses name the model by its
+
+            generated name.'
           type: string
         task:
           allOf:
@@ -3557,6 +3647,10 @@ components:
           description: The version deployed before the operation; for a cancel, the
             version canceled.
           type: string
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/ApplicationOperationKind'
+          description: What the operation does; present on a currentOperation.
         message:
           description: A human-readable status message.
           type: string
@@ -3573,8 +3667,11 @@ components:
             $ref: '#/components/schemas/NextStep'
           type: array
         operationId:
-          description: 'The idempotency/correlation id of the operation: a rollback,
-            resume, cancel or rerun.'
+          description: 'The operation''s id. On a currentOperation it stays the same
+            while the operation runs: the version a deploy, resync
+
+            or run is of, a rollback''s or resume''s own id, or the application''s
+            id for its delete.'
           type: string
         phase:
           allOf:
@@ -3583,6 +3680,11 @@ components:
             started; absent for an operation that does not change it, such as a cancel.
         progressUrl:
           description: The polling/streaming endpoint for live progress.
+          type: string
+        startedAt:
+          description: When the operation started; absent when not known. Present
+            only on a currentOperation.
+          format: date-time
           type: string
         targetVersion:
           description: The version a rollback or resume moves to, or the run a rerun
@@ -3594,6 +3696,43 @@ components:
             opaque: quote it in a support request, do not parse or store it.'
           type: string
       type: object
+    ApplicationOperationKind:
+      enum:
+      - Deploy
+      - Rollback
+      - Resume
+      - Resync
+      - Run
+      - Delete
+      type: string
+      x-enum-comments:
+        Delete: It is being deleted.
+        Deploy: A version is being deployed.
+        Resume: The application is returning to its own source after a rollback.
+        Resync: The same version is being applied again.
+        Rollback: An earlier version is being restored.
+        Run: The application's run has not ended.
+      x-enum-descriptions:
+      - A version is being deployed.
+      - An earlier version is being restored.
+      - The application is returning to its own source after a rollback.
+      - The same version is being applied again.
+      - The application's run has not ended.
+      - It is being deleted.
+      x-enum-labels:
+      - Deploying
+      - Rolling back
+      - Resuming
+      - Resyncing
+      - Running
+      - Deleting
+      x-enum-varnames:
+      - Deploy
+      - Rollback
+      - Resume
+      - Resync
+      - Run
+      - Delete
     ApplicationOperationResponse:
       properties:
         data:
@@ -4257,6 +4396,20 @@ components:
             one more stops it and it fails. It is the version's `source.training.maxRestarts`,
             the default included; absent when the version kept no spec.
           type: integer
+        nodes:
+          description: nodes are the machines the run's nodes ran on in its latest
+            attempt, one entry for each kind, with its machine type, how many and
+            the GPUs each has; absent until one is placed, or when the cluster's agent
+            is too old to report them.
+          items:
+            $ref: '#/components/schemas/ObservedNodeSet'
+          type: array
+        precision:
+          allOf:
+          - $ref: '#/components/schemas/RunPrecision'
+          description: precision is the number format the run's GPUs train in; absent
+            for a run with no GPU or a recipe without the setting, and while a run
+            that picks it on its GPUs has none AstroPulse knows.
         progress:
           allOf:
           - $ref: '#/components/schemas/RunProgress'
@@ -4283,6 +4436,11 @@ components:
           items:
             $ref: '#/components/schemas/RunRestart'
           type: array
+        resumedFromVersion:
+          description: resumedFromVersion is the earlier run of the application whose
+            latest complete checkpoint this run continues from, such as `v2`; absent
+            for a run that starts from its first step.
+          type: string
         serveEligible:
           description: serveEligible is whether a Model source can serve the run's
             artifact now.
@@ -4291,6 +4449,16 @@ components:
           description: serveUnavailableReason says why a Model source cannot serve
             the run's artifact; set whenever serveEligible is false.
           type: string
+        statusReason:
+          description: 'statusReason is the run in one sentence, written by the platform:
+            where it is and why, such as `Run v1 is restarting: The cluster took a
+            node of the run away.` It is the application''s `statusReason` while the
+            run decides that.'
+          type: string
+        totalSteps:
+          description: totalSteps is how many steps the run trains for, as its code
+            reports it when it starts; absent when it does not.
+          type: integer
         version:
           description: version is the application version the run is, such as `v3`.
           type: string
@@ -4712,8 +4880,10 @@ components:
       - Succeeded
       - Failed
       - PrecheckFailed
+      - Cancelled
       type: string
       x-enum-comments:
+        Cancelled: The attempt was cancelled before it finished; nothing failed.
         Failed: The attempt failed after it began changing the cluster.
         InProgress: The attempt is running.
         None_: No attempt has been made yet.
@@ -4729,6 +4899,7 @@ components:
       - The attempt failed after it began changing the cluster.
       - The attempt stopped before changing the cluster, at a validation or capacity
         check.
+      - The attempt was cancelled before it finished; nothing failed.
       x-enum-labels:
       - Unknown
       - Not started
@@ -4736,6 +4907,7 @@ components:
       - Succeeded
       - Failed
       - Precheck failed
+      - Cancelled
       x-enum-varnames:
       - Unspecified
       - None_
@@ -4743,6 +4915,7 @@ components:
       - Succeeded
       - Failed
       - PrecheckFailed
+      - Cancelled
     AttemptStatusInfo:
       properties:
         completedAt:
@@ -5469,9 +5642,15 @@ components:
           type: boolean
           x-help: Bypasses cluster existence checks and forces reconfiguration
         resourceGroup:
-          description: The target Azure resource group
+          description: 'The Azure resource group the setup creates for this connection.
+            Name a group that does not exist yet: the
+
+            setup refuses one that already exists and that it did not make for this
+            connection.'
           type: string
-          x-help: The target Azure resource group
+          x-help: 'The Azure resource group the setup creates for this connection.
+            Name a group that does not exist yet: the setup refuses one that already
+            exists and that it did not make for this connection.'
         subscriptionId:
           description: The target Azure subscription ID
           type: string
@@ -5542,42 +5721,6 @@ components:
       properties:
         data:
           $ref: '#/components/schemas/AzureConnectStatus'
-        id:
-          description: Reserved; always omitted.
-          type: string
-        message:
-          description: A short note on the result, for a person to read, when the
-            route has one. Do not match on it.
-          type: string
-        status:
-          description: 'The request''s outcome: success or error.'
-          type: string
-      type: object
-    AzureTemporaryCredential:
-      properties:
-        accessToken:
-          description: The Azure access token for cluster API authentication
-          type: string
-        aksApiAudience:
-          description: The token audience scoped to the AKS cluster API
-          type: string
-        clientId:
-          description: The Azure application client ID
-          type: string
-        expiration:
-          description: The expiration time for the credentials
-          type: string
-        resourceGroup:
-          description: The Azure resource group
-          type: string
-        subscriptionId:
-          description: The Azure subscription ID
-          type: string
-      type: object
-    AzureTemporaryCredentialResponse:
-      properties:
-        data:
-          $ref: '#/components/schemas/AzureTemporaryCredential'
         id:
           description: Reserved; always omitted.
           type: string
@@ -6076,6 +6219,12 @@ components:
           description: Says why the account cannot be disconnected; empty when it
             can.
           type: string
+        nextStep:
+          allOf:
+          - $ref: '#/components/schemas/NextStep'
+          description: What to do about a connection whose cluster is in AstroPulse;
+            one in pendingConnections carries its own step. For callers who are not
+            organization admins, it asks an admin.
         pendingConnections:
           description: Connections to the account whose clusters are not in AstroPulse.
           items:
@@ -6149,6 +6298,18 @@ components:
       type: object
     CloudAccountPendingConnection:
       properties:
+        canCreateCluster:
+          description: True when a new cluster can be created with this connection;
+            when false, message and nextStep say what to do first.
+          type: boolean
+        canDisconnect:
+          description: 'True when you can disconnect the connection: no setup of it
+            is running, and disconnecting is available to the organization.'
+          type: boolean
+        canDismiss:
+          description: 'True when you can dismiss the connection: it is Failed, no
+            cluster uses it and no setup of it is running.'
+          type: boolean
         clusterName:
           description: The cluster the connection was made for.
           type: string
@@ -6165,6 +6326,12 @@ components:
             cluster with its name is in AstroPulse.
           example: Connected for Amazon EKS. No cluster named prod is in AstroPulse.
           type: string
+        nextStep:
+          allOf:
+          - $ref: '#/components/schemas/NextStep'
+          description: What to do about this connection, when there is a step to take;
+            the account does not repeat it. For callers who are not organization admins,
+            it asks an admin.
         provisioner:
           allOf:
           - $ref: '#/components/schemas/ProvisionerType'
@@ -6189,6 +6356,7 @@ components:
       - NotConnected
       - Failed
       - InProgress
+      - OutdatedTemplate
       type: string
       x-enum-comments:
         Connected: At least one connection to the account finished its setup and was
@@ -6198,22 +6366,28 @@ components:
         InProgress: A connection to the account is being set up.
         NotConnected: Clusters run in the account, but no connection to it was set
           up.
+        OutdatedTemplate: The account is reachable, but the setup stack of a connection
+          to it must be updated.
       x-enum-descriptions:
       - At least one connection to the account finished its setup and was not refused
         since.
       - Clusters run in the account, but no connection to it was set up.
       - The account's connections failed their setup or were refused by the account.
       - A connection to the account is being set up.
+      - The account is reachable, but the setup stack of a connection to it must be
+        updated.
       x-enum-labels:
       - Connected
       - Not connected
       - Failed
       - In progress
+      - Update needed
       x-enum-varnames:
       - Connected
       - NotConnected
       - Failed
       - InProgress
+      - OutdatedTemplate
     CloudAccountStatus:
       enum:
       - CreatingSource
@@ -6272,7 +6446,9 @@ components:
       - IdentityPoolDisabled
       - IdentityPoolDeleted
       - ServiceAccountNotFound
-      - ApplicationNotInTenant
+      - IdentityNotReported
+      - IdentityNotTrusted
+      - GroupNotTheConnections
       - SignInRefused
       - AccessNotGranted
       - TargetNotFound
@@ -6282,10 +6458,14 @@ components:
       x-enum-comments:
         AccessNotGranted: AstroPulse signed in, but the access the setup grants is
           missing or still taking effect.
-        ApplicationNotInTenant: The AstroPulse application is not in your Microsoft
-          Entra tenant.
         CloudUnavailable: The cloud could not be reached, limited the check, or failed
           it.
+        GroupNotTheConnections: The resource group is not the one the setup made for
+          this connection.
+        IdentityNotReported: The Azure setup has not told AstroPulse which identity
+          it made.
+        IdentityNotTrusted: Azure does not let this organization sign in as the identity
+          the setup made.
         IdentityPoolDeleted: The workload identity pool or provider for AstroPulse
           was deleted.
         IdentityPoolDisabled: The workload identity pool or provider for AstroPulse
@@ -6306,7 +6486,9 @@ components:
       - The workload identity pool or provider for AstroPulse is disabled.
       - The workload identity pool or provider for AstroPulse was deleted.
       - The service account the setup creates is not in the project.
-      - The AstroPulse application is not in your Microsoft Entra tenant.
+      - The Azure setup has not told AstroPulse which identity it made.
+      - Azure does not let this organization sign in as the identity the setup made.
+      - The resource group is not the one the setup made for this connection.
       - Your cloud refused AstroPulse's sign-in.
       - AstroPulse signed in, but the access the setup grants is missing or still
         taking effect.
@@ -6319,7 +6501,9 @@ components:
       - Identity pool disabled
       - Identity pool deleted
       - Service account not found
-      - Application not in tenant
+      - Identity not reported
+      - Identity not trusted
+      - Group not the connection's
       - Sign-in refused
       - Access not granted
       - Target not found
@@ -6331,7 +6515,9 @@ components:
       - IdentityPoolDisabled
       - IdentityPoolDeleted
       - ServiceAccountNotFound
-      - ApplicationNotInTenant
+      - IdentityNotReported
+      - IdentityNotTrusted
+      - GroupNotTheConnections
       - SignInRefused
       - AccessNotGranted
       - TargetNotFound
@@ -6346,6 +6532,11 @@ components:
         canCreateCluster:
           description: True when a new cluster can be created with this connection;
             when false, `message` and `nextStep` say what to do first.
+          type: boolean
+        canDismiss:
+          description: 'True when you can dismiss the connection: it is Failed, no
+            cluster uses it and no setup of it is running; set in the connections
+            listing.'
           type: boolean
         clusterName:
           description: The cluster the connection was made for.
@@ -6362,20 +6553,15 @@ components:
           description: When the connection's setup started; set in the connections
             listing.
           type: string
-        developmentCredentials:
-          description: True on a local development platform that can use this account
-            with its own credentials, so a cluster can be created here without connecting
-            it. State still says whether the account is connected.
-          type: boolean
         message:
           description: Says what the state means.
           type: string
         nextStep:
           allOf:
           - $ref: '#/components/schemas/NextStep'
-          description: What to do in the cloud account to reach connected, when there
-            is a step to take; for callers who are not organization admins, it asks
-            an admin.
+          description: What to do in the cloud account to reach connected, or, on
+            a connected account whose setup left a part out, the update of its setup;
+            for callers who are not organization admins, it asks an admin.
         provider:
           allOf:
           - $ref: '#/components/schemas/Provider'
@@ -6499,7 +6685,7 @@ components:
       - Not connected
       - Pending
       - Connected
-      - Outdated template
+      - Update needed
       - Failed
       - Unknown
       x-enum-varnames:
@@ -6689,6 +6875,14 @@ components:
           allOf:
           - $ref: '#/components/schemas/ClusterAddonConfiguration'
           description: The settings it is running with, as they were applied.
+        currentOperation:
+          allOf:
+          - $ref: '#/components/schemas/ApplicationOperation'
+          description: 'The operation running on the add-on until it serves, failed
+            for good or is gone: kind is Delete for a delete and
+
+            Deploy for any other, a rollback and a resync included, with no operationId
+            or startedAt. Absent when none runs.'
         currentVersion:
           description: 'The Astro chart version installed -- what `apply
 
@@ -7241,6 +7435,11 @@ components:
 
             only when reporting is false.'
           type: string
+        emptyNotice:
+          allOf:
+          - $ref: '#/components/schemas/Notice'
+          description: The same as a notice, with the one step to take when there
+            is one; absent when reporting is true.
         expectedWindows:
           type: integer
         gapWindows:
@@ -7710,8 +7909,8 @@ components:
         ready:
           description: 'ready is whether training applications can run on the cluster
             now: the add-on''s health checks pass and its configuration names what
-            a run needs. Absent when the add-on''s health is not reported, so it is
-            not known.'
+            a run needs. Absent when it is not known: the add-on is still being installed,
+            or its health is not reported.'
           type: boolean
         recipeCount:
           description: recipeCount is how many training recipes the cluster offers
@@ -7981,6 +8180,11 @@ components:
       - HealthCheckFailed
     ClusterAddonSummary:
       properties:
+        currentOperation:
+          allOf:
+          - $ref: '#/components/schemas/ApplicationOperation'
+          description: The operation running on the add-on, as the add-on itself reports
+            it; absent when none runs.
         healthy:
           description: 'Whether the add-on''s own workload is working; an add-on can
             be
@@ -8953,6 +9157,8 @@ components:
       - Volumes
       - CloudResources
       - AccessPolicies
+      - Profiles
+      - Records
       type: string
       x-enum-comments:
         AccessPolicies: The organization's access policies the cluster's applications
@@ -8961,6 +9167,9 @@ components:
         Applications: The cluster's applications.
         CloudResources: The cluster's other resources in your cloud account, such
           as its network and load balancers.
+        Profiles: The application profiles that place applications on the cluster.
+        Records: What AstroPulse keeps for the cluster, such as its cost history and
+          stored credentials.
         Volumes: The cluster's volumes.
       x-enum-descriptions:
       - The cluster's applications.
@@ -8969,18 +9178,25 @@ components:
       - The cluster's other resources in your cloud account, such as its network and
         load balancers.
       - The organization's access policies the cluster's applications use.
+      - The application profiles that place applications on the cluster.
+      - What AstroPulse keeps for the cluster, such as its cost history and stored
+        credentials.
       x-enum-labels:
       - Applications
       - Add-ons
       - Volumes
       - Cloud resources
       - Access policies
+      - Application profiles
+      - AstroPulse records
       x-enum-varnames:
       - Applications
       - Addons
       - Volumes
       - CloudResources
       - AccessPolicies
+      - Profiles
+      - Records
     ClusterDeleteItem:
       properties:
         detail:
@@ -9395,8 +9611,6 @@ components:
           type: integer
         nodesReady:
           type: integer
-        systemPodsHealth:
-          type: string
       type: object
     ClusterInfrastructureCharge:
       properties:
@@ -9439,6 +9653,12 @@ components:
           items:
             $ref: '#/components/schemas/ClusterInfrastructureCharge'
           type: array
+        nodeRates:
+          description: Each machine type in the region, one node of it priced at your
+            price sheet; only in an estimate at your rates.
+          items:
+            $ref: '#/components/schemas/ClusterNodeRate'
+          type: array
         provider:
           allOf:
           - $ref: '#/components/schemas/Provider'
@@ -9470,11 +9690,13 @@ components:
           allOf:
           - $ref: '#/components/schemas/CostPriceSheet'
           description: Your rates, checked as the cost-visibility add-on checks them,
-            so `cpuCoreHour` and `ramGbHour` are required. `clusterManagementHour`
+            so `cpuCoreHour` and `ramGbHour` are required. `cpuCoreHour`, `ramGbHour`
+            and `gpuHour` price each machine type in `nodeRates`; `clusterManagementHour`
             prices the control plane; every other charge keeps its published price.
           x-help: Your rates, checked as the cost-visibility add-on checks them, so
-            `cpuCoreHour` and `ramGbHour` are required. `clusterManagementHour` prices
-            the control plane; every other charge keeps its published price.
+            `cpuCoreHour` and `ramGbHour` are required. `cpuCoreHour`, `ramGbHour`
+            and `gpuHour` price each machine type in `nodeRates`; `clusterManagementHour`
+            prices the control plane; every other charge keeps its published price.
         privateCluster:
           description: A GKE cluster whose nodes have internal addresses only, as
             `gke.privateCluster`; other provisioners ignore it.
@@ -9866,6 +10088,34 @@ components:
           description: 'The request''s outcome: success or error.'
           type: string
       type: object
+    ClusterNodeRate:
+      properties:
+        currency:
+          description: The ISO 4217 code `hourlyRate` and `monthlyRate` are in.
+          type: string
+        hourlyRate:
+          description: 'One node for an hour: its vCPUs at `cpuCoreHour`, its memory
+            in gigabytes of 2^30 bytes at `ramGbHour` and its GPUs at `gpuHour`, as
+            Cost Visibility prices the same node, a decimal in `currency`; absent
+            when the sheet cannot price it.'
+          type: string
+        machineType:
+          description: The machine type.
+          type: string
+        monthlyRate:
+          description: One node for a month, a decimal in `currency`, at 730 hours
+            a month; absent when the sheet cannot price it.
+          type: string
+        source:
+          allOf:
+          - $ref: '#/components/schemas/ClusterPriceSource'
+          description: 'Where `hourlyRate` comes from: always `PriceSheet`.'
+        unpriced:
+          allOf:
+          - $ref: '#/components/schemas/ClusterInfrastructureUnpriced'
+          description: 'Why the node has no `hourlyRate`: the sheet has no rate for
+            its GPUs or other accelerators, or the machine carries a share of a GPU.'
+      type: object
     ClusterObservedNodes:
       properties:
         observedAt:
@@ -9898,13 +10148,27 @@ components:
         attempt:
           description: The attempt number of the step running now. Omitted when unknown.
           type: integer
+        cancellable:
+          description: 'Says whether the operation can be cancelled: true for an update,
+            an upgrade or a rollback. A create, a delete and a registration run to
+            their end.'
+          type: boolean
         involvesControlPlane:
-          description: True when the operation changes the control plane.
+          description: True when the operation changes the control plane of a running
+            cluster. Omitted for a create.
           type: boolean
         kind:
           allOf:
           - $ref: '#/components/schemas/ClusterOperationKind'
           description: The operation running on the cluster.
+        lastError:
+          description: Why the step's last attempt failed, while AstroPulse tries
+            it again. Omitted when no attempt failed.
+          type: string
+        nextAttemptAt:
+          description: When the next attempt starts. Omitted while an attempt runs.
+          format: date-time
+          type: string
         nodeGroups:
           description: The node groups the operation adds, changes or removes.
           items:
@@ -10420,7 +10684,7 @@ components:
         Deployed: The cluster was created.
         Failed: The cluster's last operation failed.
         Finalizing: AstroPulse is finishing the cluster's operation.
-        InProgress: The cluster's create or change has started.
+        InProgress: AstroPulse has started creating the cluster.
         KarpenterFailed: Installing or changing node autoscaling failed.
         KarpenterInstalling: AstroPulse is installing node autoscaling.
         KarpenterReady: Node autoscaling is installed.
@@ -10443,7 +10707,7 @@ components:
         Updating: AstroPulse is changing the cluster.
       x-enum-descriptions:
       - AstroPulse is creating the cluster.
-      - The cluster's create or change has started.
+      - AstroPulse has started creating the cluster.
       - The cluster was created.
       - The cluster is running and nothing is in progress.
       - AstroPulse is changing the cluster.
@@ -10478,7 +10742,7 @@ components:
       - AstroPulse is checking the request before it changes anything.
       x-enum-labels:
       - Provisioning
-      - In progress
+      - Creating
       - Deployed
       - Ready
       - Updating
@@ -10498,13 +10762,13 @@ components:
       - Approval failed
       - Already exists
       - Creating control plane
-      - Control plane ready
+      - Creating, control plane ready
       - Creating node groups
-      - Node groups ready
+      - Creating, node groups ready
       - Installing add-ons
-      - Add-ons ready
+      - Creating, add-ons ready
       - Installing node autoscaling
-      - Node autoscaling ready
+      - Creating, node autoscaling ready
       - Control plane update failed
       - Node groups update failed
       - Add-ons update failed
@@ -11335,11 +11599,13 @@ components:
           x-help: The value `gpuNodeLabel` must have for a node to count as a GPU
             node.
         ramGbHour:
-          description: The price of one gigabyte of memory for an hour.
+          description: The price of one gigabyte of memory for an hour, a gigabyte
+            being 2^30 bytes (GiB).
           maxLength: 26
           type: string
           x-format: Decimal
-          x-help: The price of one gigabyte of memory for an hour.
+          x-help: The price of one gigabyte of memory for an hour, a gigabyte being
+            2^30 bytes (GiB).
         spotCpuCoreHour:
           description: 'The price of one CPU core for an hour on a Spot node, one
             carrying
@@ -11371,15 +11637,15 @@ components:
           type: string
           x-help: The value `spotNodeLabel` must have for a node to count as Spot.
         spotRamGbHour:
-          description: 'The price of one gigabyte of memory for an hour on a Spot
-            node; set it with
+          description: 'The price of one gigabyte (2^30 bytes) of memory for an hour
+            on a Spot node; set it with
 
             `spotCpuCoreHour`.'
           maxLength: 26
           type: string
           x-format: Decimal
-          x-help: The price of one gigabyte of memory for an hour on a Spot node;
-            set it with `spotCpuCoreHour`.
+          x-help: The price of one gigabyte (2^30 bytes) of memory for an hour on
+            a Spot node; set it with `spotCpuCoreHour`.
         storageGbHour:
           description: The price of one gigabyte of storage for an hour.
           maxLength: 26
@@ -12005,7 +12271,8 @@ components:
         status:
           allOf:
           - $ref: '#/components/schemas/DomainBindingStatus'
-          description: status says whether the hostname serves the application yet.
+          description: status says whether the hostname serves the application now;
+            absent when that could not be checked.
         updatedAt:
           description: updatedAt is when the binding last changed.
           format: date-time
@@ -12867,8 +13134,10 @@ components:
       - AgentCertificateRateLimited
       - AgentCertificateUnreachable
       - AgentCertificateWriteRefused
+      - AgentImageUnpullable
       - AgentImageUnreleased
       - AgentNotConnected
+      - AgentRegistrationNotOpened
       - AgentRegistrationRequired
       - AgentsDisabled
       - AgentsNotConfigured
@@ -12904,6 +13173,7 @@ components:
       - CloudCatalogNotLoaded
       - CloudConnectionDisconnected
       - CloudConnectionInUse
+      - CloudConnectionRegionFixed
       - CloudProviderDataNotFound
       - ClusterAlreadyExists
       - ClusterClientUnavailable
@@ -13123,8 +13393,12 @@ components:
           that can.
         AgentCertificateWriteRefused: The cluster's API refused writing the agent's
           new certificate.
+        AgentImageUnpullable: AstroPulse's agent image is in no registry a created
+          cluster's nodes can pull from.
         AgentImageUnreleased: No release of the AstroPulse agent is published yet.
         AgentNotConnected: The cluster's agent is not connected to AstroPulse.
+        AgentRegistrationNotOpened: The created cluster's agent registration could
+          not be opened, so its agent would be refused.
         AgentRegistrationRequired: The request needs the AstroPulse agent, and the
           cluster has none.
         AgentsDisabled: Cluster agents are not enabled on this AstroPulse installation.
@@ -13172,6 +13446,8 @@ components:
           was disconnected; connect it again first.
         CloudConnectionInUse: A cluster uses the cloud connection, or its setup is
           running; the message names them.
+        CloudConnectionRegionFixed: The cloud connection was made in another region;
+          connect in that region, or disconnect it first.
         CloudProviderDataNotFound: AstroPulse holds no data for the cloud provider.
         ClusterAlreadyExists: A cluster with that name already exists.
         ClusterClientUnavailable: AstroPulse could not connect to the cluster for
@@ -13421,8 +13697,12 @@ components:
       - A new agent certificate could not be written because AstroPulse can't reach
         the cluster's API; apply it from a machine that can.
       - The cluster's API refused writing the agent's new certificate.
+      - AstroPulse's agent image is in no registry a created cluster's nodes can pull
+        from.
       - No release of the AstroPulse agent is published yet.
       - The cluster's agent is not connected to AstroPulse.
+      - The created cluster's agent registration could not be opened, so its agent
+        would be refused.
       - The request needs the AstroPulse agent, and the cluster has none.
       - Cluster agents are not enabled on this AstroPulse installation.
       - The connection to cluster agents is not configured.
@@ -13463,6 +13743,8 @@ components:
         again first.
       - A cluster uses the cloud connection, or its setup is running; the message
         names them.
+      - The cloud connection was made in another region; connect in that region, or
+        disconnect it first.
       - AstroPulse holds no data for the cloud provider.
       - A cluster with that name already exists.
       - AstroPulse could not connect to the cluster for this stream.
@@ -13676,8 +13958,10 @@ components:
       - Too many certificates
       - Cluster API unreachable
       - Agent certificate write refused
+      - Agent image can't be pulled
       - Agent unavailable
       - The agent isn't connected
+      - Agent registration not opened
       - Agent required
       - Agents disabled
       - Agents not configured
@@ -13713,6 +13997,7 @@ components:
       - Cloud catalog loading
       - Connection disconnected
       - Connection in use
+      - Connection region fixed
       - Cloud data not found
       - Cluster already exists
       - Cluster connection unavailable
@@ -13914,8 +14199,10 @@ components:
       - AgentCertificateRateLimited
       - AgentCertificateUnreachable
       - AgentCertificateWriteRefused
+      - AgentImageUnpullable
       - AgentImageUnreleased
       - AgentNotConnected
+      - AgentRegistrationNotOpened
       - AgentRegistrationRequired
       - AgentsDisabled
       - AgentsNotConfigured
@@ -13951,6 +14238,7 @@ components:
       - CloudCatalogNotLoaded
       - CloudConnectionDisconnected
       - CloudConnectionInUse
+      - CloudConnectionRegionFixed
       - CloudProviderDataNotFound
       - ClusterAlreadyExists
       - ClusterClientUnavailable
@@ -14285,15 +14573,16 @@ components:
       - None
       type: string
       x-enum-comments:
-        Ingress: Reachable through the cluster's ingress controller.
+        Ingress: Served at its own hostname, through the cluster's ingress controller
+          or gateway.
         LoadBalancer: Reachable through a cloud load balancer of its own.
         None_: Reachable only from inside the cluster.
       x-enum-descriptions:
-      - Reachable through the cluster's ingress controller.
+      - Served at its own hostname, through the cluster's ingress controller or gateway.
       - Reachable through a cloud load balancer of its own.
       - Reachable only from inside the cluster.
       x-enum-labels:
-      - Ingress
+      - At its hostname
       - Load balancer
       - None
       x-enum-varnames:
@@ -14742,12 +15031,12 @@ components:
           additionalProperties:
             type: string
           description: 'Google Cloud labels applied to the cluster (optional, at most
-            64).
+            63).
 
             Keys are 1-63 and values at most 63 lowercase letters, digits, ''_'' and
             ''-''; keys start with a lowercase letter.'
           type: object
-          x-help: Google Cloud labels applied to the cluster (optional, at most 64).
+          x-help: Google Cloud labels applied to the cluster (optional, at most 63).
             Keys are 1-63 and values at most 63 lowercase letters, digits, '_' and
             '-'; keys start with a lowercase letter.
         masterIPv4CidrBlock:
@@ -16430,7 +16719,8 @@ components:
             clusters only).
           type: string
         application:
-          description: Represents the applications deployed on the cluster
+          description: The applications deployed on the cluster; absent when there
+            are none or they could not be read
           items:
             $ref: '#/components/schemas/ClusterApplication'
           type: array
@@ -16670,6 +16960,20 @@ components:
           allOf:
           - $ref: '#/components/schemas/AttemptStatusInfo'
           description: The status of the last/current rollback attempt.
+        runningNodes:
+          description: 'How many nodes are Ready to run your workloads now, as the
+            cluster reports them: its node groups'' nodes and the
+
+            ones an autoscaler added, without a self-hosted cluster''s control plane.
+            Absent while the cluster is not
+
+            reporting, or when its agent does not say whether each node is Ready.'
+          type: integer
+        runningNodesLabel:
+          description: RunningNodes in words, such as "5 nodes running"; absent when
+            it is.
+          example: 5 nodes running
+          type: string
         state:
           allOf:
           - $ref: '#/components/schemas/ClusterStatus'
@@ -16881,12 +17185,15 @@ components:
         clusterName:
           description: 'The cluster name (required, 1-50 characters, valid DNS name).
 
-            Format: lowercase alphanumeric and hyphens, must start with a letter.'
+            Format: lowercase alphanumeric and hyphens, must start with a letter.
+
+            On gke it is at most 40 characters and ends with a letter or digit.'
           maxLength: 50
           minLength: 1
           type: string
           x-help: 'The cluster name (required, 1-50 characters, valid DNS name). Format:
-            lowercase alphanumeric and hyphens, must start with a letter.'
+            lowercase alphanumeric and hyphens, must start with a letter. On gke it
+            is at most 40 characters and ends with a letter or digit.'
         clusterSpec:
           allOf:
           - $ref: '#/components/schemas/K8sClusterSpec'
@@ -17318,37 +17625,47 @@ components:
 
             image''s own size) to 16384; it holds the node''s images and container
 
-            storage. Left out, the size last set, or 100: room for a serving or
+            storage. Left out, what the pool''s nodes already have (a pool made before
 
-            training image plus the model weights it downloads. Below 100 the dry
-            run
+            this setting keeps the node image''s own disk, which the dry run names),
+            or
 
-            warns that a node may run out of disk. A change replaces the pool''s nodes.'
+            100 for a new pool: room for a serving or training image plus the model
+
+            weights it downloads. Below 100 the dry run warns that a node may run
+            out
+
+            of disk. A change replaces the pool''s nodes.'
           maximum: 16384
           minimum: 20
           type: integer
           x-help: 'The disk each node of the default pool gets, in GiB, from 20 (the
             node image''s own size) to 16384; it holds the node''s images and container
-            storage. Left out, the size last set, or 100: room for a serving or training
-            image plus the model weights it downloads. Below 100 the dry run warns
-            that a node may run out of disk. A change replaces the pool''s nodes.'
+            storage. Left out, what the pool''s nodes already have (a pool made before
+            this setting keeps the node image''s own disk, which the dry run names),
+            or 100 for a new pool: room for a serving or training image plus the model
+            weights it downloads. Below 100 the dry run warns that a node may run
+            out of disk. A change replaces the pool''s nodes.'
         nodeDrainTimeout:
-          default: 1h
+          default: None
           description: 'How long a node of the default pool being removed waits for
             its pods to
 
-            finish, up to 24h, or `None` for no limit. Left out, the value last set,
-            or
+            finish, up to 24h, or `None` for no limit. Left out, what the pool''s
+            nodes
 
-            1h, so an expired or drifted node holding a pod that cannot move is
+            already have, or None for a new pool, so a training run finishes before
+            its
 
-            replaced instead of billed forever.'
+            node is replaced; the node stays billed, taking no new pods, while it
+            waits.'
           example: 1h
           type: string
           x-help: How long a node of the default pool being removed waits for its
-            pods to finish, up to 24h, or `None` for no limit. Left out, the value
-            last set, or 1h, so an expired or drifted node holding a pod that cannot
-            move is replaced instead of billed forever.
+            pods to finish, up to 24h, or `None` for no limit. Left out, what the
+            pool's nodes already have, or None for a new pool, so a training run finishes
+            before its node is replaced; the node stays billed, taking no new pods,
+            while it waits.
         serviceAccountName:
           description: 'The Kubernetes service account Node Autoscaling runs as. Left
             out,
@@ -17612,11 +17929,13 @@ components:
           x-help: The cloud provider authentication credentials (optional).
         duration:
           description: How long the kubeconfig is valid, as a duration such as 1h;
-            one of the cluster's kubeconfigAccess.lifetimes, defaulting to its defaultLifetime.
+            one of the cluster's kubeconfigAccess.lifetimes, defaulting to its defaultLifetime
+            when left out.
           example: 1h
           type: string
           x-help: How long the kubeconfig is valid, as a duration such as 1h; one
-            of the cluster's kubeconfigAccess.lifetimes, defaulting to its defaultLifetime.
+            of the cluster's kubeconfigAccess.lifetimes, defaulting to its defaultLifetime
+            when left out.
         native:
           description: When true, returns a kubeconfig that signs in with your own
             cloud identity through your cloud provider's command-line tool instead
@@ -18610,13 +18929,17 @@ components:
         memory:
           description: 'The memory limit for one replica, as a Kubernetes quantity
 
-            ("4Gi"). Defaults to 4Gi for a generative model on CPU, 8Gi on a GPU,
+            ("4Gi"). Defaults to 6Gi for a generative model on AstroPulse''s vLLM
+            on
 
-            and 2Gi for a predictive model; raise it when a replica runs out of memory.'
+            CPU, 4Gi on any other runtime on CPU, 8Gi on a GPU, and 2Gi for a
+
+            predictive model; raise it when a replica runs out of memory.'
           type: string
           x-help: The memory limit for one replica, as a Kubernetes quantity ("4Gi").
-            Defaults to 4Gi for a generative model on CPU, 8Gi on a GPU, and 2Gi for
-            a predictive model; raise it when a replica runs out of memory.
+            Defaults to 6Gi for a generative model on AstroPulse's vLLM on CPU, 4Gi
+            on any other runtime on CPU, 8Gi on a GPU, and 2Gi for a predictive model;
+            raise it when a replica runs out of memory.
         sharedMemory:
           description: 'The replica''s /dev/shm, a memory-backed volume, as a Kubernetes
             quantity ("8Gi"). Defaults to half the memory on a
@@ -19609,23 +19932,25 @@ components:
             one member of the union must be set; gpu is the supported member. Not
             available on selfHosted clusters.
         availabilityZones:
-          description: 'The zones the node group''s nodes run in, at most three and
-            fixed once the node group exists; on eks and gke each is one of the cluster''s
-            zones.
+          description: 'The zones the node group''s nodes run in, at most three; on
+            eks and gke each is one of the cluster''s zones. They cannot change after
+            the node group is created.
 
             Omitted, the node group runs in all of the cluster''s zones, which listRegionDefaultZones
-            lists; on aks, Azure places a node group that names none itself.'
+            lists; on aks, in the region''s zones that offer its machine type, or
+            in no zone where none does or your connection may not read VM sizes.'
           example:
           - us-west-2a
           - us-west-2b
           items:
             type: string
           type: array
-          x-help: The zones the node group's nodes run in, at most three and fixed
-            once the node group exists; on eks and gke each is one of the cluster's
-            zones. Omitted, the node group runs in all of the cluster's zones, which
-            listRegionDefaultZones lists; on aks, Azure places a node group that names
-            none itself.
+          x-help: The zones the node group's nodes run in, at most three; on eks and
+            gke each is one of the cluster's zones. They cannot change after the node
+            group is created. Omitted, the node group runs in all of the cluster's
+            zones, which listRegionDefaultZones lists; on aks, in the region's zones
+            that offer its machine type, or in no zone where none does or your connection
+            may not read VM sizes.
         capacityBlock:
           allOf:
           - $ref: '#/components/schemas/CapacityBlockStatus'
@@ -19680,6 +20005,18 @@ components:
             omitted, they share the cluster's network only. The provisioner catalog
             lists the types each provisioner offers, and a node group that sets one
             names exactly one zone and a machine type that carries it.
+        kubernetesVersion:
+          description: 'The Kubernetes version the node group''s nodes run, which
+            is behind the
+
+            cluster''s own while an upgrade is not finished (read-only; refused on
+
+            input). Absent when it is not known.'
+          readOnly: true
+          type: string
+          x-help: The Kubernetes version the node group's nodes run, which is behind
+            the cluster's own while an upgrade is not finished (read-only; refused
+            on input). Absent when it is not known.
         labels:
           additionalProperties:
             type: string
@@ -19786,13 +20123,17 @@ components:
 
             Format: lowercase alphanumeric and hyphens, must start with a letter.
 
+            On gke, where it names the node pool, it is at most 40 characters and
+            ends with a letter or digit.
+
             Example: "ng-workers-1"'
           maxLength: 50
           minLength: 1
           type: string
           x-help: 'The node group name (required, 1-50 characters, valid DNS name).
             Format: lowercase alphanumeric and hyphens, must start with a letter.
-            Example: "ng-workers-1"'
+            On gke, where it names the node pool, it is at most 40 characters and
+            ends with a letter or digit. Example: "ng-workers-1"'
         placement:
           allOf:
           - $ref: '#/components/schemas/NodeGroupPlacement'
@@ -19968,8 +20309,10 @@ components:
           description: The node group's name.
           type: string
         zones:
-          description: The zones the node group's nodes run in; empty on aks for a
-            node group that names none, where Azure places it.
+          description: 'The zones the node group''s nodes run in; empty on aks for
+            a node group that runs regional, its VM size offered in
+
+            no zone, or whose zones could not be read.'
           items:
             type: string
           type: array
@@ -20066,6 +20409,7 @@ components:
       - HostnameTaken
       - ScalingUnconfirmed
       - NoIngressController
+      - HostnameGetsNoDNSRecord
       - EndpointTLSMode
       - AddonRequirement
       - AddonRequirementUnverified
@@ -20073,6 +20417,7 @@ components:
       - ScalingCPUOnGPU
       - ScalingQueueKept
       - ScalingQueueChosen
+      - ModelOffline
       - ModelMemoryBelowDefault
       - ModelKVCacheSize
       - ModelMultimodalLimitHigh
@@ -20084,10 +20429,13 @@ components:
       - TrainingRecipeResources
       - TrainingWorkspaceUnchecked
       - TrainingPrecision
+      - TrainingPrecisionNotUsed
+      - ModelAdapterBucketUnlisted
       - TrainingContainerResources
       - TrainingWorkspaceBelowNeed
       - TrainingResourcesBelowRecipe
       - TrainingOutputNotServable
+      - TrainingRestartsFromZero
       - WorkloadNodeAdded
       - WorkloadNodesUnchecked
       - WorkloadNoNodeHolds
@@ -20136,6 +20484,7 @@ components:
       - ClusterDeleteAgentOutdated
       - ClusterRegistrationUnfinished
       - ClusterUpdateFailed
+      - ClusterUpdateCancelled
       - ClusterOperationNotCancellable
       - ClusterCancelAccepted
       - ClusterCancelPreview
@@ -20150,6 +20499,8 @@ components:
       - AmiFamiliesUnverified
       - EndpointChanged
       - EndpointNoAPIKeys
+      - ModelAnswersInsideCluster
+      - ModelCallNeedsCredential
       - TokenIssuerMismatch
       - TokenClaimTypeMismatch
       - CloudAccountConnected
@@ -20207,6 +20558,7 @@ components:
       - LoadBalancerLeftRunning
       - EndpointRemoved
       - PendingVersionReplaced
+      - ContainerSizeRestart
       - ScannerNotInstalled
       - NothingToScan
       - ImagesNotScannable
@@ -20223,6 +20575,7 @@ components:
       - ClusterMajorUpgrade
       - ClusterUpgradePathNote
       - ClusterNodeGroupRecreated
+      - ClusterNodePoolsUpgraded
       - ClusterNodeGroupTaintsChange
       - ClusterAmiFamilyChange
       - ClusterImageTypeChange
@@ -20260,6 +20613,8 @@ components:
       - AcceleratorNoGPUNodes
       - WorkloadQueueJobsBlocked
       - ClusterSystemPodsOnSpot
+      - ClusterSpotPoolsInterruptibleOnly
+      - ClusterOnlySystemPoolForApps
       - ResourceNotFound
       - ClusterCreateFailed
       - ClusterOperationFailed
@@ -20274,6 +20629,7 @@ components:
       - AgentNotConnectedYet
       - AgentInstallFailed
       - CostAddonInstalling
+      - CostAddonNotInstalled
       - CostNotReportedYet
       - CostNoneInWindow
       - SelfHostedKeyMissing
@@ -20308,6 +20664,8 @@ components:
       - The cluster's metrics may not collect the signal the model scales on.
       - The application is exposed through Ingress on a cluster with no Ingress add-on,
         so nothing may serve its hostname.
+      - Nothing on the cluster publishes a DNS record for the model's hostname, so
+        it does not resolve until the record is published or created.
       - Where an application exposed through Ingress will be served, and which certificate
         it presents.
       - Where the add-on the application's source type needs is on the cluster.
@@ -20319,8 +20677,10 @@ components:
       - A running model narrowed to one replica count keeps scaling on waiting requests.
       - A running model that leaves a fixed replica count without naming a signal
         scales on waiting requests from now on.
-      - The model's memory is below the default for its runtime, so a larger model
-        may run out of it.
+      - The change replaces the model's replicas with no second replica to answer,
+        so requests can fail until a new one is ready.
+      - The model's memory is below the default for its runtime, or below what the
+        model is estimated to need, so it may run out of it.
       - The KV cache size has no effect on the model's runtime, or cannot be checked
         against its GPU.
       - A media limit is high enough that a replica's memory may not hold what the
@@ -20339,7 +20699,11 @@ components:
         sets none of its own.
       - The size of some of what the run downloads was not read, so the workspace
         was not checked against it; the run's first step checks it before it trains.
-      - The number format the run's GPUs train in, bf16 or fp16, and why.
+      - The number format the run trains in, and why.
+      - The run sets a number format its hardware is not trained in, so it trains
+        in another.
+      - An adapter is in a bucket folder that is not on the Model Serving add-on's
+        list, so the model may not be let read it.
       - The CPU and memory per node a container run takes by default for what its
         resources leave out.
       - The workspace the application asks for is smaller than what its run downloads
@@ -20348,6 +20712,8 @@ components:
         base model of its size, so the run may run out of memory before it trains.
       - The run keeps its model on its workspace, on storage one node mounts at a
         time, so no model application can serve it from there.
+      - The container run may last more than a week and does not resume from a checkpoint,
+        so a node that is replaced or lost starts it again from its first step.
       - No node the cluster's node groups run can hold one of a run's nodes or of
         a model's or an image application's replicas, so Node Autoscaling adds a node
         for each when it starts.
@@ -20395,9 +20761,9 @@ components:
         offers, so none can be used until it is updated.
       - AstroPulse could not read the training recipes the cluster reported just now,
         and reading the add-on again shortly lists them.
-      - The cluster's model-training add-on runs, but the cluster offers no training
+      - The cluster's Model Training add-on runs, but the cluster offers no training
         recipe.
-      - The cluster's model-training add-on is installed, but its configuration lacks
+      - The cluster's Model Training add-on is installed, but its configuration lacks
         what a training run needs.
       - Several of the cluster's training recipes each claim to be the one to start
         with, so the cluster names none.
@@ -20437,6 +20803,8 @@ components:
         what the delete waits for.
       - A create names a registered cluster whose registration did not finish.
       - A create names a cluster whose last update failed.
+      - The cluster's last update, upgrade or rollback was cancelled before it finished;
+        nothing failed.
       - A create, a delete or a registration runs to its end once started.
       - The running operation was asked to stop and cleans up on its way out.
       - What cancelling the running update would do, before it is sent.
@@ -20456,6 +20824,9 @@ components:
       - Another change to the endpoint happened first, so closing or reopening it
         did not.
       - The endpoint is not serving because its access policy holds no API keys.
+      - The model's address works only for workloads on its cluster, because the application
+        is not exposed.
+      - The model's endpoint answers only callers its access policy accepts.
       - A token was issued by another provider than the one the access policy accepts.
       - A required claim in a token is a list where the access policy reads a string,
         or the reverse.
@@ -20541,6 +20912,8 @@ components:
       - The apply takes away the endpoint the application has now.
       - The apply replaces a version that has not finished deploying, so that version
         stops deploying and can't be rolled back to.
+      - The apply writes the application's CPU and memory on its container, which
+        restarts its replicas once.
       - The Vulnerability Scanning add-on is not installed on the cluster.
       - No workload runs in the namespaces the scanner covers.
       - No image on the cluster could be scanned.
@@ -20560,6 +20933,8 @@ components:
       - Something to know about upgrading between these Kubernetes versions.
       - A node group is recreated for the change, which disrupts its workloads for
         a while.
+      - A node group change also moves the node pools on an older Kubernetes version
+        to the control plane's, which replaces their nodes.
       - A node group's taints change, which may change where pods are scheduled.
       - Changing the AMI family replaces the nodes one by one.
       - Changing the image type recreates the nodes.
@@ -20610,6 +20985,10 @@ components:
       - The workload queue is not running, so Jobs are refused.
       - Only Spot node groups can run the cluster's system pods, so the cloud can
         reclaim all of them at once.
+      - This cloud taints every Spot node, so only models and training runs with capacityType
+        Spot or Any, and applications on the Basic tier, run on Spot node groups.
+      - Besides Spot node groups the cluster has only its system node group, so every
+        application that does not run on Spot, and every add-on, shares it.
       - The request names a resource the organization does not have.
       - The cluster's create stopped before the cluster was ready.
       - The last operation on the cluster failed.
@@ -20624,10 +21003,11 @@ components:
       - AstroPulse could not check whether the agent is connected.
       - The agent has not connected for the first time yet; nothing needs doing.
       - AstroPulse's automatic install of the agent on this cluster failed, so AstroPulse
-        can't reach or manage it; the astro-agent add-on says why and how to install
+        can't reach or manage it; the Astro Agent add-on says why and how to install
         it.
       - The cluster's cost visibility add-on is still being installed, so it has reported
         no cost yet.
+      - The cluster has no Cost Visibility add-on, so it reports no cost.
       - The cluster has not reported cost yet; cost arrives after each full hour.
       - The cluster reported no cost in the chosen window.
       - AstroPulse has no stored key for the self-hosted cluster, so it can't change
@@ -20642,7 +21022,7 @@ components:
         reading the catalog again shortly lists them.
       - The add-on keeps running on a release no longer offered, but it can't be resynced
         or rolled back until it is updated to its recommended release.
-      - The workload-queueing add-on gives a queue to a namespace no queued application
+      - The Workload Queueing add-on gives a queue to a namespace no queued application
         uses.
       - The application did not reach a running state.
       - The application serves its previous version because its last update failed.
@@ -20674,6 +21054,7 @@ components:
       - Hostname already taken
       - Scaling signal may not be collected
       - Nothing may serve this hostname
+      - Nothing publishes this hostname
       - Where your app will be served
       - What this application needs
       - Needed add-on not checked
@@ -20681,7 +21062,8 @@ components:
       - CPU scaling doesn't follow GPU load
       - Model keeps scaling on waiting requests
       - Model moves to scaling on waiting requests
-      - Memory is below the default
+      - Model goes offline during this change
+      - Memory may be too little
       - Check the KV cache size
       - Media limit reserves a lot of memory
       - Context is longer than the model's
@@ -20692,10 +21074,13 @@ components:
       - Resources from the recipe
       - Workspace size not checked
       - Training precision
+      - Precision isn't used
+      - Adapter's bucket isn't listed
       - Default CPU and memory
       - Workspace may be too small
       - Resources below the recipe's default
       - Run's model can't be served
+      - Run starts over after a lost node
       - Node Autoscaling adds the nodes
       - Nodes not checked against the cluster
       - No node the cluster has now can hold it
@@ -20744,6 +21129,7 @@ components:
       - The cluster's agent needs an update
       - Registration did not finish
       - Last update failed
+      - Last update cancelled
       - This operation can't be cancelled
       - Cancelling the running update
       - Cancelling would stop the running update
@@ -20758,6 +21144,8 @@ components:
       - AMI families not checked
       - The endpoint changed meanwhile
       - The access policy has no API keys
+      - Answers only inside the cluster
+      - Callers need a key or token
       - Token from another issuer
       - Claim is not the type the policy reads
       - Cloud account connected
@@ -20815,6 +21203,7 @@ components:
       - An earlier load balancer is still running
       - Endpoint is removed
       - Replaces a version still deploying
+      - Replicas restart once
       - Vulnerability scanner isn't installed
       - Nothing to scan
       - No image could be scanned
@@ -20831,6 +21220,7 @@ components:
       - Major Kubernetes version upgrade
       - Note on this upgrade path
       - A node group is recreated
+      - Node pools move to the cluster's version
       - Node group taints change
       - Nodes are replaced for the AMI family
       - Nodes are recreated for the image type
@@ -20868,6 +21258,8 @@ components:
       - 'Nothing to check yet: no GPU nodes'
       - Jobs can't be admitted
       - System pods run only on Spot nodes
+      - Spot node groups run only work that accepts interruption
+      - Other applications have only the system node group
       - Not found in this organization
       - Creating the cluster failed
       - The last cluster operation failed
@@ -20882,6 +21274,7 @@ components:
       - The agent hasn't connected yet
       - The agent couldn't be installed
       - Cost visibility is being installed
+      - Cost visibility isn't installed
       - No cost reported yet
       - No cost in this window
       - No stored key for this cluster
@@ -20913,6 +21306,7 @@ components:
       - HostnameTaken
       - ScalingUnconfirmed
       - NoIngressController
+      - HostnameGetsNoDNSRecord
       - EndpointTLSMode
       - AddonRequirement
       - AddonRequirementUnverified
@@ -20920,6 +21314,7 @@ components:
       - ScalingCPUOnGPU
       - ScalingQueueKept
       - ScalingQueueChosen
+      - ModelOffline
       - ModelMemoryBelowDefault
       - ModelKVCacheSize
       - ModelMultimodalLimitHigh
@@ -20931,10 +21326,13 @@ components:
       - TrainingRecipeResources
       - TrainingWorkspaceUnchecked
       - TrainingPrecision
+      - TrainingPrecisionNotUsed
+      - ModelAdapterBucketUnlisted
       - TrainingContainerResources
       - TrainingWorkspaceBelowNeed
       - TrainingResourcesBelowRecipe
       - TrainingOutputNotServable
+      - TrainingRestartsFromZero
       - WorkloadNodeAdded
       - WorkloadNodesUnchecked
       - WorkloadNoNodeHolds
@@ -20983,6 +21381,7 @@ components:
       - ClusterDeleteAgentOutdated
       - ClusterRegistrationUnfinished
       - ClusterUpdateFailed
+      - ClusterUpdateCancelled
       - ClusterOperationNotCancellable
       - ClusterCancelAccepted
       - ClusterCancelPreview
@@ -20997,6 +21396,8 @@ components:
       - AmiFamiliesUnverified
       - EndpointChanged
       - EndpointNoAPIKeys
+      - ModelAnswersInsideCluster
+      - ModelCallNeedsCredential
       - TokenIssuerMismatch
       - TokenClaimTypeMismatch
       - CloudAccountConnected
@@ -21054,6 +21455,7 @@ components:
       - LoadBalancerLeftRunning
       - EndpointRemoved
       - PendingVersionReplaced
+      - ContainerSizeRestart
       - ScannerNotInstalled
       - NothingToScan
       - ImagesNotScannable
@@ -21070,6 +21472,7 @@ components:
       - ClusterMajorUpgrade
       - ClusterUpgradePathNote
       - ClusterNodeGroupRecreated
+      - ClusterNodePoolsUpgraded
       - ClusterNodeGroupTaintsChange
       - ClusterAmiFamilyChange
       - ClusterImageTypeChange
@@ -21107,6 +21510,8 @@ components:
       - AcceleratorNoGPUNodes
       - WorkloadQueueJobsBlocked
       - ClusterSystemPodsOnSpot
+      - ClusterSpotPoolsInterruptibleOnly
+      - ClusterOnlySystemPoolForApps
       - ResourceNotFound
       - ClusterCreateFailed
       - ClusterOperationFailed
@@ -21121,6 +21526,7 @@ components:
       - AgentNotConnectedYet
       - AgentInstallFailed
       - CostAddonInstalling
+      - CostAddonNotInstalled
       - CostNotReportedYet
       - CostNoneInWindow
       - SelfHostedKeyMissing
@@ -21219,7 +21625,6 @@ components:
       - getAwsConnectionStatus
       - getAwsCredentials
       - getAzureConnectionStatus
-      - getAzureCredentials
       - getCloudConnection
       - getCluster
       - getClusterAccelerators
@@ -21366,8 +21771,8 @@ components:
         adding an admin also needs the plan's admin roles.
       - Archives the service account and disables all its keys. Archiving cannot be
         undone. Requires a user with admin or owner permissions in the organization.
-      - Binds a hostname to an application. The binding starts pending; the application's
-        endpoint reports when it is live.
+      - Binds a hostname to an application. The binding stays Pending until the hostname
+        serves the application.
       - Returns file and directory entries for the given path in the repository. Defaults
         to the repository root if no path is specified.
       - Removes multiple application profiles in a single request. Profiles in use
@@ -21526,12 +21931,14 @@ components:
         says it failed as IntegrationDisconnected; within about ten minutes the key
         is withdrawn from your clusters. The key stays valid at W&B until it is revoked
         there. Repeating the call has no further effect.
-      - Removes AstroPulse's record of a connection whose setup failed or never finished;
-        nothing in the cloud account changes. A connected connection, or one whose
-        setup is still running, is refused with 409.
+      - Removes AstroPulse's record of a failed connection that no cluster uses; nothing
+        in the cloud account changes. A connection that is connected, that a cluster
+        uses, or whose setup is still running is refused with 409.
       - The charges outside a new cluster's nodes, as getClusterInfrastructureEstimate
         returns them, with the control plane priced at your price sheet's clusterManagementHour.
-        Every other charge keeps its published price. Changes nothing.
+        Every other charge keeps its published price. nodeRates prices one node of
+        each machine type in the region at the sheet's cpuCoreHour, ramGbHour and
+        gpuHour. Changes nothing.
       - 'Downloads every matching event as a file, CSV or JSON: the body is the file
         itself, not the usual envelope. To read them as data, list them instead. Enterprise
         plan. Organization admins and owners export every event; other members only
@@ -21582,9 +21989,10 @@ components:
         Returns nextStep once setup is ready: the CloudFormation console link that
         creates the role in your account, pre-filled, with what to do. Once ready,
         if the account''s stack is at an older template, nextStep is its update link
-        and command. Then reports a terminal status when setup completes or fails.
-        While a check of the account fails, lastError says why and how long AstroPulse
-        has been retrying.'
+        and command. A stack that already exists never gets a create link: until its
+        update link is ready, the notice is CloudConnectPreparing. Then reports a
+        terminal status when setup completes or fails. While a check of the account
+        fails, lastError says why and how long AstroPulse has been retrying.'
       - Get temporary AWS credentials that confirm AstroPulse can sign in to the cluster's
         AWS account. The session can only identify itself (sts:GetCallerIdentity);
         every other AWS action is denied.
@@ -21593,7 +22001,6 @@ components:
         to paste there and the setup script it runs. While a check of the subscription
         fails, lastError says why and how long AstroPulse has been retrying. Then
         reports a terminal status when setup completes or fails.'
-      - Get temporary Azure credentials for cluster operations
       - 'Reports whether AstroPulse can reach the account connected for a cluster
         right now, the same way for every provider: NotConnected, Pending, Connected,
         OutdatedTemplate (AWS), Failed, or Unknown when it could not be checked just
@@ -21661,7 +22068,9 @@ components:
         the command to paste there and the setup script it runs. While a check of
         the project fails, lastError says why and how long AstroPulse has been retrying.
         Then reports a terminal status when setup completes or fails.'
-      - Get temporary GCP credentials for cluster operations
+      - Get temporary GCP credentials that confirm AstroPulse can sign in to the cluster's
+        GCP project. The token can only identify itself; Google Cloud refuses it for
+        everything else.
       - 'Returns the GitHub App that repositories are connected through: its ID, slug
         and page on GitHub. Any organization member may read it.'
       - Returns account details, permissions, and sync status for the specified GitHub
@@ -21680,8 +22089,9 @@ components:
         run when you apply.
       - Returns the configuration for the specified notification delivery channel
         (email or slack).
-      - Returns the notification subscription configuration for the specified event
-        topic, including its enabled channels.
+      - Returns the notification subscription stored for the specified event topic,
+        including its enabled channels. A topic on by default with no stored subscription
+        is not found here; the list of subscriptions shows it in defaultOn.
       - 'Returns this API''s OpenAPI 3 document: every operation, type and enum value,
         with each value''s display name and meaning. It needs no credentials.'
       - Returns the organization's details, such as its name and plan. Members and
@@ -21750,18 +22160,23 @@ components:
         start and end, state, and whether a node group (instanceType Reserved or CapacityBlock)
         or the Karpenter GPU pool could use each in the cluster''s zones. No credentials
         are returned.'
-      - One entry per cloud account (and Azure resource group) the organization connected
+      - 'One entry per cloud account (and Azure resource group) the organization connected
         or runs clusters in, with its state, the clusters in it and the connections
         whose clusters are not in AstroPulse. Connections not checked in the last
         five minutes are checked again when the list is read; verifiedAt is when a
-        check last got an answer from the account.
-      - Every cloud account connection the organization has set up, newest first,
+        check last got an answer from the account. An OutdatedTemplate connection
+        carries nextStep, on its pendingConnections entry or, when its cluster is
+        in AstroPulse, on the account: connecting the account again; that connection''s
+        status then carries the stack''s update link.'
+      - 'Every cloud account connection the organization has set up, newest first,
         as AstroPulse last recorded it. Failed or unfinished setups older than three
         days are left out unless includeFailed is true. Connections not checked in
         the last five minutes are checked again when the list is read; no credentials
-        are returned. For a member who is not an organization admin each connection
-        omits accountId, region, resourceGroup, connectionId, the template versions
-        and createdAt.
+        are returned. An OutdatedTemplate connection carries nextStep: connecting
+        the account again; that connection''s status then carries the stack''s update
+        link. For a member who is not an organization admin each connection omits
+        accountId, region, resourceGroup, connectionId, the template versions and
+        createdAt.'
       - Returns the add-on's deployment and update history. An add-on that is not
         installed on the cluster is not found; an astro-agent not yet recorded as
         the cluster's add-on has an empty history.
@@ -21799,8 +22214,10 @@ components:
         that can be configured for the organization.
       - Returns all configured notification delivery integrations (e.g., email, Slack)
         for the organization.
-      - Returns all configured notification subscriptions for the organization, including
-        topics and delivery channels.
+      - Returns the organization's stored notification subscriptions, with their topics
+        and delivery channels, and in defaultOn the topics on by default that it stores
+        no subscription to. Storing a subscription to a topic, on or off, takes it
+        out of defaultOn.
       - Returns the notification topics an organization can subscribe to.
       - Get all members of an organization with pagination
       - 'Returns every organization role, lowest first. Send a role''s key as role
@@ -21829,7 +22246,7 @@ components:
         are (scrapedAt, ageSeconds), whether they are stale, and when the provider's
         latest refresh failed (refreshFailedAt).
       - The zones a new cluster's node group is placed in when it names no availabilityZones.
-        Empty on Azure, which chooses where a node group without zones runs.
+        Empty on Azure, where they depend on the node group's machine type.
       - Zones the provider offers in the region, as AstroPulse sees them. Whether
         your own account has capacity and quota in one is answered by the dry run
         when you apply.
@@ -22028,7 +22445,7 @@ components:
       - Disconnect Hugging Face
       - Disconnect MLflow
       - Disconnect Weights & Biases
-      - Dismiss a failed or unfinished cloud connection
+      - Dismiss a failed cloud connection
       - Estimate what a new cluster gets around it, at your own rates
       - Download audit events as a file
       - Forget a self-hosted cluster's setup
@@ -22050,7 +22467,6 @@ components:
       - Get AWS cloud account connection status
       - Get AWS temporary credentials
       - Get Azure cloud account connection status
-      - Get Azure temporary credentials
       - Check a cloud account connection
       - Get cluster details
       - List the GPUs a cluster can provide
@@ -22260,7 +22676,6 @@ components:
       - GetAwsConnectionStatus
       - GetAwsCredentials
       - GetAzureConnectionStatus
-      - GetAzureCredentials
       - GetCloudConnection
       - GetCluster
       - GetClusterAccelerators
@@ -22495,6 +22910,19 @@ components:
           description: 'The request''s outcome: success or error.'
           type: string
       type: object
+    NotificationDefaultTopic:
+      properties:
+        channels:
+          description: channels is the channels notifications on the topic are delivered
+            through.
+          items:
+            $ref: '#/components/schemas/NotificationChannelType'
+          type: array
+        topic:
+          allOf:
+          - $ref: '#/components/schemas/NotificationTopic'
+          description: topic is the notification topic.
+      type: object
     NotificationIntegration:
       properties:
         channel:
@@ -22693,6 +23121,15 @@ components:
           items:
             $ref: '#/components/schemas/NotificationSubscription'
           type: array
+        defaultOn:
+          description: 'defaultOn is the topics on for the organization by default
+            because it stores no subscription to them, with the
+
+            channels they are delivered through; a topic leaves it once a subscription
+            to it is stored, on or off.'
+          items:
+            $ref: '#/components/schemas/NotificationDefaultTopic'
+          type: array
         id:
           description: Reserved; always omitted.
           type: string
@@ -22748,6 +23185,7 @@ components:
       - security-alerts
       - marketing-updates
       - cost-alerts
+      - organization-updates
       type: string
       x-enum-comments:
         ApplicationPipeline: Each stage of an application's deployments, as it starts,
@@ -22758,6 +23196,9 @@ components:
         ClusterPipeline: Each stage of a cluster's creation, updates and deletion.
         CostAlerts: Unusual changes in what your clusters cost.
         MarketingUpdates: News about AstroPulse's features and offers.
+        OrganizationUpdates: Changes to your organization, such as a feature turned
+          on for it. It is on by default, by email to your organization's email channel
+          or else its owner, until you unsubscribe from it.
         PaymentFailed: A payment for your organization did not go through; every organization
           receives them.
         SecurityAlerts: Security issues AstroPulse finds in your organization's resources.
@@ -22771,6 +23212,9 @@ components:
       - Security issues AstroPulse finds in your organization's resources.
       - News about AstroPulse's features and offers.
       - Unusual changes in what your clusters cost.
+      - Changes to your organization, such as a feature turned on for it. It is on
+        by default, by email to your organization's email channel or else its owner,
+        until you unsubscribe from it.
       x-enum-labels:
       - Application pipeline
       - Cluster pipeline
@@ -22779,6 +23223,7 @@ components:
       - Security alerts
       - Marketing updates
       - Cost alerts
+      - Organization updates
       x-enum-varnames:
       - ApplicationPipeline
       - ClusterPipeline
@@ -22787,6 +23232,7 @@ components:
       - SecurityAlerts
       - MarketingUpdates
       - CostAlerts
+      - OrganizationUpdates
     NotificationTopicListResponse:
       properties:
         data:
@@ -22854,11 +23300,11 @@ components:
           description: 'Says what is happening to the pool''s nodes right now, from
             what
 
-            the cluster reports: nodes being reclaimed, removed or replaced,
+            the cluster reports: nodes a startup taint holds, nodes being
 
-            cordoned nodes, or more nodes than the group''s maximum. Absent when
+            reclaimed, removed or replaced, cordoned nodes, or more nodes than the
 
-            nothing is.'
+            group''s maximum. Absent when nothing is.'
         kind:
           allOf:
           - $ref: '#/components/schemas/ObservedNodePoolKind'
@@ -22914,6 +23360,7 @@ components:
       - Removing
       - Cordoned
       - AboveMaximum
+      - StartupTaintHeld
       type: string
       x-enum-comments:
         AboveMaximum: The group runs more nodes than its maximum.
@@ -22923,6 +23370,8 @@ components:
         Removing: Nodes are being deleted.
         Replacing: New nodes have joined while old ones are drained.
         SpotReclaim: The cloud is taking back Spot nodes.
+        StartupTaintHeld: A node takes no workloads while a startup taint stays on
+          it, and is billed meanwhile.
       x-enum-descriptions:
       - The cloud is taking back Spot nodes.
       - The cloud is stopping nodes.
@@ -22931,6 +23380,8 @@ components:
       - Nodes are being deleted.
       - Nodes take no new workloads.
       - The group runs more nodes than its maximum.
+      - A node takes no workloads while a startup taint stays on it, and is billed
+        meanwhile.
       x-enum-labels:
       - Spot reclaim
       - Cloud stopping
@@ -22939,6 +23390,7 @@ components:
       - Removing
       - Cordoned
       - Above maximum
+      - Startup taint held
       x-enum-varnames:
       - SpotReclaim
       - CloudStopping
@@ -22947,6 +23399,7 @@ components:
       - Removing
       - Cordoned
       - AboveMaximum
+      - StartupTaintHeld
     ObservedNodePoolKind:
       enum:
       - NodeGroup
@@ -23737,10 +24190,6 @@ components:
         description:
           description: Explains what was checked and the result
           type: string
-        developmentCredentials:
-          description: True on the Account Connection check when a local development
-            platform creates the cluster with its own credentials instead of a connection.
-          type: boolean
         name:
           description: The check name (e.g. "Version Compatibility", "Cloud Provider
             Capacity")
@@ -24792,8 +25241,8 @@ components:
           allOf:
           - $ref: '#/components/schemas/RunArtifactType'
           description: 'type is what the artifact holds: a model a Model source serves,
-            or an adapter, which loads only on its base model. Every run that succeeded
-            reports it.'
+            or an adapter, which loads only on its base model; absent when the run''s
+            cluster could not read which it is.'
         uri:
           description: 'uri is where the artifact was saved, as a URI a Model source''s
             `uri` accepts: on the run''s workspace, such as `pvc://ranker-7f3a9c-workspace/runs/v3/output`,
@@ -25168,6 +25617,23 @@ components:
           description: value is the metric's latest value, as the code wrote it.
           type: string
       type: object
+    RunPrecision:
+      enum:
+      - bf16
+      - fp16
+      type: string
+      x-enum-comments:
+        Bf16: Trains in bfloat16, 16-bit numbers with the range of 32-bit ones.
+        Fp16: Trains in 16-bit half precision, for GPUs that do not compute in bf16.
+      x-enum-descriptions:
+      - Trains in bfloat16, 16-bit numbers with the range of 32-bit ones.
+      - Trains in 16-bit half precision, for GPUs that do not compute in bf16.
+      x-enum-labels:
+      - bf16 (bfloat16)
+      - fp16 (half precision)
+      x-enum-varnames:
+      - Bf16
+      - Fp16
     RunProgress:
       properties:
         estimatedRemainingSeconds:
@@ -25190,6 +25656,12 @@ components:
           description: percent is how much of the run is done, from 0 to 100; absent
             when the code does not say.
           type: integer
+        step:
+          description: step is the training step the run is at, of `totalSteps`; after
+            a restart the last one before it, until the run trains again. Absent when
+            the code reports none or more than `totalSteps`, and once it reports 100
+            percent.
+          type: integer
         updatedAt:
           description: updatedAt is when the code last reported; absent when the latest
             report of the run carries no progress.
@@ -25203,6 +25675,11 @@ components:
             run's code reported after the restart, where it went on from; absent until
             the cluster reports it.
           type: integer
+        continuedFromStep:
+          description: continuedFromStep is the step of the checkpoint the run went
+            on from; absent until the code reports it came at least that far, for
+            a run that starts from its first step again, and when it is not known.
+          type: integer
         message:
           description: 'message is the restart in words, written by the platform:
             how far the run had come either side, then why the attempt before it ended
@@ -25213,6 +25690,12 @@ components:
         restartedAtPercent:
           description: restartedAtPercent is the last percent done the run's code
             reported before the restart; absent when it reported none.
+          type: integer
+        restartedAtStep:
+          description: restartedAtStep is the last training step known before the
+            restart, the checkpoint saved at or after the last percent the code reported;
+            absent when no such checkpoint, or not how many steps the run trains for,
+            is known.
           type: integer
         startedAt:
           description: startedAt is when the restarted run's nodes had all started,
@@ -25276,8 +25759,9 @@ components:
         notice:
           allOf:
           - $ref: '#/components/schemas/Notice'
-          description: notice is the step that gets the result, with code `ScanOverdue`;
-            present only when the result is overdue.
+          description: notice is the step that gets the result, with code `ScanOverdue`
+            or `ScanResultNotStored`; present only when the result is overdue or could
+            not be stored.
         owner:
           allOf:
           - $ref: '#/components/schemas/ScanFindingOwner'
@@ -26416,7 +26900,13 @@ components:
             same.
         metadata:
           additionalProperties: {}
-          description: The envelope's version and the message's request ID.
+          description: 'The envelope''s version and the message''s request ID. An
+            application status stream adds status, statusTone,
+
+            displayStatus, statusReason, statusNotice, notices and run, each the application''s
+            own field of that name, and
+
+            notServing, why a running application does not serve; it sends no currentOperation.'
           type: object
         notice:
           allOf:
@@ -26804,14 +27294,14 @@ components:
         effect:
           allOf:
           - $ref: '#/components/schemas/TaintEffect'
-          description: 'The taint effect (optional). One of: NoSchedule, PreferNoSchedule,
-            NoExecute.
+          description: 'The taint effect, which every taint needs. One of: NoSchedule,
+            PreferNoSchedule, NoExecute.
 
             NoSchedule: pods won''t be scheduled. PreferNoSchedule: best-effort avoidance.
             NoExecute: evicts existing pods.'
-          x-help: 'The taint effect (optional). One of: NoSchedule, PreferNoSchedule,
-            NoExecute. NoSchedule: pods won''t be scheduled. PreferNoSchedule: best-effort
-            avoidance. NoExecute: evicts existing pods.'
+          x-help: 'The taint effect, which every taint needs. One of: NoSchedule,
+            PreferNoSchedule, NoExecute. NoSchedule: pods won''t be scheduled. PreferNoSchedule:
+            best-effort avoidance. NoExecute: evicts existing pods.'
         key:
           description: The taint key that the toleration applies to (required, minimum
             1 character)
@@ -26822,17 +27312,16 @@ components:
         operator:
           allOf:
           - $ref: '#/components/schemas/Operator'
-          description: 'The key''s relationship to the value (optional, default Equal).
-
-            One of: Equal, Exists, NotExist, NotEqual.'
-          x-help: 'The key''s relationship to the value (optional, default Equal).
-            One of: Equal, Exists, NotExist, NotEqual.'
+          description: Equal for a taint with a value, Exists for one without (optional,
+            default Equal).
+          x-help: Equal for a taint with a value, Exists for one without (optional,
+            default Equal).
         value:
-          description: 'The taint value: required when Operator is Equal, NotEqual
-            or omitted, and empty when it is Exists or NotExist.'
+          description: 'The taint value: required when operator is Equal or omitted,
+            and empty when it is Exists.'
           type: string
-          x-help: 'The taint value: required when Operator is Equal, NotEqual or omitted,
-            and empty when it is Exists or NotExist.'
+          x-help: 'The taint value: required when operator is Equal or omitted, and
+            empty when it is Exists.'
       required:
       - key
       type: object
@@ -27033,19 +27522,20 @@ components:
             there.
         maxDuration:
           description: maxDuration is how long the run's code may run, summed across
-            its restarts, before the run is stopped and fails, such as 24h or 90m,
-            from 1s to 720h (30 days); reading its inputs before and publishing its
-            model after do not count, and a run stops once maxDuration plus 24h10m
-            has passed since the cluster last admitted it. Omitted, a `Recipe` run
-            takes its recipe's default and a `Container` run takes 24h.
+            its restarts, before the run is stopped and fails, such as 24h, 90m or
+            2160h, from 1s to 8760h (365 days); reading its inputs before and publishing
+            its model after do not count, nor does waiting for nodes, and a run stops
+            once twice maxDuration plus 24h10m has passed since the cluster last admitted
+            it. Omitted, a `Recipe` run takes its recipe's default and a `Container`
+            run takes 24h.
           type: string
           x-format: Duration
           x-help: How long the run's code may run, summed across its restarts, before
-            the run is stopped and fails, such as 24h or 90m, from 1s to 720h (30
-            days); reading its inputs before and publishing its model after do not
-            count, and a run stops once maxDuration plus 24h10m has passed since the
-            cluster last admitted it. Omitted, a `Recipe` run takes its recipe's default
-            and a `Container` run takes 24h.
+            the run is stopped and fails, such as 24h, 90m or 2160h, from 1s to 8760h
+            (365 days); reading its inputs before and publishing its model after do
+            not count, nor does waiting for nodes, and a run stops once twice maxDuration
+            plus 24h10m has passed since the cluster last admitted it. Omitted, a
+            `Recipe` run takes its recipe's default and a `Container` run takes 24h.
         maxRestarts:
           default: 3
           description: maxRestarts is how many times the run may restart after a failure,
@@ -27646,7 +28136,7 @@ components:
       properties:
         label:
           description: 'label says the band in one plain line, such as `Default for
-            models up to 1 GiB: no GPU, 8 GiB memory`.'
+            models up to 0.5 GiB: no GPU, 24 GiB memory`.'
           type: string
         maxModelSizeGib:
           description: maxModelSizeGib is the largest total size of the base model's
@@ -28208,20 +28698,21 @@ components:
             member to replace it, which also recreates the group.
         availabilityZones:
           description: 'The zones a new node group runs in; on eks and gke each is
-            one of the cluster''s zones, and an existing node group''s zones cannot
-            change.
+            one of the cluster''s zones. An existing node group''s zones cannot change.
 
             Omitted, an existing node group keeps its zones and a new one runs in
-            all of the zones the cluster was created in; on aks, Azure places a node
-            group that names none itself.'
+            all of the zones the cluster was created in; on aks, in the region''s
+            zones that offer its machine type, or in no zone where none does or your
+            connection may not read VM sizes.'
           items:
             type: string
           type: array
           x-help: The zones a new node group runs in; on eks and gke each is one of
-            the cluster's zones, and an existing node group's zones cannot change.
-            Omitted, an existing node group keeps its zones and a new one runs in
-            all of the zones the cluster was created in; on aks, Azure places a node
-            group that names none itself.
+            the cluster's zones. An existing node group's zones cannot change. Omitted,
+            an existing node group keeps its zones and a new one runs in all of the
+            zones the cluster was created in; on aks, in the region's zones that offer
+            its machine type, or in no zone where none does or your connection may
+            not read VM sizes.
         diskSizeGB:
           description: 'The desired root disk for the group''s nodes, in whole
 
@@ -29530,9 +30021,13 @@ components:
           description: 'What happens when the queue is full and new work arrives.
             Left out, it is
 
-            `LowerPriority`.'
-          x-help: What happens when the queue is full and new work arrives. Left out,
-            it is `LowerPriority`.
+            `LowerPriority`. It acts within the queue only: capacity lent to another
+
+            queue of the cohort is not taken back while the work there runs.'
+          x-help: 'What happens when the queue is full and new work arrives. Left
+            out, it is `LowerPriority`. It acts within the queue only: capacity lent
+            to another queue of the cohort is not taken back while the work there
+            runs.'
         quota:
           allOf:
           - $ref: '#/components/schemas/WorkloadQueueQuota'
@@ -29918,7 +30413,8 @@ components:
         notScanned:
           description: notScanned are the workload's images with no scan result, and
             why; `counts` leave them out, so their vulnerabilities are unknown, not
-            zero. Absent when every image has a result.
+            zero. The first workload of an application also names the images of its
+            workloads that have no result at all. Absent when every image has a result.
           items:
             $ref: '#/components/schemas/ScanFindingsImageNotScanned'
           type: array
@@ -30081,7 +30577,7 @@ info:
     names derived from stable API operation IDs.
 
 
-    **Python SDK:** Install using `pip install "git+https://github.com/astropulseinc/astropulse-python"`.
+    **Python SDK:** Install using `pip install astropulse`.
 
 
     Common operations include `client.clusters.list_clusters()` and `client.applications.deploy_application(...)`.
@@ -30289,11 +30785,11 @@ info:
     tools, and authorized automation.'
   termsOfService: https://astropulse.io/terms
   title: AstroPulse Platform API
-  version: v1.0.8
+  version: v1.0.9
   x-scalar-sdk-installation:
   - description: '```sh
 
-      pip install "git+https://github.com/astropulseinc/astropulse-python"
+      pip install astropulse
 
       ```'
     lang: Python
@@ -31986,6 +32482,13 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Insufficient permissions
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The organization has no cluster, and no application on a cluster,
+            of the name given in cluster
         '500':
           content:
             application/json:
@@ -35896,7 +36399,12 @@ paths:
 
         clusters in it and the connections whose clusters are not in AstroPulse. Connections
         not checked in the last five minutes are checked again when the list is read;
-        verifiedAt is when a check last got an answer from the account.'
+        verifiedAt is when a check last got an answer from the account.
+
+        An OutdatedTemplate connection carries nextStep, on its pendingConnections
+        entry or, when its cluster is in AstroPulse, on the account: connecting the
+        account again; that connection''s status then carries the stack''s update
+        link.'
       operationId: listCloudAccounts
       parameters:
       - description: Also count failed or unfinished setups older than three days
@@ -36378,6 +36886,9 @@ paths:
         Once ready, if the account''s stack is at an older template, nextStep is its
         update link and command.
 
+        A stack that already exists never gets a create link: until its update link
+        is ready, the notice is CloudConnectPreparing.
+
         Then reports a terminal status when setup completes or fails.
 
         While a check of the account fails, lastError says why and how long AstroPulse
@@ -36577,120 +37088,6 @@ paths:
 
           const { data } = await sdk.cloudAccounts.connectAzureSubscription({ azureConnectRequest
           });'
-  /api/v1/cloud/azure/credentials:
-    get:
-      description: Get temporary Azure credentials for cluster operations
-      operationId: getAzureCredentials
-      parameters:
-      - description: Cluster name
-        in: query
-        name: clusterName
-        required: true
-        schema:
-          type: string
-      - description: Azure subscription ID
-        in: query
-        name: subscriptionId
-        schema:
-          type: string
-      - description: Azure resource group
-        in: query
-        name: resourceGroup
-        schema:
-          type: string
-      - description: Azure region
-        in: query
-        name: targetRegion
-        schema:
-          type: string
-      - description: Credential duration
-        in: query
-        name: duration
-        schema:
-          type: string
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/AzureTemporaryCredentialResponse'
-          description: Temporary credentials retrieved
-        '400':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-          description: Invalid request parameters
-        '401':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-          description: Missing or invalid API key
-        '403':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-          description: Caller is not an organization admin
-        '429':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-          description: Rate limit exceeded
-        '500':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-          description: Internal server error
-        '503':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-          description: Temporarily unavailable; try again
-      security:
-      - ApiKeyAuth: []
-      - BearerAuth: []
-      summary: Get Azure temporary credentials
-      tags:
-      - Cloud Accounts
-      x-codeSamples:
-      - label: astropulse
-        lang: python
-        source: 'from astropulse import Client
-
-
-          client = Client()
-
-          result = client.cloud_accounts.get_azure_credentials()'
-      - label: astropulse-sdk
-        lang: javascript
-        source: 'import { AstroPulseSDK } from ''astropulse-sdk'';
-
-
-          const sdk = new AstroPulseSDK(process.env.ASTROPULSE_API_KEY!);
-
-          const { data } = await sdk.cloudAccounts.getAzureCredentials();'
-      x-scalar-examples:
-      - label: astropulse
-        lang: python
-        source: 'from astropulse import Client
-
-
-          client = Client()
-
-          result = client.cloud_accounts.get_azure_credentials()'
-      - label: astropulse-sdk
-        lang: javascript
-        source: 'import { AstroPulseSDK } from ''astropulse-sdk'';
-
-
-          const sdk = new AstroPulseSDK(process.env.ASTROPULSE_API_KEY!);
-
-          const { data } = await sdk.cloudAccounts.getAzureCredentials();'
   /api/v1/cloud/azure/{id}/status:
     get:
       description: 'Polls an Azure subscription connection started by POST /api/v1/cloud/azure/connect.
@@ -36808,6 +37205,9 @@ paths:
         not checked in the last five minutes are checked again when the list is read;
         no credentials are returned.
 
+        An OutdatedTemplate connection carries nextStep: connecting the account again;
+        that connection''s status then carries the stack''s update link.
+
         For a member who is not an organization admin each connection omits accountId,
         region, resourceGroup, connectionId, the template versions and createdAt.'
       operationId: listCloudConnections
@@ -36902,11 +37302,11 @@ paths:
           const { data } = await sdk.cloudAccounts.listCloudConnections();'
   /api/v1/cloud/connections/{connectionId}:
     delete:
-      description: 'Removes AstroPulse''s record of a connection whose setup failed
-        or never finished; nothing in the cloud account changes.
+      description: 'Removes AstroPulse''s record of a failed connection that no cluster
+        uses; nothing in the cloud account changes.
 
-        A connected connection, or one whose setup is still running, is refused with
-        409.'
+        A connection that is connected, that a cluster uses, or whose setup is still
+        running is refused with 409.'
       operationId: dismissCloudConnection
       parameters:
       - description: Connection ID the connect endpoint returned
@@ -36952,7 +37352,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-          description: The connection is connected, or its setup is still running
+          description: The connection is connected, a cluster uses it, or its setup
+            is still running
         '429':
           content:
             application/json:
@@ -36974,7 +37375,7 @@ paths:
       security:
       - ApiKeyAuth: []
       - BearerAuth: []
-      summary: Dismiss a failed or unfinished cloud connection
+      summary: Dismiss a failed cloud connection
       tags:
       - Cloud Accounts
       x-codeSamples:
@@ -37113,7 +37514,9 @@ paths:
           });'
   /api/v1/cloud/gcp/credentials:
     post:
-      description: Get temporary GCP credentials for cluster operations
+      description: Get temporary GCP credentials that confirm AstroPulse can sign
+        in to the cluster's GCP project. The token can only identify itself; Google
+        Cloud refuses it for everything else.
       operationId: getGcpCredentials
       requestBody:
         content:
@@ -38931,8 +39334,8 @@ paths:
           default: false
           type: boolean
       - description: On a dry run, a comma-separated list of group kinds (Applications,
-          Addons, Volumes, CloudResources, AccessPolicies) to return uncapped instead
-          of the first page
+          Addons, Volumes, CloudResources, AccessPolicies, Profiles, Records) to return
+          uncapped instead of the first page
         in: query
         name: showAll
         schema:
@@ -44282,8 +44685,8 @@ paths:
           const { data } = await sdk.domains.getDomain({ domainId });'
   /api/v1/domains/{domainId}/bindings:
     post:
-      description: Binds a hostname to an application. The binding starts pending;
-        the application's endpoint reports when it is live.
+      description: Binds a hostname to an application. The binding stays Pending until
+        the hostname serves the application.
       operationId: bindDomainHostname
       parameters:
       - description: Domain ID
@@ -47811,8 +48214,10 @@ paths:
           });'
   /api/v1/notifications/subscriptions:
     get:
-      description: Returns all configured notification subscriptions for the organization,
-        including topics and delivery channels.
+      description: Returns the organization's stored notification subscriptions, with
+        their topics and delivery channels, and in defaultOn the topics on by default
+        that it stores no subscription to. Storing a subscription to a topic, on or
+        off, takes it out of defaultOn.
       operationId: listNotificationSubscriptions
       parameters:
       - description: Organization to act in with a bearer token; defaults to the user's
@@ -48106,8 +48511,10 @@ paths:
           const { data } = await sdk.notifications.deleteNotificationSubscription({
           topic });'
     get:
-      description: Returns the notification subscription configuration for the specified
-        event topic, including its enabled channels.
+      description: Returns the notification subscription stored for the specified
+        event topic, including its enabled channels. A topic on by default with no
+        stored subscription is not found here; the list of subscriptions shows it
+        in defaultOn.
       operationId: getNotificationSubscription
       parameters:
       - description: Organization to act in with a bearer token; defaults to the user's
@@ -50995,8 +51402,8 @@ paths:
   /api/v1/providers/{providerId}/regions/{regionId}/defaultzones:
     get:
       description: The zones a new cluster's node group is placed in when it names
-        no availabilityZones. Empty on Azure, which chooses where a node group without
-        zones runs.
+        no availabilityZones. Empty on Azure, where they depend on the node group's
+        machine type.
       operationId: listRegionDefaultZones
       parameters:
       - description: Provider ID (e.g., aws, gcp, azure)
@@ -51230,7 +51637,9 @@ paths:
     post:
       description: The charges outside a new cluster's nodes, as getClusterInfrastructureEstimate
         returns them, with the control plane priced at your price sheet's clusterManagementHour.
-        Every other charge keeps its published price. Changes nothing.
+        Every other charge keeps its published price. nodeRates prices one node of
+        each machine type in the region at the sheet's cpuCoreHour, ramGbHour and
+        gpuHour. Changes nothing.
       operationId: estimateClusterInfrastructure
       parameters:
       - description: Provider ID (e.g., aws, gcp, azure)

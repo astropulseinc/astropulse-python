@@ -1233,6 +1233,7 @@ Name | Type | Description  | Notes
 **200** | List of applications |  -  |
 **401** | Missing or invalid authorization token |  -  |
 **403** | Insufficient permissions |  -  |
+**404** | The organization has no cluster, and no application on a cluster, of the name given in cluster |  -  |
 **500** | Internal server error |  -  |
 **503** | Service temporarily unavailable; retry after the Retry-After interval |  -  |
 

@@ -1250,7 +1250,7 @@ class NotificationsApi:
     ) -> NotificationSubscriptionResponse:
         """Get specific notification subscription
 
-        Returns the notification subscription configuration for the specified event topic, including its enabled channels.
+        Returns the notification subscription stored for the specified event topic, including its enabled channels. A topic on by default with no stored subscription is not found here; the list of subscriptions shows it in defaultOn.
 
         :param topic: Notification topic (required)
         :type topic: NotificationTopic
@@ -1327,7 +1327,7 @@ class NotificationsApi:
     ) -> ApiResponse[NotificationSubscriptionResponse]:
         """Get specific notification subscription
 
-        Returns the notification subscription configuration for the specified event topic, including its enabled channels.
+        Returns the notification subscription stored for the specified event topic, including its enabled channels. A topic on by default with no stored subscription is not found here; the list of subscriptions shows it in defaultOn.
 
         :param topic: Notification topic (required)
         :type topic: NotificationTopic
@@ -1404,7 +1404,7 @@ class NotificationsApi:
     ) -> RESTResponseType:
         """Get specific notification subscription
 
-        Returns the notification subscription configuration for the specified event topic, including its enabled channels.
+        Returns the notification subscription stored for the specified event topic, including its enabled channels. A topic on by default with no stored subscription is not found here; the list of subscriptions shows it in defaultOn.
 
         :param topic: Notification topic (required)
         :type topic: NotificationTopic
@@ -2616,7 +2616,7 @@ class NotificationsApi:
     ) -> NotificationSubscriptionListResponse:
         """List notification subscriptions
 
-        Returns all configured notification subscriptions for the organization, including topics and delivery channels.
+        Returns the organization's stored notification subscriptions, with their topics and delivery channels, and in defaultOn the topics on by default that it stores no subscription to. Storing a subscription to a topic, on or off, takes it out of defaultOn.
 
         :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
         :type x_astro_organization_id: str
@@ -2689,7 +2689,7 @@ class NotificationsApi:
     ) -> ApiResponse[NotificationSubscriptionListResponse]:
         """List notification subscriptions
 
-        Returns all configured notification subscriptions for the organization, including topics and delivery channels.
+        Returns the organization's stored notification subscriptions, with their topics and delivery channels, and in defaultOn the topics on by default that it stores no subscription to. Storing a subscription to a topic, on or off, takes it out of defaultOn.
 
         :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
         :type x_astro_organization_id: str
@@ -2762,7 +2762,7 @@ class NotificationsApi:
     ) -> RESTResponseType:
         """List notification subscriptions
 
-        Returns all configured notification subscriptions for the organization, including topics and delivery channels.
+        Returns the organization's stored notification subscriptions, with their topics and delivery channels, and in defaultOn the topics on by default that it stores no subscription to. Storing a subscription to a topic, on or off, takes it out of defaultOn.
 
         :param x_astro_organization_id: Organization to act in with a bearer token; defaults to the user's current organization. Ignored with an API key, which carries its own.
         :type x_astro_organization_id: str

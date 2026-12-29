@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **failure_reason** | **str** | failureReason is why the binding failed; absent unless it did. | [optional] 
 **hostname** | **str** | hostname is the bound hostname. | [optional] 
 **hostname_source** | [**DomainHostnameSource**](DomainHostnameSource.md) | hostnameSource is where the hostname came from. | [optional] 
-**status** | [**DomainBindingStatus**](DomainBindingStatus.md) | status says whether the hostname serves the application yet. | [optional] 
+**status** | [**DomainBindingStatus**](DomainBindingStatus.md) | status says whether the hostname serves the application now; absent when that could not be checked. | [optional] 
 **updated_at** | **datetime** | updatedAt is when the binding last changed. | [optional] 
 
 ## Example

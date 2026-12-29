@@ -51,8 +51,10 @@ class ErrorReason(str, Enum):
     AgentCertificateRateLimited = 'AgentCertificateRateLimited'
     AgentCertificateUnreachable = 'AgentCertificateUnreachable'
     AgentCertificateWriteRefused = 'AgentCertificateWriteRefused'
+    AgentImageUnpullable = 'AgentImageUnpullable'
     AgentImageUnreleased = 'AgentImageUnreleased'
     AgentNotConnected = 'AgentNotConnected'
+    AgentRegistrationNotOpened = 'AgentRegistrationNotOpened'
     AgentRegistrationRequired = 'AgentRegistrationRequired'
     AgentsDisabled = 'AgentsDisabled'
     AgentsNotConfigured = 'AgentsNotConfigured'
@@ -88,6 +90,7 @@ class ErrorReason(str, Enum):
     CloudCatalogNotLoaded = 'CloudCatalogNotLoaded'
     CloudConnectionDisconnected = 'CloudConnectionDisconnected'
     CloudConnectionInUse = 'CloudConnectionInUse'
+    CloudConnectionRegionFixed = 'CloudConnectionRegionFixed'
     CloudProviderDataNotFound = 'CloudProviderDataNotFound'
     ClusterAlreadyExists = 'ClusterAlreadyExists'
     ClusterClientUnavailable = 'ClusterClientUnavailable'
@@ -342,8 +345,10 @@ _LABELS: dict[str, str] = dict(zip(
         "Too many certificates",
         "Cluster API unreachable",
         "Agent certificate write refused",
+        "Agent image can't be pulled",
         "Agent unavailable",
         "The agent isn't connected",
+        "Agent registration not opened",
         "Agent required",
         "Agents disabled",
         "Agents not configured",
@@ -379,6 +384,7 @@ _LABELS: dict[str, str] = dict(zip(
         "Cloud catalog loading",
         "Connection disconnected",
         "Connection in use",
+        "Connection region fixed",
         "Cloud data not found",
         "Cluster already exists",
         "Cluster connection unavailable",
@@ -584,8 +590,10 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "Agent certificates for this cluster were issued too often; try again later.",
         "A new agent certificate could not be written because AstroPulse can't reach the cluster's API; apply it from a machine that can.",
         "The cluster's API refused writing the agent's new certificate.",
+        "AstroPulse's agent image is in no registry a created cluster's nodes can pull from.",
         "No release of the AstroPulse agent is published yet.",
         "The cluster's agent is not connected to AstroPulse.",
+        "The created cluster's agent registration could not be opened, so its agent would be refused.",
         "The request needs the AstroPulse agent, and the cluster has none.",
         "Cluster agents are not enabled on this AstroPulse installation.",
         "The connection to cluster agents is not configured.",
@@ -621,6 +629,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The cloud's regions and prices are not loaded yet; try again shortly.",
         "The cluster's connection to the cloud account was disconnected; connect it again first.",
         "A cluster uses the cloud connection, or its setup is running; the message names them.",
+        "The cloud connection was made in another region; connect in that region, or disconnect it first.",
         "AstroPulse holds no data for the cloud provider.",
         "A cluster with that name already exists.",
         "AstroPulse could not connect to the cluster for this stream.",

@@ -21,7 +21,7 @@ Method | HTTP request | Description
 
 Estimate what a new cluster gets around it, at your own rates
 
-The charges outside a new cluster's nodes, as getClusterInfrastructureEstimate returns them, with the control plane priced at your price sheet's clusterManagementHour. Every other charge keeps its published price. Changes nothing.
+The charges outside a new cluster's nodes, as getClusterInfrastructureEstimate returns them, with the control plane priced at your price sheet's clusterManagementHour. Every other charge keeps its published price. nodeRates prices one node of each machine type in the region at the sheet's cpuCoreHour, ramGbHour and gpuHour. Changes nothing.
 
 ### Example
 
@@ -803,7 +803,7 @@ Name | Type | Description  | Notes
 
 List a region's default node group zones
 
-The zones a new cluster's node group is placed in when it names no availabilityZones. Empty on Azure, which chooses where a node group without zones runs.
+The zones a new cluster's node group is placed in when it names no availabilityZones. Empty on Azure, where they depend on the node group's machine type.
 
 ### Example
 

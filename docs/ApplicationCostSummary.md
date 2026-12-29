@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **coverage_percent** | **float** |  | [optional] 
 **dimensions** | [**CostDimensions**](CostDimensions.md) |  | [optional] 
 **empty_message** | **str** | Says why the window has no cost and what to do next. Set only when reporting is false. | [optional] 
+**empty_notice** | [**Notice**](Notice.md) | The same as a notice, with the one step to take when there is one; absent when reporting is true. | [optional] 
 **expected_windows** | **int** |  | [optional] 
 **gap_windows** | **int** |  | [optional] 
 **measured_windows** | **int** |  | [optional] 

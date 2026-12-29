@@ -25,7 +25,7 @@ class WorkloadClusterQueue(BaseModel):
     """ # noqa: E501
     cohort: Optional[StrictStr] = Field(default=None, description="A group name for queues that lend each other unused capacity. Left out, the queue keeps its capacity to itself.")
     name: Optional[StrictStr] = Field(default=None, description="The queue's name, which a model application sets in `model.queue.name`.")
-    preemption: Optional[WorkloadQueuePreemption] = Field(default=None, description="What happens when the queue is full and new work arrives. Left out, it is `LowerPriority`.")
+    preemption: Optional[WorkloadQueuePreemption] = Field(default=None, description="What happens when the queue is full and new work arrives. Left out, it is `LowerPriority`. It acts within the queue only: capacity lent to another queue of the cohort is not taken back while the work there runs.")
     quota: Optional[WorkloadQueueQuota] = Field(default=None, description="How much CPU, memory and GPU the queue may use at once.")
     __properties: ClassVar[List[str]] = ["cohort", "name", "preemption", "quota"]
 

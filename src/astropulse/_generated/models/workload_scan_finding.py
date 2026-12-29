@@ -32,7 +32,7 @@ class WorkloadScanFinding(BaseModel):
     kind: Optional[WorkloadKind] = Field(default=None, description="kind is the kind of Kubernetes object that runs the workload; absent for one the API does not define.")
     name: Optional[StrictStr] = Field(default=None, description="name is the name of the workload.")
     namespace: Optional[StrictStr] = Field(default=None, description="namespace is the namespace the workload runs in.")
-    not_scanned: Optional[List[ScanFindingsImageNotScanned]] = Field(default=None, description="notScanned are the workload's images with no scan result, and why; `counts` leave them out, so their vulnerabilities are unknown, not zero. Absent when every image has a result.", alias="notScanned")
+    not_scanned: Optional[List[ScanFindingsImageNotScanned]] = Field(default=None, description="notScanned are the workload's images with no scan result, and why; `counts` leave them out, so their vulnerabilities are unknown, not zero. The first workload of an application also names the images of its workloads that have no result at all. Absent when every image has a result.", alias="notScanned")
     owner: Optional[ScanFindingOwner] = Field(default=None, description="owner is the application or add-on the workload belongs to; absent when it belongs to neither.")
     __properties: ClassVar[List[str]] = ["containerCount", "counts", "images", "kind", "name", "namespace", "notScanned", "owner"]
 

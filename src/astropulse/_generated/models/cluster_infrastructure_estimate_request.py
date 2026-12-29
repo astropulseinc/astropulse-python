@@ -26,7 +26,7 @@ class ClusterInfrastructureEstimateRequest(BaseModel):
     """ # noqa: E501
     compute_mode: Optional[EKSComputeMode] = Field(default=None, description="An EKS cluster's compute mode, as `eks.computeMode` in the create request.", alias="computeMode")
     existing_network: Optional[StrictBool] = Field(default=None, description="The cluster is created in a network you name, whose gateways are your own.", alias="existingNetwork")
-    price_sheet: CostPriceSheet = Field(description="Your rates, checked as the cost-visibility add-on checks them, so `cpuCoreHour` and `ramGbHour` are required. `clusterManagementHour` prices the control plane; every other charge keeps its published price.", alias="priceSheet")
+    price_sheet: CostPriceSheet = Field(description="Your rates, checked as the cost-visibility add-on checks them, so `cpuCoreHour` and `ramGbHour` are required. `cpuCoreHour`, `ramGbHour` and `gpuHour` price each machine type in `nodeRates`; `clusterManagementHour` prices the control plane; every other charge keeps its published price.", alias="priceSheet")
     private_cluster: Optional[StrictBool] = Field(default=None, description="A GKE cluster whose nodes have internal addresses only, as `gke.privateCluster`; other provisioners ignore it.", alias="privateCluster")
     provisioner: ProvisionerType = Field(description="The provisioner the cluster is created with.")
     __properties: ClassVar[List[str]] = ["computeMode", "existingNetwork", "priceSheet", "privateCluster", "provisioner"]

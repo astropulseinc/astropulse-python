@@ -13,7 +13,11 @@
 
 * `ServiceAccountNotFound` (value: `'ServiceAccountNotFound'`)
 
-* `ApplicationNotInTenant` (value: `'ApplicationNotInTenant'`)
+* `IdentityNotReported` (value: `'IdentityNotReported'`)
+
+* `IdentityNotTrusted` (value: `'IdentityNotTrusted'`)
+
+* `GroupNotTheConnections` (value: `'GroupNotTheConnections'`)
 
 * `SignInRefused` (value: `'SignInRefused'`)
 

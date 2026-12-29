@@ -9,6 +9,8 @@
 
 * `NoIngressController` (value: `'NoIngressController'`)
 
+* `HostnameGetsNoDNSRecord` (value: `'HostnameGetsNoDNSRecord'`)
+
 * `EndpointTLSMode` (value: `'EndpointTLSMode'`)
 
 * `AddonRequirement` (value: `'AddonRequirement'`)
@@ -22,6 +24,8 @@
 * `ScalingQueueKept` (value: `'ScalingQueueKept'`)
 
 * `ScalingQueueChosen` (value: `'ScalingQueueChosen'`)
+
+* `ModelOffline` (value: `'ModelOffline'`)
 
 * `ModelMemoryBelowDefault` (value: `'ModelMemoryBelowDefault'`)
 
@@ -45,6 +49,10 @@
 
 * `TrainingPrecision` (value: `'TrainingPrecision'`)
 
+* `TrainingPrecisionNotUsed` (value: `'TrainingPrecisionNotUsed'`)
+
+* `ModelAdapterBucketUnlisted` (value: `'ModelAdapterBucketUnlisted'`)
+
 * `TrainingContainerResources` (value: `'TrainingContainerResources'`)
 
 * `TrainingWorkspaceBelowNeed` (value: `'TrainingWorkspaceBelowNeed'`)
@@ -52,6 +60,8 @@
 * `TrainingResourcesBelowRecipe` (value: `'TrainingResourcesBelowRecipe'`)
 
 * `TrainingOutputNotServable` (value: `'TrainingOutputNotServable'`)
+
+* `TrainingRestartsFromZero` (value: `'TrainingRestartsFromZero'`)
 
 * `WorkloadNodeAdded` (value: `'WorkloadNodeAdded'`)
 
@@ -149,6 +159,8 @@
 
 * `ClusterUpdateFailed` (value: `'ClusterUpdateFailed'`)
 
+* `ClusterUpdateCancelled` (value: `'ClusterUpdateCancelled'`)
+
 * `ClusterOperationNotCancellable` (value: `'ClusterOperationNotCancellable'`)
 
 * `ClusterCancelAccepted` (value: `'ClusterCancelAccepted'`)
@@ -176,6 +188,10 @@
 * `EndpointChanged` (value: `'EndpointChanged'`)
 
 * `EndpointNoAPIKeys` (value: `'EndpointNoAPIKeys'`)
+
+* `ModelAnswersInsideCluster` (value: `'ModelAnswersInsideCluster'`)
+
+* `ModelCallNeedsCredential` (value: `'ModelCallNeedsCredential'`)
 
 * `TokenIssuerMismatch` (value: `'TokenIssuerMismatch'`)
 
@@ -291,6 +307,8 @@
 
 * `PendingVersionReplaced` (value: `'PendingVersionReplaced'`)
 
+* `ContainerSizeRestart` (value: `'ContainerSizeRestart'`)
+
 * `ScannerNotInstalled` (value: `'ScannerNotInstalled'`)
 
 * `NothingToScan` (value: `'NothingToScan'`)
@@ -322,6 +340,8 @@
 * `ClusterUpgradePathNote` (value: `'ClusterUpgradePathNote'`)
 
 * `ClusterNodeGroupRecreated` (value: `'ClusterNodeGroupRecreated'`)
+
+* `ClusterNodePoolsUpgraded` (value: `'ClusterNodePoolsUpgraded'`)
 
 * `ClusterNodeGroupTaintsChange` (value: `'ClusterNodeGroupTaintsChange'`)
 
@@ -397,6 +417,10 @@
 
 * `ClusterSystemPodsOnSpot` (value: `'ClusterSystemPodsOnSpot'`)
 
+* `ClusterSpotPoolsInterruptibleOnly` (value: `'ClusterSpotPoolsInterruptibleOnly'`)
+
+* `ClusterOnlySystemPoolForApps` (value: `'ClusterOnlySystemPoolForApps'`)
+
 * `ResourceNotFound` (value: `'ResourceNotFound'`)
 
 * `ClusterCreateFailed` (value: `'ClusterCreateFailed'`)
@@ -424,6 +448,8 @@
 * `AgentInstallFailed` (value: `'AgentInstallFailed'`)
 
 * `CostAddonInstalling` (value: `'CostAddonInstalling'`)
+
+* `CostAddonNotInstalled` (value: `'CostAddonNotInstalled'`)
 
 * `CostNotReportedYet` (value: `'CostNotReportedYet'`)
 

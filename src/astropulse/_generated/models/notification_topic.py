@@ -27,6 +27,7 @@ class NotificationTopic(str, Enum):
     SecurityAlerts = 'security-alerts'
     MarketingUpdates = 'marketing-updates'
     CostAlerts = 'cost-alerts'
+    OrganizationUpdates = 'organization-updates'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:
@@ -88,6 +89,7 @@ _LABELS: dict[str, str] = dict(zip(
         "Security alerts",
         "Marketing updates",
         "Cost alerts",
+        "Organization updates",
     ],
 ))
 _DESCRIPTIONS: dict[str, str] = dict(zip(
@@ -100,6 +102,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "Security issues AstroPulse finds in your organization's resources.",
         "News about AstroPulse's features and offers.",
         "Unusual changes in what your clusters cost.",
+        "Changes to your organization, such as a feature turned on for it. It is on by default, by email to your organization's email channel or else its owner, until you unsubscribe from it.",
     ],
 ))
 

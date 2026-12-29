@@ -29,7 +29,7 @@ class DomainBinding(BaseModel):
     failure_reason: Optional[StrictStr] = Field(default=None, description="failureReason is why the binding failed; absent unless it did.", alias="failureReason")
     hostname: Optional[StrictStr] = Field(default=None, description="hostname is the bound hostname.")
     hostname_source: Optional[DomainHostnameSource] = Field(default=None, description="hostnameSource is where the hostname came from.", alias="hostnameSource")
-    status: Optional[DomainBindingStatus] = Field(default=None, description="status says whether the hostname serves the application yet.")
+    status: Optional[DomainBindingStatus] = Field(default=None, description="status says whether the hostname serves the application now; absent when that could not be checked.")
     updated_at: Optional[datetime] = Field(default=None, description="updatedAt is when the binding last changed.", alias="updatedAt")
     __properties: ClassVar[List[str]] = ["appName", "createdAt", "failureReason", "hostname", "hostnameSource", "status", "updatedAt"]
 

@@ -23,10 +23,12 @@ class RunRestart(BaseModel):
     RunRestart
     """ # noqa: E501
     continued_from_percent: Optional[StrictInt] = Field(default=None, description="continuedFromPercent is the first percent done above 0 the run's code reported after the restart, where it went on from; absent until the cluster reports it.", alias="continuedFromPercent")
+    continued_from_step: Optional[StrictInt] = Field(default=None, description="continuedFromStep is the step of the checkpoint the run went on from; absent until the code reports it came at least that far, for a run that starts from its first step again, and when it is not known.", alias="continuedFromStep")
     message: Optional[StrictStr] = Field(default=None, description="message is the restart in words, written by the platform: how far the run had come either side, then why the attempt before it ended and whether that counts toward `maxRestarts`, such as `Restarted at 42%; continued from 40%. The cluster took a node of the run away, which does not count toward maxRestarts.` after a node was taken away.")
     restarted_at_percent: Optional[StrictInt] = Field(default=None, description="restartedAtPercent is the last percent done the run's code reported before the restart; absent when it reported none.", alias="restartedAtPercent")
+    restarted_at_step: Optional[StrictInt] = Field(default=None, description="restartedAtStep is the last training step known before the restart, the checkpoint saved at or after the last percent the code reported; absent when no such checkpoint, or not how many steps the run trains for, is known.", alias="restartedAtStep")
     started_at: Optional[datetime] = Field(default=None, description="startedAt is when the restarted run's nodes had all started, the attempt's own start; the run's first admission is `admittedAt`.", alias="startedAt")
-    __properties: ClassVar[List[str]] = ["continuedFromPercent", "message", "restartedAtPercent", "startedAt"]
+    __properties: ClassVar[List[str]] = ["continuedFromPercent", "continuedFromStep", "message", "restartedAtPercent", "restartedAtStep", "startedAt"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,8 +82,10 @@ class RunRestart(BaseModel):
 
         _obj = cls.model_validate({
             "continuedFromPercent": obj.get("continuedFromPercent"),
+            "continuedFromStep": obj.get("continuedFromStep"),
             "message": obj.get("message"),
             "restartedAtPercent": obj.get("restartedAtPercent"),
+            "restartedAtStep": obj.get("restartedAtStep"),
             "startedAt": obj.get("startedAt")
         })
         return _obj

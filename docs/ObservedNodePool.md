@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**change** | [**ObservedNodePoolChange**](ObservedNodePoolChange.md) | Says what is happening to the pool&#39;s nodes right now, from what the cluster reports: nodes being reclaimed, removed or replaced, cordoned nodes, or more nodes than the group&#39;s maximum. Absent when nothing is. | [optional] 
+**change** | [**ObservedNodePoolChange**](ObservedNodePoolChange.md) | Says what is happening to the pool&#39;s nodes right now, from what the cluster reports: nodes a startup taint holds, nodes being reclaimed, removed or replaced, cordoned nodes, or more nodes than the group&#39;s maximum. Absent when nothing is. | [optional] 
 **kind** | [**ObservedNodePoolKind**](ObservedNodePoolKind.md) | Why the pool&#39;s nodes exist. | [optional] 
 **label** | **str** | Names the pool for a person: what its nodes are for and how they come and go, for example \&quot;GPU pool (autoscaled)\&quot; or \&quot;Node group platform\&quot;. | [optional] 
 **name** | **str** | The pool&#39;s name on the cluster: the node group&#39;s, or the autoscaling node pool&#39;s. | [optional] 

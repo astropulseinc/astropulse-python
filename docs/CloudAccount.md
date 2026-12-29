@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **clusters** | [**List[CloudAccountCluster]**](CloudAccountCluster.md) | The organization&#39;s clusters in the account. | [optional] 
 **connected_at** | **str** | When a connection to the account first finished its setup. | [optional] 
 **disconnect_blocked_reason** | **str** | Says why the account cannot be disconnected; empty when it can. | [optional] 
+**next_step** | [**NextStep**](NextStep.md) | What to do about a connection whose cluster is in AstroPulse; one in pendingConnections carries its own step. For callers who are not organization admins, it asks an admin. | [optional] 
 **pending_connections** | [**List[CloudAccountPendingConnection]**](CloudAccountPendingConnection.md) | Connections to the account whose clusters are not in AstroPulse. | [optional] 
 **provider** | [**Provider**](Provider.md) | The cloud the account is in. | [optional] 
 **regions** | **List[str]** | The regions the account&#39;s connections and clusters are in; omitted for callers who are not organization admins. | [optional] 

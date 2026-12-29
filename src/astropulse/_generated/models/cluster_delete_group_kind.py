@@ -25,6 +25,8 @@ class ClusterDeleteGroupKind(str, Enum):
     Volumes = 'Volumes'
     CloudResources = 'CloudResources'
     AccessPolicies = 'AccessPolicies'
+    Profiles = 'Profiles'
+    Records = 'Records'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:
@@ -84,6 +86,8 @@ _LABELS: dict[str, str] = dict(zip(
         "Volumes",
         "Cloud resources",
         "Access policies",
+        "Application profiles",
+        "AstroPulse records",
     ],
 ))
 _DESCRIPTIONS: dict[str, str] = dict(zip(
@@ -94,6 +98,8 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The cluster's volumes.",
         "The cluster's other resources in your cloud account, such as its network and load balancers.",
         "The organization's access policies the cluster's applications use.",
+        "The application profiles that place applications on the cluster.",
+        "What AstroPulse keeps for the cluster, such as its cost history and stored credentials.",
     ],
 ))
 

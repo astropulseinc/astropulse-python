@@ -11,12 +11,12 @@ Name | Type | Description | Notes
 **gpu_hour** | **str** | The price of one GPU for an hour. | [optional] 
 **gpu_node_label** | **str** | The node label that marks GPU nodes, for a cluster whose GPU nodes can&#39;t be told apart otherwise. | [optional] 
 **gpu_node_label_value** | **str** | The value &#x60;gpuNodeLabel&#x60; must have for a node to count as a GPU node. | [optional] 
-**ram_gb_hour** | **str** | The price of one gigabyte of memory for an hour. | [optional] 
+**ram_gb_hour** | **str** | The price of one gigabyte of memory for an hour, a gigabyte being 2^30 bytes (GiB). | [optional] 
 **spot_cpu_core_hour** | **str** | The price of one CPU core for an hour on a Spot node, one carrying &#x60;spotNodeLabel&#x60;. | [optional] 
 **spot_gpu_hour** | **str** | The price of one GPU for an hour on a Spot node. | [optional] 
 **spot_node_label** | **str** | The node label that marks Spot nodes on your cloud, such as &#x60;eks.amazonaws.com/capacityType&#x3D;SPOT&#x60;. Required when Spot prices are set. | [optional] 
 **spot_node_label_value** | **str** | The value &#x60;spotNodeLabel&#x60; must have for a node to count as Spot. | [optional] 
-**spot_ram_gb_hour** | **str** | The price of one gigabyte of memory for an hour on a Spot node; set it with &#x60;spotCpuCoreHour&#x60;. | [optional] 
+**spot_ram_gb_hour** | **str** | The price of one gigabyte (2^30 bytes) of memory for an hour on a Spot node; set it with &#x60;spotCpuCoreHour&#x60;. | [optional] 
 **storage_gb_hour** | **str** | The price of one gigabyte of storage for an hour. | [optional] 
 
 ## Example

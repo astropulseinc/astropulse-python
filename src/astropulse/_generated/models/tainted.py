@@ -24,10 +24,10 @@ class Tainted(BaseModel):
     """
     Tainted
     """ # noqa: E501
-    effect: Optional[TaintEffect] = Field(default=None, description="The taint effect (optional). One of: NoSchedule, PreferNoSchedule, NoExecute. NoSchedule: pods won't be scheduled. PreferNoSchedule: best-effort avoidance. NoExecute: evicts existing pods.")
+    effect: Optional[TaintEffect] = Field(default=None, description="The taint effect, which every taint needs. One of: NoSchedule, PreferNoSchedule, NoExecute. NoSchedule: pods won't be scheduled. PreferNoSchedule: best-effort avoidance. NoExecute: evicts existing pods.")
     key: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The taint key that the toleration applies to (required, minimum 1 character)")
-    operator: Optional[Operator] = Field(default=None, description="The key's relationship to the value (optional, default Equal). One of: Equal, Exists, NotExist, NotEqual.")
-    value: Optional[StrictStr] = Field(default=None, description="The taint value: required when Operator is Equal, NotEqual or omitted, and empty when it is Exists or NotExist.")
+    operator: Optional[Operator] = Field(default=None, description="Equal for a taint with a value, Exists for one without (optional, default Equal).")
+    value: Optional[StrictStr] = Field(default=None, description="The taint value: required when operator is Equal or omitted, and empty when it is Exists.")
     __properties: ClassVar[List[str]] = ["effect", "key", "operator", "value"]
 
     model_config = ConfigDict(

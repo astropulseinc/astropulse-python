@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** | The node group&#39;s name. | [optional] 
-**zones** | **List[str]** | The zones the node group&#39;s nodes run in; empty on aks for a node group that names none, where Azure places it. | [optional] 
+**zones** | **List[str]** | The zones the node group&#39;s nodes run in; empty on aks for a node group that runs regional, its VM size offered in no zone, or whose zones could not be read. | [optional] 
 
 ## Example
 

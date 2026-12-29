@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**device_count** | **int** | deviceCount is the most devices the application held in any window of the range, a whole number to show. | [optional] 
 **devices** | **float** | devices is the mean number of devices the application held over the range. | [optional] 
 **hardware_slowdown_fraction** | **float** | hardwareSlowdownFraction is the mean fraction (0..1) of the range the hardware slowed a device for an external power brake. | [optional] 
 **measured_seconds** | **float** | measuredSeconds is how much of the requested range had stored windows behind it. | [optional] 

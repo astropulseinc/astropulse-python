@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **compute_mode** | [**EKSComputeMode**](EKSComputeMode.md) | An EKS cluster&#39;s compute mode, as &#x60;eks.computeMode&#x60; in the create request. | [optional] 
 **existing_network** | **bool** | The cluster is created in a network you name, whose gateways are your own. | [optional] 
-**price_sheet** | [**CostPriceSheet**](CostPriceSheet.md) | Your rates, checked as the cost-visibility add-on checks them, so &#x60;cpuCoreHour&#x60; and &#x60;ramGbHour&#x60; are required. &#x60;clusterManagementHour&#x60; prices the control plane; every other charge keeps its published price. | 
+**price_sheet** | [**CostPriceSheet**](CostPriceSheet.md) | Your rates, checked as the cost-visibility add-on checks them, so &#x60;cpuCoreHour&#x60; and &#x60;ramGbHour&#x60; are required. &#x60;cpuCoreHour&#x60;, &#x60;ramGbHour&#x60; and &#x60;gpuHour&#x60; price each machine type in &#x60;nodeRates&#x60;; &#x60;clusterManagementHour&#x60; prices the control plane; every other charge keeps its published price. | 
 **private_cluster** | **bool** | A GKE cluster whose nodes have internal addresses only, as &#x60;gke.privateCluster&#x60;; other provisioners ignore it. | [optional] 
 **provisioner** | [**ProvisionerType**](ProvisionerType.md) | The provisioner the cluster is created with. | 
 

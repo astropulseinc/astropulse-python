@@ -7,7 +7,6 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **category** | [**PreflightCategory**](PreflightCategory.md) | Classifies the check type | [optional] 
 **description** | **str** | Explains what was checked and the result | [optional] 
-**development_credentials** | **bool** | True on the Account Connection check when a local development platform creates the cluster with its own credentials instead of a connection. | [optional] 
 **name** | **str** | The check name (e.g. \&quot;Version Compatibility\&quot;, \&quot;Cloud Provider Capacity\&quot;) | [optional] 
 **next_step** | [**NextStep**](NextStep.md) | The step that resolves the check, when there is one; for a caller who may not take it, it asks an organization admin. | [optional] 
 **reason_code** | [**PreflightReasonCode**](PreflightReasonCode.md) | Why the check did not pass. Empty when the check has none. | [optional] 

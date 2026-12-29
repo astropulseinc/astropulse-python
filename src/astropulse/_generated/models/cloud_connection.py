@@ -28,13 +28,13 @@ class CloudConnection(BaseModel):
     """ # noqa: E501
     account_id: Optional[StrictStr] = Field(default=None, description="The cloud account connected; omitted for callers who are not organization admins.", alias="accountId")
     can_create_cluster: Optional[StrictBool] = Field(default=None, description="True when a new cluster can be created with this connection; when false, `message` and `nextStep` say what to do first.", alias="canCreateCluster")
+    can_dismiss: Optional[StrictBool] = Field(default=None, description="True when you can dismiss the connection: it is Failed, no cluster uses it and no setup of it is running; set in the connections listing.", alias="canDismiss")
     cluster_name: Optional[StrictStr] = Field(default=None, description="The cluster the connection was made for.", alias="clusterName")
     connected_at: Optional[StrictStr] = Field(default=None, description="When the connection's setup first finished; set in the connections listing.", alias="connectedAt")
     connection_id: Optional[StrictStr] = Field(default=None, description="The same ID the connect endpoint returns for this connection; omitted for callers who are not organization admins.", alias="connectionId")
     created_at: Optional[StrictStr] = Field(default=None, description="When the connection's setup started; set in the connections listing.", alias="createdAt")
-    development_credentials: Optional[StrictBool] = Field(default=None, description="True on a local development platform that can use this account with its own credentials, so a cluster can be created here without connecting it. State still says whether the account is connected.", alias="developmentCredentials")
     message: Optional[StrictStr] = Field(default=None, description="Says what the state means.")
-    next_step: Optional[NextStep] = Field(default=None, description="What to do in the cloud account to reach connected, when there is a step to take; for callers who are not organization admins, it asks an admin.", alias="nextStep")
+    next_step: Optional[NextStep] = Field(default=None, description="What to do in the cloud account to reach connected, or, on a connected account whose setup left a part out, the update of its setup; for callers who are not organization admins, it asks an admin.", alias="nextStep")
     provider: Optional[Provider] = Field(default=None, description="The cloud the connection is to.")
     provisioner: Optional[ProvisionerType] = Field(default=None, description="The kind of cluster the connection is for; omitted when unknown.")
     provisioner_name: Optional[StrictStr] = Field(default=None, description="The provisioner's name for people, such as Amazon EKS; omitted when unknown.", alias="provisionerName", json_schema_extra={"examples": ["Amazon EKS"]})
@@ -45,7 +45,7 @@ class CloudConnection(BaseModel):
     state: Optional[CloudConnectionState] = Field(default=None, description="How the connection stands now.")
     template_version: Optional[StrictInt] = Field(default=None, description="The setup template version the account runs; omitted when unknown.", alias="templateVersion")
     verified_at: Optional[StrictStr] = Field(default=None, description="When a connection check last reached the account and got an answer.", alias="verifiedAt")
-    __properties: ClassVar[List[str]] = ["accountId", "canCreateCluster", "clusterName", "connectedAt", "connectionId", "createdAt", "developmentCredentials", "message", "nextStep", "provider", "provisioner", "provisionerName", "region", "requiredTemplateVersion", "resourceGroup", "setup", "state", "templateVersion", "verifiedAt"]
+    __properties: ClassVar[List[str]] = ["accountId", "canCreateCluster", "canDismiss", "clusterName", "connectedAt", "connectionId", "createdAt", "message", "nextStep", "provider", "provisioner", "provisionerName", "region", "requiredTemplateVersion", "resourceGroup", "setup", "state", "templateVersion", "verifiedAt"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -103,11 +103,11 @@ class CloudConnection(BaseModel):
         _obj = cls.model_validate({
             "accountId": obj.get("accountId"),
             "canCreateCluster": obj.get("canCreateCluster"),
+            "canDismiss": obj.get("canDismiss"),
             "clusterName": obj.get("clusterName"),
             "connectedAt": obj.get("connectedAt"),
             "connectionId": obj.get("connectionId"),
             "createdAt": obj.get("createdAt"),
-            "developmentCredentials": obj.get("developmentCredentials"),
             "message": obj.get("message"),
             "nextStep": NextStep.from_dict(obj["nextStep"]) if obj.get("nextStep") is not None else None,
             "provider": obj.get("provider"),

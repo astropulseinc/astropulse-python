@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **kind** | [**WorkloadKind**](WorkloadKind.md) | kind is the kind of Kubernetes object that runs the workload; absent for one the API does not define. | [optional] 
 **name** | **str** | name is the name of the workload. | [optional] 
 **namespace** | **str** | namespace is the namespace the workload runs in. | [optional] 
-**not_scanned** | [**List[ScanFindingsImageNotScanned]**](ScanFindingsImageNotScanned.md) | notScanned are the workload&#39;s images with no scan result, and why; &#x60;counts&#x60; leave them out, so their vulnerabilities are unknown, not zero. Absent when every image has a result. | [optional] 
+**not_scanned** | [**List[ScanFindingsImageNotScanned]**](ScanFindingsImageNotScanned.md) | notScanned are the workload&#39;s images with no scan result, and why; &#x60;counts&#x60; leave them out, so their vulnerabilities are unknown, not zero. The first workload of an application also names the images of its workloads that have no result at all. Absent when every image has a result. | [optional] 
 **owner** | [**ScanFindingOwner**](ScanFindingOwner.md) | owner is the application or add-on the workload belongs to; absent when it belongs to neither. | [optional] 
 
 ## Example

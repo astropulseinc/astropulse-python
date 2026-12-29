@@ -10,12 +10,11 @@ Method | HTTP request | Description
 [**connect_self_hosted**](CloudAccountsApi.md#connect_self_hosted) | **POST** /api/v1/cloud/selfhosted/connect | Store self-hosted cluster credentials
 [**delete_self_hosted_credentials**](CloudAccountsApi.md#delete_self_hosted_credentials) | **DELETE** /api/v1/cloud/selfhosted/credentials | Delete self-hosted cluster credentials
 [**disconnect_cloud_connection**](CloudAccountsApi.md#disconnect_cloud_connection) | **POST** /api/v1/cloud/{provider}/disconnect | Disconnect a cluster&#39;s cloud account connection
-[**dismiss_cloud_connection**](CloudAccountsApi.md#dismiss_cloud_connection) | **DELETE** /api/v1/cloud/connections/{connectionId} | Dismiss a failed or unfinished cloud connection
+[**dismiss_cloud_connection**](CloudAccountsApi.md#dismiss_cloud_connection) | **DELETE** /api/v1/cloud/connections/{connectionId} | Dismiss a failed cloud connection
 [**forget_self_hosted_setup**](CloudAccountsApi.md#forget_self_hosted_setup) | **DELETE** /api/v1/cloud/{provider}/selfhosted/setup | Forget a self-hosted cluster&#39;s setup
 [**get_aws_connection_status**](CloudAccountsApi.md#get_aws_connection_status) | **GET** /api/v1/cloud/aws/{id}/status | Get AWS cloud account connection status
 [**get_aws_credentials**](CloudAccountsApi.md#get_aws_credentials) | **POST** /api/v1/cloud/aws/credentials | Get AWS temporary credentials
 [**get_azure_connection_status**](CloudAccountsApi.md#get_azure_connection_status) | **GET** /api/v1/cloud/azure/{id}/status | Get Azure cloud account connection status
-[**get_azure_credentials**](CloudAccountsApi.md#get_azure_credentials) | **GET** /api/v1/cloud/azure/credentials | Get Azure temporary credentials
 [**get_cloud_connection**](CloudAccountsApi.md#get_cloud_connection) | **GET** /api/v1/cloud/{provider}/connection | Check a cloud account connection
 [**get_gcp_connection_status**](CloudAccountsApi.md#get_gcp_connection_status) | **GET** /api/v1/cloud/gcp/{id}/status | Get GCP cloud account connection status
 [**get_gcp_credentials**](CloudAccountsApi.md#get_gcp_credentials) | **POST** /api/v1/cloud/gcp/credentials | Get GCP temporary credentials
@@ -590,10 +589,10 @@ Name | Type | Description  | Notes
 # **dismiss_cloud_connection**
 > CloudConnectionResponse dismiss_cloud_connection(connection_id)
 
-Dismiss a failed or unfinished cloud connection
+Dismiss a failed cloud connection
 
-Removes AstroPulse's record of a connection whose setup failed or never finished; nothing in the cloud account changes.
-A connected connection, or one whose setup is still running, is refused with 409.
+Removes AstroPulse's record of a failed connection that no cluster uses; nothing in the cloud account changes.
+A connection that is connected, that a cluster uses, or whose setup is still running is refused with 409.
 
 ### Example
 
@@ -635,7 +634,7 @@ with astropulse._generated.ApiClient(configuration) as api_client:
     connection_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Connection ID the connect endpoint returned
 
     try:
-        # Dismiss a failed or unfinished cloud connection
+        # Dismiss a failed cloud connection
         api_response = api_instance.dismiss_cloud_connection(connection_id)
         print("The response of CloudAccountsApi->dismiss_cloud_connection:\n")
         pprint(api_response)
@@ -674,7 +673,7 @@ Name | Type | Description  | Notes
 **401** | Missing or invalid API key |  -  |
 **403** | Caller is not an organization admin |  -  |
 **404** | No such connection in the organization |  -  |
-**409** | The connection is connected, or its setup is still running |  -  |
+**409** | The connection is connected, a cluster uses it, or its setup is still running |  -  |
 **429** | Rate limit exceeded |  -  |
 **500** | Internal server error |  -  |
 **503** | Temporarily unavailable; try again |  -  |
@@ -786,6 +785,7 @@ Get AWS cloud account connection status
 Polls an AWS account connection started by POST /api/v1/cloud/aws/connect.
 Returns nextStep once setup is ready: the CloudFormation console link that creates the role in your account, pre-filled, with what to do.
 Once ready, if the account's stack is at an older template, nextStep is its update link and command.
+A stack that already exists never gets a create link: until its update link is ready, the notice is CloudConnectPreparing.
 Then reports a terminal status when setup completes or fails.
 While a check of the account fails, lastError says why and how long AstroPulse has been retrying.
 
@@ -1062,105 +1062,6 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **get_azure_credentials**
-> AzureTemporaryCredentialResponse get_azure_credentials(cluster_name, subscription_id=subscription_id, resource_group=resource_group, target_region=target_region, duration=duration)
-
-Get Azure temporary credentials
-
-Get temporary Azure credentials for cluster operations
-
-### Example
-
-* Api Key Authentication (ApiKeyAuth):
-* Bearer (JWT) Authentication (BearerAuth):
-
-```python
-import astropulse._generated
-from astropulse._generated.models.azure_temporary_credential_response import AzureTemporaryCredentialResponse
-from astropulse._generated.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://api.astropulse.io
-# See configuration.py for a list of all supported configuration parameters.
-configuration = astropulse._generated.Configuration(
-    host = "https://api.astropulse.io"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: ApiKeyAuth
-configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
-
-# Configure Bearer authorization (JWT): BearerAuth
-configuration = astropulse._generated.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
-
-# Enter a context with an instance of the API client
-with astropulse._generated.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = astropulse._generated.CloudAccountsApi(api_client)
-    cluster_name = 'cluster_name_example' # str | Cluster name
-    subscription_id = 'subscription_id_example' # str | Azure subscription ID (optional)
-    resource_group = 'resource_group_example' # str | Azure resource group (optional)
-    target_region = 'target_region_example' # str | Azure region (optional)
-    duration = 'duration_example' # str | Credential duration (optional)
-
-    try:
-        # Get Azure temporary credentials
-        api_response = api_instance.get_azure_credentials(cluster_name, subscription_id=subscription_id, resource_group=resource_group, target_region=target_region, duration=duration)
-        print("The response of CloudAccountsApi->get_azure_credentials:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling CloudAccountsApi->get_azure_credentials: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **cluster_name** | **str**| Cluster name | 
- **subscription_id** | **str**| Azure subscription ID | [optional] 
- **resource_group** | **str**| Azure resource group | [optional] 
- **target_region** | **str**| Azure region | [optional] 
- **duration** | **str**| Credential duration | [optional] 
-
-### Return type
-
-[**AzureTemporaryCredentialResponse**](AzureTemporaryCredentialResponse.md)
-
-### Authorization
-
-[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Temporary credentials retrieved |  -  |
-**400** | Invalid request parameters |  -  |
-**401** | Missing or invalid API key |  -  |
-**403** | Caller is not an organization admin |  -  |
-**429** | Rate limit exceeded |  -  |
-**500** | Internal server error |  -  |
-**503** | Temporarily unavailable; try again |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **get_cloud_connection**
 > CloudConnectionResponse get_cloud_connection(provider, cluster_name, account_id=account_id, region=region, resource_group=resource_group)
 
@@ -1366,7 +1267,7 @@ Name | Type | Description  | Notes
 
 Get GCP temporary credentials
 
-Get temporary GCP credentials for cluster operations
+Get temporary GCP credentials that confirm AstroPulse can sign in to the cluster's GCP project. The token can only identify itself; Google Cloud refuses it for everything else.
 
 ### Example
 
@@ -1928,6 +1829,7 @@ List the organization's cloud accounts
 
 One entry per cloud account (and Azure resource group) the organization connected or runs clusters in, with its state, the
 clusters in it and the connections whose clusters are not in AstroPulse. Connections not checked in the last five minutes are checked again when the list is read; verifiedAt is when a check last got an answer from the account.
+An OutdatedTemplate connection carries nextStep, on its pendingConnections entry or, when its cluster is in AstroPulse, on the account: connecting the account again; that connection's status then carries the stack's update link.
 
 ### Example
 
@@ -2020,6 +1922,7 @@ List the organization's cloud connections
 
 Every cloud account connection the organization has set up, newest first, as AstroPulse last recorded it. Failed or unfinished
 setups older than three days are left out unless includeFailed is true. Connections not checked in the last five minutes are checked again when the list is read; no credentials are returned.
+An OutdatedTemplate connection carries nextStep: connecting the account again; that connection's status then carries the stack's update link.
 For a member who is not an organization admin each connection omits accountId, region, resourceGroup, connectionId, the template versions and createdAt.
 
 ### Example

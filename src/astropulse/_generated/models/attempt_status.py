@@ -26,6 +26,7 @@ class AttemptStatus(str, Enum):
     Succeeded = 'Succeeded'
     Failed = 'Failed'
     PrecheckFailed = 'PrecheckFailed'
+    Cancelled = 'Cancelled'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:
@@ -86,6 +87,7 @@ _LABELS: dict[str, str] = dict(zip(
         "Succeeded",
         "Failed",
         "Precheck failed",
+        "Cancelled",
     ],
 ))
 _DESCRIPTIONS: dict[str, str] = dict(zip(
@@ -97,6 +99,7 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "The attempt completed.",
         "The attempt failed after it began changing the cluster.",
         "The attempt stopped before changing the cluster, at a validation or capacity check.",
+        "The attempt was cancelled before it finished; nothing failed.",
     ],
 ))
 

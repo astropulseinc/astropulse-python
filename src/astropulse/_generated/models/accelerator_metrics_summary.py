@@ -22,6 +22,7 @@ class AcceleratorMetricsSummary(BaseModel):
     """
     AcceleratorMetricsSummary
     """ # noqa: E501
+    device_count: Optional[StrictInt] = Field(default=None, description="deviceCount is the most devices the application held in any window of the range, a whole number to show.", alias="deviceCount")
     devices: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="devices is the mean number of devices the application held over the range.")
     hardware_slowdown_fraction: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="hardwareSlowdownFraction is the mean fraction (0..1) of the range the hardware slowed a device for an external power brake.", alias="hardwareSlowdownFraction")
     measured_seconds: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="measuredSeconds is how much of the requested range had stored windows behind it.", alias="measuredSeconds")
@@ -38,7 +39,7 @@ class AcceleratorMetricsSummary(BaseModel):
     utilization: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="utilization is the mean fraction (0..1) of the range the devices were executing any kernel.")
     vendor: Optional[AcceleratorVendor] = Field(default=None, description="vendor is the maker of the accelerators these numbers came from; absent when the catalog does not define it.")
     xid_errors: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="xidErrors is how many XID faults the devices reported across the range, in total.", alias="xidErrors")
-    __properties: ClassVar[List[str]] = ["devices", "hardwareSlowdownFraction", "measuredSeconds", "memoryTotalBytes", "memoryUsedBytes", "powerCapFraction", "powerWatts", "smOccupancy", "source", "temperatureCelsius", "thermalFraction", "throttleCause", "throttledFraction", "utilization", "vendor", "xidErrors"]
+    __properties: ClassVar[List[str]] = ["deviceCount", "devices", "hardwareSlowdownFraction", "measuredSeconds", "memoryTotalBytes", "memoryUsedBytes", "powerCapFraction", "powerWatts", "smOccupancy", "source", "temperatureCelsius", "thermalFraction", "throttleCause", "throttledFraction", "utilization", "vendor", "xidErrors"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -91,6 +92,7 @@ class AcceleratorMetricsSummary(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "deviceCount": obj.get("deviceCount"),
             "devices": obj.get("devices"),
             "hardwareSlowdownFraction": obj.get("hardwareSlowdownFraction"),
             "measuredSeconds": obj.get("measuredSeconds"),

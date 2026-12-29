@@ -22,7 +22,7 @@ class NodeGroupZones(BaseModel):
     NodeGroupZones
     """ # noqa: E501
     name: Optional[StrictStr] = Field(default=None, description="The node group's name.")
-    zones: Optional[List[StrictStr]] = Field(default=None, description="The zones the node group's nodes run in; empty on aks for a node group that names none, where Azure places it.")
+    zones: Optional[List[StrictStr]] = Field(default=None, description="The zones the node group's nodes run in; empty on aks for a node group that runs regional, its VM size offered in no zone, or whose zones could not be read.")
     __properties: ClassVar[List[str]] = ["name", "zones"]
 
     model_config = ConfigDict(

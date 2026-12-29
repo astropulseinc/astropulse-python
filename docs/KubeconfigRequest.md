@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **cluster_name** | **str** | The cluster name (required, 1-50 characters, valid DNS name) | 
 **credentials** | [**Credentials**](Credentials.md) | The cloud provider authentication credentials (optional). | [optional] 
-**duration** | **str** | How long the kubeconfig is valid, as a duration such as 1h; one of the cluster&#39;s kubeconfigAccess.lifetimes, defaulting to its defaultLifetime. | [optional] 
+**duration** | **str** | How long the kubeconfig is valid, as a duration such as 1h; one of the cluster&#39;s kubeconfigAccess.lifetimes, defaulting to its defaultLifetime when left out. | [optional] 
 **native** | **bool** | When true, returns a kubeconfig that signs in with your own cloud identity through your cloud provider&#39;s command-line tool instead of astroctl; it carries no AstroPulse credential and the response&#39;s message says what it needs. | [optional] 
 
 ## Example

@@ -16,6 +16,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from astropulse._generated.models.cloud_account_cluster import CloudAccountCluster
 from astropulse._generated.models.cloud_account_pending_connection import CloudAccountPendingConnection
 from astropulse._generated.models.cloud_account_state import CloudAccountState
+from astropulse._generated.models.next_step import NextStep
 from astropulse._generated.models.provider import Provider
 from typing import Optional, Set
 from typing_extensions import Self
@@ -31,6 +32,7 @@ class CloudAccount(BaseModel):
     clusters: Optional[List[CloudAccountCluster]] = Field(default=None, description="The organization's clusters in the account.")
     connected_at: Optional[StrictStr] = Field(default=None, description="When a connection to the account first finished its setup.", alias="connectedAt")
     disconnect_blocked_reason: Optional[StrictStr] = Field(default=None, description="Says why the account cannot be disconnected; empty when it can.", alias="disconnectBlockedReason")
+    next_step: Optional[NextStep] = Field(default=None, description="What to do about a connection whose cluster is in AstroPulse; one in pendingConnections carries its own step. For callers who are not organization admins, it asks an admin.", alias="nextStep")
     pending_connections: Optional[List[CloudAccountPendingConnection]] = Field(default=None, description="Connections to the account whose clusters are not in AstroPulse.", alias="pendingConnections")
     provider: Optional[Provider] = Field(default=None, description="The cloud the account is in.")
     regions: Optional[List[StrictStr]] = Field(default=None, description="The regions the account's connections and clusters are in; omitted for callers who are not organization admins.")
@@ -38,7 +40,7 @@ class CloudAccount(BaseModel):
     state: Optional[CloudAccountState] = Field(default=None, description="How the account stands now.")
     status_message: Optional[StrictStr] = Field(default=None, description="Says in one sentence how the account stands now.", alias="statusMessage")
     verified_at: Optional[StrictStr] = Field(default=None, description="When a connection check last reached the account and got an answer.", alias="verifiedAt")
-    __properties: ClassVar[List[str]] = ["accountId", "accountNumber", "canDisconnect", "clusters", "connectedAt", "disconnectBlockedReason", "pendingConnections", "provider", "regions", "resourceGroup", "state", "statusMessage", "verifiedAt"]
+    __properties: ClassVar[List[str]] = ["accountId", "accountNumber", "canDisconnect", "clusters", "connectedAt", "disconnectBlockedReason", "nextStep", "pendingConnections", "provider", "regions", "resourceGroup", "state", "statusMessage", "verifiedAt"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +88,9 @@ class CloudAccount(BaseModel):
                 if _item_clusters:
                     _items.append(_item_clusters.to_dict())
             _dict['clusters'] = _items
+        # override the default output from pydantic by calling `to_dict()` of next_step
+        if self.next_step:
+            _dict['nextStep'] = self.next_step.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in pending_connections (list)
         _items = []
         if self.pending_connections:
@@ -111,6 +116,7 @@ class CloudAccount(BaseModel):
             "clusters": [CloudAccountCluster.from_dict(_item) for _item in obj["clusters"]] if obj.get("clusters") is not None else None,
             "connectedAt": obj.get("connectedAt"),
             "disconnectBlockedReason": obj.get("disconnectBlockedReason"),
+            "nextStep": NextStep.from_dict(obj["nextStep"]) if obj.get("nextStep") is not None else None,
             "pendingConnections": [CloudAccountPendingConnection.from_dict(_item) for _item in obj["pendingConnections"]] if obj.get("pendingConnections") is not None else None,
             "provider": obj.get("provider"),
             "regions": obj.get("regions"),

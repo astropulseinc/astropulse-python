@@ -65,9 +65,13 @@
 
 * `AgentCertificateWriteRefused` (value: `'AgentCertificateWriteRefused'`)
 
+* `AgentImageUnpullable` (value: `'AgentImageUnpullable'`)
+
 * `AgentImageUnreleased` (value: `'AgentImageUnreleased'`)
 
 * `AgentNotConnected` (value: `'AgentNotConnected'`)
+
+* `AgentRegistrationNotOpened` (value: `'AgentRegistrationNotOpened'`)
 
 * `AgentRegistrationRequired` (value: `'AgentRegistrationRequired'`)
 
@@ -138,6 +142,8 @@
 * `CloudConnectionDisconnected` (value: `'CloudConnectionDisconnected'`)
 
 * `CloudConnectionInUse` (value: `'CloudConnectionInUse'`)
+
+* `CloudConnectionRegionFixed` (value: `'CloudConnectionRegionFixed'`)
 
 * `CloudProviderDataNotFound` (value: `'CloudProviderDataNotFound'`)
 

@@ -26,13 +26,16 @@ class ClusterOperation(BaseModel):
     """ # noqa: E501
     added_node_groups: Optional[List[StrictStr]] = Field(default=None, description="The node groups the operation adds, which the cluster does not have yet; they are in nodeGroups too.", alias="addedNodeGroups")
     attempt: Optional[StrictInt] = Field(default=None, description="The attempt number of the step running now. Omitted when unknown.")
-    involves_control_plane: Optional[StrictBool] = Field(default=None, description="True when the operation changes the control plane.", alias="involvesControlPlane")
+    cancellable: Optional[StrictBool] = Field(default=None, description="Says whether the operation can be cancelled: true for an update, an upgrade or a rollback. A create, a delete and a registration run to their end.")
+    involves_control_plane: Optional[StrictBool] = Field(default=None, description="True when the operation changes the control plane of a running cluster. Omitted for a create.", alias="involvesControlPlane")
     kind: Optional[ClusterOperationKind] = Field(default=None, description="The operation running on the cluster.")
+    last_error: Optional[StrictStr] = Field(default=None, description="Why the step's last attempt failed, while AstroPulse tries it again. Omitted when no attempt failed.", alias="lastError")
+    next_attempt_at: Optional[datetime] = Field(default=None, description="When the next attempt starts. Omitted while an attempt runs.", alias="nextAttemptAt")
     node_groups: Optional[List[StrictStr]] = Field(default=None, description="The node groups the operation adds, changes or removes.", alias="nodeGroups")
     phase_label: Optional[StrictStr] = Field(default=None, description="The step the operation is on in words, such as Creating node groups. Omitted when the operation names no step.", alias="phaseLabel")
     started_at: Optional[datetime] = Field(default=None, description="When the operation started.", alias="startedAt")
     step: Optional[ClusterOperationStep] = Field(default=None, description="The step the operation is on. Omitted before its first step.")
-    __properties: ClassVar[List[str]] = ["addedNodeGroups", "attempt", "involvesControlPlane", "kind", "nodeGroups", "phaseLabel", "startedAt", "step"]
+    __properties: ClassVar[List[str]] = ["addedNodeGroups", "attempt", "cancellable", "involvesControlPlane", "kind", "lastError", "nextAttemptAt", "nodeGroups", "phaseLabel", "startedAt", "step"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -87,8 +90,11 @@ class ClusterOperation(BaseModel):
         _obj = cls.model_validate({
             "addedNodeGroups": obj.get("addedNodeGroups"),
             "attempt": obj.get("attempt"),
+            "cancellable": obj.get("cancellable"),
             "involvesControlPlane": obj.get("involvesControlPlane"),
             "kind": obj.get("kind"),
+            "lastError": obj.get("lastError"),
+            "nextAttemptAt": obj.get("nextAttemptAt"),
             "nodeGroups": obj.get("nodeGroups"),
             "phaseLabel": obj.get("phaseLabel"),
             "startedAt": obj.get("startedAt"),

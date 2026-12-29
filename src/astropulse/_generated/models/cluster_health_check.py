@@ -24,8 +24,7 @@ class ClusterHealthCheck(BaseModel):
     issues: Optional[List[StrictStr]] = None
     nodes_not_ready: Optional[StrictInt] = Field(default=None, alias="nodesNotReady")
     nodes_ready: Optional[StrictInt] = Field(default=None, alias="nodesReady")
-    system_pods_health: Optional[StrictStr] = Field(default=None, alias="systemPodsHealth")
-    __properties: ClassVar[List[str]] = ["issues", "nodesNotReady", "nodesReady", "systemPodsHealth"]
+    __properties: ClassVar[List[str]] = ["issues", "nodesNotReady", "nodesReady"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,8 +79,7 @@ class ClusterHealthCheck(BaseModel):
         _obj = cls.model_validate({
             "issues": obj.get("issues"),
             "nodesNotReady": obj.get("nodesNotReady"),
-            "nodesReady": obj.get("nodesReady"),
-            "systemPodsHealth": obj.get("systemPodsHealth")
+            "nodesReady": obj.get("nodesReady")
         })
         return _obj
 
