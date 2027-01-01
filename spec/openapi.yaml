@@ -2871,15 +2871,13 @@ components:
     AlertRuleRequest:
       properties:
         cooldownDays:
-          description: cooldownDays is the number of days, up to 365, before an alert
-            about the same cluster is sent again unless it has become much worse.
-            Omitted or 0 uses the platform's value.
+          description: cooldownDays is the days before the same cluster is alerted
+            again, unless it gets much worse. Up to 365; 0 or omitted uses the default.
           maximum: 365
           minimum: 0
           type: integer
-          x-help: The number of days, up to 365, before an alert about the same cluster
-            is sent again unless it has become much worse. Omitted or 0 uses the platform's
-            value.
+          x-help: The days before the same cluster is alerted again, unless it gets
+            much worse. Up to 365; 0 or omitted uses the default.
         cost:
           allOf:
           - $ref: '#/components/schemas/CostAlertThresholds'
@@ -8913,6 +8911,57 @@ components:
           description: 'The request''s outcome: success or error.'
           type: string
       type: object
+    ClusterCostGroup:
+      enum:
+      - ControlPlane
+      - Nodes
+      - Network
+      - Storage
+      type: string
+      x-enum-comments:
+        ControlPlane: The managed control plane's fee, or the machines a self-hosted
+          one runs on.
+        Network: Gateways, load balancers, public addresses and traffic.
+        Nodes: The machines your workloads run on.
+        Storage: The disks of the nodes and the control plane.
+      x-enum-descriptions:
+      - The managed control plane's fee, or the machines a self-hosted one runs on.
+      - The machines your workloads run on.
+      - Gateways, load balancers, public addresses and traffic.
+      - The disks of the nodes and the control plane.
+      x-enum-labels:
+      - Control plane
+      - Nodes
+      - Network
+      - Storage
+      x-enum-varnames:
+      - ControlPlane
+      - Nodes
+      - Network
+      - Storage
+    ClusterCostPart:
+      properties:
+        group:
+          allOf:
+          - $ref: '#/components/schemas/ClusterCostGroup'
+          description: The part of the cluster.
+        hourlyMax:
+          description: The part per hour at the maximum node counts, in the total's
+            currency.
+          type: string
+        hourlyMin:
+          description: The part per hour at the minimum node counts, in the total's
+            currency.
+          type: string
+        monthlyMax:
+          description: The part per month at the maximum node counts, in the total's
+            currency.
+          type: string
+        monthlyMin:
+          description: The part per month at the minimum node counts, in the total's
+            currency.
+          type: string
+      type: object
     ClusterCostSeries:
       properties:
         clusterId:
@@ -8986,6 +9035,13 @@ components:
             visibility, check it while it installs, or check the agent. Set only
 
             when no hour in the window was measured.'
+        estimate:
+          allOf:
+          - $ref: '#/components/schemas/ClusterInfrastructureEstimate'
+          description: What the cluster costs per hour and month from each node group's
+            minimum to its maximum size, at the cloud's published prices, when asked
+            for with `includeEstimate`. It is not part of `costs`, which is measured.
+            Absent for a registered cluster, or when it could not be computed.
         expectedWindows:
           type: integer
         gapWindows:
@@ -9301,6 +9357,11 @@ components:
           description: False when some checks did not finish; unfinishedChecks names
             them and the dry run should be run again.
           type: boolean
+        cost:
+          allOf:
+          - $ref: '#/components/schemas/ClusterInfrastructureEstimate'
+          description: The estimated hourly and monthly cost of the cluster, with
+            everything left out.
         message:
           description: The verdict in words; it names each failed check and its fix,
             and any check that did not finish.
@@ -9359,6 +9420,74 @@ components:
         status:
           description: 'The request''s outcome: success or error.'
           type: string
+      type: object
+    ClusterEstimateControlPlane:
+      properties:
+        machineTypes:
+          description: Candidate machine types for control plane nodes.
+          items:
+            type: string
+          type: array
+          x-help: Candidate machine types for control plane nodes.
+        maxNode:
+          description: Maximum control plane nodes per zone (defaults to 1).
+          type: integer
+          x-help: Maximum control plane nodes per zone (defaults to 1).
+        minNode:
+          description: Minimum control plane nodes per zone (defaults to 1).
+          type: integer
+          x-help: Minimum control plane nodes per zone (defaults to 1).
+      type: object
+    ClusterEstimateNodeGroup:
+      properties:
+        accelerator:
+          allOf:
+          - $ref: '#/components/schemas/AcceleratorAttachment'
+          description: The GPU each node carries, as in the create request. Without
+            `machineTypes`, the group is priced on the machine a create picks for
+            it.
+          x-help: The GPU each node carries, as in the create request. Without `machineTypes`,
+            the group is priced on the machine a create picks for it.
+        availabilityZones:
+          description: 'The availability zones, as in the create request. The machine
+            picked for a GPU is offered in each of them (default: the zones a new
+            cluster gets).'
+          items:
+            type: string
+          type: array
+          x-help: 'The availability zones, as in the create request. The machine picked
+            for a GPU is offered in each of them (default: the zones a new cluster
+            gets).'
+        diskSizeGB:
+          description: System disk size per node in GiB (defaults to 100 GiB).
+          type: integer
+          x-help: System disk size per node in GiB (defaults to 100 GiB).
+        instanceType:
+          description: How the nodes are bought, as the node group's `instanceType`
+            in the create request.
+          type: string
+          x-help: How the nodes are bought, as the node group's `instanceType` in
+            the create request.
+        machineTypes:
+          description: The machine types, as in the create request. The group is priced
+            on the first one, or on the cheapest for Spot.
+          items:
+            type: string
+          type: array
+          x-help: The machine types, as in the create request. The group is priced
+            on the first one, or on the cheapest for Spot.
+        maxNode:
+          description: Maximum number of nodes in the group.
+          type: integer
+          x-help: Maximum number of nodes in the group.
+        minNode:
+          description: Minimum number of nodes in the group.
+          type: integer
+          x-help: Minimum number of nodes in the group.
+        name:
+          description: The node group's name.
+          type: string
+          x-help: The node group's name.
       type: object
     ClusterExposure:
       properties:
@@ -9615,7 +9744,21 @@ components:
     ClusterInfrastructureCharge:
       properties:
         currency:
-          description: The ISO 4217 code `hourlyRate` and `monthlyRate` are in.
+          description: The ISO 4217 code for the rates and amounts.
+          type: string
+        description:
+          description: What this cluster is charged for and how the quantity is determined.
+          type: string
+        group:
+          allOf:
+          - $ref: '#/components/schemas/ClusterCostGroup'
+          description: The part of the cluster's cost the charge is in, as in the
+            total's `breakdown`.
+        hourlyMax:
+          description: The charge per hour at the maximum node count, in `currency`.
+          type: string
+        hourlyMin:
+          description: The charge per hour at the minimum node count, in `currency`.
           type: string
         hourlyRate:
           description: The price of one for an hour, a decimal in `currency`; absent
@@ -9625,21 +9768,39 @@ components:
           allOf:
           - $ref: '#/components/schemas/ClusterInfrastructureItem'
           description: What is charged for.
+        monthlyMax:
+          description: The charge per month at the maximum node count, in `currency`.
+          type: string
+        monthlyMin:
+          description: The charge per month at the minimum node count, in `currency`.
+          type: string
         monthlyRate:
           description: The price of one for a month, a decimal in `currency`, at 730
             hours a month; absent when the charge has no price.
           type: string
         quantity:
-          description: How many a new cluster gets, each charged at `hourlyRate`;
-            absent when it depends on the cluster.
+          description: How many units are charged at the minimum node count, when
+            known.
+          type: integer
+        quantityMax:
+          description: How many are charged at the maximum node count, when different
+            from `quantity`.
           type: integer
         readTime:
-          description: When `hourlyRate` was read from `source`.
+          description: When the rate was read from `source`.
           type: string
         source:
           allOf:
           - $ref: '#/components/schemas/ClusterPriceSource'
-          description: Where `hourlyRate` was read.
+          description: Where the rate was read.
+        unit:
+          description: The unit `unitRate` is charged per (for example `GB`, or `disk-Mo`
+            for a whole disk for a month).
+          type: string
+        unitRate:
+          description: The published rate per `unit` in `currency` for storage or
+            usage-based charges.
+          type: string
         unpriced:
           allOf:
           - $ref: '#/components/schemas/ClusterInfrastructureUnpriced'
@@ -9652,6 +9813,12 @@ components:
             their machine types.
           items:
             $ref: '#/components/schemas/ClusterInfrastructureCharge'
+          type: array
+        nodeGroups:
+          description: Each node group's estimated cost at its minimum and maximum
+            counts.
+          items:
+            $ref: '#/components/schemas/ClusterNodeGroupEstimate'
           type: array
         nodeRates:
           description: Each machine type in the region, one node of it priced at your
@@ -9670,9 +9837,29 @@ components:
         region:
           description: The cloud region.
           type: string
+        total:
+          allOf:
+          - $ref: '#/components/schemas/ClusterInfrastructureTotal'
+          description: The summed hourly and monthly estimate for the cluster, with
+            everything left out.
       type: object
     ClusterInfrastructureEstimateRequest:
       properties:
+        architecture:
+          allOf:
+          - $ref: '#/components/schemas/CPUArchitecture'
+          description: The cluster's processor architecture, as `clusterSpec.architecture`.
+            A node group that names a GPU is priced on a machine of this architecture
+            (default `amd64`).
+          x-help: The cluster's processor architecture, as `clusterSpec.architecture`.
+            A node group that names a GPU is priced on a machine of this architecture
+            (default `amd64`).
+        autopilot:
+          description: True for a GKE Autopilot cluster, whose pods are billed by
+            use rather than by node.
+          type: boolean
+          x-help: True for a GKE Autopilot cluster, whose pods are billed by use rather
+            than by node.
         computeMode:
           allOf:
           - $ref: '#/components/schemas/EKSComputeMode'
@@ -9680,23 +9867,38 @@ components:
             create request.
           x-help: An EKS cluster's compute mode, as `eks.computeMode` in the create
             request.
+        controlPlane:
+          allOf:
+          - $ref: '#/components/schemas/ClusterEstimateControlPlane'
+          description: Control plane nodes for a self-hosted cluster.
+          x-help: Control plane nodes for a self-hosted cluster.
         existingNetwork:
           description: The cluster is created in a network you name, whose gateways
             are your own.
           type: boolean
           x-help: The cluster is created in a network you name, whose gateways are
             your own.
+        kubernetesVersion:
+          description: The Kubernetes version to estimate (for example, `1.31` on
+            EKS to include extended support when applicable).
+          type: string
+          x-help: The Kubernetes version to estimate (for example, `1.31` on EKS to
+            include extended support when applicable).
+        nodeGroups:
+          description: Node groups to include in the estimate, with the create request's
+            names and defaults.
+          items:
+            $ref: '#/components/schemas/ClusterEstimateNodeGroup'
+          type: array
+          x-help: Node groups to include in the estimate, with the create request's
+            names and defaults.
         priceSheet:
           allOf:
           - $ref: '#/components/schemas/CostPriceSheet'
-          description: Your rates, checked as the cost-visibility add-on checks them,
-            so `cpuCoreHour` and `ramGbHour` are required. `cpuCoreHour`, `ramGbHour`
-            and `gpuHour` price each machine type in `nodeRates`; `clusterManagementHour`
-            prices the control plane; every other charge keeps its published price.
-          x-help: Your rates, checked as the cost-visibility add-on checks them, so
-            `cpuCoreHour` and `ramGbHour` are required. `cpuCoreHour`, `ramGbHour`
-            and `gpuHour` price each machine type in `nodeRates`; `clusterManagementHour`
-            prices the control plane; every other charge keeps its published price.
+          description: Optional custom rates, checked as the cost-visibility add-on
+            checks them. When omitted, prices are at the cloud's published list price.
+          x-help: Optional custom rates, checked as the cost-visibility add-on checks
+            them. When omitted, prices are at the cloud's published list price.
         privateCluster:
           description: A GKE cluster whose nodes have internal addresses only, as
             `gke.privateCluster`; other provisioners ignore it.
@@ -9709,7 +9911,6 @@ components:
           description: The provisioner the cluster is created with.
           x-help: The provisioner the cluster is created with.
       required:
-      - priceSheet
       - provisioner
       type: object
     ClusterInfrastructureEstimateResponse:
@@ -9727,6 +9928,17 @@ components:
           description: 'The request''s outcome: success or error.'
           type: string
       type: object
+    ClusterInfrastructureExcluded:
+      properties:
+        name:
+          description: 'What is left out: a charge''s `item`, a node group''s name,
+            or a short name for a cost that is in neither list, such as `State bucket`.'
+          type: string
+        reason:
+          allOf:
+          - $ref: '#/components/schemas/ClusterInfrastructureUnpriced'
+          description: Why it is not in the total.
+      type: object
     ClusterInfrastructureItem:
       enum:
       - ControlPlane
@@ -9736,16 +9948,21 @@ components:
       - LoadBalancer
       - AutoModeManagement
       - DataTransfer
+      - NodeDisk
+      - EtcdVolume
       type: string
       x-enum-comments:
         AutoModeManagement: The fee EKS Auto Mode charges for each instance it runs.
         ControlPlane: The cloud's hourly fee for the managed control plane.
         DataTransfer: Traffic out to the internet and between zones, charged per gigabyte.
+        EtcdVolume: Persistent volumes backing a self-hosted cluster's etcd (two per
+          control plane zone).
         LoadBalancer: A load balancer in front of the control plane or the cluster's
           outbound traffic.
         NATDataProcessing: The charge per gigabyte of traffic the NAT gateways carry.
         NATGateway: A gateway that lets nodes on private subnets reach the internet,
           charged by the hour.
+        NodeDisk: Provisioned root disk for each node in the cluster's node groups.
         PublicIPv4: A public address the cluster's network holds, charged by the hour.
       x-enum-descriptions:
       - The cloud's hourly fee for the managed control plane.
@@ -9756,6 +9973,9 @@ components:
       - A load balancer in front of the control plane or the cluster's outbound traffic.
       - The fee EKS Auto Mode charges for each instance it runs.
       - Traffic out to the internet and between zones, charged per gigabyte.
+      - Provisioned root disk for each node in the cluster's node groups.
+      - Persistent volumes backing a self-hosted cluster's etcd (two per control plane
+        zone).
       x-enum-labels:
       - Control plane
       - NAT gateway
@@ -9764,6 +9984,8 @@ components:
       - Load balancer
       - EKS Auto Mode management
       - Data transfer
+      - Node system disk
+      - etcd volume
       x-enum-varnames:
       - ControlPlane
       - NATGateway
@@ -9772,6 +9994,40 @@ components:
       - LoadBalancer
       - AutoModeManagement
       - DataTransfer
+      - NodeDisk
+      - EtcdVolume
+    ClusterInfrastructureTotal:
+      properties:
+        breakdown:
+          description: The total by part of the cluster, in the order to show them.
+            The parts add up to the total; one with no price is absent.
+          items:
+            $ref: '#/components/schemas/ClusterCostPart'
+          type: array
+        currency:
+          description: 'The ISO 4217 code for the total: your price sheet''s currency
+            when you send one.'
+          type: string
+        excluded:
+          description: What is left out of the total, and why.
+          items:
+            $ref: '#/components/schemas/ClusterInfrastructureExcluded'
+          type: array
+        hourlyMax:
+          description: The total per hour at the maximum node counts, in `currency`.
+          type: string
+        hourlyMin:
+          description: The total per hour at the minimum node counts, in `currency`.
+          type: string
+        monthlyMax:
+          description: The total per month at the maximum node counts, in `currency`,
+            at 730 hours a month.
+          type: string
+        monthlyMin:
+          description: The total per month at the minimum node counts, in `currency`,
+            at 730 hours a month.
+          type: string
+      type: object
     ClusterInfrastructureUnpriced:
       enum:
       - NotMetered
@@ -9779,15 +10035,26 @@ components:
       - SharedWithServices
       - NotCounted
       - NoSheetRate
+      - SupportUnknown
+      - BilledByWorkload
+      - NotReported
+      - OtherCurrency
       type: string
       x-enum-comments:
+        BilledByWorkload: It is billed for what your workloads use, so it is not in
+          this estimate.
         NoPriceSource: AstroPulse holds no published price for it in this region.
         NoSheetRate: Your price sheet has no rate for it, so it is not priced.
         NotCounted: How many the cluster gets depends on its network, so no total
           is given.
         NotMetered: It is billed by volume, which AstroPulse does not measure.
+        NotReported: How much of it the cluster has is not known here, so it is not
+          priced.
+        OtherCurrency: Its price is in a different currency from the total.
         SharedWithServices: Its charge is shared with the cluster's LoadBalancer Services
           and counted with them.
+        SupportUnknown: Whether this Kubernetes version is in extended support, which
+          costs more, could not be checked.
       x-enum-descriptions:
       - It is billed by volume, which AstroPulse does not measure.
       - AstroPulse holds no published price for it in this region.
@@ -9795,18 +10062,31 @@ components:
         with them.
       - How many the cluster gets depends on its network, so no total is given.
       - Your price sheet has no rate for it, so it is not priced.
+      - Whether this Kubernetes version is in extended support, which costs more,
+        could not be checked.
+      - It is billed for what your workloads use, so it is not in this estimate.
+      - How much of it the cluster has is not known here, so it is not priced.
+      - Its price is in a different currency from the total.
       x-enum-labels:
       - Not metered
       - No published price
       - Priced with services
       - Not counted
       - No rate in your price sheet
+      - Support not checked
+      - Billed by workload
+      - Not reported
+      - Different currency
       x-enum-varnames:
       - NotMetered
       - NoPriceSource
       - SharedWithServices
       - NotCounted
       - NoSheetRate
+      - SupportUnknown
+      - BilledByWorkload
+      - NotReported
+      - OtherCurrency
     ClusterIssuerKind:
       enum:
       - ACME
@@ -10087,6 +10367,66 @@ components:
         status:
           description: 'The request''s outcome: success or error.'
           type: string
+      type: object
+    ClusterNodeGroupEstimate:
+      properties:
+        currency:
+          description: The ISO 4217 code for the rate and amounts.
+          type: string
+        diskSizeGB:
+          description: Each node's system disk in GiB.
+          type: integer
+        group:
+          allOf:
+          - $ref: '#/components/schemas/ClusterCostGroup'
+          description: 'The part of the cluster''s cost the group is in: `ControlPlane`
+            for a self-hosted control plane''s machines, otherwise `Nodes`.'
+        hourlyMax:
+          description: The group per hour at `maxNode` nodes, in `currency`.
+          type: string
+        hourlyMin:
+          description: The group per hour at `minNode` nodes, in `currency`.
+          type: string
+        hourlyRate:
+          description: One node for an hour, a decimal in `currency`; absent when
+            the group has no price.
+          type: string
+        instanceType:
+          description: How the nodes are bought, as the node group's `instanceType`
+            in the request.
+          type: string
+        machineType:
+          description: The machine type the group is priced on.
+          type: string
+        maxNode:
+          description: How many nodes the maximum amounts are for, across all zones.
+          type: integer
+        minNode:
+          description: How many nodes the minimum amounts are for, across all zones.
+          type: integer
+        monthlyMax:
+          description: The group per month at `maxNode` nodes, in `currency`, at 730
+            hours a month.
+          type: string
+        monthlyMin:
+          description: The group per month at `minNode` nodes, in `currency`, at 730
+            hours a month.
+          type: string
+        name:
+          description: The node group's name.
+          type: string
+        note:
+          description: What to know about the price, such as a Reserved group priced
+            at the On-Demand rate.
+          type: string
+        source:
+          allOf:
+          - $ref: '#/components/schemas/ClusterPriceSource'
+          description: Where `hourlyRate` was read.
+        unpriced:
+          allOf:
+          - $ref: '#/components/schemas/ClusterInfrastructureUnpriced'
+          description: Why the group has no `hourlyRate`.
       type: object
     ClusterNodeRate:
       properties:
@@ -10977,6 +11317,17 @@ components:
         clusterId:
           description: The unique cluster identifier
           type: string
+        cost:
+          allOf:
+          - $ref: '#/components/schemas/ClusterInfrastructureEstimate'
+          description: The estimated hourly and monthly cost of the cluster after
+            the update, with everything left out. Absent when the update changes nothing
+            but credentials or add-ons, fails a check, or cannot be priced.
+        currentCost:
+          allOf:
+          - $ref: '#/components/schemas/ClusterInfrastructureEstimate'
+          description: The estimated cost of the cluster before the update, priced
+            the same way as `cost`.
         errors:
           description: Contains validation error messages that block the update.
           items:
@@ -11311,32 +11662,27 @@ components:
     CostAlertThresholds:
       properties:
         absoluteFloorPerDay:
-          description: absoluteFloorPerDay is the amount by which that day's cost
-            must also exceed the daily average, in the currency of the cluster's cost.
-            Omitted or 0 uses the platform's value.
+          description: absoluteFloorPerDay is the amount a day's cost must also exceed
+            that average by, in the cluster's currency. 0 or omitted uses the default.
           minimum: 0
           type: number
-          x-help: The amount by which that day's cost must also exceed the daily average,
-            in the currency of the cluster's cost. Omitted or 0 uses the platform's
-            value.
+          x-help: The amount a day's cost must also exceed that average by, in the
+            cluster's currency. 0 or omitted uses the default.
         minBaselineDays:
-          description: minBaselineDays is the number of complete days of cost, up
-            to 7, a cluster needs in the week before it is judged. Omitted or 0 uses
-            the platform's value.
+          description: minBaselineDays is the complete days of cost needed in the
+            prior week, up to 7. 0 or omitted uses the default.
           maximum: 7
           minimum: 0
           type: integer
-          x-help: The number of complete days of cost, up to 7, a cluster needs in
-            the week before it is judged. Omitted or 0 uses the platform's value.
+          x-help: The complete days of cost needed in the prior week, up to 7. 0 or
+            omitted uses the default.
         percentIncreaseThreshold:
-          description: percentIncreaseThreshold is the percent by which a cluster's
-            cost over the last day must exceed its daily average over the week before.
-            Omitted or 0 uses the platform's value.
+          description: percentIncreaseThreshold is the percent a day's cost must exceed
+            the prior week's daily average. 0 or omitted uses the default.
           minimum: 0
           type: number
-          x-help: The percent by which a cluster's cost over the last day must exceed
-            its daily average over the week before. Omitted or 0 uses the platform's
-            value.
+          x-help: The percent a day's cost must exceed the prior week's daily average.
+            0 or omitted uses the default.
       type: object
     CostAllocationGroupBy:
       enum:
@@ -23185,6 +23531,7 @@ components:
       - security-alerts
       - marketing-updates
       - cost-alerts
+      - health-alerts
       - organization-updates
       type: string
       x-enum-comments:
@@ -23195,6 +23542,10 @@ components:
           receives them.
         ClusterPipeline: Each stage of a cluster's creation, updates and deletion.
         CostAlerts: Unusual changes in what your clusters cost.
+        HealthAlerts: An application or model that stopped serving, a cluster that
+          disconnected, and each one's recovery. It is on by default, by email to
+          your organization's email channel or else its owner, until you unsubscribe
+          from it.
         MarketingUpdates: News about AstroPulse's features and offers.
         OrganizationUpdates: Changes to your organization, such as a feature turned
           on for it. It is on by default, by email to your organization's email channel
@@ -23212,6 +23563,9 @@ components:
       - Security issues AstroPulse finds in your organization's resources.
       - News about AstroPulse's features and offers.
       - Unusual changes in what your clusters cost.
+      - An application or model that stopped serving, a cluster that disconnected,
+        and each one's recovery. It is on by default, by email to your organization's
+        email channel or else its owner, until you unsubscribe from it.
       - Changes to your organization, such as a feature turned on for it. It is on
         by default, by email to your organization's email channel or else its owner,
         until you unsubscribe from it.
@@ -23223,6 +23577,7 @@ components:
       - Security alerts
       - Marketing updates
       - Cost alerts
+      - Health alerts
       - Organization updates
       x-enum-varnames:
       - ApplicationPipeline
@@ -23232,6 +23587,7 @@ components:
       - SecurityAlerts
       - MarketingUpdates
       - CostAlerts
+      - HealthAlerts
       - OrganizationUpdates
     NotificationTopicListResponse:
       properties:
@@ -29619,18 +29975,18 @@ components:
       properties:
         minCriticalCount:
           description: minCriticalCount is the number of critical findings on a cluster
-            that raise an alert on their own. Omitted or 0 uses the platform's value.
+            that raise an alert. 0 or omitted uses the default.
           minimum: 0
           type: integer
-          x-help: The number of critical findings on a cluster that raise an alert
-            on their own. Omitted or 0 uses the platform's value.
+          x-help: The number of critical findings on a cluster that raise an alert.
+            0 or omitted uses the default.
         minHighCount:
           description: minHighCount is the number of high findings on a cluster that
-            raise an alert on their own. Omitted or 0 uses the platform's value.
+            raise an alert. 0 or omitted uses the default.
           minimum: 0
           type: integer
-          x-help: The number of high findings on a cluster that raise an alert on
-            their own. Omitted or 0 uses the platform's value.
+          x-help: The number of high findings on a cluster that raise an alert. 0
+            or omitted uses the default.
       type: object
     VulnerabilityFinding:
       properties:
@@ -30785,7 +31141,7 @@ info:
     tools, and authorized automation.'
   termsOfService: https://astropulse.io/terms
   title: AstroPulse Platform API
-  version: v1.0.9
+  version: v1.0.10
   x-scalar-sdk-installation:
   - description: '```sh
 
@@ -33346,8 +33702,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-          description: Another application serves from the application's workspace,
-            which is deleted with it, or another change to the application is in progress
+          description: 'Another application serves from the application''s workspace,
+            which is deleted with it, another change to the application is in progress,
+            or the application was not deleted: AstroPulse refused to start the delete'
         '500':
           content:
             application/json:
@@ -42744,6 +43101,14 @@ paths:
         schema:
           default: 24h
           type: string
+      - description: 'Also return estimate: what a cluster AstroPulse created costs
+          from each node group''s minimum to its maximum size, at the cloud''s published
+          prices, with or without the cost visibility add-on'
+        in: query
+        name: includeEstimate
+        schema:
+          default: false
+          type: boolean
       responses:
         '200':
           content:

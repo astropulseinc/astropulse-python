@@ -27,6 +27,8 @@ class ClusterInfrastructureItem(str, Enum):
     LoadBalancer = 'LoadBalancer'
     AutoModeManagement = 'AutoModeManagement'
     DataTransfer = 'DataTransfer'
+    NodeDisk = 'NodeDisk'
+    EtcdVolume = 'EtcdVolume'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:
@@ -88,6 +90,8 @@ _LABELS: dict[str, str] = dict(zip(
         "Load balancer",
         "EKS Auto Mode management",
         "Data transfer",
+        "Node system disk",
+        "etcd volume",
     ],
 ))
 _DESCRIPTIONS: dict[str, str] = dict(zip(
@@ -100,6 +104,8 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "A load balancer in front of the control plane or the cluster's outbound traffic.",
         "The fee EKS Auto Mode charges for each instance it runs.",
         "Traffic out to the internet and between zones, charged per gigabyte.",
+        "Provisioned root disk for each node in the cluster's node groups.",
+        "Persistent volumes backing a self-hosted cluster's etcd (two per control plane zone).",
     ],
 ))
 

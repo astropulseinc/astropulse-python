@@ -25,7 +25,7 @@ class AlertRuleRequest(BaseModel):
     """
     AlertRuleRequest
     """ # noqa: E501
-    cooldown_days: Optional[Annotated[int, Field(le=365, strict=True, ge=0)]] = Field(default=None, description="cooldownDays is the number of days, up to 365, before an alert about the same cluster is sent again unless it has become much worse. Omitted or 0 uses the platform's value.", alias="cooldownDays")
+    cooldown_days: Optional[Annotated[int, Field(le=365, strict=True, ge=0)]] = Field(default=None, description="cooldownDays is the days before the same cluster is alerted again, unless it gets much worse. Up to 365; 0 or omitted uses the default.", alias="cooldownDays")
     cost: Optional[CostAlertThresholds] = Field(default=None, description="cost holds the thresholds for cost alerts; allowed only for `cost-alerts`. Omitted uses the platform's values.")
     delivery: Optional[AlertDelivery] = Field(default=None, description="delivery is how the organization receives the topic's alerts. Omitted uses the topic's own: `Digest` for `security-alerts`, `PerCluster` for `cost-alerts`.")
     enabled: StrictBool = Field(description="enabled reports whether the organization's alerts on the topic are turned on.")

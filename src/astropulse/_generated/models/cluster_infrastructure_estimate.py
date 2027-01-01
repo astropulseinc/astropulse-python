@@ -14,6 +14,8 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from astropulse._generated.models.cluster_infrastructure_charge import ClusterInfrastructureCharge
+from astropulse._generated.models.cluster_infrastructure_total import ClusterInfrastructureTotal
+from astropulse._generated.models.cluster_node_group_estimate import ClusterNodeGroupEstimate
 from astropulse._generated.models.cluster_node_rate import ClusterNodeRate
 from astropulse._generated.models.provider import Provider
 from astropulse._generated.models.provisioner_type import ProvisionerType
@@ -26,11 +28,13 @@ class ClusterInfrastructureEstimate(BaseModel):
     ClusterInfrastructureEstimate
     """ # noqa: E501
     charges: Optional[List[ClusterInfrastructureCharge]] = Field(default=None, description="The charges outside the cluster's nodes, which are priced on their machine types.")
+    node_groups: Optional[List[ClusterNodeGroupEstimate]] = Field(default=None, description="Each node group's estimated cost at its minimum and maximum counts.", alias="nodeGroups")
     node_rates: Optional[List[ClusterNodeRate]] = Field(default=None, description="Each machine type in the region, one node of it priced at your price sheet; only in an estimate at your rates.", alias="nodeRates")
     provider: Optional[Provider] = Field(default=None, description="The cloud.")
     provisioner: Optional[ProvisionerType] = Field(default=None, description="The provisioner the cluster is created with.")
     region: Optional[StrictStr] = Field(default=None, description="The cloud region.")
-    __properties: ClassVar[List[str]] = ["charges", "nodeRates", "provider", "provisioner", "region"]
+    total: Optional[ClusterInfrastructureTotal] = Field(default=None, description="The summed hourly and monthly estimate for the cluster, with everything left out.")
+    __properties: ClassVar[List[str]] = ["charges", "nodeGroups", "nodeRates", "provider", "provisioner", "region", "total"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -78,6 +82,13 @@ class ClusterInfrastructureEstimate(BaseModel):
                 if _item_charges:
                     _items.append(_item_charges.to_dict())
             _dict['charges'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in node_groups (list)
+        _items = []
+        if self.node_groups:
+            for _item_node_groups in self.node_groups:
+                if _item_node_groups:
+                    _items.append(_item_node_groups.to_dict())
+            _dict['nodeGroups'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in node_rates (list)
         _items = []
         if self.node_rates:
@@ -85,6 +96,9 @@ class ClusterInfrastructureEstimate(BaseModel):
                 if _item_node_rates:
                     _items.append(_item_node_rates.to_dict())
             _dict['nodeRates'] = _items
+        # override the default output from pydantic by calling `to_dict()` of total
+        if self.total:
+            _dict['total'] = self.total.to_dict()
         return _dict
 
     @classmethod
@@ -98,10 +112,12 @@ class ClusterInfrastructureEstimate(BaseModel):
 
         _obj = cls.model_validate({
             "charges": [ClusterInfrastructureCharge.from_dict(_item) for _item in obj["charges"]] if obj.get("charges") is not None else None,
+            "nodeGroups": [ClusterNodeGroupEstimate.from_dict(_item) for _item in obj["nodeGroups"]] if obj.get("nodeGroups") is not None else None,
             "nodeRates": [ClusterNodeRate.from_dict(_item) for _item in obj["nodeRates"]] if obj.get("nodeRates") is not None else None,
             "provider": obj.get("provider"),
             "provisioner": obj.get("provisioner"),
-            "region": obj.get("region")
+            "region": obj.get("region"),
+            "total": ClusterInfrastructureTotal.from_dict(obj["total"]) if obj.get("total") is not None else None
         })
         return _obj
 

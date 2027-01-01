@@ -5,9 +5,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**architecture** | [**CPUArchitecture**](CPUArchitecture.md) | The cluster&#39;s processor architecture, as &#x60;clusterSpec.architecture&#x60;. A node group that names a GPU is priced on a machine of this architecture (default &#x60;amd64&#x60;). | [optional] 
+**autopilot** | **bool** | True for a GKE Autopilot cluster, whose pods are billed by use rather than by node. | [optional] 
 **compute_mode** | [**EKSComputeMode**](EKSComputeMode.md) | An EKS cluster&#39;s compute mode, as &#x60;eks.computeMode&#x60; in the create request. | [optional] 
+**control_plane** | [**ClusterEstimateControlPlane**](ClusterEstimateControlPlane.md) | Control plane nodes for a self-hosted cluster. | [optional] 
 **existing_network** | **bool** | The cluster is created in a network you name, whose gateways are your own. | [optional] 
-**price_sheet** | [**CostPriceSheet**](CostPriceSheet.md) | Your rates, checked as the cost-visibility add-on checks them, so &#x60;cpuCoreHour&#x60; and &#x60;ramGbHour&#x60; are required. &#x60;cpuCoreHour&#x60;, &#x60;ramGbHour&#x60; and &#x60;gpuHour&#x60; price each machine type in &#x60;nodeRates&#x60;; &#x60;clusterManagementHour&#x60; prices the control plane; every other charge keeps its published price. | 
+**kubernetes_version** | **str** | The Kubernetes version to estimate (for example, &#x60;1.31&#x60; on EKS to include extended support when applicable). | [optional] 
+**node_groups** | [**List[ClusterEstimateNodeGroup]**](ClusterEstimateNodeGroup.md) | Node groups to include in the estimate, with the create request&#39;s names and defaults. | [optional] 
+**price_sheet** | [**CostPriceSheet**](CostPriceSheet.md) | Optional custom rates, checked as the cost-visibility add-on checks them. When omitted, prices are at the cloud&#39;s published list price. | [optional] 
 **private_cluster** | **bool** | A GKE cluster whose nodes have internal addresses only, as &#x60;gke.privateCluster&#x60;; other provisioners ignore it. | [optional] 
 **provisioner** | [**ProvisionerType**](ProvisionerType.md) | The provisioner the cluster is created with. | 
 
