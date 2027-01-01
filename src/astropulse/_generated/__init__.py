@@ -328,6 +328,8 @@ __all__ = [
     "ClusterConnectivity",
     "ClusterCostAllocation",
     "ClusterCostAllocationResponse",
+    "ClusterCostGroup",
+    "ClusterCostPart",
     "ClusterCostSeries",
     "ClusterCostSeriesResponse",
     "ClusterCostSummary",
@@ -343,6 +345,8 @@ __all__ = [
     "ClusterDeletionResponse",
     "ClusterDryRun",
     "ClusterDryRunResponse",
+    "ClusterEstimateControlPlane",
+    "ClusterEstimateNodeGroup",
     "ClusterExposure",
     "ClusterExposureBrick",
     "ClusterExposureCertificates",
@@ -356,7 +360,9 @@ __all__ = [
     "ClusterInfrastructureEstimate",
     "ClusterInfrastructureEstimateRequest",
     "ClusterInfrastructureEstimateResponse",
+    "ClusterInfrastructureExcluded",
     "ClusterInfrastructureItem",
+    "ClusterInfrastructureTotal",
     "ClusterInfrastructureUnpriced",
     "ClusterIssuerKind",
     "ClusterLoadBalancerExposure",
@@ -367,6 +373,7 @@ __all__ = [
     "ClusterMetricsSortField",
     "ClusterMetricsSummary",
     "ClusterMetricsSummaryResponse",
+    "ClusterNodeGroupEstimate",
     "ClusterNodeRate",
     "ClusterObservedNodes",
     "ClusterOperation",
@@ -1242,6 +1249,8 @@ from astropulse._generated.models.cluster_compute_mode import ClusterComputeMode
 from astropulse._generated.models.cluster_connectivity import ClusterConnectivity as ClusterConnectivity
 from astropulse._generated.models.cluster_cost_allocation import ClusterCostAllocation as ClusterCostAllocation
 from astropulse._generated.models.cluster_cost_allocation_response import ClusterCostAllocationResponse as ClusterCostAllocationResponse
+from astropulse._generated.models.cluster_cost_group import ClusterCostGroup as ClusterCostGroup
+from astropulse._generated.models.cluster_cost_part import ClusterCostPart as ClusterCostPart
 from astropulse._generated.models.cluster_cost_series import ClusterCostSeries as ClusterCostSeries
 from astropulse._generated.models.cluster_cost_series_response import ClusterCostSeriesResponse as ClusterCostSeriesResponse
 from astropulse._generated.models.cluster_cost_summary import ClusterCostSummary as ClusterCostSummary
@@ -1257,6 +1266,8 @@ from astropulse._generated.models.cluster_deletion import ClusterDeletion as Clu
 from astropulse._generated.models.cluster_deletion_response import ClusterDeletionResponse as ClusterDeletionResponse
 from astropulse._generated.models.cluster_dry_run import ClusterDryRun as ClusterDryRun
 from astropulse._generated.models.cluster_dry_run_response import ClusterDryRunResponse as ClusterDryRunResponse
+from astropulse._generated.models.cluster_estimate_control_plane import ClusterEstimateControlPlane as ClusterEstimateControlPlane
+from astropulse._generated.models.cluster_estimate_node_group import ClusterEstimateNodeGroup as ClusterEstimateNodeGroup
 from astropulse._generated.models.cluster_exposure import ClusterExposure as ClusterExposure
 from astropulse._generated.models.cluster_exposure_brick import ClusterExposureBrick as ClusterExposureBrick
 from astropulse._generated.models.cluster_exposure_certificates import ClusterExposureCertificates as ClusterExposureCertificates
@@ -1270,7 +1281,9 @@ from astropulse._generated.models.cluster_infrastructure_charge import ClusterIn
 from astropulse._generated.models.cluster_infrastructure_estimate import ClusterInfrastructureEstimate as ClusterInfrastructureEstimate
 from astropulse._generated.models.cluster_infrastructure_estimate_request import ClusterInfrastructureEstimateRequest as ClusterInfrastructureEstimateRequest
 from astropulse._generated.models.cluster_infrastructure_estimate_response import ClusterInfrastructureEstimateResponse as ClusterInfrastructureEstimateResponse
+from astropulse._generated.models.cluster_infrastructure_excluded import ClusterInfrastructureExcluded as ClusterInfrastructureExcluded
 from astropulse._generated.models.cluster_infrastructure_item import ClusterInfrastructureItem as ClusterInfrastructureItem
+from astropulse._generated.models.cluster_infrastructure_total import ClusterInfrastructureTotal as ClusterInfrastructureTotal
 from astropulse._generated.models.cluster_infrastructure_unpriced import ClusterInfrastructureUnpriced as ClusterInfrastructureUnpriced
 from astropulse._generated.models.cluster_issuer_kind import ClusterIssuerKind as ClusterIssuerKind
 from astropulse._generated.models.cluster_load_balancer_exposure import ClusterLoadBalancerExposure as ClusterLoadBalancerExposure
@@ -1281,6 +1294,7 @@ from astropulse._generated.models.cluster_metrics_allocation_response import Clu
 from astropulse._generated.models.cluster_metrics_sort_field import ClusterMetricsSortField as ClusterMetricsSortField
 from astropulse._generated.models.cluster_metrics_summary import ClusterMetricsSummary as ClusterMetricsSummary
 from astropulse._generated.models.cluster_metrics_summary_response import ClusterMetricsSummaryResponse as ClusterMetricsSummaryResponse
+from astropulse._generated.models.cluster_node_group_estimate import ClusterNodeGroupEstimate as ClusterNodeGroupEstimate
 from astropulse._generated.models.cluster_node_rate import ClusterNodeRate as ClusterNodeRate
 from astropulse._generated.models.cluster_observed_nodes import ClusterObservedNodes as ClusterObservedNodes
 from astropulse._generated.models.cluster_operation import ClusterOperation as ClusterOperation

@@ -25,6 +25,10 @@ class ClusterInfrastructureUnpriced(str, Enum):
     SharedWithServices = 'SharedWithServices'
     NotCounted = 'NotCounted'
     NoSheetRate = 'NoSheetRate'
+    SupportUnknown = 'SupportUnknown'
+    BilledByWorkload = 'BilledByWorkload'
+    NotReported = 'NotReported'
+    OtherCurrency = 'OtherCurrency'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:
@@ -84,6 +88,10 @@ _LABELS: dict[str, str] = dict(zip(
         "Priced with services",
         "Not counted",
         "No rate in your price sheet",
+        "Support not checked",
+        "Billed by workload",
+        "Not reported",
+        "Different currency",
     ],
 ))
 _DESCRIPTIONS: dict[str, str] = dict(zip(
@@ -94,6 +102,10 @@ _DESCRIPTIONS: dict[str, str] = dict(zip(
         "Its charge is shared with the cluster's LoadBalancer Services and counted with them.",
         "How many the cluster gets depends on its network, so no total is given.",
         "Your price sheet has no rate for it, so it is not priced.",
+        "Whether this Kubernetes version is in extended support, which costs more, could not be checked.",
+        "It is billed for what your workloads use, so it is not in this estimate.",
+        "How much of it the cluster has is not known here, so it is not priced.",
+        "Its price is in a different currency from the total.",
     ],
 ))
 

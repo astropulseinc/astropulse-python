@@ -13,6 +13,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from astropulse._generated.models.cluster_infrastructure_estimate import ClusterInfrastructureEstimate
 from astropulse._generated.models.cost_dimensions import CostDimensions
 from astropulse._generated.models.cost_total import CostTotal
 from astropulse._generated.models.cost_window import CostWindow
@@ -33,6 +34,7 @@ class ClusterCostSummary(BaseModel):
     dimensions: Optional[CostDimensions] = None
     empty_message: Optional[StrictStr] = Field(default=None, description="Says why the window has no cost and what to do next. Set only when no hour in the window was measured.", alias="emptyMessage")
     empty_notice: Optional[Notice] = Field(default=None, description="emptyMessage as a notice, with the step to take: install cost visibility, check it while it installs, or check the agent. Set only when no hour in the window was measured.", alias="emptyNotice")
+    estimate: Optional[ClusterInfrastructureEstimate] = Field(default=None, description="What the cluster costs per hour and month from each node group's minimum to its maximum size, at the cloud's published prices, when asked for with `includeEstimate`. It is not part of `costs`, which is measured. Absent for a registered cluster, or when it could not be computed.")
     expected_windows: Optional[StrictInt] = Field(default=None, alias="expectedWindows")
     gap_windows: Optional[StrictInt] = Field(default=None, alias="gapWindows")
     last_received_at: Optional[StrictStr] = Field(default=None, alias="lastReceivedAt")
@@ -44,7 +46,7 @@ class ClusterCostSummary(BaseModel):
     reported_windows: Optional[StrictInt] = Field(default=None, alias="reportedWindows")
     unpriced_windows: Optional[StrictInt] = Field(default=None, description="The number of measured hours with no price: their usage is in the dimensions and not in the costs.", alias="unpricedWindows")
     window: Optional[CostWindow] = None
-    __properties: ClassVar[List[str]] = ["clusterId", "clusterName", "complete", "costs", "coveragePercent", "dimensions", "emptyMessage", "emptyNotice", "expectedWindows", "gapWindows", "lastReceivedAt", "measuredWindows", "missingWindows", "pricedFrom", "pricedWindows", "pricingNotes", "reportedWindows", "unpricedWindows", "window"]
+    __properties: ClassVar[List[str]] = ["clusterId", "clusterName", "complete", "costs", "coveragePercent", "dimensions", "emptyMessage", "emptyNotice", "estimate", "expectedWindows", "gapWindows", "lastReceivedAt", "measuredWindows", "missingWindows", "pricedFrom", "pricedWindows", "pricingNotes", "reportedWindows", "unpricedWindows", "window"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -98,6 +100,9 @@ class ClusterCostSummary(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of empty_notice
         if self.empty_notice:
             _dict['emptyNotice'] = self.empty_notice.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of estimate
+        if self.estimate:
+            _dict['estimate'] = self.estimate.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in pricing_notes (list)
         _items = []
         if self.pricing_notes:
@@ -128,6 +133,7 @@ class ClusterCostSummary(BaseModel):
             "dimensions": CostDimensions.from_dict(obj["dimensions"]) if obj.get("dimensions") is not None else None,
             "emptyMessage": obj.get("emptyMessage"),
             "emptyNotice": Notice.from_dict(obj["emptyNotice"]) if obj.get("emptyNotice") is not None else None,
+            "estimate": ClusterInfrastructureEstimate.from_dict(obj["estimate"]) if obj.get("estimate") is not None else None,
             "expectedWindows": obj.get("expectedWindows"),
             "gapWindows": obj.get("gapWindows"),
             "lastReceivedAt": obj.get("lastReceivedAt"),

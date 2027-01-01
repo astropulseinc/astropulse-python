@@ -22,9 +22,9 @@ class CostAlertThresholds(BaseModel):
     """
     CostAlertThresholds
     """ # noqa: E501
-    absolute_floor_per_day: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="absoluteFloorPerDay is the amount by which that day's cost must also exceed the daily average, in the currency of the cluster's cost. Omitted or 0 uses the platform's value.", alias="absoluteFloorPerDay")
-    min_baseline_days: Optional[Annotated[int, Field(le=7, strict=True, ge=0)]] = Field(default=None, description="minBaselineDays is the number of complete days of cost, up to 7, a cluster needs in the week before it is judged. Omitted or 0 uses the platform's value.", alias="minBaselineDays")
-    percent_increase_threshold: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="percentIncreaseThreshold is the percent by which a cluster's cost over the last day must exceed its daily average over the week before. Omitted or 0 uses the platform's value.", alias="percentIncreaseThreshold")
+    absolute_floor_per_day: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="absoluteFloorPerDay is the amount a day's cost must also exceed that average by, in the cluster's currency. 0 or omitted uses the default.", alias="absoluteFloorPerDay")
+    min_baseline_days: Optional[Annotated[int, Field(le=7, strict=True, ge=0)]] = Field(default=None, description="minBaselineDays is the complete days of cost needed in the prior week, up to 7. 0 or omitted uses the default.", alias="minBaselineDays")
+    percent_increase_threshold: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="percentIncreaseThreshold is the percent a day's cost must exceed the prior week's daily average. 0 or omitted uses the default.", alias="percentIncreaseThreshold")
     __properties: ClassVar[List[str]] = ["absoluteFloorPerDay", "minBaselineDays", "percentIncreaseThreshold"]
 
     model_config = ConfigDict(

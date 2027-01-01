@@ -3350,6 +3350,7 @@ class ClustersApi:
         self,
         cluster_name: Annotated[StrictStr, Field(description="Cluster name")],
         window: Annotated[Optional[StrictStr], Field(description="Window duration (for example 24h, 7d, 30d)")] = None,
+        include_estimate: Annotated[Optional[StrictBool], Field(description="Also return estimate: what a cluster AstroPulse created costs from each node group's minimum to its maximum size, at the cloud's published prices, with or without the cost visibility add-on")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3371,6 +3372,8 @@ class ClustersApi:
         :type cluster_name: str
         :param window: Window duration (for example 24h, 7d, 30d)
         :type window: str
+        :param include_estimate: Also return estimate: what a cluster AstroPulse created costs from each node group's minimum to its maximum size, at the cloud's published prices, with or without the cost visibility add-on
+        :type include_estimate: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3396,6 +3399,7 @@ class ClustersApi:
         _param = self._get_cluster_cost_summary_serialize(
             cluster_name=cluster_name,
             window=window,
+            include_estimate=include_estimate,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3427,6 +3431,7 @@ class ClustersApi:
         self,
         cluster_name: Annotated[StrictStr, Field(description="Cluster name")],
         window: Annotated[Optional[StrictStr], Field(description="Window duration (for example 24h, 7d, 30d)")] = None,
+        include_estimate: Annotated[Optional[StrictBool], Field(description="Also return estimate: what a cluster AstroPulse created costs from each node group's minimum to its maximum size, at the cloud's published prices, with or without the cost visibility add-on")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3448,6 +3453,8 @@ class ClustersApi:
         :type cluster_name: str
         :param window: Window duration (for example 24h, 7d, 30d)
         :type window: str
+        :param include_estimate: Also return estimate: what a cluster AstroPulse created costs from each node group's minimum to its maximum size, at the cloud's published prices, with or without the cost visibility add-on
+        :type include_estimate: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3473,6 +3480,7 @@ class ClustersApi:
         _param = self._get_cluster_cost_summary_serialize(
             cluster_name=cluster_name,
             window=window,
+            include_estimate=include_estimate,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3504,6 +3512,7 @@ class ClustersApi:
         self,
         cluster_name: Annotated[StrictStr, Field(description="Cluster name")],
         window: Annotated[Optional[StrictStr], Field(description="Window duration (for example 24h, 7d, 30d)")] = None,
+        include_estimate: Annotated[Optional[StrictBool], Field(description="Also return estimate: what a cluster AstroPulse created costs from each node group's minimum to its maximum size, at the cloud's published prices, with or without the cost visibility add-on")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3525,6 +3534,8 @@ class ClustersApi:
         :type cluster_name: str
         :param window: Window duration (for example 24h, 7d, 30d)
         :type window: str
+        :param include_estimate: Also return estimate: what a cluster AstroPulse created costs from each node group's minimum to its maximum size, at the cloud's published prices, with or without the cost visibility add-on
+        :type include_estimate: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3550,6 +3561,7 @@ class ClustersApi:
         _param = self._get_cluster_cost_summary_serialize(
             cluster_name=cluster_name,
             window=window,
+            include_estimate=include_estimate,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3576,6 +3588,7 @@ class ClustersApi:
         self,
         cluster_name,
         window,
+        include_estimate,
         _request_auth,
         _content_type,
         _headers,
@@ -3603,6 +3616,10 @@ class ClustersApi:
         if window is not None:
             
             _query_params.append(('window', window))
+            
+        if include_estimate is not None:
+            
+            _query_params.append(('includeEstimate', include_estimate))
             
         # process the header parameters
         # process the form parameters

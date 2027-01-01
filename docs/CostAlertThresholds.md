@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**absolute_floor_per_day** | **float** | absoluteFloorPerDay is the amount by which that day&#39;s cost must also exceed the daily average, in the currency of the cluster&#39;s cost. Omitted or 0 uses the platform&#39;s value. | [optional] 
-**min_baseline_days** | **int** | minBaselineDays is the number of complete days of cost, up to 7, a cluster needs in the week before it is judged. Omitted or 0 uses the platform&#39;s value. | [optional] 
-**percent_increase_threshold** | **float** | percentIncreaseThreshold is the percent by which a cluster&#39;s cost over the last day must exceed its daily average over the week before. Omitted or 0 uses the platform&#39;s value. | [optional] 
+**absolute_floor_per_day** | **float** | absoluteFloorPerDay is the amount a day&#39;s cost must also exceed that average by, in the cluster&#39;s currency. 0 or omitted uses the default. | [optional] 
+**min_baseline_days** | **int** | minBaselineDays is the complete days of cost needed in the prior week, up to 7. 0 or omitted uses the default. | [optional] 
+**percent_increase_threshold** | **float** | percentIncreaseThreshold is the percent a day&#39;s cost must exceed the prior week&#39;s daily average. 0 or omitted uses the default. | [optional] 
 
 ## Example
 

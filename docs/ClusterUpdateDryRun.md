@@ -7,6 +7,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **changes** | [**List[DeploymentDiffItem]**](DeploymentDiffItem.md) | Each value the update sets that differs from the cluster&#39;s own, with its value before and after. | [optional] 
 **cluster_id** | **str** | The unique cluster identifier | [optional] 
+**cost** | [**ClusterInfrastructureEstimate**](ClusterInfrastructureEstimate.md) | The estimated hourly and monthly cost of the cluster after the update, with everything left out. Absent when the update changes nothing but credentials or add-ons, fails a check, or cannot be priced. | [optional] 
+**current_cost** | [**ClusterInfrastructureEstimate**](ClusterInfrastructureEstimate.md) | The estimated cost of the cluster before the update, priced the same way as &#x60;cost&#x60;. | [optional] 
 **errors** | **List[str]** | Contains validation error messages that block the update. | [optional] 
 **message** | **str** | Provides human-readable details about the result | [optional] 
 **notices** | [**List[Notice]**](Notice.md) | What the update will do, what an update sent with replaceRunning does, and warnings about the cluster it leaves; a warning doesn&#39;t stop the update. | [optional] 

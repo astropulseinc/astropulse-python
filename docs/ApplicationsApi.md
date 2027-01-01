@@ -306,7 +306,7 @@ void (empty response body)
 **204** | Application successfully deleted |  -  |
 **403** | forbidden to delete application. Only the owner of the organization can delete the application |  -  |
 **404** | application not found |  -  |
-**409** | Another application serves from the application&#39;s workspace, which is deleted with it, or another change to the application is in progress |  -  |
+**409** | Another application serves from the application&#39;s workspace, which is deleted with it, another change to the application is in progress, or the application was not deleted: AstroPulse refused to start the delete |  -  |
 **500** | unable to delete application |  -  |
 **503** | Service temporarily unavailable; retry after the Retry-After interval |  -  |
 

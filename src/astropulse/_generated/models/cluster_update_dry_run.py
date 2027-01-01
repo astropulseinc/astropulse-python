@@ -13,6 +13,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from astropulse._generated.models.cluster_infrastructure_estimate import ClusterInfrastructureEstimate
 from astropulse._generated.models.cluster_status import ClusterStatus
 from astropulse._generated.models.deployment_diff_item import DeploymentDiffItem
 from astropulse._generated.models.dry_run_verdict import DryRunVerdict
@@ -30,6 +31,8 @@ class ClusterUpdateDryRun(BaseModel):
     """ # noqa: E501
     changes: Optional[List[DeploymentDiffItem]] = Field(default=None, description="Each value the update sets that differs from the cluster's own, with its value before and after.")
     cluster_id: Optional[StrictStr] = Field(default=None, description="The unique cluster identifier", alias="clusterId")
+    cost: Optional[ClusterInfrastructureEstimate] = Field(default=None, description="The estimated hourly and monthly cost of the cluster after the update, with everything left out. Absent when the update changes nothing but credentials or add-ons, fails a check, or cannot be priced.")
+    current_cost: Optional[ClusterInfrastructureEstimate] = Field(default=None, description="The estimated cost of the cluster before the update, priced the same way as `cost`.", alias="currentCost")
     errors: Optional[List[StrictStr]] = Field(default=None, description="Contains validation error messages that block the update.")
     message: Optional[StrictStr] = Field(default=None, description="Provides human-readable details about the result")
     notices: Optional[List[Notice]] = Field(default=None, description="What the update will do, what an update sent with replaceRunning does, and warnings about the cluster it leaves; a warning doesn't stop the update.")
@@ -40,7 +43,7 @@ class ClusterUpdateDryRun(BaseModel):
     upgrade_report: Optional[UpgradeReadinessReport] = Field(default=None, description="Contains a comprehensive readiness analysis (present when generateReport is true)", alias="upgradeReport")
     validation_passed: Optional[StrictBool] = Field(default=None, description="True when every check finished and none failed.", alias="validationPassed")
     verdict: DryRunVerdict = Field(description="How the dry run ended.")
-    __properties: ClassVar[List[str]] = ["changes", "clusterId", "errors", "message", "notices", "outcome", "status", "title", "upgradePlan", "upgradeReport", "validationPassed", "verdict"]
+    __properties: ClassVar[List[str]] = ["changes", "clusterId", "cost", "currentCost", "errors", "message", "notices", "outcome", "status", "title", "upgradePlan", "upgradeReport", "validationPassed", "verdict"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -88,6 +91,12 @@ class ClusterUpdateDryRun(BaseModel):
                 if _item_changes:
                     _items.append(_item_changes.to_dict())
             _dict['changes'] = _items
+        # override the default output from pydantic by calling `to_dict()` of cost
+        if self.cost:
+            _dict['cost'] = self.cost.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of current_cost
+        if self.current_cost:
+            _dict['currentCost'] = self.current_cost.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in notices (list)
         _items = []
         if self.notices:
@@ -115,6 +124,8 @@ class ClusterUpdateDryRun(BaseModel):
         _obj = cls.model_validate({
             "changes": [DeploymentDiffItem.from_dict(_item) for _item in obj["changes"]] if obj.get("changes") is not None else None,
             "clusterId": obj.get("clusterId"),
+            "cost": ClusterInfrastructureEstimate.from_dict(obj["cost"]) if obj.get("cost") is not None else None,
+            "currentCost": ClusterInfrastructureEstimate.from_dict(obj["currentCost"]) if obj.get("currentCost") is not None else None,
             "errors": obj.get("errors"),
             "message": obj.get("message"),
             "notices": [Notice.from_dict(_item) for _item in obj["notices"]] if obj.get("notices") is not None else None,

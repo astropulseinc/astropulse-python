@@ -6,10 +6,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **charges** | [**List[ClusterInfrastructureCharge]**](ClusterInfrastructureCharge.md) | The charges outside the cluster&#39;s nodes, which are priced on their machine types. | [optional] 
+**node_groups** | [**List[ClusterNodeGroupEstimate]**](ClusterNodeGroupEstimate.md) | Each node group&#39;s estimated cost at its minimum and maximum counts. | [optional] 
 **node_rates** | [**List[ClusterNodeRate]**](ClusterNodeRate.md) | Each machine type in the region, one node of it priced at your price sheet; only in an estimate at your rates. | [optional] 
 **provider** | [**Provider**](Provider.md) | The cloud. | [optional] 
 **provisioner** | [**ProvisionerType**](ProvisionerType.md) | The provisioner the cluster is created with. | [optional] 
 **region** | **str** | The cloud region. | [optional] 
+**total** | [**ClusterInfrastructureTotal**](ClusterInfrastructureTotal.md) | The summed hourly and monthly estimate for the cluster, with everything left out. | [optional] 
 
 ## Example
 

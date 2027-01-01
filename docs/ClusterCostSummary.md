@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **dimensions** | [**CostDimensions**](CostDimensions.md) |  | [optional] 
 **empty_message** | **str** | Says why the window has no cost and what to do next. Set only when no hour in the window was measured. | [optional] 
 **empty_notice** | [**Notice**](Notice.md) | emptyMessage as a notice, with the step to take: install cost visibility, check it while it installs, or check the agent. Set only when no hour in the window was measured. | [optional] 
+**estimate** | [**ClusterInfrastructureEstimate**](ClusterInfrastructureEstimate.md) | What the cluster costs per hour and month from each node group&#39;s minimum to its maximum size, at the cloud&#39;s published prices, when asked for with &#x60;includeEstimate&#x60;. It is not part of &#x60;costs&#x60;, which is measured. Absent for a registered cluster, or when it could not be computed. | [optional] 
 **expected_windows** | **int** |  | [optional] 
 **gap_windows** | **int** |  | [optional] 
 **last_received_at** | **str** |  | [optional] 

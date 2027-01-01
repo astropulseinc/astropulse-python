@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**cooldown_days** | **int** | cooldownDays is the number of days, up to 365, before an alert about the same cluster is sent again unless it has become much worse. Omitted or 0 uses the platform&#39;s value. | [optional] 
+**cooldown_days** | **int** | cooldownDays is the days before the same cluster is alerted again, unless it gets much worse. Up to 365; 0 or omitted uses the default. | [optional] 
 **cost** | [**CostAlertThresholds**](CostAlertThresholds.md) | cost holds the thresholds for cost alerts; allowed only for &#x60;cost-alerts&#x60;. Omitted uses the platform&#39;s values. | [optional] 
 **delivery** | [**AlertDelivery**](AlertDelivery.md) | delivery is how the organization receives the topic&#39;s alerts. Omitted uses the topic&#39;s own: &#x60;Digest&#x60; for &#x60;security-alerts&#x60;, &#x60;PerCluster&#x60; for &#x60;cost-alerts&#x60;. | [optional] 
 **enabled** | **bool** | enabled reports whether the organization&#39;s alerts on the topic are turned on. | 

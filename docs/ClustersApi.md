@@ -1020,7 +1020,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_cluster_cost_summary**
-> ClusterCostSummaryResponse get_cluster_cost_summary(cluster_name, window=window)
+> ClusterCostSummaryResponse get_cluster_cost_summary(cluster_name, window=window, include_estimate=include_estimate)
 
 Get cluster cost summary
 
@@ -1065,10 +1065,11 @@ with astropulse._generated.ApiClient(configuration) as api_client:
     api_instance = astropulse._generated.ClustersApi(api_client)
     cluster_name = 'cluster_name_example' # str | Cluster name
     window = '24h' # str | Window duration (for example 24h, 7d, 30d) (optional) (default to '24h')
+    include_estimate = False # bool | Also return estimate: what a cluster AstroPulse created costs from each node group's minimum to its maximum size, at the cloud's published prices, with or without the cost visibility add-on (optional) (default to False)
 
     try:
         # Get cluster cost summary
-        api_response = api_instance.get_cluster_cost_summary(cluster_name, window=window)
+        api_response = api_instance.get_cluster_cost_summary(cluster_name, window=window, include_estimate=include_estimate)
         print("The response of ClustersApi->get_cluster_cost_summary:\n")
         pprint(api_response)
     except Exception as e:
@@ -1084,6 +1085,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cluster_name** | **str**| Cluster name | 
  **window** | **str**| Window duration (for example 24h, 7d, 30d) | [optional] [default to &#39;24h&#39;]
+ **include_estimate** | **bool**| Also return estimate: what a cluster AstroPulse created costs from each node group&#39;s minimum to its maximum size, at the cloud&#39;s published prices, with or without the cost visibility add-on | [optional] [default to False]
 
 ### Return type
 
